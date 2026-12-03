@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "output"
 LOOP_S = 192.0
 FPS = 30
+W, H = 1920, 1080
 MIST = "0xEFEAE2"  # 淡入淡出用云雾色, 而非黑场: 从云中来, 归云中去
 
 # 必须与 visuals/render.py 的编码参数一致, 才能与中间段流复制拼接
@@ -57,12 +58,21 @@ def encode_segment(src, dst, title=None, fade_in=0.0, fade_out=0.0, crf=20):
         graph.append("[1:v]format=rgba,fade=t=in:st=1.8:d=2.6:alpha=1,fade=t=out:st=10.5:d=3:alpha=1[t]")
         graph.append(f"{chain}[t]overlay=0:0:eof_action=pass[ov]")
         chain = "[ov]"
-    fades = []
+    # 云雾色淡入/淡出: 叠一层 alpha 渐变的纯色层, 不用 fade 滤镜的 color 模式 ——
+    # 后者会让淡变区间以外的所有帧也整体暗约 1 级, 与流复制的中间段拼接时出现亮度台阶.
+    # 纯色层只在淡变区间存在, 其余时间 overlay 原样透传.
+    solid = f"color=c={MIST}:s={W}x{H}:r={FPS}"
     if fade_in > 0:
-        fades.append(f"fade=t=in:st=0:d={fade_in}:color={MIST}")
+        graph.append(f"{solid}:d={fade_in},format=yuva420p,fade=t=out:st=0:d={fade_in}:alpha=1[mist_in]")
+        graph.append(f"{chain}[mist_in]overlay=0:0:eof_action=pass[fi]")
+        chain = "[fi]"
     if fade_out > 0:
-        fades.append(f"fade=t=out:st={LOOP_S - fade_out}:d={fade_out}:color={MIST}")
-    graph.append(f"{chain}{','.join(fades) if fades else 'null'},format=yuv420p[v]")
+        st = LOOP_S - fade_out
+        graph.append(f"{solid}:d={fade_out},format=yuva420p,fade=t=in:st=0:d={fade_out}:alpha=1,"
+                     f"setpts=PTS+{st}/TB[mist_out]")
+        graph.append(f"{chain}[mist_out]overlay=0:0:eof_action=pass[fo]")
+        chain = "[fo]"
+    graph.append(f"{chain}format=yuv420p[v]")
     cmd += ["-filter_complex", ";".join(graph), "-map", "[v]", "-an", *X264, "-crf", str(crf), dst]
     run(cmd)
 
