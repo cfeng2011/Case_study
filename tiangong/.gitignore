@@ -1,7 +1,13 @@
-# 大文件不进 git: 无损音频 / 中间数据 / 分轨 / 帧缓存
+# 大文件不进 git: 无损音频 / 中间数据 / 分轨 / 帧缓存 / 可再生成的视频
 output/*.wav
 output/*.npy
 output/stems/
 output/frames/
+output/preview/
+output/_segments/
+output/title_preview.png
+output/tiangong_loop_silent.mp4
+output/tiangong_yunque_*min.mp4
+output/tiangong_yunque_loop_x*.mp4
 __pycache__/
 *.pyc
