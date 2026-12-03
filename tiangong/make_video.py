@@ -47,7 +47,7 @@ def ensure_inputs(args):
     return video, audio, title
 
 
-def encode_segment(src, dst, title=None, fade_in=0.0, fade_out=0.0, crf=18):
+def encode_segment(src, dst, title=None, fade_in=0.0, fade_out=0.0, crf=20):
     """重编码一遍循环: 可选片头标题 (1.8s 淡入, 10.5s 起淡出) 与整体云雾色淡入/淡出."""
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", src]
     chain = "[0:v]"
@@ -75,6 +75,7 @@ def main():
     ap.add_argument("--video", default=str(OUT / "tiangong_loop_silent.mp4"))
     ap.add_argument("--audio", default=str(OUT / "yunque_loop.wav"))
     ap.add_argument("--abr", default="256k", help="AAC 码率")
+    ap.add_argument("--crf", type=int, default=20, help="首尾段重编码质量; 与画面渲染保持一致才能与中间段无缝流复制")
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
 
@@ -99,12 +100,12 @@ def main():
         segs = [video] * n
     elif n == 1:
         one = seg_dir / "single.mp4"
-        encode_segment(video, one, title=title, fade_in=2.5, fade_out=6.0)
+        encode_segment(video, one, title=title, fade_in=2.5, fade_out=6.0, crf=args.crf)
         segs = [one]
     else:
         first, last = seg_dir / "first.mp4", seg_dir / "last.mp4"
-        encode_segment(video, first, title=title, fade_in=2.5)
-        encode_segment(video, last, fade_out=6.0)
+        encode_segment(video, first, title=title, fade_in=2.5, crf=args.crf)
+        encode_segment(video, last, fade_out=6.0, crf=args.crf)
         segs = [first] + [video] * (n - 2) + [last]
 
     vlist = seg_dir / "video.txt"
