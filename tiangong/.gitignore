@@ -1,0 +1,7 @@
+# 大文件不进 git: 无损音频 / 中间数据 / 分轨 / 帧缓存
+output/*.wav
+output/*.npy
+output/stems/
+output/frames/
+__pycache__/
+*.pyc
