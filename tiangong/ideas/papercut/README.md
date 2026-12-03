@@ -43,7 +43,36 @@
 - 仙鹤每帧用 PIL 重画（关节角度随振翅相位），瀑布每帧只更新小 patch 的亮度。
 - 依赖：`numpy`、`Pillow`、`opencv-python-headless`、`ffmpeg`。
 
-## 渲染
+## 配乐：《云阙》灯影版（程序合成）
+
+按同一份《云阙》时间轴写的一首原创五声音阶小曲（D 宫），和画面一样是 192.000 s 无缝循环，可以直接和画面对拍：
+编钟落在 0.1/16.1/32.1/64.1/80.1/96.1/112.1/128.1/144.1/160.1/176.2 s，刮奏在 31.2/143.2 s（上行）和 176.2 s（下行）。
+如果主 session 的《云阙》做好了，因为时间轴相同，也可以直接替换。
+
+| 段落 | 时间 | 配器与写法 |
+|------|------|-----------|
+| A 云起 | 0–32.1 s | 笙持续 D-A-E 五度和声；古琴泛音如磬，空弦低音；16.1 s 箫从无声中淡入，预示主题；31.2 s 古筝上行刮奏 |
+| B 仙阙 | 32.1–96.1 s | 箫奏 16 小节主题（倚音、颤音、句中换气）；古筝分解和弦由四分音符逐渐变成八分音符；古琴低音每两小节一次 |
+| C 云深 | 96.1–128.1 s | 古筝主奏，转羽调色彩：揉弦、摇指、回滑、按出变音 G；箫在远处轻声应和 |
+| B' 鹤归 | 128.1–176.2 s | 古琴奏主题（绰注、上下走手音、吟猱）；143.2 s 刮奏进入高潮：古琴撮八度、箫高八度齐奏、古筝十六分琶音、笙加低音；随后回落、渐慢 |
+| O 归云 | 176.2–192 s | 古筝下行刮奏如飞瀑，泛音零落，笙的 D 持续音一直延续到下一圈开头 |
+
+**合成方式**（全部是算法生成，没有用任何采样）：
+- 古筝、古琴用扩展 Karplus-Strong 弦模型（numba 实现）。三阶拉格朗日分数延时可以让音高连续变化，所以揉弦、按音、回滑、走手音都是在弦模型里真实地改变弦长得到的；同一根弦再弹时，前一个音会被止住；摇指就是对同一根弦反复拨。
+- 古琴泛音和编钟用加法合成。编钟是非谐分音加上成对分音的拍频，正鼓音与侧鼓音相差小三度或大三度，选能落在五声音阶里的那个。
+- 箫是谐波振荡器，加上颤音、倚音、吐音和气声（随波形调制的气流噪声与嘶声），低音更虚。
+- 笙是两个略微走调的簧片声部组成的波表合奏，每 8 秒（两小节）呼吸一次，和灯的背光同一节奏。
+- 混响：分频段衰减的合成冲激响应（中频约 3.5 s），整首和混响都在 192 s 的环形缓冲区里计算，越过结尾的余音会绕回开头，所以首尾天然无缝。
+- 速度：♩=60；每个四小节乐句的起点钉在上面列出的时刻，句内前略紧、句尾略宽。
+- 响度：整体 −16 LUFS，真峰值约 −1.5 dBFS，响度范围 LRA 约 9.7 LU。
+
+```bash
+pip install numpy numba
+python music.py yunque_dengying.wav --spectro spec.png    # 约 40 s，输出 48 kHz/24-bit WAV
+ffmpeg -i dengying_1080p.mp4 -i yunque_dengying.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k dengying_1080p_yunque.mp4
+```
+
+## 渲染画面
 
 ```bash
 pip install numpy pillow opencv-python-headless
@@ -63,8 +92,8 @@ python render.py video test.mp4 --frames 300 --start 4200 # 只渲 140–150 s �
 # 只拼画面
 ffmpeg -stream_loop 18 -i dengying_1080p.mp4 -c copy dengying_1h.mp4
 
-# 拼画面并合入《云阙》（假设 yunque.wav 也是 192 s 无缝循环）
-ffmpeg -stream_loop 18 -i dengying_1080p.mp4 -stream_loop 18 -i yunque.wav \
+# 拼画面并合入配乐（音频循环后只编码一次，接缝处没有 AAC 间隙）
+ffmpeg -stream_loop 18 -i dengying_1080p.mp4 -stream_loop 18 -i yunque_dengying.wav \
        -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -shortest dengying_1h_yunque.mp4
 ```
 
@@ -72,6 +101,8 @@ ffmpeg -stream_loop 18 -i dengying_1080p.mp4 -stream_loop 18 -i yunque.wav \
 
 ## 文件
 
-- `render.py` — 全部生成代码（单文件）
+- `render.py` — 画面生成代码（单文件）
+- `music.py` — 配乐合成代码（单文件）
 - `preview_grid.png` — 6 帧预览拼图
-- `dengying_720p.mp4` — 720p 演示版（1080p 正片体积较大，未进 git，可按上面命令重渲）
+- `dengying_720p.mp4` — 720p 演示版，已带配乐（1080p 正片体积较大，未进 git，可按上面的命令重渲）
+- `yunque_dengying.flac` — 配乐，16-bit FLAC（24-bit WAV 母带可以用 `music.py` 重新生成）
