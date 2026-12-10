@@ -67,7 +67,34 @@
 |---|---|---|
 | ![](ideas/scroll/preview_sheet.png) | ![](ideas/inkwash/preview_contact.png) | ![](ideas/papercut/preview_grid.png) |
 
-## 三、如何生成
+## 三、三套新配乐: 每个画面一首, 每首五个编配
+
+三种画面各配一首新的原创曲子, 每首写了五个编配 (合奏 / 独奏 / 二重奏 / 空灵 / 变奏), 每个编配 3 分钟。
+一小时版把五个编配按 **合奏 → 二重奏 → 独奏 → 变奏 → 空灵** 轮流排 4 遍 (20 首 = 60 分钟),
+始终是同一首曲子, 但配器和情绪一直在变, 长时间听也不腻。
+
+| 曲名 | 配哪个画面 | 调式 · 拍子 · 速度 | 主奏 | 五个编配 |
+|---|---|---|---|---|
+| 《千里》 | ① 青绿长卷 | 1 = G 徵调 · 4/4 · ♩ = 72 | 古筝、箫 | 合奏 · 古筝独奏 · 箫与古琴 · 空灵 · 变奏 |
+| 《墨韵》 | ② 水墨 | 1 = F 羽调 · 4/4 · ♩ = 56 | 古琴、箫 | 合奏 · 古琴独奏 · 琴箫合奏 · 空灵 · 变奏 |
+| 《灯影》 | ③ 纸雕灯 | 1 = C 宫调 · 3/4 · ♩ = 64 (摇篮曲) | 古筝、笙 | 合奏 · 古筝独奏 · 笙箫合奏 · 空灵 · 变奏 |
+
+和《云阙》的"首尾咬合"循环不同, 新曲目用**自然收尾**: 最后一声在曲末前约 10 秒, 余音在本首之内散尽,
+所以五个编配可以任意顺序首尾相接, 单曲循环也没有接缝 (`music.check_suite` 会逐一检查曲末余音和任意两首的接口)。
+
+- 简谱 (含技法记号、曲式、五个编配的写法): [`score/qianli_jianpu.md`](score/qianli_jianpu.md) · [`score/moyun_jianpu.md`](score/moyun_jianpu.md) · [`score/dengying_jianpu.md`](score/dengying_jianpu.md)
+- MIDI (每个编配一份): `score/<曲名>/<曲名>_<编配>.mid`
+- 音频 (渲染后生成): `output/music/<曲名>/<曲名>_<编配>.mp3`; 一小时版 `<曲名>_60min.mp3`, 章节 `<曲名>_60min_chapters.txt`,
+  播放清单 `<曲名>_60min_playlist.json` (每首的起止时间、段落时间、对应的逐音时间轴, 视频按它对拍)
+
+```bash
+python -m music.render --piece qianli --arr all   # 五个编配 (4 核并行约 15 分钟), 曲名换成 moyun / dengying 即可
+python -m music.check_suite qianli --plot         # 质检: 响度、真峰值、曲末余音、任意两首的接口
+python -m music.make_hour qianli                  # 一小时音频 + 章节 + 播放清单
+python -m music.export_suite qianli               # 简谱 + MIDI
+```
+
+## 四、如何生成
 
 需要 Python 3.10+、ffmpeg 和思源宋体 (`apt install ffmpeg fonts-noto-cjk`)。
 
@@ -90,7 +117,7 @@ python -m music.export_score      #    简谱 + MIDI
 长视频的做法: 只有第一遍 (淡入 + 标题) 和最后一遍 (淡出) 需要重新编码, 中间各遍直接流复制拼接;
 音乐用无损 WAV 首尾相接后整体编码一次, 所以 1 小时成片既快又没有任何接缝。
 
-## 四、代码结构
+## 五、代码结构
 
 | 文件 | 内容 |
 |---|---|
@@ -101,6 +128,10 @@ python -m music.export_score      #    简谱 + MIDI
 | `music/render.py` | 分轨渲染、响度平衡、母带 |
 | `music/export_events.py` | 导出每个音的准确时间, 供音画同步 |
 | `music/export_score.py` | 导出简谱文档与 MIDI |
+| `music/pieces/` | 多曲目框架: `base.py` (速度与弹性速度、编配工具、Score), 每首曲子一个文件 (`yunque` `qianli` `moyun` `dengying`) |
+| `music/check_suite.py` | 质检: 响度、真峰值、曲末余音、接口 |
+| `music/export_suite.py` | 新曲目的简谱文档与 MIDI |
+| `music/make_hour.py` | 一小时音频、章节、播放清单 |
 | `visuals/scene.py` | 场景搭建: 天空、石柱、宫阙、云海、瀑布、仙鹤航线 |
 | `visuals/architecture.py` | 古建筑矢量绘制 (屋顶起翘、斗拱檐口、宝塔、拱桥、松树) |
 | `visuals/crane.py` | 丹顶鹤飞行剪影 |
@@ -110,7 +141,7 @@ python -m music.export_score      #    简谱 + MIDI
 | `make_video.py` | 成片组装: 演示版 / 任意时长长视频 / 纯循环版 |
 | `ideas/scroll/` `ideas/inkwash/` `ideas/papercut/` | 另外三种画面方案, 各自独立运行, 用法见各目录 README |
 
-## 五、往"可发布"再走一步
+## 六、往"可发布"再走一步
 
 1. **声音升级** (最能提升质感):
    - 把 `score/yunque_jianpu.md` 交给古筝、古琴、箫的演奏者实录, 效果最好;

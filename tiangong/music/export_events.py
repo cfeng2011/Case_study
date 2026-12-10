@@ -7,7 +7,6 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from . import score
 
 OUT = Path(__file__).resolve().parents[1] / "output"
 
@@ -16,38 +15,41 @@ def r(x, nd=3):
     return round(float(x), nd)
 
 
-def build() -> dict:
-    s = score.beat_to_sec
+def build_from_score(S, as_json: bool = False):
+    """任意曲目/编配的 Score -> 时间轴 (每个音在音频里的秒数)."""
+    s = S.sec
+    T = S.timing
     ev = {"guzheng": [], "guzheng_gliss": [], "guqin": [], "guqin_harmonic": [], "xiao": [], "sheng": [],
           "bianzhong": [], "pengling": []}
-    for e in score.guzheng_events():
+    for e in S.zheng:
         if e["kind"] == "gliss":
             ev["guzheng_gliss"].append([r(s(e["beat"])), e["dur"], e["lo"], e["hi"], "up" if e["up"] else "down"])
         else:
             t = s(e["beat"]) + e.get("roll", 0) * 0.048
             ev["guzheng"].append([r(t), int(e["midi"]), r(e["vel"], 2), e.get("orn", "")])
-    for e in score.guqin_events():
+    for e in S.qin:
         if e["kind"] == "harmonic":
             ev["guqin_harmonic"].append([r(s(e["beat"])), int(e["midi"]), r(e["vel"], 2)])
         else:
             ev["guqin"].append([r(s(e["beat"])), int(e["midi"]), r(e["vel"], 2),
                                 r(s(e["beat"] + e.get("dur", 1)) - s(e["beat"]), 2)])
-    for n in score.xiao_notes():
+    for n in S.xiao:
         ev["xiao"].append([r(s(n.beat)), r(s(n.beat + n.dur)), int(n.midi), r(n.vel, 2)])
-    for e in score.sheng_events():
+    for e in S.sheng:
         ev["sheng"].append([r(s(e["beat0"])), r(s(e["beat1"])), e["notes"], e["vel"]])
-    for e in score.bell_events():
+    for e in S.bells:
         key = "bianzhong" if e["kind"] == "zhong" else "pengling"
         ev[key].append([r(s(e["beat"])), int(e["midi"]), r(e["vel"], 2)])
     for k in ev:
         ev[k].sort(key=lambda x: x[0])
-    return {
-        "title": "云阙",
-        "loop_seconds": score.LOOP_SECONDS,
-        "bpm": score.BPM,
-        "sections": [{"name": n, "start": r(s(score.bb(a))), "end": r(s(score.bb(b + 1)) if b < 48 else score.LOOP_SECONDS)}
-                     for n, a, b in score.SECTIONS],
-        "bar_starts": [r(s(score.bb(b))) for b in range(1, score.N_BARS + 1)],
+    n_bars = T.n_bars
+    data = {
+        "title": S.title,
+        "loop_seconds": S.loop_seconds,
+        "bpm": T.bpm,
+        "sections": [{"name": n, "start": r(s(T.bb(a))), "end": r(s(T.bb(b + 1)) if b < n_bars else S.loop_seconds)}
+                     for n, a, b in S.sections],
+        "bar_starts": [r(s(T.bb(b))) for b in range(1, n_bars + 1)],
         "format": {
             "guzheng": "[t, midi, vel, 技法: ~颤音 y摇指 r回滑 b按滑 f花指]",
             "guzheng_gliss": "[t, dur, lo_midi, hi_midi, up|down]  刮奏",
@@ -60,6 +62,17 @@ def build() -> dict:
         },
         "events": ev,
     }
+    if S.piece != "yunque":
+        data = {"piece": S.piece, "arrangement": S.arrangement, "arrangement_title": S.arrangement_title,
+                "beats_per_bar": T.beats_per_bar, **data}
+    if as_json:
+        return json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+    return data
+
+
+def build() -> dict:
+    from .pieces import yunque
+    return build_from_score(yunque.build("full"))
 
 
 def main():
