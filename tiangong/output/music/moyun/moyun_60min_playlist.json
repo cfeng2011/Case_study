@@ -1,0 +1,735 @@
+{
+ "piece": "moyun",
+ "title": "墨韵",
+ "total_seconds": 3600.0,
+ "order": [
+  "full",
+  "duet",
+  "solo",
+  "variation",
+  "ambient"
+ ],
+ "rounds": 4,
+ "tracks": [
+  {
+   "index": 0,
+   "start": 0.0,
+   "end": 180.0,
+   "arrangement": "full",
+   "arrangement_title": "合奏",
+   "round": 1,
+   "events": "moyun_full_events.json",
+   "sections": [
+    {
+     "name": "引 落墨",
+     "start": 0.08,
+     "end": 25.903
+    },
+    {
+     "name": "A 晕染",
+     "start": 25.903,
+     "end": 77.349
+    },
+    {
+     "name": "B 留白",
+     "start": 77.349,
+     "end": 128.778
+    },
+    {
+     "name": "A' 墨韵",
+     "start": 128.778,
+     "end": 163.1
+    },
+    {
+     "name": "尾 收笔",
+     "start": 163.1,
+     "end": 180.0
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "start": 180.0,
+   "end": 360.0,
+   "arrangement": "duet",
+   "arrangement_title": "琴箫合奏",
+   "round": 1,
+   "events": "moyun_duet_events.json",
+   "sections": [
+    {
+     "name": "引 落墨",
+     "start": 180.08,
+     "end": 205.903
+    },
+    {
+     "name": "A 晕染",
+     "start": 205.903,
+     "end": 257.349
+    },
+    {
+     "name": "B 留白",
+     "start": 257.349,
+     "end": 308.778
+    },
+    {
+     "name": "A' 墨韵",
+     "start": 308.778,
+     "end": 343.1
+    },
+    {
+     "name": "尾 收笔",
+     "start": 343.1,
+     "end": 360.0
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "start": 360.0,
+   "end": 540.0,
+   "arrangement": "solo",
+   "arrangement_title": "古琴独奏",
+   "round": 1,
+   "events": "moyun_solo_events.json",
+   "sections": [
+    {
+     "name": "引 落墨",
+     "start": 360.08,
+     "end": 385.903
+    },
+    {
+     "name": "A 晕染",
+     "start": 385.903,
+     "end": 437.349
+    },
+    {
+     "name": "B 留白",
+     "start": 437.349,
+     "end": 488.778
+    },
+    {
+     "name": "A' 墨韵",
+     "start": 488.778,
+     "end": 523.1
+    },
+    {
+     "name": "尾 收笔",
+     "start": 523.1,
+     "end": 540.0
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "start": 540.0,
+   "end": 720.0,
+   "arrangement": "variation",
+   "arrangement_title": "变奏",
+   "round": 1,
+   "events": "moyun_variation_events.json",
+   "sections": [
+    {
+     "name": "引 落墨",
+     "start": 540.08,
+     "end": 565.903
+    },
+    {
+     "name": "A 晕染",
+     "start": 565.903,
+     "end": 617.349
+    },
+    {
+     "name": "B 留白",
+     "start": 617.349,
+     "end": 668.778
+    },
+    {
+     "name": "A' 墨韵",
+     "start": 668.778,
+     "end": 703.1
+    },
+    {
+     "name": "尾 收笔",
+     "start": 703.1,
+     "end": 720.0
+    }
+   ]
+  },
+  {
+   "index": 4,
+   "start": 720.0,
+   "end": 900.0,
+   "arrangement": "ambient",
+   "arrangement_title": "空灵",
+   "round": 1,
+   "events": "moyun_ambient_events.json",
+   "sections": [
+    {
+     "name": "引 落墨",
+     "start": 720.08,
+     "end": 745.903
+    },
+    {
+     "name": "A 晕染",
+     "start": 745.903,
+     "end": 797.349
+    },
+    {
+     "name": "B 留白",
+     "start": 797.349,
+     "end": 848.778
+    },
+    {
+     "name": "A' 墨韵",
+     "start": 848.778,
+     "end": 883.1
+    },
+    {
+     "name": "尾 收笔",
+     "start": 883.1,
+     "end": 900.0
+    }
+   ]
+  },
+  {
+   "index": 5,
+   "start": 900.0,
+   "end": 1080.0,
+   "arrangement": "full",
+   "arrangement_title": "合奏",
+   "round": 2,
+   "events": "moyun_full_events.json",
+   "sections": [
+    {
+     "name": "引 落墨",
+     "start": 900.08,
+     "end": 925.903
+    },
+    {
+     "name": "A 晕染",
+     "start": 925.903,
+     "end": 977.349
+    },
+    {
+     "name": "B 留白",
+     "start": 977.349,
+     "end": 1028.778
+    },
+    {
+     "name": "A' 墨韵",
+     "start": 1028.778,
+     "end": 1063.1
+    },
+    {
+     "name": "尾 收笔",
+     "start": 1063.1,
+     "end": 1080.0
+    }
+   ]
+  },
+  {
+   "index": 6,
+   "start": 1080.0,
+   "end": 1260.0,
+   "arrangement": "duet",
+   "arrangement_title": "琴箫合奏",
+   "round": 2,
+   "events": "moyun_duet_events.json",
+   "sections": [
+    {
+     "name": "引 落墨",
+     "start": 1080.08,
+     "end": 1105.903
+    },
+    {
+     "name": "A 晕染",
+     "start": 1105.903,
+     "end": 1157.349
+    },
+    {
+     "name": "B 留白",
+     "start": 1157.349,
+     "end": 1208.778
+    },
+    {
+     "name": "A' 墨韵",
+     "start": 1208.778,
+     "end": 1243.1
+    },
+    {
+     "name": "尾 收笔",
+     "start": 1243.1,
+     "end": 1260.0
+    }
+   ]
+  },
+  {
+   "index": 7,
+   "start": 1260.0,
+   "end": 1440.0,
+   "arrangement": "solo",
+   "arrangement_title": "古琴独奏",
+   "round": 2,
+   "events": "moyun_solo_events.json",
+   "sections": [
+    {
+     "name": "引 落墨",
+     "start": 1260.08,
+     "end": 1285.903
+    },
+    {
+     "name": "A 晕染",
+     "start": 1285.903,
+     "end": 1337.349
+    },
+    {
+     "name": "B 留白",
+     "start": 1337.349,
+     "end": 1388.778
+    },
+    {
+     "name": "A' 墨韵",
+     "start": 1388.778,
+     "end": 1423.1
+    },
+    {
+     "name": "尾 收笔",
+     "start": 1423.1,
+     "end": 1440.0
+    }
+   ]
+  },
+  {
+   "index": 8,
+   "start": 1440.0,
+   "end": 1620.0,
+   "arrangement": "variation",
+   "arrangement_title": "变奏",
+   "round": 2,
+   "events": "moyun_variation_events.json",
+   "sections": [
+    {
+     "name": "引 落墨",
+     "start": 1440.08,
+     "end": 1465.903
+    },
+    {
+     "name": "A 晕染",
+     "start": 1465.903,
+     "end": 1517.349
+    },
+    {
+     "name": "B 留白",
+     "start": 1517.349,
+     "end": 1568.778
+    },
+    {
+     "name": "A' 墨韵",
+     "start": 1568.778,
+     "end": 1603.1
+    },
+    {
+     "name": "尾 收笔",
+     "start": 1603.1,
+     "end": 1620.0
+    }
+   ]
+  },
+  {
+   "index": 9,
+   "start": 1620.0,
+   "end": 1800.0,
+   "arrangement": "ambient",
+   "arrangement_title": "空灵",
+   "round": 2,
+   "events": "moyun_ambient_events.json",
+   "sections": [
+    {
+     "name": "引 落墨",
+     "start": 1620.08,
+     "end": 1645.903
+    },
+    {
+     "name": "A 晕染",
+     "start": 1645.903,
+     "end": 1697.349
+    },
+    {
+     "name": "B 留白",
+     "start": 1697.349,
+     "end": 1748.778
+    },
+    {
+     "name": "A' 墨韵",
+     "start": 1748.778,
+     "end": 1783.1
+    },
+    {
+     "name": "尾 收笔",
+     "start": 1783.1,
+     "end": 1800.0
+    }
+   ]
+  },
+  {
+   "index": 10,
+   "start": 1800.0,
+   "end": 1980.0,
+   "arrangement": "full",
+   "arrangement_title": "合奏",
+   "round": 3,
+   "events": "moyun_full_events.json",
+   "sections": [
+    {
+     "name": "引 落墨",
+     "start": 1800.08,
+     "end": 1825.903
+    },
+    {
+     "name": "A 晕染",
+     "start": 1825.903,
+     "end": 1877.349
+    },
+    {
+     "name": "B 留白",
+     "start": 1877.349,
+     "end": 1928.778
+    },
+    {
+     "name": "A' 墨韵",
+     "start": 1928.778,
+     "end": 1963.1
+    },
+    {
+     "name": "尾 收笔",
+     "start": 1963.1,
+     "end": 1980.0
+    }
+   ]
+  },
+  {
+   "index": 11,
+   "start": 1980.0,
+   "end": 2160.0,
+   "arrangement": "duet",
+   "arrangement_title": "琴箫合奏",
+   "round": 3,
+   "events": "moyun_duet_events.json",
+   "sections": [
+    {
+     "name": "引 落墨",
+     "start": 1980.08,
+     "end": 2005.903
+    },
+    {
+     "name": "A 晕染",
+     "start": 2005.903,
+     "end": 2057.349
+    },
+    {
+     "name": "B 留白",
+     "start": 2057.349,
+     "end": 2108.778
+    },
+    {
+     "name": "A' 墨韵",
+     "start": 2108.778,
+     "end": 2143.1
+    },
+    {
+     "name": "尾 收笔",
+     "start": 2143.1,
+     "end": 2160.0
+    }
+   ]
+  },
+  {
+   "index": 12,
+   "start": 2160.0,
+   "end": 2340.0,
+   "arrangement": "solo",
+   "arrangement_title": "古琴独奏",
+   "round": 3,
+   "events": "moyun_solo_events.json",
+   "sections": [
+    {
+     "name": "引 落墨",
+     "start": 2160.08,
+     "end": 2185.903
+    },
+    {
+     "name": "A 晕染",
+     "start": 2185.903,
+     "end": 2237.349
+    },
+    {
+     "name": "B 留白",
+     "start": 2237.349,
+     "end": 2288.778
+    },
+    {
+     "name": "A' 墨韵",
+     "start": 2288.778,
+     "end": 2323.1
+    },
+    {
+     "name": "尾 收笔",
+     "start": 2323.1,
+     "end": 2340.0
+    }
+   ]
+  },
+  {
+   "index": 13,
+   "start": 2340.0,
+   "end": 2520.0,
+   "arrangement": "variation",
+   "arrangement_title": "变奏",
+   "round": 3,
+   "events": "moyun_variation_events.json",
+   "sections": [
+    {
+     "name": "引 落墨",
+     "start": 2340.08,
+     "end": 2365.903
+    },
+    {
+     "name": "A 晕染",
+     "start": 2365.903,
+     "end": 2417.349
+    },
+    {
+     "name": "B 留白",
+     "start": 2417.349,
+     "end": 2468.778
+    },
+    {
+     "name": "A' 墨韵",
+     "start": 2468.778,
+     "end": 2503.1
+    },
+    {
+     "name": "尾 收笔",
+     "start": 2503.1,
+     "end": 2520.0
+    }
+   ]
+  },
+  {
+   "index": 14,
+   "start": 2520.0,
+   "end": 2700.0,
+   "arrangement": "ambient",
+   "arrangement_title": "空灵",
+   "round": 3,
+   "events": "moyun_ambient_events.json",
+   "sections": [
+    {
+     "name": "引 落墨",
+     "start": 2520.08,
+     "end": 2545.903
+    },
+    {
+     "name": "A 晕染",
+     "start": 2545.903,
+     "end": 2597.349
+    },
+    {
+     "name": "B 留白",
+     "start": 2597.349,
+     "end": 2648.778
+    },
+    {
+     "name": "A' 墨韵",
+     "start": 2648.778,
+     "end": 2683.1
+    },
+    {
+     "name": "尾 收笔",
+     "start": 2683.1,
+     "end": 2700.0
+    }
+   ]
+  },
+  {
+   "index": 15,
+   "start": 2700.0,
+   "end": 2880.0,
+   "arrangement": "full",
+   "arrangement_title": "合奏",
+   "round": 4,
+   "events": "moyun_full_events.json",
+   "sections": [
+    {
+     "name": "引 落墨",
+     "start": 2700.08,
+     "end": 2725.903
+    },
+    {
+     "name": "A 晕染",
+     "start": 2725.903,
+     "end": 2777.349
+    },
+    {
+     "name": "B 留白",
+     "start": 2777.349,
+     "end": 2828.778
+    },
+    {
+     "name": "A' 墨韵",
+     "start": 2828.778,
+     "end": 2863.1
+    },
+    {
+     "name": "尾 收笔",
+     "start": 2863.1,
+     "end": 2880.0
+    }
+   ]
+  },
+  {
+   "index": 16,
+   "start": 2880.0,
+   "end": 3060.0,
+   "arrangement": "duet",
+   "arrangement_title": "琴箫合奏",
+   "round": 4,
+   "events": "moyun_duet_events.json",
+   "sections": [
+    {
+     "name": "引 落墨",
+     "start": 2880.08,
+     "end": 2905.903
+    },
+    {
+     "name": "A 晕染",
+     "start": 2905.903,
+     "end": 2957.349
+    },
+    {
+     "name": "B 留白",
+     "start": 2957.349,
+     "end": 3008.778
+    },
+    {
+     "name": "A' 墨韵",
+     "start": 3008.778,
+     "end": 3043.1
+    },
+    {
+     "name": "尾 收笔",
+     "start": 3043.1,
+     "end": 3060.0
+    }
+   ]
+  },
+  {
+   "index": 17,
+   "start": 3060.0,
+   "end": 3240.0,
+   "arrangement": "solo",
+   "arrangement_title": "古琴独奏",
+   "round": 4,
+   "events": "moyun_solo_events.json",
+   "sections": [
+    {
+     "name": "引 落墨",
+     "start": 3060.08,
+     "end": 3085.903
+    },
+    {
+     "name": "A 晕染",
+     "start": 3085.903,
+     "end": 3137.349
+    },
+    {
+     "name": "B 留白",
+     "start": 3137.349,
+     "end": 3188.778
+    },
+    {
+     "name": "A' 墨韵",
+     "start": 3188.778,
+     "end": 3223.1
+    },
+    {
+     "name": "尾 收笔",
+     "start": 3223.1,
+     "end": 3240.0
+    }
+   ]
+  },
+  {
+   "index": 18,
+   "start": 3240.0,
+   "end": 3420.0,
+   "arrangement": "variation",
+   "arrangement_title": "变奏",
+   "round": 4,
+   "events": "moyun_variation_events.json",
+   "sections": [
+    {
+     "name": "引 落墨",
+     "start": 3240.08,
+     "end": 3265.903
+    },
+    {
+     "name": "A 晕染",
+     "start": 3265.903,
+     "end": 3317.349
+    },
+    {
+     "name": "B 留白",
+     "start": 3317.349,
+     "end": 3368.778
+    },
+    {
+     "name": "A' 墨韵",
+     "start": 3368.778,
+     "end": 3403.1
+    },
+    {
+     "name": "尾 收笔",
+     "start": 3403.1,
+     "end": 3420.0
+    }
+   ]
+  },
+  {
+   "index": 19,
+   "start": 3420.0,
+   "end": 3600.0,
+   "arrangement": "ambient",
+   "arrangement_title": "空灵",
+   "round": 4,
+   "events": "moyun_ambient_events.json",
+   "sections": [
+    {
+     "name": "引 落墨",
+     "start": 3420.08,
+     "end": 3445.903
+    },
+    {
+     "name": "A 晕染",
+     "start": 3445.903,
+     "end": 3497.349
+    },
+    {
+     "name": "B 留白",
+     "start": 3497.349,
+     "end": 3548.778
+    },
+    {
+     "name": "A' 墨韵",
+     "start": 3548.778,
+     "end": 3583.1
+    },
+    {
+     "name": "尾 收笔",
+     "start": 3583.1,
+     "end": 3600.0
+    }
+   ]
+  }
+ ]
+}

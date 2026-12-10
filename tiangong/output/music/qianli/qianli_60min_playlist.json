@@ -1,0 +1,735 @@
+{
+ "piece": "qianli",
+ "title": "千里",
+ "total_seconds": 3600.0,
+ "order": [
+  "full",
+  "duet",
+  "solo",
+  "variation",
+  "ambient"
+ ],
+ "rounds": 4,
+ "tracks": [
+  {
+   "index": 0,
+   "start": 0.0,
+   "end": 180.0,
+   "arrangement": "full",
+   "arrangement_title": "合奏",
+   "round": 1,
+   "events": "qianli_full_events.json",
+   "sections": [
+    {
+     "name": "A 启程",
+     "start": 0.08,
+     "end": 20.152
+    },
+    {
+     "name": "B 山行",
+     "start": 20.152,
+     "end": 73.522
+    },
+    {
+     "name": "C 江阔",
+     "start": 73.522,
+     "end": 113.522
+    },
+    {
+     "name": "B' 千里",
+     "start": 113.522,
+     "end": 166.891
+    },
+    {
+     "name": "O 归途",
+     "start": 166.891,
+     "end": 180.0
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "start": 180.0,
+   "end": 360.0,
+   "arrangement": "duet",
+   "arrangement_title": "箫与古琴",
+   "round": 1,
+   "events": "qianli_duet_events.json",
+   "sections": [
+    {
+     "name": "A 启程",
+     "start": 180.08,
+     "end": 200.152
+    },
+    {
+     "name": "B 山行",
+     "start": 200.152,
+     "end": 253.522
+    },
+    {
+     "name": "C 江阔",
+     "start": 253.522,
+     "end": 293.522
+    },
+    {
+     "name": "B' 千里",
+     "start": 293.522,
+     "end": 346.891
+    },
+    {
+     "name": "O 归途",
+     "start": 346.891,
+     "end": 360.0
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "start": 360.0,
+   "end": 540.0,
+   "arrangement": "solo",
+   "arrangement_title": "古筝独奏",
+   "round": 1,
+   "events": "qianli_solo_events.json",
+   "sections": [
+    {
+     "name": "A 启程",
+     "start": 360.08,
+     "end": 380.152
+    },
+    {
+     "name": "B 山行",
+     "start": 380.152,
+     "end": 433.522
+    },
+    {
+     "name": "C 江阔",
+     "start": 433.522,
+     "end": 473.522
+    },
+    {
+     "name": "B' 千里",
+     "start": 473.522,
+     "end": 526.891
+    },
+    {
+     "name": "O 归途",
+     "start": 526.891,
+     "end": 540.0
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "start": 540.0,
+   "end": 720.0,
+   "arrangement": "variation",
+   "arrangement_title": "变奏",
+   "round": 1,
+   "events": "qianli_variation_events.json",
+   "sections": [
+    {
+     "name": "A 启程",
+     "start": 540.08,
+     "end": 560.152
+    },
+    {
+     "name": "B 山行",
+     "start": 560.152,
+     "end": 613.522
+    },
+    {
+     "name": "C 江阔",
+     "start": 613.522,
+     "end": 653.522
+    },
+    {
+     "name": "B' 千里",
+     "start": 653.522,
+     "end": 706.891
+    },
+    {
+     "name": "O 归途",
+     "start": 706.891,
+     "end": 720.0
+    }
+   ]
+  },
+  {
+   "index": 4,
+   "start": 720.0,
+   "end": 900.0,
+   "arrangement": "ambient",
+   "arrangement_title": "空灵",
+   "round": 1,
+   "events": "qianli_ambient_events.json",
+   "sections": [
+    {
+     "name": "A 启程",
+     "start": 720.08,
+     "end": 740.152
+    },
+    {
+     "name": "B 山行",
+     "start": 740.152,
+     "end": 793.522
+    },
+    {
+     "name": "C 江阔",
+     "start": 793.522,
+     "end": 833.522
+    },
+    {
+     "name": "B' 千里",
+     "start": 833.522,
+     "end": 886.891
+    },
+    {
+     "name": "O 归途",
+     "start": 886.891,
+     "end": 900.0
+    }
+   ]
+  },
+  {
+   "index": 5,
+   "start": 900.0,
+   "end": 1080.0,
+   "arrangement": "full",
+   "arrangement_title": "合奏",
+   "round": 2,
+   "events": "qianli_full_events.json",
+   "sections": [
+    {
+     "name": "A 启程",
+     "start": 900.08,
+     "end": 920.152
+    },
+    {
+     "name": "B 山行",
+     "start": 920.152,
+     "end": 973.522
+    },
+    {
+     "name": "C 江阔",
+     "start": 973.522,
+     "end": 1013.522
+    },
+    {
+     "name": "B' 千里",
+     "start": 1013.522,
+     "end": 1066.891
+    },
+    {
+     "name": "O 归途",
+     "start": 1066.891,
+     "end": 1080.0
+    }
+   ]
+  },
+  {
+   "index": 6,
+   "start": 1080.0,
+   "end": 1260.0,
+   "arrangement": "duet",
+   "arrangement_title": "箫与古琴",
+   "round": 2,
+   "events": "qianli_duet_events.json",
+   "sections": [
+    {
+     "name": "A 启程",
+     "start": 1080.08,
+     "end": 1100.152
+    },
+    {
+     "name": "B 山行",
+     "start": 1100.152,
+     "end": 1153.522
+    },
+    {
+     "name": "C 江阔",
+     "start": 1153.522,
+     "end": 1193.522
+    },
+    {
+     "name": "B' 千里",
+     "start": 1193.522,
+     "end": 1246.891
+    },
+    {
+     "name": "O 归途",
+     "start": 1246.891,
+     "end": 1260.0
+    }
+   ]
+  },
+  {
+   "index": 7,
+   "start": 1260.0,
+   "end": 1440.0,
+   "arrangement": "solo",
+   "arrangement_title": "古筝独奏",
+   "round": 2,
+   "events": "qianli_solo_events.json",
+   "sections": [
+    {
+     "name": "A 启程",
+     "start": 1260.08,
+     "end": 1280.152
+    },
+    {
+     "name": "B 山行",
+     "start": 1280.152,
+     "end": 1333.522
+    },
+    {
+     "name": "C 江阔",
+     "start": 1333.522,
+     "end": 1373.522
+    },
+    {
+     "name": "B' 千里",
+     "start": 1373.522,
+     "end": 1426.891
+    },
+    {
+     "name": "O 归途",
+     "start": 1426.891,
+     "end": 1440.0
+    }
+   ]
+  },
+  {
+   "index": 8,
+   "start": 1440.0,
+   "end": 1620.0,
+   "arrangement": "variation",
+   "arrangement_title": "变奏",
+   "round": 2,
+   "events": "qianli_variation_events.json",
+   "sections": [
+    {
+     "name": "A 启程",
+     "start": 1440.08,
+     "end": 1460.152
+    },
+    {
+     "name": "B 山行",
+     "start": 1460.152,
+     "end": 1513.522
+    },
+    {
+     "name": "C 江阔",
+     "start": 1513.522,
+     "end": 1553.522
+    },
+    {
+     "name": "B' 千里",
+     "start": 1553.522,
+     "end": 1606.891
+    },
+    {
+     "name": "O 归途",
+     "start": 1606.891,
+     "end": 1620.0
+    }
+   ]
+  },
+  {
+   "index": 9,
+   "start": 1620.0,
+   "end": 1800.0,
+   "arrangement": "ambient",
+   "arrangement_title": "空灵",
+   "round": 2,
+   "events": "qianli_ambient_events.json",
+   "sections": [
+    {
+     "name": "A 启程",
+     "start": 1620.08,
+     "end": 1640.152
+    },
+    {
+     "name": "B 山行",
+     "start": 1640.152,
+     "end": 1693.522
+    },
+    {
+     "name": "C 江阔",
+     "start": 1693.522,
+     "end": 1733.522
+    },
+    {
+     "name": "B' 千里",
+     "start": 1733.522,
+     "end": 1786.891
+    },
+    {
+     "name": "O 归途",
+     "start": 1786.891,
+     "end": 1800.0
+    }
+   ]
+  },
+  {
+   "index": 10,
+   "start": 1800.0,
+   "end": 1980.0,
+   "arrangement": "full",
+   "arrangement_title": "合奏",
+   "round": 3,
+   "events": "qianli_full_events.json",
+   "sections": [
+    {
+     "name": "A 启程",
+     "start": 1800.08,
+     "end": 1820.152
+    },
+    {
+     "name": "B 山行",
+     "start": 1820.152,
+     "end": 1873.522
+    },
+    {
+     "name": "C 江阔",
+     "start": 1873.522,
+     "end": 1913.522
+    },
+    {
+     "name": "B' 千里",
+     "start": 1913.522,
+     "end": 1966.891
+    },
+    {
+     "name": "O 归途",
+     "start": 1966.891,
+     "end": 1980.0
+    }
+   ]
+  },
+  {
+   "index": 11,
+   "start": 1980.0,
+   "end": 2160.0,
+   "arrangement": "duet",
+   "arrangement_title": "箫与古琴",
+   "round": 3,
+   "events": "qianli_duet_events.json",
+   "sections": [
+    {
+     "name": "A 启程",
+     "start": 1980.08,
+     "end": 2000.152
+    },
+    {
+     "name": "B 山行",
+     "start": 2000.152,
+     "end": 2053.522
+    },
+    {
+     "name": "C 江阔",
+     "start": 2053.522,
+     "end": 2093.522
+    },
+    {
+     "name": "B' 千里",
+     "start": 2093.522,
+     "end": 2146.891
+    },
+    {
+     "name": "O 归途",
+     "start": 2146.891,
+     "end": 2160.0
+    }
+   ]
+  },
+  {
+   "index": 12,
+   "start": 2160.0,
+   "end": 2340.0,
+   "arrangement": "solo",
+   "arrangement_title": "古筝独奏",
+   "round": 3,
+   "events": "qianli_solo_events.json",
+   "sections": [
+    {
+     "name": "A 启程",
+     "start": 2160.08,
+     "end": 2180.152
+    },
+    {
+     "name": "B 山行",
+     "start": 2180.152,
+     "end": 2233.522
+    },
+    {
+     "name": "C 江阔",
+     "start": 2233.522,
+     "end": 2273.522
+    },
+    {
+     "name": "B' 千里",
+     "start": 2273.522,
+     "end": 2326.891
+    },
+    {
+     "name": "O 归途",
+     "start": 2326.891,
+     "end": 2340.0
+    }
+   ]
+  },
+  {
+   "index": 13,
+   "start": 2340.0,
+   "end": 2520.0,
+   "arrangement": "variation",
+   "arrangement_title": "变奏",
+   "round": 3,
+   "events": "qianli_variation_events.json",
+   "sections": [
+    {
+     "name": "A 启程",
+     "start": 2340.08,
+     "end": 2360.152
+    },
+    {
+     "name": "B 山行",
+     "start": 2360.152,
+     "end": 2413.522
+    },
+    {
+     "name": "C 江阔",
+     "start": 2413.522,
+     "end": 2453.522
+    },
+    {
+     "name": "B' 千里",
+     "start": 2453.522,
+     "end": 2506.891
+    },
+    {
+     "name": "O 归途",
+     "start": 2506.891,
+     "end": 2520.0
+    }
+   ]
+  },
+  {
+   "index": 14,
+   "start": 2520.0,
+   "end": 2700.0,
+   "arrangement": "ambient",
+   "arrangement_title": "空灵",
+   "round": 3,
+   "events": "qianli_ambient_events.json",
+   "sections": [
+    {
+     "name": "A 启程",
+     "start": 2520.08,
+     "end": 2540.152
+    },
+    {
+     "name": "B 山行",
+     "start": 2540.152,
+     "end": 2593.522
+    },
+    {
+     "name": "C 江阔",
+     "start": 2593.522,
+     "end": 2633.522
+    },
+    {
+     "name": "B' 千里",
+     "start": 2633.522,
+     "end": 2686.891
+    },
+    {
+     "name": "O 归途",
+     "start": 2686.891,
+     "end": 2700.0
+    }
+   ]
+  },
+  {
+   "index": 15,
+   "start": 2700.0,
+   "end": 2880.0,
+   "arrangement": "full",
+   "arrangement_title": "合奏",
+   "round": 4,
+   "events": "qianli_full_events.json",
+   "sections": [
+    {
+     "name": "A 启程",
+     "start": 2700.08,
+     "end": 2720.152
+    },
+    {
+     "name": "B 山行",
+     "start": 2720.152,
+     "end": 2773.522
+    },
+    {
+     "name": "C 江阔",
+     "start": 2773.522,
+     "end": 2813.522
+    },
+    {
+     "name": "B' 千里",
+     "start": 2813.522,
+     "end": 2866.891
+    },
+    {
+     "name": "O 归途",
+     "start": 2866.891,
+     "end": 2880.0
+    }
+   ]
+  },
+  {
+   "index": 16,
+   "start": 2880.0,
+   "end": 3060.0,
+   "arrangement": "duet",
+   "arrangement_title": "箫与古琴",
+   "round": 4,
+   "events": "qianli_duet_events.json",
+   "sections": [
+    {
+     "name": "A 启程",
+     "start": 2880.08,
+     "end": 2900.152
+    },
+    {
+     "name": "B 山行",
+     "start": 2900.152,
+     "end": 2953.522
+    },
+    {
+     "name": "C 江阔",
+     "start": 2953.522,
+     "end": 2993.522
+    },
+    {
+     "name": "B' 千里",
+     "start": 2993.522,
+     "end": 3046.891
+    },
+    {
+     "name": "O 归途",
+     "start": 3046.891,
+     "end": 3060.0
+    }
+   ]
+  },
+  {
+   "index": 17,
+   "start": 3060.0,
+   "end": 3240.0,
+   "arrangement": "solo",
+   "arrangement_title": "古筝独奏",
+   "round": 4,
+   "events": "qianli_solo_events.json",
+   "sections": [
+    {
+     "name": "A 启程",
+     "start": 3060.08,
+     "end": 3080.152
+    },
+    {
+     "name": "B 山行",
+     "start": 3080.152,
+     "end": 3133.522
+    },
+    {
+     "name": "C 江阔",
+     "start": 3133.522,
+     "end": 3173.522
+    },
+    {
+     "name": "B' 千里",
+     "start": 3173.522,
+     "end": 3226.891
+    },
+    {
+     "name": "O 归途",
+     "start": 3226.891,
+     "end": 3240.0
+    }
+   ]
+  },
+  {
+   "index": 18,
+   "start": 3240.0,
+   "end": 3420.0,
+   "arrangement": "variation",
+   "arrangement_title": "变奏",
+   "round": 4,
+   "events": "qianli_variation_events.json",
+   "sections": [
+    {
+     "name": "A 启程",
+     "start": 3240.08,
+     "end": 3260.152
+    },
+    {
+     "name": "B 山行",
+     "start": 3260.152,
+     "end": 3313.522
+    },
+    {
+     "name": "C 江阔",
+     "start": 3313.522,
+     "end": 3353.522
+    },
+    {
+     "name": "B' 千里",
+     "start": 3353.522,
+     "end": 3406.891
+    },
+    {
+     "name": "O 归途",
+     "start": 3406.891,
+     "end": 3420.0
+    }
+   ]
+  },
+  {
+   "index": 19,
+   "start": 3420.0,
+   "end": 3600.0,
+   "arrangement": "ambient",
+   "arrangement_title": "空灵",
+   "round": 4,
+   "events": "qianli_ambient_events.json",
+   "sections": [
+    {
+     "name": "A 启程",
+     "start": 3420.08,
+     "end": 3440.152
+    },
+    {
+     "name": "B 山行",
+     "start": 3440.152,
+     "end": 3493.522
+    },
+    {
+     "name": "C 江阔",
+     "start": 3493.522,
+     "end": 3533.522
+    },
+    {
+     "name": "B' 千里",
+     "start": 3533.522,
+     "end": 3586.891
+    },
+    {
+     "name": "O 归途",
+     "start": 3586.891,
+     "end": 3600.0
+    }
+   ]
+  }
+ ]
+}
