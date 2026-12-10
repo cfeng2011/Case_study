@@ -53,6 +53,20 @@
 - **音画同步**: 每一声编钟响起时, 宫阙的暖光会轻轻一亮 (时间取自乐谱, `output/yunque_events.json`)
 - 所有运动的周期都能整除 192 秒, 所以画面同样可以无限循环
 
+### 另外三种画面方案 (`ideas/`)
+
+同一首《云阙》, 还做了三种风格完全不同的画面, 各自的目录里有代码、中文说明、预览图和预览视频:
+
+| 方案 | 目录 | 特点 |
+|---|---|---|
+| ①《千里云阙》青绿山水无限长卷 | [`ideas/scroll/`](ideas/scroll/) | 镜头沿一幅永远画不完的青绿手卷平移, 按种子生成、**永不重复**, 最适合 1 小时以上的长视频 |
+| ②《墨韵云阙》水墨随乐生长 | [`ideas/inkwash/`](ideas/inkwash/) | 宣纸上每一个音留下一笔: 箫的旋律画成山脊, 古琴一音一笔勾出楼阁, 与乐谱逐音同步 |
+| ③《灯影云阙》纸雕灯 | [`ideas/papercut/`](ideas/papercut/) | 10 层镂空纸雕灯, 暖光透纸, 编钟响时窗棂透光; 另附一版"灯影版"配乐 (同一时间轴, 可与本版互换) |
+
+| ① 青绿长卷 | ② 水墨 | ③ 纸雕灯 |
+|---|---|---|
+| ![](ideas/scroll/preview_sheet.png) | ![](ideas/inkwash/preview_contact.png) | ![](ideas/papercut/preview_grid.png) |
+
 ## 三、如何生成
 
 需要 Python 3.10+、ffmpeg 和思源宋体 (`apt install ffmpeg fonts-noto-cjk`)。
@@ -94,6 +108,7 @@ python -m music.export_score      #    简谱 + MIDI
 | `visuals/render.py` | 逐帧合成与多进程编码 |
 | `visuals/title.py` | 片头标题 (竖排书名 + "原创"印章) |
 | `make_video.py` | 成片组装: 演示版 / 任意时长长视频 / 纯循环版 |
+| `ideas/scroll/` `ideas/inkwash/` `ideas/papercut/` | 另外三种画面方案, 各自独立运行, 用法见各目录 README |
 
 ## 五、往"可发布"再走一步
 
@@ -101,10 +116,7 @@ python -m music.export_score      #    简谱 + MIDI
    - 把 `score/yunque_jianpu.md` 交给古筝、古琴、箫的演奏者实录, 效果最好;
    - 或把 `score/yunque.mid` 导入 DAW, 换成 Kong Audio (空音)、EastWest Silk 等民族乐器音源。
 2. **画面升级**: 本原型是程序化的 2.5D 画面。想要更写实或更电影感, 可以用 AI 视频工具 (可灵、即梦、Runway、Veo 等)
-   按同样的分镜生成素材, 也可以用 Blender / UE5 做三维飞越。另有三个平行原型在别的分支:
-   - `claude/tiangong-scroll`: 青绿山水无限长卷
-   - `claude/tiangong-inkwash`: 水墨随乐生长 (音画同步)
-   - `claude/tiangong-papercut`: 纸雕灯影
+   按同样的分镜生成素材, 也可以用 Blender / UE5 做三维飞越。另外三种程序化风格见上文 `ideas/`。
 3. **避免"重复内容"**: 有些平台会把同一段画面简单重复几十遍的长视频判为重复内容, 可能影响推荐或收益。
    建议长视频由多首曲子组成, 或者每一遍换一点画面变化 (换鹤群航线、晨昏光线、季节)。这套代码改随机种子和色板就能做到。
 4. **版权**: 曲谱、声音和画面都由本项目代码从零生成, 不含第三方采样或素材。
