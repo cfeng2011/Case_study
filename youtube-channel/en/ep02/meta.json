@@ -1,0 +1,22 @@
+{
+ "title": "100 Prisoners: From Impossible to 31%",
+ "description": "Each prisoner may open only half the boxes, and all of them must find their own number. Guessing is hopeless. One simple rule gives them a 31% chance.\n\n@CHAPTERS@\n\nFormula: survival = 1 - (1/51 + 1/52 + ... + 1/100) = 31.2%\nAssumes the numbers are placed uniformly at random. Problem by Gal and Miltersen (2003).\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #probability #paradox",
+ "tags": [
+  "math",
+  "probability",
+  "paradox",
+  "statistics",
+  "simulation",
+  "100 prisoners problem",
+  "riddle",
+  "permutations"
+ ],
+ "chapters": {
+  "hook": "The rules",
+  "naive": "Guessing",
+  "trick": "The strategy",
+  "loop": "Why it works",
+  "key": "At most one long loop",
+  "sim": "20,000 simulations"
+ }
+}

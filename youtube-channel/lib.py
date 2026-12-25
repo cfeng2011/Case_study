@@ -3,6 +3,7 @@ import json,sys,os,subprocess,math,re
 import numpy as np, skia
 from multiprocessing import Process
 W,H,FPS=1920,1080,30
+BRAND,TAG,CUE,XLAB,LANG="反直觉实验室","用代码，验证你的直觉","这里是","模拟局数（对数刻度）→","zh"
 FONT=os.environ.get("SC_FONT","/tmp/claude-0/s/791909806012/scratchpad/fonts/sc.ttf")
 BG,FG,DIM,YEL,RED,TEAL="#10182B","#F4F1E8","#7C89A6","#FFC83D","#FF6B5E","#3FD0B6"
 PANEL="#1B2742"
@@ -60,12 +61,21 @@ def curves(c,t,t1,series,ymax,yticks,unit,idx,fmt=str):
     x,y,w,h=300,240,1130,600; Y=lambda v:y+h-h*v/ymax; n=max(2,int(len(idx)*min(1,max(0,t-.4)/t1)))
     X=lambda i:x+w*math.log(idx[i]/idx[0])/math.log(idx[-1]/idx[0])
     for v in yticks: line(c,x,Y(v),x+w,Y(v),PANEL,1,3); text(c,fmt(v),x-25,Y(v)+14,38,DIM,1,500,"r")
-    text(c,unit,x-60,y-20,34,DIM,1,500,"l"); text(c,"模拟局数（对数刻度）→",x+w,y+h+50,34,DIM,1,500,"r")
+    text(c,unit,x-60,y-20,34,DIM,1,500,"l"); text(c,XLAB,x+w,y+h+50,34,DIM,1,500,"r")
     for M,col,lab,ts in series:
         p=skia.Path(); p.moveTo(X(0),Y(M[0])); [p.lineTo(X(i),Y(M[i])) for i in range(1,n)]
         q=P(col,1,8); q.setStrokeJoin(skia.Paint.kRound_Join); c.drawPath(p,q); text(c,lab,x+w+25,Y(M[-1])+16,46,col,e(t,ts),800,"l")
 def outro(c,t):
-    a=e(t,.2); logo(c,W/2,400,1.5,a); text(c,"反直觉实验室",W/2,700,120,FG,a,900); text(c,"用代码，验证你的直觉",W/2,790,50,DIM,a,500)
+    a=e(t,.2); logo(c,W/2,400,1.5,a); text(c,BRAND,W/2,700,120,FG,a,900); text(c,TAG,W/2,790,50,DIM,a,500)
+def cues(x):
+    if LANG=="zh": return [(m.start(),m.end()) for m in re.finditer(r"[^，。：？]+？?",x)]
+    out=[]
+    for m in re.finditer(r"[^.?!]+[.?!]\s*",x):          # 逐句；超过 52 字符时优先在逗号、其次在空格处断开
+        i,j=m.span()
+        while len(x[i:j].strip())>52:
+            z=x[i:i+52]; k=max(z.rfind(", "),z.rfind(": ")); k=k+1 if k>18 else (z.rfind(" ",0,(len(x[i:j])//2+8) if len(x[i:j])<100 else 52)); out.append((i,i+k)); i+=k+1
+        out.append((i,j))
+    return out
 class Episode:
     def __init__(s,d):
         s.d=os.path.abspath(d); s.name=os.path.basename(s.d); s.sc=json.load(open(s.d+"/script.json")); s.txt=dict(s.sc)
@@ -76,20 +86,20 @@ class Episode:
                 n=float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",f"{s.d}/audio/{k}.mp3"]))
             else:
                 n=.1; st=[]; en=[]
-                for ch in x: st.append(n); n+=.42 if ch in "，。：？" else .235; en.append(n)
+                for ch in x: st.append(n); n+=(.42 if ch in "，。：？" else .235) if LANG=="zh" else (.32 if ch in ",.?!:" else .058); en.append(n)
                 s.al[k]=(st,en)
             s.t0[k]=t; t+=n+.45
         s.total=t+2.5; s.subs=[]
         for k,x in s.sc:
-            for m in re.finditer(r"[^，。：？]+？?",x): s.subs.append((s.t0[k]+s.al[k][0][m.start()],s.t0[k]+s.al[k][1][min(m.end(),len(x)-1)],m[0]))
+            for i,j in cues(x): s.subs.append((s.t0[k]+s.al[k][0][i],s.t0[k]+s.al[k][1][min(j,len(x)-1)],x[i:j].strip()))
     def at(s,k,ph): return s.al[k][0][s.txt[k].index(ph)]
     def frame(s,c,t):
         c.clear(skia.Color(0x10,0x18,0x2B)); k=[q for q,_ in s.sc if t>=s.t0[q]-.1 or q==s.sc[0][0]][-1]; u=max(0,t-s.t0[k])
-        s.end=k=="end" and u>=s.at("end","这里是")
-        (outro(c,u-s.at("end","这里是")) if s.end else s.scenes[k](c,u))
+        s.end=k=="end" and u>=s.at("end",CUE)
+        (outro(c,u-s.at("end",CUE)) if s.end else s.scenes[k](c,u))
         for a,b,x in s.subs:
             if a<=t<b+.12: tw=font(48,600).measureText(x); rr(c,W/2-tw/2-28,940,tw+56,80,16,"#000000",.45); text(c,x,W/2,997,48,FG,1,600); break
-        if not s.end: text(c,"反直觉实验室",1870,55,30,DIM,.8,600,"r")
+        if not s.end: text(c,BRAND,1870,55,30,DIM,.8,600,"r")
     def chunk(s,i,a,b,out):
         p=subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","bgra","-s",f"{W}x{H}","-r",str(FPS),"-i","-","-c:v","libx264","-preset","veryfast","-crf","18","-threads","1","-pix_fmt","yuv420p",f"{out}/c{i}.mp4"],stdin=subprocess.PIPE)
         f=surf()
@@ -112,7 +122,7 @@ class Episode:
         subprocess.check_call(["ffmpeg","-v","error","-y","-f","concat","-i",out+"/l.txt","-i",out+"/m.wav",*inp,"-filter_complex",fl,"-map","0:v","-map","[o]","-c:v","copy","-c:a","aac","-b:a","192k","-t",str(s.total),"-movflags","+faststart",f])
         ts=lambda v:f"{int(v//3600):02}:{int(v//60%60):02}:{int(v%60):02},{int(v*1000%1000):03}"
         if s.voiced:
-            open(f"{s.d}/{s.name}.zh.srt","w").write("\n".join(f"{i+1}\n{ts(a)} --> {ts(b)}\n{x}\n" for i,(a,b,x) in enumerate(s.subs)))
+            open(f"{s.d}/{s.name}.{LANG}.srt","w").write("\n".join(f"{i+1}\n{ts(a)} --> {ts(b)}\n{x}\n" for i,(a,b,x) in enumerate(s.subs)))
             m=json.load(open(s.d+"/meta.json"))["chapters"]; z=lambda k:0 if k==s.sc[0][0] else int(s.t0[k])
             open(s.d+"/chapters.txt","w").write("\n".join(f"{z(k)//60}:{z(k)%60:02} {v}" for k,v in m.items())+"\n")
         print(f,round(s.total,1))

@@ -1,0 +1,7 @@
+"""英文版头像与横幅。"""
+from enlib import *
+B=os.path.dirname(os.path.abspath(__file__))+"/brand"; os.makedirs(B,exist_ok=True); bg=skia.Color(0x10,0x18,0x2B)
+s=surf(800,800); c=s.getCanvas(); c.clear(bg); logo(c,400,400,2.7); png(s,B+"/avatar.png")
+s=surf(2560,1440); c=s.getCanvas(); c.clear(bg)
+for x in np.cumsum(np.random.default_rng(3).exponential(150,40)): line(c,x,1010,x,1050,DIM,.6,5)
+line(c,0,1030,2560,1030,DIM,.6,5); logo(c,800,720,1.15); text(c,"Gut vs Math",980,735,140,FG,1,900,"l"); text(c,"Guess first. Then check.",985,820,56,DIM,1,500,"l"); png(s,B+"/banner.png")

@@ -1,0 +1,34 @@
+[
+[
+"hook",
+"The sign at the bus stop says: one bus every ten minutes, on average. You show up at a random moment. How long will you wait? Most people say five minutes. But if the buses come completely at random, the answer is ten. You're not unlucky. It's math."
+],
+[
+"regular",
+"Start with a perfect bus line. One bus every ten minutes, on the dot. You might wait zero minutes. You might wait ten. On average, five. So far, your gut is right."
+],
+[
+"random",
+"But real buses hit traffic. Some show up two minutes apart. Some leave a gap of more than twenty. The average is still one bus every ten minutes."
+],
+[
+"dart",
+"Here's the trick. Showing up at a random time is like throwing a dart at this timeline. And a dart is far more likely to hit a long gap than a short one."
+],
+[
+"two",
+"Take the simplest case. Two gaps: one is two minutes, the other is eighteen. The average gap is exactly ten. But nine times out of ten, you land in the long one. So your average wait is eight point two minutes. Not five."
+],
+[
+"sim",
+"Don't take my word for it. I simulated two hundred thousand passengers. With perfect buses, they waited five minutes. With random buses, ten. Real bus lines sit somewhere in between. And here's the strange part. The average gap those random passengers landed in was twenty minutes. Twice what the sign says."
+],
+[
+"class",
+"This is called the inspection paradox, and it's everywhere. Say a school has two classes. One has ninety students, the other has ten. The average class size is fifty. But ask every student how big their class is, and the average answer is eighty-two. The big class simply has more people to ask."
+],
+[
+"end",
+"So if it feels like you always catch the slow bus, your gut is onto something. You really are more likely to land in the longer wait. This is Gut versus Math. Guess first. Then check."
+]
+]

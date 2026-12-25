@@ -1,0 +1,22 @@
+{
+ "title": "Why You Always Seem to Catch the Slow Bus",
+ "description": "A bus comes every 10 minutes on average. So you wait 5, right? If the buses come at random, you wait the full 10. This is the inspection paradox.\n\n@CHAPTERS@\n\nFormula: average wait = (mean gap / 2) x (1 + CV^2)\n\"Completely at random\" means exponential gaps (a Poisson process).\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #probability #paradox",
+ "tags": [
+  "math",
+  "probability",
+  "paradox",
+  "statistics",
+  "simulation",
+  "inspection paradox",
+  "bus paradox",
+  "waiting time"
+ ],
+ "chapters": {
+  "hook": "How long will you wait?",
+  "regular": "The perfect bus line",
+  "random": "Real buses",
+  "two": "The simplest case",
+  "sim": "200,000 passengers",
+  "class": "It's everywhere"
+ }
+}

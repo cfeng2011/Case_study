@@ -1,4 +1,4 @@
-"""只向「反直觉实验室」这个新频道发布。
+"""只向「Gut vs Math」这个新频道发布 en/ 下的英文版。
  publish.py auth-url CLIENT_ID [REDIRECT]   生成授权链接
  publish.py exchange '<跳转后的完整网址>'     换取令牌（存在仓库之外）
  publish.py check                            查看授权的是哪个频道
@@ -7,8 +7,8 @@
  publish.py status ep01 / public ep01        查看处理状态 / 检查通过后公开
 client_secret 不经过本脚本：由运行环境的代理附加到 accounts.google.com。"""
 import sys,os,json,base64,hashlib,secrets,urllib.parse as U,urllib.request as R,urllib.error
-NAME="反直觉实验室"; D=os.path.dirname(os.path.abspath(__file__))
-C=os.path.expanduser("~/.config/fzj-youtube"); API="https://www.googleapis.com/"
+NAME="Gut vs Math"; D=os.path.dirname(os.path.abspath(__file__))+"/en"
+C=os.path.expanduser("~/.config/gutvsmath-youtube"); API="https://www.googleapis.com/"
 def load(n): return json.load(open(f"{C}/{n}"))
 def save(n,o):
     os.makedirs(C,mode=0o700,exist_ok=True)
@@ -47,11 +47,11 @@ def main(a):
         ep=a[1]; h=H(); guard(h,True)
         if os.path.exists(f"{C}/{ep}.json"): sys.exit("已上传过："+load(ep+".json")["id"])
         m=meta(ep); f=open(f"{D}/{ep}/{ep}.mp4","rb").read()
-        b={"snippet":{"title":m["title"],"description":m["description"],"tags":m["tags"],"categoryId":"27","defaultLanguage":"zh-CN","defaultAudioLanguage":"zh-CN"},"status":{"privacyStatus":"private","selfDeclaredMadeForKids":False}}
+        b={"snippet":{"title":m["title"],"description":m["description"],"tags":m["tags"],"categoryId":"27","defaultLanguage":"en","defaultAudioLanguage":"en"},"status":{"privacyStatus":"private","selfDeclaredMadeForKids":False}}
         r=http("POST",API+"upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",json.dumps(b).encode(),{**h,"Content-Type":"application/json; charset=UTF-8","X-Upload-Content-Type":"video/mp4"},True)
         i=http("PUT",r.headers["Location"],f,{**h,"Content-Type":"video/mp4"})["id"]; save(ep+".json",{"id":i}); print("已私享上传 https://youtu.be/"+i,flush=True)
-        x="fzj"+secrets.token_hex(8); s=json.dumps({"snippet":{"videoId":i,"language":"zh-CN","name":"中文"}})
-        body=f"--{x}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n{s}\r\n--{x}\r\nContent-Type: application/octet-stream\r\n\r\n".encode()+open(f"{D}/{ep}/{ep}.zh.srt","rb").read()+f"\r\n--{x}--".encode()
+        x="fzj"+secrets.token_hex(8); s=json.dumps({"snippet":{"videoId":i,"language":"en","name":"English"}})
+        body=f"--{x}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n{s}\r\n--{x}\r\nContent-Type: application/octet-stream\r\n\r\n".encode()+open(f"{D}/{ep}/{ep}.en.srt","rb").read()+f"\r\n--{x}--".encode()
         http("POST",API+"upload/youtube/v3/captions?uploadType=multipart&part=snippet",body,{**h,"Content-Type":"multipart/related; boundary="+x}); print("字幕完成",flush=True)
         http("POST",API+f"upload/youtube/v3/thumbnails/set?videoId={i}",open(f"{D}/{ep}/thumbnail.png","rb").read(),{**h,"Content-Type":"image/png"}); print("封面完成")
     elif a[0]=="status": h=H(); guard(h); print(json.dumps(video(h,a[1]),ensure_ascii=False,indent=1))

@@ -1,0 +1,30 @@
+[
+[
+"hook",
+"A hundred prisoners. A hundred boxes. Each box hides one prisoner's number, in random order. One at a time, each prisoner may open fifty boxes, and has to find their own number. No talking. No marks. If even one of them fails, everyone dies."
+],
+[
+"naive",
+"If they open boxes at random, each prisoner has a fifty-fifty shot. For all hundred to succeed, that's like flipping a hundred heads in a row. The odds are about one in ten to the thirtieth power."
+],
+[
+"trick",
+"But one strategy lifts their odds above thirty percent. First, open the box with your own number on it. Whatever number you find inside, open that box next. Then keep following the trail."
+],
+[
+"loop",
+"Why does that help? Because the boxes form loops. Start at your own box, follow the loop, and the last box must hold your number. There's only one way to fail: your loop is longer than fifty."
+],
+[
+"key",
+"Now the key. Out of a hundred boxes, there can be at most one loop longer than fifty. If there isn't one, everybody lives. If there is, everyone on it fails together. Their fates are tied."
+],
+[
+"sim",
+"I simulated it twenty thousand times. Opening at random, they never survived. Not once. Following the loops, they survived about thirty-one percent of the time."
+],
+[
+"end",
+"And here's the beautiful part. Each prisoner, alone, still has a fifty-fifty chance. Nothing changed there. They just stopped failing separately. This is Gut versus Math. Guess first. Then check."
+]
+]
