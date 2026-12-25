@@ -1,0 +1,128 @@
+"""各期共用：绘图、时间轴、字幕、混音。没有配音时按语速估算时间轴，输出 *_draft.mp4。"""
+import json,sys,os,subprocess,math,re
+import numpy as np, skia
+from multiprocessing import Process
+W,H,FPS=1920,1080,30
+FONT=os.environ.get("SC_FONT","/tmp/claude-0/s/791909806012/scratchpad/fonts/sc.ttf")
+BG,FG,DIM,YEL,RED,TEAL="#10182B","#F4F1E8","#7C89A6","#FFC83D","#FF6B5E","#3FD0B6"
+PANEL="#1B2742"
+_tf={}
+def font(sz,w=500):
+    if w not in _tf:
+        base=skia.Typeface.MakeFromFile(FONT)
+        a=skia.FontArguments(); C=skia.FontArguments.VariationPosition
+        co=C.Coordinates([C.Coordinate(int.from_bytes(b"wght","big"),float(w))])
+        a.setVariationDesignPosition(C(co)); _tf[w]=base.makeClone(a)
+    f=skia.Font(_tf[w],sz); f.setSubpixel(True); f.setEdging(skia.Font.Edging.kAntiAlias); return f
+def P(c,a=1,stroke=0):
+    p=skia.Paint(AntiAlias=True,Color=skia.Color(*[int(c[i:i+2],16) for i in(1,3,5)],int(255*max(0,min(1,a)))))
+    if stroke: p.setStyle(skia.Paint.kStroke_Style); p.setStrokeWidth(stroke); p.setStrokeCap(skia.Paint.kRound_Cap)
+    return p
+def text(c,s,x,y,sz,col=FG,a=1,w=500,al="c"):
+    if a<=0: return
+    f=font(sz,w); tw=f.measureText(s); c.drawString(s,x-(tw/2 if al=="c" else tw if al=="r" else 0),y,f,P(col,a))
+def rr(c,x,y,w,h,r,col,a=1,stroke=0): c.drawRoundRect(skia.Rect.MakeXYWH(x,y,w,h),r,r,P(col,a,stroke))
+def line(c,x1,y1,x2,y2,col,a=1,s=4): c.drawLine(x1,y1,x2,y2,P(col,a,s))
+def e(t,t0,d=.5):
+    u=max(0,min(1,(t-t0)/d)); return 1-(1-u)**3
+def bus(c,x,y,s=1,col=YEL,a=1):
+    c.save(); c.translate(x,y); c.scale(s,s)
+    rr(c,-60,-70,120,62,12,col,a)
+    for i in range(3): rr(c,-50+i*35,-60,28,24,5,BG,a)
+    for k in(-32,32): c.drawCircle(k,-8,13,P(FG,a)); c.drawCircle(k,-8,5,P(BG,a))
+    c.restore()
+def man(c,x,y,s=1,col=TEAL,a=1):
+    c.save(); c.translate(x,y); c.scale(s,s)
+    c.drawCircle(0,-66,14,P(col,a)); rr(c,-15,-48,30,48,14,col,a); c.restore()
+
+def logo(c,x,y,s,a=1):
+    c.save(); c.translate(x,y); c.scale(s,s); c.drawCircle(0,0,120,P(YEL,a))
+    p=skia.Path(); p.moveTo(-20,-72); p.lineTo(-20,-22); p.lineTo(-64,52); p.quadTo(-72,72,-48,72); p.lineTo(48,72); p.quadTo(72,72,64,52); p.lineTo(20,-22); p.lineTo(20,-72); p.close()
+    c.drawPath(p,P(BG,a)); line(c,-32,-74,32,-74,BG,a,13); text(c,"?",0,56,86,YEL,a,900); c.restore()
+def surf(w=W,h=H): return skia.Surface.MakeRasterN32Premul(w,h)
+def png(s,f): s.makeImageSnapshot().save(f,skia.kPNG)
+def music(f,TOTAL):
+    sr=44100; n=int(TOTAL*sr); x=np.zeros(n); tt=np.arange(int(8.5*sr))/sr
+    ch=[(220,261.6,329.6),(174.6,220,261.6),(130.8,196,329.6),(196,246.9,293.7)]
+    for j in range(int(TOTAL/8)+1):
+        o=j*8*sr
+        env=np.minimum(1,tt/2)*np.minimum(1,(8.5-tt)/2); w=sum(np.sin(2*np.pi*h*tt)+.4*np.sin(2*np.pi*h*1.003*tt) for h in ch[j%4])*env*.12
+        for q in range(16):
+            h=ch[j%4][[0,2,1,2][q%4]]*2; z=int(q*.5*sr); u=tt[:len(tt)-z]; w[z:]+=np.sin(2*np.pi*h*u)*np.exp(-u*5)*.18
+        m=min(n-o,len(w)); 
+        if m>0: x[o:o+m]+=w[:m]
+    fade=np.minimum(1,np.arange(n)[::-1]/sr/3); x*=fade
+    import wave; o=wave.open(f,"wb"); o.setparams((1,2,sr,0,"NONE","")); o.writeframes((x/abs(x).max()*32000).astype(np.int16).tobytes()); o.close()
+
+def title(c,s,t): text(c,s,W/2,150,60,FG,e(t,0),700)
+def curves(c,t,t1,series,ymax,yticks,unit,idx,fmt=str):
+    """series: (数组, 颜色, 标签, 标签出现时刻)"""
+    x,y,w,h=300,240,1130,600; Y=lambda v:y+h-h*v/ymax; n=max(2,int(len(idx)*min(1,max(0,t-.4)/t1)))
+    X=lambda i:x+w*math.log(idx[i]/idx[0])/math.log(idx[-1]/idx[0])
+    for v in yticks: line(c,x,Y(v),x+w,Y(v),PANEL,1,3); text(c,fmt(v),x-25,Y(v)+14,38,DIM,1,500,"r")
+    text(c,unit,x-60,y-20,34,DIM,1,500,"l"); text(c,"模拟局数（对数刻度）→",x+w,y+h+50,34,DIM,1,500,"r")
+    for M,col,lab,ts in series:
+        p=skia.Path(); p.moveTo(X(0),Y(M[0])); [p.lineTo(X(i),Y(M[i])) for i in range(1,n)]
+        q=P(col,1,8); q.setStrokeJoin(skia.Paint.kRound_Join); c.drawPath(p,q); text(c,lab,x+w+25,Y(M[-1])+16,46,col,e(t,ts),800,"l")
+def outro(c,t):
+    a=e(t,.2); logo(c,W/2,400,1.5,a); text(c,"反直觉实验室",W/2,700,120,FG,a,900); text(c,"用代码，验证你的直觉",W/2,790,50,DIM,a,500)
+class Episode:
+    def __init__(s,d):
+        s.d=os.path.abspath(d); s.name=os.path.basename(s.d); s.sc=json.load(open(s.d+"/script.json")); s.txt=dict(s.sc)
+        s.voiced=all(os.path.exists(f"{s.d}/audio/{k}.mp3") for k,_ in s.sc); s.al={}; s.t0={}; t=.4
+        for k,x in s.sc:
+            if s.voiced:
+                a=json.load(open(f"{s.d}/audio/{k}.json")); s.al[k]=(a["character_start_times_seconds"],a["character_end_times_seconds"])
+                n=float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",f"{s.d}/audio/{k}.mp3"]))
+            else:
+                n=.1; st=[]; en=[]
+                for ch in x: st.append(n); n+=.42 if ch in "，。：？" else .235; en.append(n)
+                s.al[k]=(st,en)
+            s.t0[k]=t; t+=n+.45
+        s.total=t+2.5; s.subs=[]
+        for k,x in s.sc:
+            for m in re.finditer(r"[^，。：？]+？?",x): s.subs.append((s.t0[k]+s.al[k][0][m.start()],s.t0[k]+s.al[k][1][min(m.end(),len(x)-1)],m[0]))
+    def at(s,k,ph): return s.al[k][0][s.txt[k].index(ph)]
+    def frame(s,c,t):
+        c.clear(skia.Color(0x10,0x18,0x2B)); k=[q for q,_ in s.sc if t>=s.t0[q]-.1 or q==s.sc[0][0]][-1]; u=max(0,t-s.t0[k])
+        s.end=k=="end" and u>=s.at("end","这里是")
+        (outro(c,u-s.at("end","这里是")) if s.end else s.scenes[k](c,u))
+        for a,b,x in s.subs:
+            if a<=t<b+.12: tw=font(48,600).measureText(x); rr(c,W/2-tw/2-28,940,tw+56,80,16,"#000000",.45); text(c,x,W/2,997,48,FG,1,600); break
+        if not s.end: text(c,"反直觉实验室",1870,55,30,DIM,.8,600,"r")
+    def chunk(s,i,a,b,out):
+        p=subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","bgra","-s",f"{W}x{H}","-r",str(FPS),"-i","-","-c:v","libx264","-preset","veryfast","-crf","18","-threads","1","-pix_fmt","yuv420p",f"{out}/c{i}.mp4"],stdin=subprocess.PIPE)
+        f=surf()
+        for n in range(a,b): s.frame(f.getCanvas(),n/FPS); p.stdin.write(f.makeImageSnapshot().tobytes())
+        p.stdin.close(); assert p.wait()==0
+    def video(s):
+        from multiprocessing import get_context
+        out=os.environ.get("WORK","/tmp/claude-0/s/791909806012/scratchpad/work")+"/"+s.name; os.makedirs(out,exist_ok=True)
+        n=int(s.total*FPS); K=8; b=[n*i//K for i in range(K+1)]; ps=[]
+        ctx=get_context("fork"); q=[(i,b[i],b[i+1],out) for i in range(K)]
+        global _EP; _EP=s
+        with ctx.Pool(4) as p: p.starmap(_run,q)
+        open(out+"/l.txt","w").write("".join(f"file c{i}.mp4\n" for i in range(K))); music(out+"/m.wav",s.total)
+        inp=[]; fl=""
+        if s.voiced:
+            for i,(k,_) in enumerate(s.sc): inp+=["-i",f"{s.d}/audio/{k}.mp3"]; fl+=f"[{i+2}:a]aresample=44100,adelay={int(s.t0[k]*1000)}:all=1[a{i}];"
+            fl+="".join(f"[a{i}]" for i in range(len(s.sc)))+f"amix={len(s.sc)}:normalize=0,apad[v];[1:a]volume=0.10[m];[v][m]amix=2:normalize=0,loudnorm=I=-14:TP=-1.5,aresample=48000[o]"
+        else: fl="[1:a]volume=0.2,aresample=48000[o]"
+        f=f"{s.d}/{s.name}{'' if s.voiced else '_draft'}.mp4"
+        subprocess.check_call(["ffmpeg","-v","error","-y","-f","concat","-i",out+"/l.txt","-i",out+"/m.wav",*inp,"-filter_complex",fl,"-map","0:v","-map","[o]","-c:v","copy","-c:a","aac","-b:a","192k","-t",str(s.total),"-movflags","+faststart",f])
+        ts=lambda v:f"{int(v//3600):02}:{int(v//60%60):02}:{int(v%60):02},{int(v*1000%1000):03}"
+        if s.voiced:
+            open(f"{s.d}/{s.name}.zh.srt","w").write("\n".join(f"{i+1}\n{ts(a)} --> {ts(b)}\n{x}\n" for i,(a,b,x) in enumerate(s.subs)))
+            m=json.load(open(s.d+"/meta.json"))["chapters"]; z=lambda k:0 if k==s.sc[0][0] else int(s.t0[k])
+            open(s.d+"/chapters.txt","w").write("\n".join(f"{z(k)//60}:{z(k)%60:02} {v}" for k,v in m.items())+"\n")
+        print(f,round(s.total,1))
+    def cli(s,scenes,thumb):
+        s.scenes=scenes; m=sys.argv[1]
+        if m=="video": s.video()
+        elif m=="thumb": f=surf(1280,720); c=f.getCanvas(); c.clear(skia.Color(0x10,0x18,0x2B)); thumb(c); png(f,s.d+"/thumbnail.png")
+        else:  # sheet out.png：每个场景取中段与末尾各一帧
+            os.makedirs(sys.argv[2],exist_ok=True); f=surf(); n=0
+            for k,_ in s.sc:
+                L=s.al[k][1][-1]
+                for u in (.45,.97 if k!="end" else .6): s.frame(f.getCanvas(),s.t0[k]+L*u); f.makeImageSnapshot().resize(960,540).save(f"{sys.argv[2]}/{n:02}.png",skia.kPNG); n+=1
+def _run(*a): _EP.chunk(*a)
