@@ -3,6 +3,7 @@
  publish.py exchange '<跳转后的完整网址>'     换取令牌（存在仓库之外）
  publish.py check                            查看授权的是哪个频道
  publish.py upload ep01                      以私享上传（含封面、字幕）
+ publish.py schedule ep02 2027-01-09T12:00:00Z  检查通过后定时公开
  publish.py status ep01 / public ep01        查看处理状态 / 检查通过后公开
 client_secret 不经过本脚本：由运行环境的代理附加到 accounts.google.com。"""
 import sys,os,json,base64,hashlib,secrets,urllib.parse as U,urllib.request as R,urllib.error
@@ -54,10 +55,11 @@ def main(a):
         http("POST",API+"upload/youtube/v3/captions?uploadType=multipart&part=snippet",body,{**h,"Content-Type":"multipart/related; boundary="+x}); print("字幕完成",flush=True)
         http("POST",API+f"upload/youtube/v3/thumbnails/set?videoId={i}",open(f"{D}/{ep}/thumbnail.png","rb").read(),{**h,"Content-Type":"image/png"}); print("封面完成")
     elif a[0]=="status": h=H(); guard(h); print(json.dumps(video(h,a[1]),ensure_ascii=False,indent=1))
-    elif a[0]=="public":
+    elif a[0] in("public","schedule"):
         h=H(); guard(h); v=video(h,a[1])
         if v["status"]["uploadStatus"]!="processed": sys.exit("还没处理完："+v["status"]["uploadStatus"])
         s={k:v["status"][k] for k in("license","embeddable","publicStatsViewable","selfDeclaredMadeForKids") if k in v["status"]}; s["privacyStatus"]="public"
-        r=http("PUT",API+"youtube/v3/videos?part=status",json.dumps({"id":v["id"],"status":s}).encode(),{**h,"Content-Type":"application/json"}); print(r["status"]["privacyStatus"],"https://youtu.be/"+v["id"])
+        if a[0]=="schedule": s.update(privacyStatus="private",publishAt=a[2])
+        r=http("PUT",API+"youtube/v3/videos?part=status",json.dumps({"id":v["id"],"status":s}).encode(),{**h,"Content-Type":"application/json"}); print(r["status"]["privacyStatus"],r["status"].get("publishAt",""),"https://youtu.be/"+v["id"])
     else: sys.exit(__doc__)
 if __name__=="__main__": main(sys.argv[1:]) if len(sys.argv)>1 else print(__doc__)
