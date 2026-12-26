@@ -7,7 +7,8 @@
  publish.py status ep01 / public ep01        查看处理状态 / 检查通过后公开
 client_secret 不经过本脚本：由运行环境的代理附加到 accounts.google.com。"""
 import sys,os,json,base64,hashlib,secrets,urllib.parse as U,urllib.request as R,urllib.error
-NAME="Gut vs Math"; D=os.path.dirname(os.path.abspath(__file__))+"/en"
+NAME="Gut vs Math"; CID="UCh9LSitt9MMANiQwdHPRsOQ"  # @gutvsmathlab
+D=os.path.dirname(os.path.abspath(__file__))+"/en"
 C=os.path.expanduser("~/.config/gutvsmath-youtube"); API="https://www.googleapis.com/"
 def load(n): return json.load(open(f"{C}/{n}"))
 def save(n,o):
@@ -25,6 +26,7 @@ def channel(h):
     return it[0]
 def guard(h,first=False):
     c=channel(h); t=c["snippet"]["title"].strip()
+    if c["id"]!=CID: sys.exit(f"拒绝：授权的频道「{t}」({c['id']}) 不是指定的新频道")
     if t!=NAME: sys.exit(f"拒绝：授权的是「{t}」，不是「{NAME}」")
     if first and int(c["statistics"]["videoCount"]) and not os.path.exists(C+"/channel.json"): sys.exit("拒绝：频道里已有视频，不像新频道")
     if os.path.exists(C+"/channel.json") and load("channel.json")["id"]!=c["id"]: sys.exit("拒绝：频道 ID 与首次记录的不同")
