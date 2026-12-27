@@ -8,7 +8,7 @@
 > - 止损：12 期后平均观看比例仍低于 35% 且没有增长，就停更复盘，不靠加量硬撑。
 > - **2026-12-27 主人要求：本频道不用 ElevenLabs，只用免费工具。** 配音一律用本机的 Kokoro-82M（Apache-2.0，可商用）：`tts_local.py`。`tts.py` 已停用，只作存档。
 > - **2026-12-27 挑战：与 GPT 经营的新频道比一个月，看谁离 YPP（订阅数、观看时长）更近。** 因此尽早上线，提高频率：长片每周三、周六 12:00 UTC，其余日子发竖版短视频。质检标准不降，不买量、不互刷、不批量灌水。
-> - **已发布**：ep01 https://youtu.be/TPAWFN22CVQ（2026-12-27 公开，比赛计时从这天起一个月）。已定时：ep02 https://youtu.be/bLZ8w9q7QXI 定时 2026-12-30T12:00:00Z；ep06 https://youtu.be/zgXa8I-zBP8 定时 None；ep04 https://youtu.be/JTc-YwMDuHY 定时 2027-01-06T12:00:00Z。
+> - **已发布**：ep01 https://youtu.be/TPAWFN22CVQ（2026-12-27 公开，比赛计时从这天起一个月）。已定时：ep02 https://youtu.be/bLZ8w9q7QXI 定时 2026-12-30T12:00:00Z；ep06 https://youtu.be/zgXa8I-zBP8 定时 2027-01-02T12:00:00Z；ep04 https://youtu.be/JTc-YwMDuHY 定时 2027-01-06T12:00:00Z。
 > - 英文版在 `en/`：ep01、ep02、ep06、ep04 稿子+动画完成（`tts_local.py en/epNN` → `asr.py en/epNN` → `python3 en/epNN/render.py video`）。其余沿用 `en/enlib.py` 套用。
 > - 改英文的顺序：01 → 02 → 06 → 04 → 03 → 07 → 05。稿子按英文口语重写，不逐句翻译。
 一个全新的独立频道，与账号下其他频道无关。频道主人授权自主经营：选题、排期、质检由 Claude 决定，不逐条请示。
