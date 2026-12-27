@@ -1,0 +1,191 @@
+1
+00:00:00,400 --> 00:00:01,980
+A hundred candidates.
+
+2
+00:00:01,990 --> 00:00:03,647
+You want the very best one.
+
+3
+00:00:03,657 --> 00:00:04,877
+But there's a catch.
+
+4
+00:00:04,887 --> 00:00:06,397
+You meet them one at a time,
+
+5
+00:00:06,407 --> 00:00:08,102
+and you decide on the spot.
+
+6
+00:00:08,112 --> 00:00:10,156
+Say no, and they're gone for good.
+
+7
+00:00:10,166 --> 00:00:12,190
+Say yes, and the game is over.
+
+8
+00:00:12,200 --> 00:00:13,200
+So when do you say yes?
+
+9
+00:00:14,362 --> 00:00:16,232
+Say yes too early, and you don't know
+
+10
+00:00:16,242 --> 00:00:17,445
+what good looks like.
+
+11
+00:00:17,456 --> 00:00:19,346
+Say yes too late, and the best one
+
+12
+00:00:19,356 --> 00:00:20,628
+may already be gone.
+
+13
+00:00:20,638 --> 00:00:22,628
+Pick blindly, and your chance of getting
+
+14
+00:00:22,638 --> 00:00:24,418
+number one is just one percent.
+
+15
+00:00:25,420 --> 00:00:26,923
+Here's what the math says.
+
+16
+00:00:26,933 --> 00:00:28,523
+Look at the first thirty-seven,
+
+17
+00:00:28,533 --> 00:00:30,513
+and turn down every single one.
+
+18
+00:00:30,523 --> 00:00:32,400
+Just remember the best you've seen.
+
+19
+00:00:32,410 --> 00:00:34,360
+Then, starting with number thirty-eight,
+
+20
+00:00:34,370 --> 00:00:36,053
+take the first one who beats it.
+
+21
+00:00:36,063 --> 00:00:38,379
+Those early rejections weren't wasted.
+
+22
+00:00:38,389 --> 00:00:39,349
+You were building a ruler.
+
+23
+00:00:40,414 --> 00:00:41,916
+But why thirty-seven?
+
+24
+00:00:41,926 --> 00:00:44,916
+I tried every cutoff from zero to ninety-nine,
+
+25
+00:00:44,926 --> 00:00:46,723
+a hundred thousand games each.
+
+26
+00:00:46,733 --> 00:00:49,043
+The success rate climbs, then falls,
+
+27
+00:00:49,053 --> 00:00:51,482
+and the peak sits right around thirty-seven.
+
+28
+00:00:51,492 --> 00:00:52,995
+And your chance of winning?
+
+29
+00:00:53,005 --> 00:00:54,585
+Also about thirty-seven percent.
+
+30
+00:00:55,648 --> 00:00:57,037
+There's a price, though.
+
+31
+00:00:57,047 --> 00:00:59,897
+If the very best was among your first thirty-seven,
+
+32
+00:00:59,907 --> 00:01:02,260
+nobody after that can beat your ruler.
+
+33
+00:01:02,270 --> 00:01:03,680
+You wait until the end,
+
+34
+00:01:03,690 --> 00:01:05,342
+and you're stuck with the last one.
+
+35
+00:01:05,352 --> 00:01:06,704
+The chance of that?
+
+36
+00:01:06,714 --> 00:01:07,914
+Thirty-seven percent, again.
+
+37
+00:01:08,890 --> 00:01:10,694
+But what if you relax a little?
+
+38
+00:01:10,704 --> 00:01:12,737
+Say anyone in the top ten will do.
+
+39
+00:01:12,747 --> 00:01:14,877
+Now you only need to look at about fifteen
+
+40
+00:01:14,887 --> 00:01:16,658
+before you start choosing.
+
+41
+00:01:16,668 --> 00:01:18,988
+And your success rate jumps above eighty percent.
+
+42
+00:01:20,020 --> 00:01:22,449
+So chasing the best means waiting longer,
+
+43
+00:01:22,460 --> 00:01:24,090
+and losing most of the time.
+
+44
+00:01:24,100 --> 00:01:26,490
+Settling for great means choosing sooner,
+
+45
+00:01:26,500 --> 00:01:27,903
+and usually being happy.
+
+46
+00:01:27,913 --> 00:01:29,497
+This is Gut versus Math.
+
+47
+00:01:29,507 --> 00:01:30,573
+Guess first.
+
+48
+00:01:30,583 --> 00:01:31,103
+Then check.
