@@ -1,0 +1,22 @@
+{
+ "title": "The 37% Rule: When Should You Stop Looking?",
+ "description": "You meet 100 candidates one at a time. Say no and they're gone forever. Math says: reject the first 37, no matter what.\n\n@CHAPTERS@\n\nAssumes candidates arrive in random order, you can only compare them with each other, and you can't go back. Best possible success rate: about 37.1%. Real choices rarely meet these conditions.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #probability #paradox",
+ "tags": [
+  "math",
+  "probability",
+  "paradox",
+  "statistics",
+  "simulation",
+  "37% rule",
+  "secretary problem",
+  "optimal stopping"
+ ],
+ "chapters": {
+  "hook": "The game",
+  "dilemma": "Too early or too late?",
+  "rule": "Build a ruler",
+  "sweep": "Why 37?",
+  "cost": "The price",
+  "relax": "Top ten is enough"
+ }
+}

@@ -1,0 +1,34 @@
+[
+[
+"hook",
+"Imagine a disease that affects one person in a thousand. And a test that's right ninety-nine percent of the time, whether you're sick or not. Your result comes back positive. What are the odds you're actually sick? Your gut says ninety-nine percent. The real answer is about nine."
+],
+[
+"count",
+"Forget formulas. Let's just count people. Say a hundred thousand people take the test. A hundred of them are sick. The other ninety-nine thousand nine hundred are healthy."
+],
+[
+"pos",
+"Of the hundred sick people, the test catches ninety-nine. Impressive. But it also gets one percent of the healthy people wrong. And one percent of ninety-nine thousand nine hundred is nine hundred and ninety-nine false alarms."
+],
+[
+"ratio",
+"Now put everyone who tested positive in one room. Ninety-nine are really sick. Nine hundred and ninety-nine got a false alarm. So only about one in eleven is actually sick."
+],
+[
+"why",
+"The test isn't bad. There are just so many healthy people. A tiny error rate, multiplied by a huge crowd, drowns out the real cases."
+],
+[
+"retest",
+"So what helps? Testing again. If the two tests make their mistakes independently, a second positive pushes the odds to about ninety-one percent."
+],
+[
+"care",
+"One warning. If you already have symptoms, or you're in a high-risk group, you don't start at one in a thousand, and the answer changes. So with a real result, don't do the math alone. Ask your doctor."
+],
+[
+"end",
+"So when someone shows you a very accurate test, ask one more question. How rare is the thing it's looking for? This is Gut versus Math. Guess first. Then check."
+]
+]

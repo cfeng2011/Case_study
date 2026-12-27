@@ -1,0 +1,215 @@
+1
+00:00:00,400 --> 00:00:01,809
+The sign at the bus stop says:
+
+2
+00:00:01,819 --> 00:00:04,579
+one bus every ten minutes, on average.
+
+3
+00:00:04,589 --> 00:00:06,352
+You show up at a random moment.
+
+4
+00:00:06,362 --> 00:00:07,940
+How long will you wait?
+
+5
+00:00:07,950 --> 00:00:09,822
+Most people say five minutes.
+
+6
+00:00:09,832 --> 00:00:12,182
+But if the buses come completely at random,
+
+7
+00:00:12,192 --> 00:00:13,521
+the answer is ten.
+
+8
+00:00:13,531 --> 00:00:14,751
+You're not unlucky.
+
+9
+00:00:14,761 --> 00:00:15,221
+It's math.
+
+10
+00:00:16,233 --> 00:00:18,099
+Start with a perfect bus line.
+
+11
+00:00:18,109 --> 00:00:20,428
+One bus every ten minutes, on the dot.
+
+12
+00:00:20,438 --> 00:00:22,124
+You might wait zero minutes.
+
+13
+00:00:22,134 --> 00:00:23,490
+You might wait ten.
+
+14
+00:00:23,500 --> 00:00:24,890
+On average, five.
+
+15
+00:00:24,900 --> 00:00:26,280
+So far, your gut is right.
+
+16
+00:00:27,267 --> 00:00:29,220
+But real buses hit traffic.
+
+17
+00:00:29,230 --> 00:00:31,116
+Some show up two minutes apart.
+
+18
+00:00:31,126 --> 00:00:33,182
+Some leave a gap of more than twenty.
+
+19
+00:00:33,192 --> 00:00:35,472
+The average is still one bus every ten minutes.
+
+20
+00:00:36,477 --> 00:00:37,616
+Here's the trick.
+
+21
+00:00:37,626 --> 00:00:39,756
+Showing up at a random time is like
+
+22
+00:00:39,766 --> 00:00:41,829
+throwing a dart at this timeline.
+
+23
+00:00:41,839 --> 00:00:43,749
+And a dart is far more likely to hit a
+
+24
+00:00:43,759 --> 00:00:45,259
+long gap than a short one.
+
+25
+00:00:46,167 --> 00:00:47,816
+Take the simplest case.
+
+26
+00:00:47,826 --> 00:00:50,630
+Two gaps: one is two minutes, the other is eighteen.
+
+27
+00:00:50,640 --> 00:00:52,795
+The average gap is exactly ten.
+
+28
+00:00:52,805 --> 00:00:55,748
+But nine times out of ten, you land in the long one.
+
+29
+00:00:55,758 --> 00:00:58,429
+So your average wait is eight point two minutes.
+
+30
+00:00:58,439 --> 00:00:58,999
+Not five.
+
+31
+00:01:00,009 --> 00:01:01,705
+Don't take my word for it.
+
+32
+00:01:01,715 --> 00:01:04,433
+I simulated two hundred thousand passengers.
+
+33
+00:01:04,443 --> 00:01:07,248
+With perfect buses, they waited five minutes.
+
+34
+00:01:07,258 --> 00:01:08,967
+With random buses, ten.
+
+35
+00:01:08,977 --> 00:01:11,696
+Real bus lines sit somewhere in between.
+
+36
+00:01:11,706 --> 00:01:13,438
+And here's the strange part.
+
+37
+00:01:13,448 --> 00:01:15,398
+The average gap those random passengers
+
+38
+00:01:15,408 --> 00:01:17,615
+landed in was twenty minutes.
+
+39
+00:01:17,625 --> 00:01:18,785
+Twice what the sign says.
+
+40
+00:01:19,803 --> 00:01:21,993
+This is called the inspection paradox,
+
+41
+00:01:22,003 --> 00:01:23,135
+and it's everywhere.
+
+42
+00:01:23,145 --> 00:01:24,993
+Say a school has two classes.
+
+43
+00:01:25,003 --> 00:01:27,601
+One has ninety students, the other has ten.
+
+44
+00:01:27,611 --> 00:01:29,660
+The average class size is fifty.
+
+45
+00:01:29,670 --> 00:01:32,260
+But ask every student how big their class is,
+
+46
+00:01:32,270 --> 00:01:34,619
+and the average answer is eighty-two.
+
+47
+00:01:34,629 --> 00:01:36,969
+The big class simply has more people to ask.
+
+48
+00:01:37,893 --> 00:01:40,703
+So if it feels like you always catch the slow bus,
+
+49
+00:01:40,713 --> 00:01:42,263
+your gut is onto something.
+
+50
+00:01:42,273 --> 00:01:43,783
+You really are more likely to land
+
+51
+00:01:43,793 --> 00:01:45,047
+in the longer wait.
+
+52
+00:01:45,057 --> 00:01:46,641
+This is Gut versus Math.
+
+53
+00:01:46,651 --> 00:01:47,717
+Guess first.
+
+54
+00:01:47,727 --> 00:01:48,247
+Then check.

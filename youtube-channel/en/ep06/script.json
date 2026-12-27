@@ -1,0 +1,30 @@
+[
+[
+"hook",
+"A hundred candidates. You want the very best one. But there's a catch. You meet them one at a time, and you decide on the spot. Say no, and they're gone for good. Say yes, and the game is over. So when do you say yes?"
+],
+[
+"dilemma",
+"Say yes too early, and you don't know what good looks like. Say yes too late, and the best one may already be gone. Pick blindly, and your chance of getting number one is just one percent."
+],
+[
+"rule",
+"Here's what the math says. Look at the first thirty-seven, and turn down every single one. Just remember the best you've seen. Then, starting with number thirty-eight, take the first one who beats it. Those early rejections weren't wasted. You were building a ruler."
+],
+[
+"sweep",
+"But why thirty-seven? I tried every cutoff from zero to ninety-nine, a hundred thousand games each. The success rate climbs, then falls, and the peak sits right around thirty-seven. And your chance of winning? Also about thirty-seven percent."
+],
+[
+"cost",
+"There's a price, though. If the very best was among your first thirty-seven, nobody after that can beat your ruler. You wait until the end, and you're stuck with the last one. The chance of that? Thirty-seven percent, again."
+],
+[
+"relax",
+"But what if you relax a little? Say anyone in the top ten will do. Now you only need to look at about fifteen before you start choosing. And your success rate jumps above eighty percent."
+],
+[
+"end",
+"So chasing the best means waiting longer, and losing most of the time. Settling for great means choosing sooner, and usually being happy. This is Gut versus Math. Guess first. Then check."
+]
+]

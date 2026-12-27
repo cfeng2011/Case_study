@@ -92,6 +92,7 @@ class Episode:
         s.total=t+2.5; s.subs=[]
         for k,x in s.sc:
             for i,j in cues(x): s.subs.append((s.t0[k]+s.al[k][0][i],s.t0[k]+s.al[k][1][min(j,len(x)-1)],x[i:j].strip()))
+        s.subs=[(p,min(q,s.subs[i+1][0]-.01) if i+1<len(s.subs) else q,x) for i,(p,q,x) in enumerate(s.subs)]
     def at(s,k,ph): return s.al[k][0][s.txt[k].index(ph)]
     def frame(s,c,t):
         c.clear(skia.Color(0x10,0x18,0x2B)); k=[q for q,_ in s.sc if t>=s.t0[q]-.1 or q==s.sc[0][0]][-1]; u=max(0,t-s.t0[k])

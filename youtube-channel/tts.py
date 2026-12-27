@@ -1,5 +1,6 @@
 """tts.py en/epNN（英文）或 epNN（中文存档）：逐段配音（已有的跳过）。剩余额度低于 2000 时拒绝，见 CHANNEL.md。"""
 import json,base64,subprocess,os,sys
+sys.exit("已停用：主人要求本频道不用 ElevenLabs，请用 tts_local.py")
 A="https://api.elevenlabs.io/v1/"
 def curl(*a): return json.loads(subprocess.run(["curl","-sS","-m","120",*a],capture_output=True,text=True).stdout)
 ep=sys.argv[1]; V="TX3LPaxmHKxFdv7VOQHJ" if ep.startswith("en/") else "MI36FIkp9wRP7cpWKPTl"  # 英文 Liam / 中文 Evan Zhao；中文勿换掉 eleven_v3
