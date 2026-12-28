@@ -39,7 +39,7 @@ def main(a):
     if a[0]=="auth-url":
         v=secrets.token_urlsafe(64); st=secrets.token_urlsafe(16); rd=a[2] if len(a)>2 else "http://localhost"
         save("pending.json",{"v":v,"state":st,"redirect":rd,"client_id":a[1]})
-        print("https://accounts.google.com/o/oauth2/v2/auth?"+U.urlencode(dict(client_id=a[1],redirect_uri=rd,response_type="code",scope="https://www.googleapis.com/auth/youtube.force-ssl",access_type="offline",prompt="consent select_account",state=st,code_challenge_method="S256",code_challenge=base64.urlsafe_b64encode(hashlib.sha256(v.encode()).digest()).rstrip(b"=").decode())))
+        print("https://accounts.google.com/o/oauth2/v2/auth?"+U.urlencode(dict(client_id=a[1],redirect_uri=rd,response_type="code",scope="https://www.googleapis.com/auth/youtube.force-ssl https://www.googleapis.com/auth/yt-analytics.readonly",access_type="offline",prompt="consent select_account",state=st,code_challenge_method="S256",code_challenge=base64.urlsafe_b64encode(hashlib.sha256(v.encode()).digest()).rstrip(b"=").decode())))
     elif a[0]=="exchange":
         q=U.parse_qs(U.urlparse(a[1]).query); p=load("pending.json")
         if q.get("state")!=[p["state"]]: sys.exit("state 不匹配，请重新生成链接")
