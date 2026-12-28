@@ -1,0 +1,179 @@
+1
+00:00:00,400 --> 00:00:02,356
+You and I each flip a fair coin.
+
+2
+00:00:02,366 --> 00:00:04,074
+You're waiting for heads, heads.
+
+3
+00:00:04,084 --> 00:00:05,869
+I'm waiting for heads, tails.
+
+4
+00:00:05,879 --> 00:00:07,179
+On average, who flips less?
+
+5
+00:00:08,290 --> 00:00:10,280
+In any two flips, both patterns have
+
+6
+00:00:10,290 --> 00:00:11,729
+a one in four chance.
+
+7
+00:00:11,739 --> 00:00:13,457
+So your gut says it's a tie.
+
+8
+00:00:13,467 --> 00:00:14,419
+It isn't.
+
+9
+00:00:14,429 --> 00:00:16,931
+Heads, tails takes four flips on average.
+
+10
+00:00:16,941 --> 00:00:18,041
+Heads, heads takes six.
+
+11
+00:00:19,060 --> 00:00:21,436
+The secret is what happens when you miss.
+
+12
+00:00:21,446 --> 00:00:23,152
+Say I've got my first heads.
+
+13
+00:00:23,162 --> 00:00:24,518
+Now I need tails.
+
+14
+00:00:24,528 --> 00:00:26,793
+If I flip heads again, no problem.
+
+15
+00:00:26,803 --> 00:00:28,883
+I still have a heads, and I just keep waiting.
+
+16
+00:00:29,926 --> 00:00:31,499
+But you need a second heads.
+
+17
+00:00:31,509 --> 00:00:33,119
+The moment you flip tails,
+
+18
+00:00:33,129 --> 00:00:34,608
+everything you had is gone.
+
+19
+00:00:34,618 --> 00:00:35,298
+You start over.
+
+20
+00:00:36,280 --> 00:00:37,548
+Let's do the math.
+
+21
+00:00:37,558 --> 00:00:38,553
+Me first.
+
+22
+00:00:38,563 --> 00:00:41,226
+Waiting for heads takes two flips on average.
+
+23
+00:00:41,236 --> 00:00:43,380
+Then waiting for tails takes two more.
+
+24
+00:00:43,390 --> 00:00:44,521
+Total, four.
+
+25
+00:00:44,531 --> 00:00:45,437
+Now you.
+
+26
+00:00:45,447 --> 00:00:47,504
+Waiting for heads takes two flips.
+
+27
+00:00:47,514 --> 00:00:49,237
+Then you gamble on one more.
+
+28
+00:00:49,247 --> 00:00:50,887
+That's three flips a round.
+
+29
+00:00:50,897 --> 00:00:53,027
+But the gamble only works half the time,
+
+30
+00:00:53,037 --> 00:00:55,167
+so on average you need two rounds.
+
+31
+00:00:55,177 --> 00:00:55,837
+Total, six.
+
+32
+00:00:56,866 --> 00:00:58,476
+I simulated two hundred thousand
+
+33
+00:00:58,486 --> 00:01:00,143
+games for each of us.
+
+34
+00:01:00,153 --> 00:01:02,050
+Heads, tails took four flips.
+
+35
+00:01:02,060 --> 00:01:03,080
+Heads, heads took six.
+
+36
+00:01:04,132 --> 00:01:05,553
+Now here's the twist.
+
+37
+00:01:05,563 --> 00:01:08,518
+Suppose we both watch the same coin, and race.
+
+38
+00:01:08,528 --> 00:01:10,249
+Suddenly it's fifty-fifty.
+
+39
+00:01:10,259 --> 00:01:12,289
+Because once the first heads shows up,
+
+40
+00:01:12,299 --> 00:01:13,939
+the very next flip decides the winner.
+
+41
+00:01:14,902 --> 00:01:17,470
+So equal odds don't mean equal waiting.
+
+42
+00:01:17,480 --> 00:01:19,853
+What matters is how much you keep when you miss.
+
+43
+00:01:19,863 --> 00:01:21,447
+This is Gut versus Math.
+
+44
+00:01:21,457 --> 00:01:22,523
+Guess first.
+
+45
+00:01:22,533 --> 00:01:23,053
+Then check.

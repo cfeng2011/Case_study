@@ -1,0 +1,30 @@
+[
+[
+"hook",
+"Here's a game. Flip a coin. Heads, your money grows by fifty percent. Tails, you lose forty percent. On average, that's a five percent gain every round. You bet everything you have, a hundred times in a row. Would you play?"
+],
+[
+"answer",
+"On average, it's a money machine. After a hundred rounds, the average result is a hundred and thirty-one times what you started with. But sit down and actually play, and about eighty-six percent of people lose money."
+],
+[
+"two",
+"Just look at two rounds. Start with a hundred dollars. Win, and you have a hundred and fifty. Then lose, and you're down to ninety. Now try it the other way around. Lose first, then win. Also ninety. One win and one loss doesn't break even. It costs you ten percent."
+],
+[
+"mult",
+"That's because this money multiplies. It doesn't add. One point five times zero point six is zero point nine. With fifty wins and fifty losses, you multiply by zero point nine, fifty times. Your hundred dollars is now about fifty cents."
+],
+[
+"who",
+"So who's holding up that huge average? A tiny group of incredibly lucky people. I simulated a hundred thousand players. The richest one percent ended up with more than ninety-five percent of all the money."
+],
+[
+"fix",
+"Now play the same game differently. Bet only a quarter of your money each time, and keep the rest. This time, about sixty-nine percent of players come out ahead. The coin didn't change. What changed is how much a loss hurts."
+],
+[
+"end",
+"So the average can go up while most people go down. That average belongs to a hundred thousand versions of you. And you only get to live one. This is Gut versus Math. Guess first. Then check."
+]
+]

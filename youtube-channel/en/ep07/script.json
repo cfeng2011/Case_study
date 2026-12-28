@@ -1,0 +1,34 @@
+[
+[
+"hook",
+"Two treatments for kidney stones. Call them A and B. For small stones, A has the better success rate. For large stones, A wins again. But put all the patients together, and B wins. Nobody made a mistake. This is real data, from a paper published in nineteen eighty-six."
+],
+[
+"data",
+"Here are the numbers. Small stones: A, ninety-three percent. B, eighty-seven. Large stones: A, seventy-three percent. B, sixty-nine. A wins both."
+],
+[
+"total",
+"But add them up, and A drops to seventy-eight percent, while B gets eighty-three. A wins every round, and loses the match."
+],
+[
+"why",
+"The trick is who got which patients. Large stones are harder to treat. Of A's three hundred and fifty patients, two hundred and sixty-three had large stones. Of B's three hundred and fifty, only eighty did."
+],
+[
+"school",
+"It's like comparing two teachers. One gets mostly struggling students. The other gets mostly top students. If you only compare class averages, the first teacher looks bad, no matter how well they teach."
+],
+[
+"fix",
+"To be fair, give both sides the same patients. If half the stones were small and half were large, A would score about eighty-three percent, and B about seventy-eight. The result flips right back."
+],
+[
+"care",
+"So should you always split the data into groups? No. It depends on what you split by. Did it affect both the choice and the result? The numbers alone will never tell you that."
+],
+[
+"end",
+"So next time someone compares two averages, ask one question. Are they comparing the same kind of people? This is Gut versus Math. Guess first. Then check."
+]
+]

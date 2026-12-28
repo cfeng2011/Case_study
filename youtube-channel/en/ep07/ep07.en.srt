@@ -1,0 +1,175 @@
+1
+00:00:00,400 --> 00:00:02,353
+Two treatments for kidney stones.
+
+2
+00:00:02,363 --> 00:00:03,794
+Call them A and B.
+
+3
+00:00:03,804 --> 00:00:06,747
+For small stones, A has the better success rate.
+
+4
+00:00:06,757 --> 00:00:09,110
+For large stones, A wins again.
+
+5
+00:00:09,120 --> 00:00:11,873
+But put all the patients together, and B wins.
+
+6
+00:00:11,883 --> 00:00:13,435
+Nobody made a mistake.
+
+7
+00:00:13,445 --> 00:00:15,415
+This is real data, from a paper
+
+8
+00:00:15,425 --> 00:00:17,065
+published in nineteen eighty-six.
+
+9
+00:00:18,105 --> 00:00:19,419
+Here are the numbers.
+
+10
+00:00:19,429 --> 00:00:22,037
+Small stones: A, ninety-three percent.
+
+11
+00:00:22,047 --> 00:00:23,482
+B, eighty-seven.
+
+12
+00:00:23,492 --> 00:00:26,429
+Large stones: A, seventy-three percent.
+
+13
+00:00:26,439 --> 00:00:27,764
+B, sixty-nine.
+
+14
+00:00:27,774 --> 00:00:28,454
+A wins both.
+
+15
+00:00:29,523 --> 00:00:31,893
+But add them up, and A drops to seventy-eight
+
+16
+00:00:31,903 --> 00:00:34,156
+percent, while B gets eighty-three.
+
+17
+00:00:34,166 --> 00:00:36,366
+A wins every round, and loses the match.
+
+18
+00:00:37,366 --> 00:00:39,484
+The trick is who got which patients.
+
+19
+00:00:39,494 --> 00:00:41,538
+Large stones are harder to treat.
+
+20
+00:00:41,548 --> 00:00:44,118
+Of A's three hundred and fifty patients,
+
+21
+00:00:44,128 --> 00:00:47,020
+two hundred and sixty-three had large stones.
+
+22
+00:00:47,030 --> 00:00:49,650
+Of B's three hundred and fifty, only eighty did.
+
+23
+00:00:50,608 --> 00:00:52,524
+It's like comparing two teachers.
+
+24
+00:00:52,534 --> 00:00:54,813
+One gets mostly struggling students.
+
+25
+00:00:54,823 --> 00:00:57,048
+The other gets mostly top students.
+
+26
+00:00:57,058 --> 00:00:59,148
+If you only compare class averages,
+
+27
+00:00:59,158 --> 00:01:00,928
+the first teacher looks bad,
+
+28
+00:01:00,938 --> 00:01:02,198
+no matter how well they teach.
+
+29
+00:01:03,178 --> 00:01:06,029
+To be fair, give both sides the same patients.
+
+30
+00:01:06,039 --> 00:01:08,929
+If half the stones were small and half were large,
+
+31
+00:01:08,939 --> 00:01:11,289
+A would score about eighty-three percent,
+
+32
+00:01:11,299 --> 00:01:12,850
+and B about seventy-eight.
+
+33
+00:01:12,860 --> 00:01:14,160
+The result flips right back.
+
+34
+00:01:15,124 --> 00:01:17,696
+So should you always split the data into groups?
+
+35
+00:01:17,706 --> 00:01:18,438
+No.
+
+36
+00:01:18,448 --> 00:01:20,324
+It depends on what you split by.
+
+37
+00:01:20,334 --> 00:01:22,894
+Did it affect both the choice and the result?
+
+38
+00:01:22,904 --> 00:01:24,944
+The numbers alone will never tell you that.
+
+39
+00:01:25,893 --> 00:01:28,523
+So next time someone compares two averages,
+
+40
+00:01:28,533 --> 00:01:29,796
+ask one question.
+
+41
+00:01:29,806 --> 00:01:32,198
+Are they comparing the same kind of people?
+
+42
+00:01:32,208 --> 00:01:33,792
+This is Gut versus Math.
+
+43
+00:01:33,802 --> 00:01:34,868
+Guess first.
+
+44
+00:01:34,878 --> 00:01:35,398
+Then check.

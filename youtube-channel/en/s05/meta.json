@@ -1,0 +1,17 @@
+{
+ "title": "Add 1 meter of rope to the Earth. How high does it lift?",
+ "description": "A rope around the whole Earth, and just 1 extra meter. What was your guess?\n\nAll 8 questions in one quiz: @q01@\n\nCheck it yourself (Python). It prints about 0.159 meters, twice:\n\nimport math\nfor r in (0.033, 6371000):  # tennis ball, Earth (radius in meters)\n    print((2 * math.pi * r + 1) / (2 * math.pi) - r)\n\nThe Earth is treated as a perfect sphere, and the rope is lifted by the same amount everywhere.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #quiz #shorts",
+ "tags": [
+  "math",
+  "probability",
+  "paradox",
+  "quiz",
+  "brain teaser",
+  "shorts",
+  "geometry",
+  "circle",
+  "rope around the earth",
+  "string girdling earth"
+ ],
+ "chapters": {}
+}

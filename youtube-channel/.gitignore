@@ -1,2 +1,4 @@
-__pycache__/
 *_draft.mp4
+__pycache__/
+# 英文成片不进仓库：用 render.py + audio 可以重做，发布后 YouTube 上有
+en/**/*.mp4

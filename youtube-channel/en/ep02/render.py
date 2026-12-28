@@ -18,7 +18,7 @@ def grid(c,a,hl=()):
         rr(c,x-34,y-28,68,56,9,YEL if h else PANEL,a); text(c,str(NUM[i] if h else i+1),x,y+11,30,BG if h else DIM,a,700)
 def hook(c,t):
     k="hook"; text(c,"100 prisoners  ·  100 boxes",W/2,150,60,FG,e(t,0),700)
-    o=at(k,"may open"); n=int(max(0,min(50,(t-o)/2*50))); order=np.random.default_rng(8).permutation(100)[:n]; grid(c,e(t,.2),set(order.tolist()))
+    o=at(k,"may open"); n=int(max(0,min(50,(t-o)/2*50))); order=np.random.default_rng(8).permutation(100)[:n]; w=at(k,"Each box"); grid(c,1,set(order.tolist())|({i for i in range(100) if 0<=t-w-(i%10+i//10)*.14<.7} if t<o else set()))
     man(c,330,640,3,TEAL,e(t,at(k,"One at"))); text(c,"find your number",330,730,42,TEAL,e(t,at(k,"has to")),700)
     text(c,f"opened: {n}",1600,470,60,YEL,e(t,o),800); text(c,"50 at most",1600,545,44,DIM,e(t,o),600)
     text(c,"1 fails",1600,680,56,RED,e(t,at(k,"If even")),800); text(c,"= all die",1600,755,56,RED,e(t,at(k,"everyone dies")),800)
@@ -49,16 +49,21 @@ def rings(c,L,cx,t,t0,bad):
     for i,m in enumerate(L[1:]):
         x=cx+(i-(n-1)/2)*150; R=min(62,8+m*4.2); ring(c,x,735,m,R if m>1 else 0,DIM,e(t,t0+.2+i*.12),1,False); text(c,str(m),x,835,34,DIM,e(t,t0+.2+i*.12),700)
 def loop(c,t):
-    k="loop"; title(c,"The boxes form loops",t); a=e(t,at(k,"form loops")); n=12; x,y,R=620,530,255; s=at(k,"Start at"); f=at(k,"must hold"); g=max(0,min(1,(t-s)/(f+.6-s)))
+    k="loop"; title(c,"The boxes form loops",t); a=1; n=12; m=sm(t,at(k,"form loops")-.1,1.1); x,y,R=620,530,255; s=at(k,"Start at"); f=at(k,"must hold"); g=max(0,min(1,(t-s)/(f+.6-s)))
     for j in range(n):
-        th=-math.pi/2+2*math.pi*j/n; box(c,x+R*math.cos(th),y+R*math.sin(th),84,NUM[j],a,YEL if t>s and j<=g*n else PANEL,None,BG if t>s and j<=g*n else FG)
+        th=-math.pi/2+2*math.pi*j/n; box(c,(x-165+j%4*110)*(1-m)+(x+R*math.cos(th))*m,(y-110+j//4*110)*(1-m)+(y+R*math.sin(th))*m,84,NUM[j],a,YEL if t>s and j<=g*n else PANEL,None,BG if t>s and j<=g*n else FG)
     if t>s: th=-math.pi/2+2*math.pi*g; man(c,x+(R-105)*math.cos(th),y+(R-105)*math.sin(th)+35,1,TEAL)
     text(c,"start = end",x,y+15,40,TEAL,e(t,f),800)
     text(c,"loop ≤ 50",1380,420,84,TEAL,e(t,f+.4),900); text(c,"you always find it",1380,495,48,DIM,e(t,f+.4),600)
     b=at(k,"your loop is longer"); text(c,"loop > 50",1380,660,84,RED,e(t,b),900); text(c,"you run out of boxes",1380,735,48,DIM,e(t,b),600)
 def key(c,t):
     k="key"; title(c,"At most one loop can be longer than 50",t); a,b=at(k,"If there isn"),at(k,"If there is,")
-    rings(c,GOOD,520,t,a-.2,False); rings(c,BAD,1400,t,b-.2,True); line(c,W/2,240,W/2,860,PANEL,1,4)
+    q=1-e(t,a-.45,.3); o=at(k,"at most one")
+    if q>0:   # 100 个箱子排成一条：一个环占了 51 个，剩下的不够再来一个
+        g=sm(t,o-.5,1.1)
+        for i in range(100): on=i<51*g; rr(c,262+i*14,400,11,150,3,RED if on else "#5B6B8F",q)
+        text(c,"100 boxes",W/2,330,56,DIM,q*e(t,.1),700); text(c,"one loop of 51",262+51*7,640,60,RED,q*e(t,o+.3),900); text(c,"49 left: no room",262+51*14+49*7,640,60,FG,q*e(t,o+.9),900); text(c,"for a second one",262+51*14+49*7,710,60,FG,q*e(t,o+.9),900)
+    rings(c,GOOD,520,t,a-.2,False); rings(c,BAD,1400,t,b-.2,True); line(c,W/2,240,W/2,860,PANEL,1-q,4)
     text(c,"everyone lives",520,905,56,TEAL,e(t,at(k,"everybody lives")),900); text(c,f"all {BAD[0]} fail together",1400,905,56,RED,e(t,at(k,"everyone on it")),900)
 def sim(c,t):
     k="sim"; title(c,"20,000 simulations",t); curves(c,t,at(k,"they survived about")+.6,[(CR,RED,"random: 0%",at(k,"they never")),(CW,TEAL,"loops: 31%",at(k,"thirty-one"))],68,(0,20,40,60),"all 100 survive",IDX,lambda v:f"{v}%")
@@ -73,4 +78,5 @@ def thumb(c):
     n=14
     for j in range(n): th=2*math.pi*j/n; box(c,1110+120*math.cos(th),330+120*math.sin(th),46,NUM[j],1,TEAL,None,BG)
     for i in range(16): man(c,50+i*79,700,1.15,TEAL)
+E.snd("trick",at("trick","above thirty"),"ding"); [E.snd("trick",at("trick",p)+.7,"pop") for p in ("open the box","Whatever","open that")]; E.snd("sim",at("sim","thirty-one"),"ding")
 E.cli(dict(hook=hook,naive=naive,trick=trick,loop=loop,key=key,sim=sim,end=end),thumb)

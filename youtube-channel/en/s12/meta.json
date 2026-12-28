@@ -1,0 +1,17 @@
+{
+ "title": "You rolled only even numbers. How many rolls did it take?",
+ "description": "Roll a die until you get a six. Every roll was even. What was your guess?\n\nAll 8 questions in one quiz: @q01@\n\nCheck it yourself (Python). It prints about 1.5:\n\nimport random\ndef game():\n    n = 0\n    while True:\n        r = random.randint(1, 6)\n        n += 1\n        if r % 2: return None\n        if r == 6: return n\ng = [x for x in (game() for _ in range(10**6)) if x]\nprint(sum(g) / len(g))\n\nA fair die, and we only look at the games where every roll was even.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #quiz #shorts",
+ "tags": [
+  "math",
+  "probability",
+  "paradox",
+  "quiz",
+  "brain teaser",
+  "shorts",
+  "dice",
+  "conditional probability",
+  "expected value",
+  "survivorship bias"
+ ],
+ "chapters": {}
+}

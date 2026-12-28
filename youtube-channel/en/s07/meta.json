@@ -1,0 +1,16 @@
+{
+ "title": "30 mph there. How fast back to average 60?",
+ "description": "You drive to town at 30 miles an hour. Can you still average 60 for the whole trip?\n\nAll 8 questions in one quiz: @q01@\n\nCheck it yourself (Python). It gets close to 60 and never arrives:\n\nfor back in (90, 120, 1000, 10**6):\n    print(back, 60 / (30 / 30 + 30 / back))\n\nThe way back is as long as the way there: 30 miles each.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #quiz #shorts",
+ "tags": [
+  "math",
+  "probability",
+  "paradox",
+  "quiz",
+  "brain teaser",
+  "shorts",
+  "average speed",
+  "harmonic mean",
+  "driving"
+ ],
+ "chapters": {}
+}

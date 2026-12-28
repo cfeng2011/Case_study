@@ -1,0 +1,31 @@
+{
+ "title": "8 Easy Questions You'll Probably Get Wrong",
+ "description": "Eight questions that sound easy. Go with your gut, pick A, B or C, and keep score. Then we check the math.\n\n@CHAPTERS@\n\nHow many did you get? Tell me in the comments, and which answer you still don't believe.\n\nThe small print, for the curious:\nQuestion 1: The Earth is treated as a perfect sphere, and the rope is lifted by the same amount everywhere.\nQuestion 3: The way back is as long as the way there.\nQuestion 4: Boys and girls are equally likely, and the year has 365 days. The survey is from Kahneman and Tversky, \"Subjective Probability: A Judgment of Representativeness\" (1972): 56% of the students said \"about the same\".\nQuestion 6: Anyone with no money left skips a turn until they get a dollar.\nQuestion 7: The host trips into door 2 or door 3 by pure chance.\n\nEvery answer with luck in it was also simulated. Check the hardest one yourself (Python). It prints about 1.5:\n\nimport random\ndef game():\n    n = 0\n    while True:\n        r = random.randint(1, 6)\n        n += 1\n        if r % 2: return None\n        if r == 6: return n\ng = [x for x in (game() for _ in range(10**6)) if x]\nprint(sum(g) / len(g))\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #quiz #probability",
+ "tags": [
+  "math",
+  "math quiz",
+  "brain teasers",
+  "probability",
+  "paradox",
+  "statistics",
+  "puzzles",
+  "riddles",
+  "monty hall",
+  "rope around the earth",
+  "potato paradox",
+  "boarding pass problem",
+  "intuition",
+  "simulation"
+ ],
+ "chapters": {
+  "intro": "1. The rope around the Earth",
+  "q2": "2. The watery potatoes",
+  "q3": "3. The drive home",
+  "q4": "4. The two hospitals",
+  "q5": "5. The lost boarding pass",
+  "q6": "6. The dollar room",
+  "q7": "7. The clumsy game show host",
+  "q8": "8. The even dice",
+  "end": "What's your score?"
+ }
+}

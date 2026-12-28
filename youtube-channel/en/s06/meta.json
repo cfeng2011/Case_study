@@ -1,0 +1,16 @@
+{
+ "title": "99% water, then 98% water. How much weight is gone?",
+ "description": "100 kilos of very watery potatoes lose a little water. What was your guess?\n\nAll 8 questions in one quiz: @q01@\n\nCheck it yourself (Python). It prints 50:\n\ndry = 100 * 0.01       # 1 kilo that is not water\nprint(dry / 0.02)      # now it is 2% of the pile\n\nThis one is known as the potato paradox. Real potatoes are about 80% water.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #quiz #shorts",
+ "tags": [
+  "math",
+  "probability",
+  "paradox",
+  "quiz",
+  "brain teaser",
+  "shorts",
+  "potato paradox",
+  "percentages",
+  "algebra"
+ ],
+ "chapters": {}
+}

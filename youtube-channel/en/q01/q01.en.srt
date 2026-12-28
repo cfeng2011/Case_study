@@ -1,0 +1,751 @@
+1
+00:00:00,400 --> 00:00:02,332
+Eight questions that sound easy.
+
+2
+00:00:02,342 --> 00:00:04,692
+For each one, go with your gut, pick an answer,
+
+3
+00:00:04,702 --> 00:00:05,731
+and keep score.
+
+4
+00:00:05,741 --> 00:00:07,137
+Then we check the math.
+
+5
+00:00:07,147 --> 00:00:07,367
+Ready?
+
+6
+00:00:08,530 --> 00:00:09,626
+Question one.
+
+7
+00:00:09,636 --> 00:00:12,206
+A rope is wrapped tightly around the whole Earth.
+
+8
+00:00:12,216 --> 00:00:14,126
+You add just one meter of rope,
+
+9
+00:00:14,136 --> 00:00:16,230
+and lift it evenly all the way around.
+
+10
+00:00:16,240 --> 00:00:18,963
+How big is the gap between the rope and the ground?
+
+11
+00:00:18,973 --> 00:00:20,374
+A, too small to see.
+
+12
+00:00:20,384 --> 00:00:22,404
+B, about sixteen centimeters.
+
+13
+00:00:22,414 --> 00:00:23,194
+C, about a meter.
+
+14
+00:00:28,619 --> 00:00:29,499
+It's B.
+
+15
+00:00:29,509 --> 00:00:32,225
+About sixteen centimeters, or six inches.
+
+16
+00:00:32,235 --> 00:00:33,725
+A cat could squeeze under it,
+
+17
+00:00:33,735 --> 00:00:35,134
+anywhere on the planet.
+
+18
+00:00:35,144 --> 00:00:36,163
+Here's why.
+
+19
+00:00:36,173 --> 00:00:39,286
+The length of a circle is two pi times its radius.
+
+20
+00:00:39,296 --> 00:00:41,246
+So when you add one meter of rope,
+
+21
+00:00:41,256 --> 00:00:44,555
+the radius grows by one meter divided by two pi.
+
+22
+00:00:44,565 --> 00:00:46,075
+That's sixteen centimeters,
+
+23
+00:00:46,085 --> 00:00:48,319
+and the size of the Earth never shows up.
+
+24
+00:00:48,329 --> 00:00:49,905
+Try it with a tennis ball.
+
+25
+00:00:49,915 --> 00:00:51,205
+Add one meter of rope,
+
+26
+00:00:51,215 --> 00:00:52,715
+and you get exactly the same gap.
+
+27
+00:00:53,670 --> 00:00:54,789
+Question two.
+
+28
+00:00:54,799 --> 00:00:57,136
+You have a hundred kilos of potatoes.
+
+29
+00:00:57,146 --> 00:00:58,893
+Very watery potatoes.
+
+30
+00:00:58,903 --> 00:01:00,757
+They're ninety-nine percent water.
+
+31
+00:01:00,767 --> 00:01:02,497
+You leave them in the sun until they're
+
+32
+00:01:02,507 --> 00:01:04,241
+ninety-eight percent water.
+
+33
+00:01:04,251 --> 00:01:05,950
+How much do they weigh now?
+
+34
+00:01:05,960 --> 00:01:07,694
+A, ninety-nine kilos.
+
+35
+00:01:07,704 --> 00:01:09,342
+B, ninety-eight kilos.
+
+36
+00:01:09,352 --> 00:01:10,412
+C, fifty kilos.
+
+37
+00:01:15,728 --> 00:01:16,649
+It's C.
+
+38
+00:01:16,659 --> 00:01:17,839
+Fifty kilos.
+
+39
+00:01:17,849 --> 00:01:19,643
+Look at the part that isn't water.
+
+40
+00:01:19,653 --> 00:01:22,563
+At the start, that's one percent of a hundred kilos.
+
+41
+00:01:22,573 --> 00:01:23,589
+One kilo.
+
+42
+00:01:23,599 --> 00:01:26,721
+The sun can't dry that part, so it stays one kilo.
+
+43
+00:01:26,731 --> 00:01:29,419
+But now it has to make up two percent of the weight.
+
+44
+00:01:29,429 --> 00:01:31,893
+And one kilo is two percent of fifty.
+
+45
+00:01:31,903 --> 00:01:33,693
+So to lose one little percent,
+
+46
+00:01:33,703 --> 00:01:35,223
+half the pile has to evaporate.
+
+47
+00:01:36,098 --> 00:01:37,260
+Question three.
+
+48
+00:01:37,270 --> 00:01:39,812
+You drive to a town at thirty miles an hour.
+
+49
+00:01:39,822 --> 00:01:41,832
+How fast do you have to drive back,
+
+50
+00:01:41,842 --> 00:01:43,943
+to average sixty for the whole trip?
+
+51
+00:01:43,953 --> 00:01:45,016
+A, ninety.
+
+52
+00:01:45,026 --> 00:01:46,715
+B, a hundred and twenty.
+
+53
+00:01:46,725 --> 00:01:47,665
+C, it can't be done.
+
+54
+00:01:53,020 --> 00:01:53,941
+It's C.
+
+55
+00:01:53,951 --> 00:01:55,084
+It can't be done.
+
+56
+00:01:55,094 --> 00:01:57,124
+Say the town is thirty miles away.
+
+57
+00:01:57,134 --> 00:01:59,162
+There and back, that's sixty miles.
+
+58
+00:01:59,172 --> 00:02:01,182
+To average sixty miles an hour,
+
+59
+00:02:01,192 --> 00:02:03,233
+the whole trip has to take one hour.
+
+60
+00:02:03,243 --> 00:02:06,022
+But driving there at thirty already took one hour.
+
+61
+00:02:06,032 --> 00:02:08,227
+You've got zero minutes left to get home.
+
+62
+00:02:08,237 --> 00:02:11,127
+Even if you came back at a thousand miles an hour,
+
+63
+00:02:11,137 --> 00:02:12,837
+your average would only be fifty-eight.
+
+64
+00:02:13,798 --> 00:02:14,952
+Question four.
+
+65
+00:02:14,962 --> 00:02:17,630
+A big hospital has forty-five births a day.
+
+66
+00:02:17,640 --> 00:02:19,154
+A small one has fifteen.
+
+67
+00:02:19,164 --> 00:02:21,414
+Each of them counts the days when more than
+
+68
+00:02:21,424 --> 00:02:23,727
+sixty percent of the babies are boys.
+
+69
+00:02:23,737 --> 00:02:26,281
+After a year, who has counted more days?
+
+70
+00:02:26,291 --> 00:02:27,812
+A, the big hospital.
+
+71
+00:02:27,822 --> 00:02:29,151
+B, the small one.
+
+72
+00:02:29,161 --> 00:02:30,001
+C, about the same.
+
+73
+00:02:35,400 --> 00:02:36,279
+It's B.
+
+74
+00:02:36,289 --> 00:02:37,325
+The small one.
+
+75
+00:02:37,335 --> 00:02:39,865
+In a typical year, the small hospital counts
+
+76
+00:02:39,875 --> 00:02:41,797
+about fifty-five of those days.
+
+77
+00:02:41,807 --> 00:02:44,034
+The big one, only about twenty-five.
+
+78
+00:02:44,044 --> 00:02:45,702
+Small groups swing wildly.
+
+79
+00:02:45,712 --> 00:02:47,990
+Big groups stay close to fifty-fifty.
+
+80
+00:02:48,000 --> 00:02:50,390
+In a study from nineteen seventy-two,
+
+81
+00:02:50,400 --> 00:02:52,520
+more than half of the students said, about the same.
+
+82
+00:02:53,490 --> 00:02:54,712
+Question five.
+
+83
+00:02:54,722 --> 00:02:57,517
+A hundred people board a plane with a hundred seats.
+
+84
+00:02:57,527 --> 00:02:59,317
+The first one has lost their ticket,
+
+85
+00:02:59,327 --> 00:03:01,042
+and sits in a random seat.
+
+86
+00:03:01,052 --> 00:03:03,462
+Everyone after that takes their own seat if it's
+
+87
+00:03:03,472 --> 00:03:05,954
+free, and a random one if it's not.
+
+88
+00:03:05,964 --> 00:03:07,754
+What are the odds that the very last
+
+89
+00:03:07,764 --> 00:03:09,600
+person gets their own seat?
+
+90
+00:03:09,610 --> 00:03:10,796
+A, one percent.
+
+91
+00:03:10,806 --> 00:03:12,139
+B, ten percent.
+
+92
+00:03:12,149 --> 00:03:13,029
+C, fifty percent.
+
+93
+00:03:18,476 --> 00:03:19,397
+It's C.
+
+94
+00:03:19,407 --> 00:03:20,603
+Fifty percent.
+
+95
+00:03:20,613 --> 00:03:23,263
+I boarded this plane a hundred thousand times,
+
+96
+00:03:23,273 --> 00:03:25,033
+and it really is a coin flip.
+
+97
+00:03:25,043 --> 00:03:26,140
+Here's the trick.
+
+98
+00:03:26,150 --> 00:03:28,040
+When the last person walks in,
+
+99
+00:03:28,050 --> 00:03:29,917
+only two seats can still be free.
+
+100
+00:03:29,927 --> 00:03:31,932
+Their own, or the first person's.
+
+101
+00:03:31,942 --> 00:03:34,012
+Any other empty seat would already have
+
+102
+00:03:34,022 --> 00:03:35,597
+been taken by its owner.
+
+103
+00:03:35,607 --> 00:03:37,797
+And whenever somebody picked at random,
+
+104
+00:03:37,807 --> 00:03:39,955
+those two seats were equally likely.
+
+105
+00:03:39,965 --> 00:03:40,885
+So it's fifty-fifty.
+
+106
+00:03:41,918 --> 00:03:43,139
+Question six.
+
+107
+00:03:43,149 --> 00:03:45,854
+A hundred people each start with a hundred dollars.
+
+108
+00:03:45,864 --> 00:03:48,334
+Every second, everyone hands one dollar to
+
+109
+00:03:48,344 --> 00:03:50,166
+a random person in the room.
+
+110
+00:03:50,176 --> 00:03:51,174
+No skill.
+
+111
+00:03:51,184 --> 00:03:52,270
+No cheating.
+
+112
+00:03:52,280 --> 00:03:54,440
+What does the room look like after a day?
+
+113
+00:03:54,450 --> 00:03:56,746
+A, everyone still has about a hundred.
+
+114
+00:03:56,756 --> 00:03:59,496
+B, a few are rich, and many are nearly broke.
+
+115
+00:03:59,506 --> 00:04:01,526
+C, one person has almost everything.
+
+116
+00:04:06,952 --> 00:04:07,831
+It's B.
+
+117
+00:04:07,841 --> 00:04:08,667
+Watch.
+
+118
+00:04:08,677 --> 00:04:10,337
+Everyone starts out equal.
+
+119
+00:04:10,347 --> 00:04:11,842
+Then luck does its thing.
+
+120
+00:04:11,852 --> 00:04:14,122
+After a day, the richest ten people hold
+
+121
+00:04:14,132 --> 00:04:15,712
+about a third of all the money.
+
+122
+00:04:15,722 --> 00:04:18,260
+The poorest fifty share about fifteen percent.
+
+123
+00:04:18,269 --> 00:04:19,611
+Nobody was smarter.
+
+124
+00:04:19,621 --> 00:04:21,066
+Nobody worked harder.
+
+125
+00:04:21,076 --> 00:04:22,926
+There are just far more ways for money to
+
+126
+00:04:22,936 --> 00:04:24,836
+be spread unevenly than evenly.
+
+127
+00:04:25,834 --> 00:04:27,047
+Question seven.
+
+128
+00:04:27,057 --> 00:04:28,316
+You're on a game show.
+
+129
+00:04:28,326 --> 00:04:29,353
+Three doors.
+
+130
+00:04:29,363 --> 00:04:31,685
+One hides a car, and two hide goats.
+
+131
+00:04:31,695 --> 00:04:32,982
+You pick door one.
+
+132
+00:04:32,992 --> 00:04:35,562
+Then the host trips, crashes into door three,
+
+133
+00:04:35,572 --> 00:04:36,760
+and it swings open.
+
+134
+00:04:36,770 --> 00:04:37,772
+It's a goat.
+
+135
+00:04:37,782 --> 00:04:39,463
+Should you switch to door two?
+
+136
+00:04:39,473 --> 00:04:40,693
+A, yes, switch.
+
+137
+00:04:40,703 --> 00:04:42,481
+B, no, stay with door one.
+
+138
+00:04:42,491 --> 00:04:43,711
+C, it makes no difference.
+
+139
+00:04:49,164 --> 00:04:50,085
+It's C.
+
+140
+00:04:50,095 --> 00:04:51,521
+It makes no difference.
+
+141
+00:04:51,531 --> 00:04:53,961
+If you know the famous Monty Hall problem,
+
+142
+00:04:53,971 --> 00:04:55,550
+you probably said switch.
+
+143
+00:04:55,560 --> 00:04:57,970
+In that game, the host knows where the car is,
+
+144
+00:04:57,980 --> 00:04:59,940
+and shows you a goat on purpose.
+
+145
+00:04:59,950 --> 00:05:01,520
+That's a clue, and switching wins
+
+146
+00:05:01,530 --> 00:05:02,957
+two times out of three.
+
+147
+00:05:02,967 --> 00:05:04,443
+But this host just fell.
+
+148
+00:05:04,453 --> 00:05:05,784
+It could have been the car.
+
+149
+00:05:05,794 --> 00:05:07,584
+In three hundred thousand games,
+
+150
+00:05:07,594 --> 00:05:09,424
+a third of them ended right there,
+
+151
+00:05:09,434 --> 00:05:11,003
+with the car in the open.
+
+152
+00:05:11,013 --> 00:05:12,663
+In the rest, staying and switching
+
+153
+00:05:12,673 --> 00:05:14,165
+both won half the time.
+
+154
+00:05:14,175 --> 00:05:15,686
+The doors look the same.
+
+155
+00:05:15,696 --> 00:05:17,296
+What changed is what the host knew.
+
+156
+00:05:18,246 --> 00:05:20,623
+Last question, and it's the hardest one.
+
+157
+00:05:20,633 --> 00:05:22,684
+You roll a die until you get a six.
+
+158
+00:05:22,694 --> 00:05:25,385
+When you look back, every single roll was even.
+
+159
+00:05:25,395 --> 00:05:27,919
+On average, how many rolls did it take?
+
+160
+00:05:27,929 --> 00:05:28,924
+A, six.
+
+161
+00:05:28,934 --> 00:05:29,922
+B, three.
+
+162
+00:05:29,932 --> 00:05:30,812
+C, one and a half.
+
+163
+00:05:36,176 --> 00:05:37,097
+It's C.
+
+164
+00:05:37,107 --> 00:05:38,228
+One and a half.
+
+165
+00:05:38,238 --> 00:05:40,568
+Your gut probably said, only two,
+
+166
+00:05:40,578 --> 00:05:42,048
+four and six are possible,
+
+167
+00:05:42,058 --> 00:05:43,882
+so that's one chance in three.
+
+168
+00:05:43,892 --> 00:05:44,894
+Three rolls.
+
+169
+00:05:44,904 --> 00:05:46,108
+But play it out.
+
+170
+00:05:46,118 --> 00:05:47,868
+Roll until you get a six,
+
+171
+00:05:47,878 --> 00:05:50,465
+and throw out every game with an odd number in it.
+
+172
+00:05:50,475 --> 00:05:51,925
+The longer a game runs,
+
+173
+00:05:51,935 --> 00:05:53,925
+the more likely an odd number shows up,
+
+174
+00:05:53,935 --> 00:05:55,977
+and the whole game gets thrown out.
+
+175
+00:05:55,987 --> 00:05:58,952
+So the games that survive are mostly the short ones.
+
+176
+00:05:58,962 --> 00:06:00,952
+Two out of three are just a six on
+
+177
+00:06:00,962 --> 00:06:02,256
+the very first roll.
+
+178
+00:06:02,266 --> 00:06:04,196
+A million games, and the survivors
+
+179
+00:06:04,206 --> 00:06:05,606
+averaged one and a half rolls.
+
+180
+00:06:06,626 --> 00:06:08,294
+So, how did your gut do?
+
+181
+00:06:08,304 --> 00:06:10,520
+Zero to three, perfectly normal.
+
+182
+00:06:10,530 --> 00:06:12,777
+Four to six, seriously impressive.
+
+183
+00:06:12,787 --> 00:06:15,241
+Seven or eight, have you seen these before?
+
+184
+00:06:15,251 --> 00:06:17,041
+Tell me your score in the comments,
+
+185
+00:06:17,051 --> 00:06:19,192
+and which answer you still don't believe.
+
+186
+00:06:19,202 --> 00:06:20,761
+This is Gut versus Math.
+
+187
+00:06:20,771 --> 00:06:21,827
+Guess first.
+
+188
+00:06:21,837 --> 00:06:22,337
+Then check.

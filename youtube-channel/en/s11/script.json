@@ -1,0 +1,18 @@
+[
+ [
+  "hook",
+  "Three doors. One car, two goats. You pick door one. Then the host trips, crashes into door three, and you see a goat. Should you switch?"
+ ],
+ [
+  "answer",
+  "It makes no difference."
+ ],
+ [
+  "why",
+  "In the famous version, the host knows where the car is, and shows you a goat on purpose. That's a clue, so switching wins two times out of three. But this host just fell. It could have been the car."
+ ],
+ [
+  "end",
+  "In three hundred thousand games, a third ended right there. In the rest, switching won half the time."
+ ]
+]

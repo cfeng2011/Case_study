@@ -1,0 +1,18 @@
+[
+ [
+  "hook",
+  "You roll a die until you get a six. When you look back, every single roll was even. On average, how many rolls did it take?"
+ ],
+ [
+  "answer",
+  "One and a half. Not three."
+ ],
+ [
+  "why",
+  "Your gut says, two, four or six, so one in three. Three rolls. But play it out, and throw away every game with an odd number. Long games almost always hit one."
+ ],
+ [
+  "end",
+  "So the games that survive are short. Two out of three are just a six on the very first roll."
+ ]
+]

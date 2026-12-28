@@ -1,0 +1,17 @@
+{
+ "title": "Monty Hall, but the host trips. Do you still switch?",
+ "description": "The host falls into a door and you see a goat. Is switching still better?\n\nAll 8 questions in one quiz: @q01@\n\nCheck it yourself (Python). It prints three numbers, each about 100,000:\n\nimport random\nruined = stay = switch = 0\nfor _ in range(300000):\n    car = random.randrange(3)       # you picked door 0\n    fell = random.choice([1, 2])    # the host falls into one of the others\n    if fell == car: ruined += 1\n    elif car == 0: stay += 1\n    else: switch += 1\nprint(ruined, stay, switch)\n\nThe host is equally likely to fall into either of the other two doors, whatever is behind them.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #quiz #shorts",
+ "tags": [
+  "math",
+  "probability",
+  "paradox",
+  "quiz",
+  "brain teaser",
+  "shorts",
+  "monty hall",
+  "monty fall",
+  "game show",
+  "conditional probability"
+ ],
+ "chapters": {}
+}

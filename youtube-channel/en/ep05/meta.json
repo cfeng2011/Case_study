@@ -1,0 +1,23 @@
+{
+ "title": "This Game Gains 5% a Round. 86% of Players Lose.",
+ "description": "Heads, you gain 50%. Tails, you lose 40%. The average grows forever, and almost everyone goes broke. How?\n\n@CHAPTERS@\n\nWin +50%, lose 40%, bet everything, 100 rounds: exactly 86.4% end up below where they started. Betting a quarter each time, about 69% come out ahead. A made-up game for explaining math. Not financial or gambling advice.\n\nCheck it yourself (Python). It prints about 0.86, then about 0.69:\n\nimport numpy as np\nf = np.random.randint(0, 2, (100000, 100))\nprint(np.less(np.where(f, 1.5, 0.6).prod(axis=1), 1).mean())\nprint(np.greater(np.where(f, 1.125, 0.9).prod(axis=1), 1).mean())\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #probability #paradox",
+ "tags": [
+  "math",
+  "probability",
+  "paradox",
+  "statistics",
+  "simulation",
+  "expected value",
+  "kelly criterion",
+  "ergodicity",
+  "coin flip"
+ ],
+ "chapters": {
+  "hook": "Would you play?",
+  "answer": "The average and the truth",
+  "two": "Just two rounds",
+  "mult": "The multiplication trap",
+  "who": "Who holds up the average?",
+  "fix": "Play it differently"
+ }
+}

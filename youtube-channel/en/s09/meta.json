@@ -1,0 +1,16 @@
+{
+ "title": "100 passengers, 1 random seat. Does the last one lose theirs?",
+ "description": "The first passenger sits in a random seat. What are the odds for the last one?\n\nAll 8 questions in one quiz: @q01@\n\nCheck it yourself (Python). It prints about 0.5:\n\nimport random\ndef last_gets_own_seat(n=100):\n    free = set(range(n))\n    free.remove(random.randrange(n))\n    for i in range(1, n - 1):\n        free.remove(i if i in free else random.choice(list(free)))\n    return n - 1 in free\nprint(sum(last_gets_own_seat() for _ in range(20000)) / 20000)\n\nEveryone boards in order, and always takes their own seat when it is still free.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #quiz #shorts",
+ "tags": [
+  "math",
+  "probability",
+  "paradox",
+  "quiz",
+  "brain teaser",
+  "shorts",
+  "airplane seat puzzle",
+  "boarding pass problem",
+  "lost boarding pass"
+ ],
+ "chapters": {}
+}

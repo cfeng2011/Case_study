@@ -1,0 +1,34 @@
+[
+[
+"hook",
+"You and I each flip a fair coin. You're waiting for heads, heads. I'm waiting for heads, tails. On average, who flips less?"
+],
+[
+"guess",
+"In any two flips, both patterns have a one in four chance. So your gut says it's a tie. It isn't. Heads, tails takes four flips on average. Heads, heads takes six."
+],
+[
+"mine",
+"The secret is what happens when you miss. Say I've got my first heads. Now I need tails. If I flip heads again, no problem. I still have a heads, and I just keep waiting."
+],
+[
+"yours",
+"But you need a second heads. The moment you flip tails, everything you had is gone. You start over."
+],
+[
+"calc",
+"Let's do the math. Me first. Waiting for heads takes two flips on average. Then waiting for tails takes two more. Total, four. Now you. Waiting for heads takes two flips. Then you gamble on one more. That's three flips a round. But the gamble only works half the time, so on average you need two rounds. Total, six."
+],
+[
+"sim",
+"I simulated two hundred thousand games for each of us. Heads, tails took four flips. Heads, heads took six."
+],
+[
+"twist",
+"Now here's the twist. Suppose we both watch the same coin, and race. Suddenly it's fifty-fifty. Because once the first heads shows up, the very next flip decides the winner."
+],
+[
+"end",
+"So equal odds don't mean equal waiting. What matters is how much you keep when you miss. This is Gut versus Math. Guess first. Then check."
+]
+]

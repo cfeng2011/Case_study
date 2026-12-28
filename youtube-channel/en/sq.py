@@ -1,0 +1,53 @@
+"""竖版问答短视频：把 stages.py 的画面放进 1080×1920。每支一个文件夹 en/sNN（script.json、meta.json、render.py 只有一行）。
+段落固定 hook（提问，后接 3-2-1 倒数）→ answer → why → end。三个选项在问句说到 opt_at 时弹出。"""
+import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from stages import *; from vlib import *   # 顺序不能反：竖版的 W、H 要覆盖横版的
+h,a,w,z="hook","answer","why","end"; HERE=os.path.dirname(os.path.abspath(__file__))
+S=dict(
+s05=dict(st=st_rope,ask="Add 1 meter of rope.\nHow high does it lift?",opts=("under 1 mm","16 cm","1 meter"),ans=1,big="16 cm",sub="that's 6 inches",
+ ev=dict(add=(h,"Now add"),lift=(h,"If you lift"),how=(h,"how high"),cat=(a,"High enough"),why=(w,"The length"),form=(w,"two pi times"),plus=(w,"So one extra"),by=(w,"one meter divided"),six=(w,"That's sixteen"),ball=(z,"Try it"),ballm=(z,"Add one meter"),same=(z,"exactly the same"))),
+s06=dict(st=st_potato,ask="99% water. Then 98%.\nWhat do they weigh now?",opts=("99 kg","98 kg","50 kg"),ans=2,big="50 kg",sub="from 100 kg",
+ ev=dict(w99=(h,"ninety-nine percent"),sun=(h,"They dry"),to98=(h,"ninety-eight percent"),how=(h,"What do"),look=(w,"The dry part"),dry=(w,"Now it has"),fifty=(w,"two percent of fifty"),half=(z,"half the pile"))),
+s07=dict(st=st_speed,ask="30 mph there. How fast\nback to average 60?",opts=("90 mph","120 mph","impossible"),ans=2,big="Impossible",sub="at any speed",
+ ev=dict(go=(h,"You drive"),back=(h,"How fast"),avg=(h,"to average"),say=(w,"Say"),sixty=(w,"That's sixty"),hour=(w,"the whole trip has"),took=(w,"But the way"),zero=(w,"Nothing is left"),thou=(z,"Even at"),fifty8=(z,"your average"))),
+s08=dict(st=st_hospital,ask="Who gets more days with\nover 60% boys?",opts=("big one","small one","same"),ans=1,big="The small one",sub="more than twice as often",
+ ev=dict(big=(h,"A big hospital"),small=(h,"A small one"),sim=(a,"About fifty-five"),swing=(w,"Small groups"),close=(w,"Big groups"),study=(z,"In nineteen"))),
+s09=dict(st=st_plane,ask="Does the last person\nget their own seat?",opts=("1%","10%","50%"),ans=2,big="50%",sub="a coin flip",
+ ev=dict(first=(h,"The first one"),rest=(h,"Everyone else"),last=(h,"What are the odds"),sim=(a,"I ran"),trick=(w,"When the last"),two=(w,"only two seats"),any=(w,"Any other"),pick=(z,"And every"),so=(z,"So it's fifty"))),
+s10=dict(st=st_money,ask="Who has the money\nafter a day?",opts=("all equal","a few rich","one has all"),ans=1,big="A few are rich",sub="and nobody cheated",
+ ev=dict(each=(h,"A hundred people"),sec=(h,"Every second"),day=(h,"Who has"),luck=(a,"Everyone starts",.5),after=(w,"After a day"),poor=(w,"The poorest"))),
+s11=dict(st=st_monty,ask="The host tripped.\nShould you switch?",opts=("switch","stay","no difference"),ans=2,big="No difference",sub="it's 50 / 50",
+ ev=dict(doors=(h,"Three doors"),hide=(h,"One car"),pick=(h,"You pick"),trip=(h,"Then the host"),open=(h,"and you see"),sw=(h,"Should you"),know=(w,"In the famous"),host=(w,"the host knows"),goat2=(w,"shows you a goat"),clue=(w,"That's a clue"),fell=(w,"But this host"),could=(w,"It could have"),games=(z,"In three hundred"),third=(z,"a third"),rest=(z,"In the rest"),look=(z,"half the time"))),
+s12=dict(st=st_dice,ask="All rolls were even.\nHow many rolls?",opts=("6","3","1.5"),ans=2,big="1.5 rolls",sub="on average, not 3",
+ ev=dict(roll=(h,"You roll"),back=(h,"every single roll"),how=(h,"On average"),gut=(w,"Your gut"),chance=(w,"one in three"),three=(w,"Three rolls"),play=(w,"But play"),surv=(z,"So the games"),two=(z,"Two out of three"),avg=(z,"very first"))),
+)
+DISP=[("one meter","1 meter"),("sixteen","16"),("ninety-nine percent","99%"),("ninety-eight percent","98%"),("one percent","1%"),("two percent","2%"),("sixty percent","60%"),("fifty percent","50%"),("fifteen percent","15%"),("a hundred kilos","100 kilos"),("a hundred people","100 people"),("a hundred seats","100 seats"),("a hundred dollars","$100"),("a hundred thousand","100,000"),("three hundred thousand","300,000"),("a thousand","1,000"),("one dollar","$1"),
+ ("thirty","30"),("sixty","60"),("forty-five","45"),("fifty-five","55"),("fifty-eight","58"),("twenty-five","25"),("fifteen","15"),("nineteen seventy-two","1972"),("fifty-fifty","50/50"),("fifty","50"),("ten people","10 people"),("one and a half","1.5"),("one kilo","1 kilo"),("two pi","2π")]
+class QShort(Short):
+    def __init__(s,ep):
+        d=f"{HERE}/{ep}"; super().__init__(d,DISP); q=s.q=S[ep]; T=s.T={n:s.t0[v[0]]+s.at(v[0],v[1])+(v[2] if len(v)>2 else 0) for n,v in q["ev"].items()}
+        T["q"]=-.6; T["ans"]=s.t0[a]+.02; T["end"]=s.total+9; T["cd"]=s.t0[h]+s.cd; x=s.txt[h]; k=max(x.rfind(". ")+2,0); o=min(s.t0[h]+s.al[h][0][k]+.5,T["cd"]-1.6); T["opt"]=[o+i*.22 for i in range(3)]
+        s.SFX+=[(t,"pop") for t in T["opt"]]+[(T["ans"],"ding")]+[(s.t0[k]-.1,"whoosh") for k in (w,z)]
+    def frame(s,c,t):
+        q,T=s.q,s.T; r=T["ans"]; c.clear(skia.Color(0x10,0x18,0x2B)) if s.plain else backdrop(c,t,W,H); c.save(); c.translate(0,70); text(c,"Gut vs Math",CX,195,34,DIM,.85,700)
+        L=q["ask"].split("\n"); g=1-sm(t,r-.05,.18); sz=min(fit(x,88,900,980) for x in L)
+        if g>0: [text(c,x,CX,300+i*98,sz,YEL if i else FG,g,900) for i,x in enumerate(L)]
+        if t>=r: big(c,q["big"],CX,340,146,TEAL,t,r,900,940); text(c,q["sub"],CX,420,54,FG,e(t,r+.35),800)
+        c.save(); c.translate(22,462); c.scale(.82,.82); q["st"](c,t,T); c.restore()
+        gone=1-sm(t,r+1.5,.3)
+        if gone>0:   # 选项卡片
+            for i,o in enumerate(q["opts"]):
+                k=pop(t,T["opt"][i]); ok=i==q["ans"]; al=gone*(1 if ok else 1-.75*sm(t,r,.25)); hot=ok and t>=r
+                if k<=0: continue
+                x=40+i*302; j=1+.08*max(0,math.sin((t-r)*9))*math.exp(-(t-r)*3) if hot else 1; c.save(); c.translate(x+143,1170); c.scale(k*j,k*j); rr(c,-143,-66,286,132,24,TEAL if hot else "#22335E",al); hot or rr(c,-143,-66,286,132,24,"#5870AD",al,4)
+                f=fit(o,60,900,258); text(c,o,0,20+f*.34,f,BG if hot else FG,al,900); c.drawCircle(0,-66,31,P(BG if hot else YEL,al)); text(c,"ABC"[i],0,-51,42,TEAL if hot else BG,al,900); c.restore()
+        countdown(c,t,T["cd"],490,1345,84)
+        v=e(t,s.t0[z]+.3,.4)
+        if v>0: logo(c,150,1155,.5,v); text(c,"8 easy questions",225,1150,62,FG,v,900,"l"); text(c,"Full quiz on the channel",227,1212,44,YEL,v,800,"l")
+        for u,b,g in s.caps:
+            if u<=t<b:
+                sp=font(76,900).measureText(" "); ws=[font(76,900).measureText(x) for _,x in g]; tw=sum(ws)+sp*(len(g)-1); X=490-tw/2 if tw<860 else CX-tw/2
+                for i,(p,x) in enumerate(g): on=t>=p and (i+1==len(g) or t<g[i+1][0]); text(c,x,X,1345,76,YEL if on else FG,1,900,"l"); X+=ws[i]+sp
+                break
+        c.restore()
+def run(f): QShort(os.path.basename(os.path.dirname(os.path.abspath(f)))).cli({})

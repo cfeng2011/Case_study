@@ -52,7 +52,7 @@ class Short(lib.Episode):
             s.caps+=[(g[0][0],L[n+1][0][0] if n+1<len(L) else end,g) for n,g in enumerate(L)]
     def snd(s,k,t,kind): s.SFX.append((s.t0[k]+t,kind))
     def frame(s,c,t):
-        c.clear(skia.Color(0x10,0x18,0x2B)); k=[q for q,_ in s.sc if t>=s.t0[q]-.06 or q==s.sc[0][0]][-1]; u=max(0,t-s.t0[k]); c.save(); c.translate(0,70); s.scenes[k](c,u)
+        c.clear(skia.Color(0x10,0x18,0x2B)) if s.plain else backdrop(c,t,W,H); k=[q for q,_ in s.sc if t>=s.t0[q]-.06 or q==s.sc[0][0]][-1]; u=max(0,t-s.t0[k]); c.save(); c.translate(0,70); s.scenes[k](c,u)
         text(c,"Gut vs Math",CX,205,34,DIM,.85,700)
         for a,b,g in s.caps:
             if a<=t<b:
@@ -64,6 +64,8 @@ class Short(lib.Episode):
     def cli(s,scenes):
         s.scenes=scenes; m=sys.argv[1]
         if m=="video": s.video()
+        elif m=="gaps": s.gaps()
+        elif m=="strip": s.strip(sys.argv[2],[float(x) for x in sys.argv[3].split(",")],int(sys.argv[4]) if len(sys.argv)>4 else 9)
         else:   # sheet 目录 [张数]：等间隔抽帧
             os.makedirs(sys.argv[2],exist_ok=True); f=surf(); n=int(sys.argv[3]) if len(sys.argv)>3 else 14
             for i in range(n): s.frame(f.getCanvas(),s.total*(i+.5)/n); f.makeImageSnapshot().resize(432,768).save(f"{sys.argv[2]}/{i:02}.png",skia.kPNG)

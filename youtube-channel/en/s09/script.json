@@ -1,0 +1,18 @@
+[
+ [
+  "hook",
+  "A hundred people board a plane with a hundred seats. The first one takes a random seat. Everyone else takes their own, or a random one if it's gone. What are the odds that the last person gets their own seat?"
+ ],
+ [
+  "answer",
+  "Fifty percent. I ran it a hundred thousand times."
+ ],
+ [
+  "why",
+  "When the last person boards, only two seats can be free. Their own, or the first person's. Any other seat would have been taken by its owner."
+ ],
+ [
+  "end",
+  "And every random pick was equally likely to take either one. So it's fifty-fifty."
+ ]
+]

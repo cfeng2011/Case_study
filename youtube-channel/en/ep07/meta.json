@@ -1,0 +1,23 @@
+{
+ "title": "It Wins Every Group but Loses Overall: Simpson's Paradox",
+ "description": "Treatment A wins with small stones. A wins with large stones. Put everyone together, and B wins. No numbers were harmed.\n\n@CHAPTERS@\n\nData: Charig et al., BMJ 1986;292:879-882. This video uses the data to explain statistics. It says nothing about which treatment is better today, and it is not medical advice.\n\nCheck it yourself (Python). It prints success rates in percent for small stones, large stones, and everyone:\n\nsmall = {'A': (81, 87), 'B': (234, 270)}\nlarge = {'A': (192, 263), 'B': (55, 80)}\nfor x in 'AB': s, l = small[x], large[x]; print(x, round(100 * s[0] / s[1]), round(100 * l[0] / l[1]), round(100 * (s[0] + l[0]) / (s[1] + l[1])))\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #probability #paradox",
+ "tags": [
+  "math",
+  "probability",
+  "paradox",
+  "statistics",
+  "simulation",
+  "simpsons paradox",
+  "data",
+  "confounding"
+ ],
+ "chapters": {
+  "hook": "Which one is better?",
+  "data": "Split into groups",
+  "total": "Add them up",
+  "why": "Who got the hard cases?",
+  "school": "Two teachers",
+  "fix": "A fair comparison",
+  "care": "Should you always split?"
+ }
+}

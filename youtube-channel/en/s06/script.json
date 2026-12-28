@@ -1,0 +1,18 @@
+[
+ [
+  "hook",
+  "A hundred kilos of potatoes are ninety-nine percent water. They dry in the sun until they're ninety-eight percent water. What do they weigh now?"
+ ],
+ [
+  "answer",
+  "Fifty kilos. Really."
+ ],
+ [
+  "why",
+  "The dry part is one kilo, and the sun can't touch it. At the start, that's one percent of the pile. Now it has to be two percent. And one kilo is two percent of fifty."
+ ],
+ [
+  "end",
+  "So one little percent costs you half the pile."
+ ]
+]

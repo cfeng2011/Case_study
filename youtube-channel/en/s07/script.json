@@ -1,0 +1,18 @@
+[
+ [
+  "hook",
+  "You drive to town at thirty miles an hour. How fast must you drive back, to average sixty for the whole trip?"
+ ],
+ [
+  "answer",
+  "You can't. It's impossible."
+ ],
+ [
+  "why",
+  "Say town is thirty miles away. That's sixty miles, there and back. To average sixty, the whole trip has to take one hour. But the way there already took one hour. Nothing is left."
+ ],
+ [
+  "end",
+  "Even at a thousand miles an hour, your average would only be fifty-eight."
+ ]
+]

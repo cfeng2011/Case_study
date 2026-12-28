@@ -40,6 +40,15 @@ def logo(c,x,y,s,a=1):
     c.save(); c.translate(x,y); c.scale(s,s); c.drawCircle(0,0,120,P(YEL,a))
     p=skia.Path(); p.moveTo(-20,-72); p.lineTo(-20,-22); p.lineTo(-64,52); p.quadTo(-72,72,-48,72); p.lineTo(48,72); p.quadTo(72,72,64,52); p.lineTo(20,-22); p.lineTo(20,-72); p.close()
     c.drawPath(p,P(BG,a)); line(c,-32,-74,32,-74,BG,a,13); text(c,"?",0,56,86,YEL,a,900); c.restore()
+_bd={}
+def backdrop(c,t,w,h):
+    """背景：中间稍亮的渐变、细网格、缓慢上浮的微粒。画面内容少的时候也不死板。"""
+    if (w,h) not in _bd:
+        y,x=np.mgrid[0:h,0:w].astype(np.float32); d=np.hypot((x-w/2)/(w*.60),(y-h*.44)/(h*.60)); a=np.array([16,24,43],np.float32)*(1-.30*np.clip(d-.5,0,1)[...,None])+np.clip(1-d,0,1)[...,None]*np.array([8,13,27],np.float32)
+        a+=(((x+w%60/2)%60<1.5)|((y+30)%60<1.5))[...,None]*np.array([3.2,4.2,6.5],np.float32); r=np.random.default_rng(0); a+=r.uniform(-1,1,(h,w,3)).astype(np.float32)   # 抖动，防止压缩出现色带
+        q=np.full((h,w,4),255,np.uint8); q[...,:3]=np.clip(a+.5,0,255); z=skia.Surface.MakeRasterN32Premul(w,h); z.getCanvas().drawImage(skia.Image.fromarray(q,colorType=skia.kRGBA_8888_ColorType),0,0); _bd[(w,h)]=(z.makeImageSnapshot(),[(r.uniform(0,w),r.uniform(0,h+40),r.uniform(9,26),r.uniform(2,4.6),r.uniform(.07,.2),r.uniform(0,6.3)) for _ in range(34)])
+    im,pt=_bd[(w,h)]; c.drawImage(im,0,0)
+    for x,y,v,r,a,f in pt: c.drawCircle(x+16*math.sin(t*.35+f),(y-v*t)%(h+40)-20,r,P("#9DB2E8",a))
 def surf(w=W,h=H): return skia.Surface.MakeRasterN32Premul(w,h)
 def png(s,f): s.makeImageSnapshot().save(f,skia.kPNG)
 def music(f,TOTAL):
@@ -77,7 +86,8 @@ def curves(c,t,t1,series,ymax,yticks,unit,idx,fmt=str):
         p=skia.Path(); p.moveTo(X(0),Y(M[0])); [p.lineTo(X(i),Y(M[i])) for i in range(1,n)]
         q=P(col,1,8); q.setStrokeJoin(skia.Paint.kRound_Join); c.drawPath(p,q); text(c,lab,x+w+25,Y(M[-1])+16,46,col,e(t,ts),800,"l")
 def outro(c,t):
-    a=e(t,.2); logo(c,W/2,400,1.5,a); text(c,BRAND,W/2,700,120,FG,a,900); text(c,TAG,W/2,790,50,DIM,a,500)
+    a=e(t,0,.35); u=min(1,max(0,t/.5)); g=1+2.70158*(u-1)**3+1.70158*(u-1)**2; logo(c,W/2,370,1.45*max(.01,g),a); text(c,BRAND,W/2,670,120,FG,e(t,.15),900); text(c,TAG,W/2,760,54,YEL,e(t,.5),700)
+    if LANG=="en": text(c,"A new question every day",W/2,850,42,DIM,e(t,1.3),600)
 def cues(x):
     if LANG=="zh": return [(m.start(),m.end()) for m in re.finditer(r"[^，。：？]+？?",x)]
     out=[]
@@ -104,12 +114,18 @@ class Episode:
         s.total=t+s.TAIL; s.subs=[]
         for k,x in s.sc:
             for i,j in cues(x): s.subs.append((s.t0[k]+s.al[k][0][i],s.t0[k]+s.al[k][1][min(j,len(x)-1)],x[i:j].strip()))
+        if s.CHAP: s.SFX=[(s.t0[k]-.2,"whoosh") for k,_ in s.sc[1:]]
         s.subs=[(p,min(q,s.subs[i+1][0]-.01) if i+1<len(s.subs) else q,x) for i,(p,q,x) in enumerate(s.subs)]
     def at(s,k,ph): return s.al[k][0][s.txt[k].index(ph)]
+    def snd(s,k,t,kind): s.SFX.append((s.t0[k]+t,kind))
+    plain=False   # gaps() 用纯色背景、固定镜头来量画面
     def frame(s,c,t):
-        c.clear(skia.Color(0x10,0x18,0x2B)); k=[q for q,_ in s.sc if t>=s.t0[q]-.1 or q==s.sc[0][0]][-1]; u=max(0,t-s.t0[k])
+        c.clear(skia.Color(0x10,0x18,0x2B)) if s.plain else backdrop(c,t,W,H); k=[q for q,_ in s.sc if t>=s.t0[q]-.1 or q==s.sc[0][0]][-1]; u=max(0,t-s.t0[k])
         s.end=k=="end" and u>=s.at("end",CUE)
-        (outro(c,u-s.at("end",CUE)) if s.end else s.scenes[k](c,u))
+        if s.end: outro(c,u-s.at("end",CUE))
+        elif s.plain: s.scenes[k](c,u)
+        else:   # 镜头缓慢推近；换场时淡入上移
+            z=1+.03*min(1,u/(s.al[k][1][-1]+s.GAP+s.PAUSE.get(k,0))); a=1 if k==s.sc[0][0] else e(t,s.t0[k]-.1,.3); c.save(); c.translate(W/2,520+26*(1-a)); c.scale(z,z); c.translate(-W/2,-520); a<1 and c.saveLayerAlpha(None,int(255*a)); s.scenes[k](c,u); a<1 and c.restore(); c.restore()
         for a,b,x in s.subs:
             if a<=t<b+.12: tw=font(48,600).measureText(x); rr(c,W/2-tw/2-28,940,tw+56,80,16,"#000000",.45); text(c,x,W/2,997,48,FG,1,600); break
         if not s.end: text(c,BRAND,1870,55,30,DIM,.8,600,"r")
@@ -141,9 +157,29 @@ class Episode:
             m=json.load(open(s.d+"/meta.json"))["chapters"]; z=lambda k:0 if k==s.sc[0][0] else int(s.t0[k])
             open(s.d+"/chapters.txt","w").write("\n".join(f"{z(k)//60}:{z(k)%60:02} {v}" for k,v in m.items())+"\n")
         print(f,round(s.total,1))
+    def strip(s,out,T,cols=6,tw=480):
+        """把若干时刻的画面拼成一张图：strip 输出.png 1.5,3,4.5 [列数]"""
+        w,h=(1920,1080) if s.CHAP else (1080,1920); tw=tw if s.CHAP else 270; th=tw*h//w; f=surf(w,h); g=surf(cols*tw,-(-len(T)//cols)*th)
+        for i,t in enumerate(T): s.frame(f.getCanvas(),t); g.getCanvas().drawImageRect(f.makeImageSnapshot(),skia.Rect.MakeWH(w,h),skia.Rect.MakeXYWH(i%cols*tw,i//cols*th,tw,th),skia.SamplingOptions(skia.FilterMode.kLinear,skia.MipmapMode.kLinear))
+        png(g,out)
+    def gaps(s,dt=.25,y0=190,y1=920,empty=.0025,te=1.6,ts=3.2):
+        """找出画面空着（只有标题）或一动不动的时段：观众最容易在这里离开。"""
+        w,h=(1920,1080) if s.CHAP else (1080,1920); f=surf(w,h); c=f.getCanvas(); s.plain=True; subs,s.subs=s.subs,[]; pv=None; E=[]; Z=[]; lab=lambda t:[q for q,_ in s.sc if t>=s.t0[q]-.1 or q==s.sc[0][0]][-1]
+        for i in range(int(s.total/dt)):
+            t=i*dt; s.frame(c,t); a=f.makeImageSnapshot().toarray()[y0:y1 if s.CHAP else 1500,:,:3].astype(np.int16); g=np.abs(a-a[2,2]).max(2)>14; E.append(g.mean()<empty); Z.append(pv is not None and (np.abs(a-pv).max(2)>14).mean()<.0002); pv=a
+        for nm,L,th in (("空",E,te),("静止",Z,ts)):
+            i=0
+            while i<len(L):
+                j=i
+                while j<len(L) and L[j]: j+=1
+                if (j-i)*dt>=th: print(s.name,nm,f"{i*dt:.1f}–{j*dt:.1f}s ({(j-i)*dt:.1f})",lab(i*dt))
+                i=max(j,i+1)
+        s.subs=subs; s.plain=False
     def cli(s,scenes,thumb):
         s.scenes=scenes; m=sys.argv[1]
         if m=="video": s.video()
+        elif m=="gaps": s.gaps()
+        elif m=="strip": s.strip(sys.argv[2],[float(x) for x in sys.argv[3].split(",")],int(sys.argv[4]) if len(sys.argv)>4 else 6)
         elif m=="thumb": f=surf(1280,720); c=f.getCanvas(); c.clear(skia.Color(0x10,0x18,0x2B)); thumb(c); png(f,s.d+"/thumbnail.png")
         else:  # sheet out.png：每个场景取中段与末尾各一帧
             os.makedirs(sys.argv[2],exist_ok=True); f=surf(); n=0
@@ -151,3 +187,9 @@ class Episode:
                 L=s.al[k][1][-1]
                 for u in (.45,.97 if k!="end" else .6): s.frame(f.getCanvas(),s.t0[k]+L*u); f.makeImageSnapshot().resize(960,540).save(f"{sys.argv[2]}/{n:02}.png",skia.kPNG); n+=1
 def _run(*a): _EP.chunk(*a)
+def sm(t,t0,d):
+    """平滑过渡 0→1（两头慢）"""
+    u=max(0,min(1,(t-t0)/d)); return u*u*(3-2*u)
+def strike(c,x1,x2,y,t,t0,col=RED,s=12):
+    """划掉"""
+    g=e(t,t0,.35); g>0 and line(c,x1,y,x1+(x2-x1)*g,y,col,1,s)

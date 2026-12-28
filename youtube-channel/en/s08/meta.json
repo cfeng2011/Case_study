@@ -1,0 +1,17 @@
+{
+ "title": "Most students got this hospital question wrong",
+ "description": "Two hospitals count the days when more than 60% of the babies are boys. Who counts more?\n\nAll 8 questions in one quiz: @q01@\n\nCheck it yourself (Python). It prints about 55, then about 25:\n\nimport numpy as np\nfor n in (15, 45):\n    share = np.random.binomial(n, 0.5, 10**6) / n\n    print(n, 365 * np.greater(share, 0.6).mean())\n\nBoys and girls are treated as equally likely. The survey: Kahneman and Tversky, \"Subjective Probability: A Judgment of Representativeness\" (1972). 56% of the students said \"about the same\".\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #quiz #shorts",
+ "tags": [
+  "math",
+  "probability",
+  "paradox",
+  "quiz",
+  "brain teaser",
+  "shorts",
+  "law of small numbers",
+  "kahneman",
+  "statistics",
+  "sample size"
+ ],
+ "chapters": {}
+}

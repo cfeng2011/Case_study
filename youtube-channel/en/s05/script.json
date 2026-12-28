@@ -1,0 +1,18 @@
+[
+ [
+  "hook",
+  "Wrap a rope tightly around the whole Earth. Now add just one meter. If you lift it evenly, how high does it float?"
+ ],
+ [
+  "answer",
+  "Sixteen centimeters. High enough for a cat, anywhere on the planet."
+ ],
+ [
+  "why",
+  "The length of a circle is two pi times its radius. So one extra meter adds one meter divided by two pi. That's sixteen centimeters, and the size of the Earth never shows up."
+ ],
+ [
+  "end",
+  "Try it with a tennis ball. Add one meter, and you get exactly the same gap."
+ ]
+]

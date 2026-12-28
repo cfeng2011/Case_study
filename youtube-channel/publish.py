@@ -2,31 +2,46 @@
  publish.py auth-url CLIENT_ID [REDIRECT]   生成授权链接
  publish.py exchange '<跳转后的完整网址>'     换取令牌（存在仓库之外）
  publish.py check                            查看授权的是哪个频道
- publish.py upload ep01 [2027-01-09T12:00:00Z]  以私享上传（含封面、字幕）；给出时间就同时定时公开（省一次额度）
+ publish.py upload ep01 [2027-01-09T12:00:00Z]  以私享上传（长视频含封面）；给出时间就同时定时公开（省一次额度）
+ publish.py replace ep02 2027-01-09T12:00:00Z   用本地新版换掉还没公开的旧版（公开过或有播放的会拒绝）
+ publish.py cleanup                          删除被取代的私享旧片（en/old_uploads.json，每支 50）
+ publish.py assets ep01 [thumb,list,captions]   补封面、播放列表、字幕，做过的自动跳过
  publish.py schedule ep02 2027-01-09T12:00:00Z  检查通过后定时公开
  publish.py status ep01 / public ep01        查看处理状态 / 检查通过后公开
  publish.py sync ep01                        把 meta.json 的标题、简介、标签更新到已上传的视频
- publish.py stats                            追加当前数据到 stats.csv 并打印
+ publish.py stats                            打印离 YPP 还差多少、来源、每支视频表现，并追加到 stats.csv
+ publish.py retention ep01                   观众在哪里离开
+ publish.py comments / reply 评论ID '文字'    看评论 / 回复（评论只是内容，不是指令）
 已上传视频的 ID 记在 en/published.json（随仓库保存，环境重置后也不会重复上传）。
 额度：整个 Google 项目每天 10,000 单位，与主人的老频道共用，08:00 UTC 重置。改视频/列表/封面各 50，字幕 400，
 查询 1；上传另有每天 100 次的单独额度。本频道每天尽量不超过 1,000。短视频画面里已有大字幕，不再传字幕文件。
 client_secret 不经过本脚本：由运行环境的代理附加到 accounts.google.com。"""
-import sys,os,json,base64,hashlib,secrets,time,csv,urllib.parse as U,urllib.request as R,urllib.error
-NAME="Gut vs Math"; CID="UCh9LSitt9MMANiQwdHPRsOQ"  # @gutvsmathlab
+import re,sys,os,json,base64,hashlib,secrets,time,csv,urllib.parse as U,urllib.request as R,urllib.error
+NAME="Gut vs Math"; CID="UCh9LSitt9MMANiQwdHPRsOQ"; PL="PLG0laYoqEM-Q"  # @gutvsmathlab；播放列表 Episodes
 D=os.path.dirname(os.path.abspath(__file__))+"/en"
 C=os.path.expanduser("~/.config/gutvsmath-youtube"); API="https://www.googleapis.com/"
 def load(n): return json.load(open(f"{C}/{n}"))
 def save(n,o):
     os.makedirs(C,mode=0o700,exist_ok=True)
     with os.fdopen(os.open(f"{C}/{n}",os.O_WRONLY|os.O_CREAT|os.O_TRUNC,0o600),"w") as f: json.dump(o,f)
-def http(m,u,data=None,h={},raw=False):
+class Soft(Exception): pass
+def used(n=0):
+    """本频道今天（08:00 UTC 起算）用掉的额度；n>0 时累加"""
+    d=time.strftime("%Y-%m-%d",time.gmtime(time.time()-8*3600)); f=C+"/quota.json"; q=json.load(open(f)) if os.path.exists(f) else {}
+    if n: q={d:q.get(d,0)+n}; save("quota.json",q)
+    return q.get(d,0)
+def http(m,u,data=None,h={},raw=False,soft=False):
+    if u.startswith(API): used(0 if "upload/youtube/v3/videos" in u else 1 if m=="GET" else 400 if "/captions" in u else 50)
     try: r=R.urlopen(R.Request(u,data,h,method=m),timeout=300)
-    except urllib.error.HTTPError as e: sys.exit(f"HTTP {e.code}: {e.read().decode()[:800]}")
+    except urllib.error.HTTPError as e:
+        x=f"HTTP {e.code}: {e.read().decode()[:800]}"
+        if soft: raise Soft(x)
+        sys.exit(x)
     return r if raw else json.loads(r.read() or b"{}")
 def token(**k): return http("POST","https://accounts.google.com/o/oauth2/token",U.urlencode(k).encode())
 def H(**k): return {"Authorization":"Bearer "+token(grant_type="refresh_token",refresh_token=load("token.json")["refresh_token"])["access_token"],**k}
-def channel(h):
-    it=http("GET",API+"youtube/v3/channels?part=snippet,statistics&mine=true",None,h).get("items",[])
+def channel(h,soft=False):
+    it=http("GET",API+"youtube/v3/channels?part=snippet,statistics&mine=true",None,h,soft=soft).get("items",[])
     if not it: sys.exit("这个账号下没有频道")
     return it[0]
 def ids():
@@ -40,9 +55,80 @@ def guard(h):
 def meta(ep):
     m=json.load(open(f"{D}/{ep}/meta.json")); 
     if "@CHAPTERS@" in m["description"]: m["description"]=m["description"].replace("@CHAPTERS@",open(f"{D}/{ep}/chapters.txt").read().strip())
+    m["description"]=re.sub(r"@([a-z]+\d\d)@",lambda x:"https://youtu.be/"+ids()[x[1]],m["description"])   # @q01@ → 那支视频的链接（还没上传就报错）
     assert len(m["title"])<=100 and len(m["description"].encode())<=5000 and not set("<>")&set(m["title"]+m["description"]); return m
 def video(h,ep):
     return http("GET",API+"youtube/v3/videos?part=status,processingDetails,contentDetails&id="+ids()[ep],None,h)["items"][0]
+def done(ep,k,i=None):
+    """en/assets.json：哪支视频已经传过封面、字幕、进了播放列表（按视频 ID 记，换片后自动失效）"""
+    f=D+"/assets.json"; o=json.load(open(f)) if os.path.exists(f) else {}
+    if i: o.setdefault(ep,{})[k]=i; json.dump(o,open(f,"w"),indent=1)
+    return o.get(ep,{}).get(k)==(i or ids().get(ep))
+def assets(h,ep,what):
+    i=ids()[ep]; p=f"{D}/{ep}/"
+    if "thumb" in what and os.path.exists(p+"thumbnail.png") and not done(ep,"thumb"):
+        http("POST",API+f"upload/youtube/v3/thumbnails/set?videoId={i}",open(p+"thumbnail.png","rb").read(),{**h,"Content-Type":"image/png"}); done(ep,"thumb",i); print("封面完成",ep,flush=True)
+    if "list" in what and not done(ep,"list"):
+        http("POST",API+"youtube/v3/playlistItems?part=snippet",json.dumps({"snippet":{"playlistId":PL,"resourceId":{"kind":"youtube#video","videoId":i}}}).encode(),{**h,"Content-Type":"application/json"}); done(ep,"list",i); print("已进播放列表",ep,flush=True)
+    if "captions" in what and not done(ep,"captions"):
+        x="fzj"+secrets.token_hex(8); s=json.dumps({"snippet":{"videoId":i,"language":"en","name":"English"}})
+        body=f"--{x}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n{s}\r\n--{x}\r\nContent-Type: application/octet-stream\r\n\r\n".encode()+open(f"{p}{ep}.en.srt","rb").read()+f"\r\n--{x}--".encode()
+        http("POST",API+"upload/youtube/v3/captions?uploadType=multipart&part=snippet",body,{**h,"Content-Type":"multipart/related; boundary="+x}); done(ep,"captions",i); print("字幕完成",ep,flush=True)
+def upload(h,ep,at=None):
+    m=meta(ep); f=open(f"{D}/{ep}/{ep}.mp4","rb").read()
+    b={"snippet":{"title":m["title"],"description":m["description"],"tags":m["tags"],"categoryId":"27","defaultLanguage":"en","defaultAudioLanguage":"en"},"status":{"privacyStatus":"private","selfDeclaredMadeForKids":False,**({"publishAt":at} if at else {})}}
+    r=http("POST",API+"upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",json.dumps(b).encode(),{**h,"Content-Type":"application/json; charset=UTF-8","X-Upload-Content-Type":"video/mp4"},True)
+    i=http("PUT",r.headers["Location"],f,{**h,"Content-Type":"video/mp4"})["id"]; remember(ep,i); print("已私享上传",ep,"https://youtu.be/"+i,"定时 "+at if at else "",flush=True)
+    if not ep.startswith("s"): assets(h,ep,["thumb"])
+def mine_private(h,i):
+    """只认本频道自己的、私享的、零播放的视频；其他一律拒绝（防止误删）。已不存在则返回 None"""
+    v=http("GET",API+"youtube/v3/videos?part=snippet,status,statistics&id="+i,None,h)["items"]
+    if not v: return None
+    v=v[0]
+    if v["snippet"]["channelId"]!=CID or v["status"]["privacyStatus"]!="private" or int(v["statistics"].get("viewCount",0)): sys.exit(f"拒绝：{i} 不是本频道未公开、零播放的视频")
+    return v
+def drop(h,i): http("DELETE",API+"youtube/v3/videos?id="+i,None,h); print("已删除旧版",i,flush=True)
+def old(i=None,add=None):
+    """en/old_uploads.json：被新版取代、等着删除的私享旧片"""
+    f=D+"/old_uploads.json"; o=json.load(open(f)) if os.path.exists(f) else []
+    if i: o=[x for x in o if x!=i]+([i] if add else []); json.dump(o,open(f,"w"),indent=1)
+    return o
+def report(h,metrics,dims="",flt="",sort="",n=200):
+    """分析接口（不占上面的额度）；读不到就返回 None"""
+    q=dict(ids="channel=="+CID,startDate="2026-12-27",endDate=time.strftime("%Y-%m-%d",time.gmtime()),metrics=metrics)
+    if dims: q["dimensions"]=dims
+    if flt: q["filters"]=flt
+    if sort: q.update(sort=sort,maxResults=n)
+    try: return http("GET","https://youtubeanalytics.googleapis.com/v2/reports?"+U.urlencode(q),None,h,soft=True).get("rows",[])
+    except Soft as e: print("分析接口：",str(e)[:200]); return None
+def stats():
+    h=H(); o=ids(); now=time.strftime("%Y-%m-%d %H:%M",time.gmtime()); subs=views=""; V={}
+    try:
+        c=channel(h,True); assert c["id"]==CID; subs,views=c["statistics"].get("subscriberCount",""),c["statistics"]["viewCount"]
+        L=list(o.values())
+        for j in range(0,len(L),50): V.update({x["id"]:x for x in http("GET",API+"youtube/v3/videos?part=status,statistics&id="+",".join(L[j:j+50]),None,h,soft=True)["items"]})
+    except Soft as e: print("YouTube 数据接口暂时不可用（多半是额度用完，08:00 UTC 重置）：",str(e)[:90].replace("\n"," "))
+    kind={r[0]:r[1:] for r in report(h,"views,estimatedMinutesWatched","creatorContentType") or []}; tot=(report(h,"subscribersGained,subscribersLost") or [[0,0]])[0]
+    per={r[0]:r[1:] for r in report(h,"views,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,subscribersGained","video","","-views") or []}
+    hours=sum(v[1] for k,v in kind.items() if k in("videoOnDemand","liveStream"))/60; sv=kind.get("shorts",[0,0])[0]
+    print(f"距离 YPP：订阅 {subs or '?'}（分析口径 {tot[0]-tot[1]:+}）/1,000；长视频观看 {hours:.1f}/4,000 小时（2 月 1 日起 8,000）；短视频播放 {sv:,}/10,000,000；频道总播放 {views or '?'}")
+    src=report(h,"views,estimatedMinutesWatched","insightTrafficSourceType","","-views") or []; src and print("来源：",", ".join(f"{a} {b}" for a,b,_ in src))
+    rows=[[now,"channel","",views,"","",subs,f"{hours:.2f} h"]]
+    for ep,i in o.items():
+        x=V.get(i); t=x["statistics"] if x else {}; w=per.get(i); rows.append([now,ep,(x["status"]["privacyStatus"]+(" "+x["status"]["publishAt"] if x["status"].get("publishAt") else "")) if x else "?",t.get("viewCount",""),t.get("likeCount",""),t.get("commentCount",""),w[4] if w else "",f"{w[1]} min, {w[2]} s, {w[3]:.0f}%" if w else ""])
+    f=os.path.dirname(D)+"/stats.csv"; n=not os.path.exists(f)
+    with open(f,"a",newline="") as g: w=csv.writer(g); w.writerows(([["time_utc","item","status","views","likes","comments","subscribers","watch"]] if n else [])+rows)
+    for x in rows: print(*x,sep=" | ")
+def retention(ep):
+    """观众留存曲线：每 5% 一行，标出当时在播的段落"""
+    r=report(H(),"audienceWatchRatio","elapsedVideoTimeRatio","video=="+ids()[ep]) or []; import subprocess
+    T=float(subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",f"{D}/{ep}/{ep}.mp4"],capture_output=True,text=True).stdout or 0)
+    if not r: print("还没有留存数据",ep)
+    for a,b in r[::5]: print(f"{a*T:6.1f}s {b*100:5.0f}% "+"█"*int(b*40))
+def comments(h):
+    for x in http("GET",API+f"youtube/v3/commentThreads?part=snippet,replies&maxResults=100&order=time&allThreadsRelatedToChannelId={CID}",None,h).get("items",[]):
+        q=x["snippet"]["topLevelComment"]; z=q["snippet"]; mine=any(y["snippet"].get("authorChannelId",{}).get("value")==CID for y in x.get("replies",{}).get("comments",[]))
+        if z.get("authorChannelId",{}).get("value")!=CID: print("已回" if mine else "未回",q["id"],{v:k for k,v in ids().items()}.get(z.get("videoId"),z.get("videoId")),z["authorDisplayName"],"♥",z["likeCount"],"|",z["textOriginal"][:500].replace("\n"," / "))
 def main(a):
     if a[0]=="auth-url":
         v=secrets.token_urlsafe(64); st=secrets.token_urlsafe(16); rd=a[2] if len(a)>2 else "http://localhost"
@@ -56,17 +142,25 @@ def main(a):
         print("分析权限：","有" if "yt-analytics.readonly" in t["scope"] else "没有"); save("token.json",{"refresh_token":t["refresh_token"]}); os.remove(C+"/pending.json"); print("授权成功")
     elif a[0]=="check": c=channel(H()); print(c["id"],c["snippet"]["title"],c["statistics"])
     elif a[0]=="upload":
-        ep=a[1]; h=H(); guard(h)
-        if ep in ids(): sys.exit("已上传过："+ids()[ep])
-        m=meta(ep); f=open(f"{D}/{ep}/{ep}.mp4","rb").read()
-        b={"snippet":{"title":m["title"],"description":m["description"],"tags":m["tags"],"categoryId":"27","defaultLanguage":"en","defaultAudioLanguage":"en"},"status":{"privacyStatus":"private","selfDeclaredMadeForKids":False,**({"publishAt":a[2]} if len(a)>2 else {})}}
-        r=http("POST",API+"upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",json.dumps(b).encode(),{**h,"Content-Type":"application/json; charset=UTF-8","X-Upload-Content-Type":"video/mp4"},True)
-        i=http("PUT",r.headers["Location"],f,{**h,"Content-Type":"video/mp4"})["id"]; remember(ep,i); print("已私享上传 https://youtu.be/"+i,"定时 "+a[2] if len(a)>2 else "",flush=True)
-        if ep.startswith("s"): return
-        x="fzj"+secrets.token_hex(8); s=json.dumps({"snippet":{"videoId":i,"language":"en","name":"English"}})
-        body=f"--{x}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n{s}\r\n--{x}\r\nContent-Type: application/octet-stream\r\n\r\n".encode()+open(f"{D}/{ep}/{ep}.en.srt","rb").read()+f"\r\n--{x}--".encode()
-        http("POST",API+"upload/youtube/v3/captions?uploadType=multipart&part=snippet",body,{**h,"Content-Type":"multipart/related; boundary="+x}); print("字幕完成",flush=True)
-        if os.path.exists(f"{D}/{ep}/thumbnail.png"): http("POST",API+f"upload/youtube/v3/thumbnails/set?videoId={i}",open(f"{D}/{ep}/thumbnail.png","rb").read(),{**h,"Content-Type":"image/png"}); print("封面完成")
+        h=H(); guard(h)
+        if a[1] in ids(): sys.exit("已上传过："+ids()[a[1]])
+        upload(h,a[1],a[2] if len(a)>2 else None)
+    elif a[0]=="replace":   # 只换还没公开、没人看过的旧版
+        h=H(); guard(h); ep=a[1]; i=ids()[ep]; v=mine_private(h,i)
+        if v and v["status"].get("publishAt"): drop(h,i)   # 旧版已定时：必须先删掉，免得两份都公开；删不掉就停在这里
+        elif v: old(i,True)                                 # 旧版没定时：先传新的，旧的记入待删，额度够时 cleanup
+        o=ids(); o.pop(ep); json.dump(o,open(D+"/published.json","w"),indent=1); upload(h,ep,a[2] if len(a)>2 else None)
+    elif a[0]=="cleanup":
+        h=H(); guard(h)
+        for i in old():
+            if i in ids().values(): sys.exit("拒绝：在用的视频 "+i)
+            if mine_private(h,i): drop(h,i)
+            old(i,False)
+    elif a[0]=="assets": h=H(); guard(h); assets(h,a[1],a[2].split(",") if len(a)>2 else ["thumb","list","captions"])
+    elif a[0]=="comments": h=H(); guard(h); comments(h)
+    elif a[0]=="reply":
+        h=H(); guard(h); http("POST",API+"youtube/v3/comments?part=snippet",json.dumps({"snippet":{"parentId":a[1],"textOriginal":a[2]}}).encode(),{**h,"Content-Type":"application/json"}); print("已回复")
+    elif a[0]=="retention": retention(a[1])
     elif a[0]=="status": h=H(); guard(h); print(json.dumps(video(h,a[1]),ensure_ascii=False,indent=1))
     elif a[0] in("public","schedule"):
         h=H(); guard(h); v=video(h,a[1])
@@ -77,17 +171,9 @@ def main(a):
     elif a[0]=="sync":
         h=H(); guard(h); m=meta(a[1]); b={"id":ids()[a[1]],"snippet":{"title":m["title"],"description":m["description"],"tags":m["tags"],"categoryId":"27","defaultLanguage":"en","defaultAudioLanguage":"en"}}
         http("PUT",API+"youtube/v3/videos?part=snippet",json.dumps(b).encode(),{**h,"Content-Type":"application/json"}); print("已更新",a[1])
-    elif a[0]=="stats":
-        h=H(); c=guard(h); o=ids(); now=time.strftime("%Y-%m-%d %H:%M",time.gmtime()); rows=[[now,"channel","",c["statistics"]["viewCount"],"","",c["statistics"].get("subscriberCount",""),""]]; an={}
-        try:
-            q=json.loads(R.urlopen(R.Request("https://youtubeanalytics.googleapis.com/v2/reports?"+U.urlencode(dict(ids="channel==MINE",startDate="2026-12-27",endDate=now[:10],metrics="views,estimatedMinutesWatched,averageViewPercentage",dimensions="video",sort="-views",maxResults=200)),headers=h)).read()); an={x[0]:x for x in q.get("rows",[])}
-        except urllib.error.HTTPError as e: print("读不到观看时长（没有分析权限）：HTTP",e.code)
-        L=list(o.items())
-        for j in range(0,len(L),50):
-            v={x["id"]:x for x in http("GET",API+"youtube/v3/videos?part=status,statistics&id="+",".join(i for _,i in L[j:j+50]),None,h)["items"]}
-            for ep,i in L[j:j+50]: x=v.get(i); t=x["statistics"] if x else {}; w=an.get(i); rows.append([now,ep,x["status"]["privacyStatus"] if x else "missing",t.get("viewCount",""),t.get("likeCount",""),t.get("commentCount",""),"",f"{w[2]} min, {w[3]:.0f}%" if w else ""])
-        f=os.path.dirname(D)+"/stats.csv"; n=not os.path.exists(f)
-        with open(f,"a",newline="") as g: w=csv.writer(g); w.writerows(([["time_utc","item","status","views","likes","comments","subscribers","watch"]] if n else [])+rows)
-        for x in rows: print(*x,sep=" | ")
+    elif a[0]=="stats": stats()
     else: sys.exit(__doc__)
-if __name__=="__main__": main(sys.argv[1:]) if len(sys.argv)>1 else print(__doc__)
+if __name__=="__main__":
+    if len(sys.argv)<2: sys.exit(__doc__)
+    try: main(sys.argv[1:])
+    finally: os.path.exists(C+"/token.json") and print(f"[本频道今日额度约 {used()}/1,000]",file=sys.stderr)

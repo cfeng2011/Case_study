@@ -1,0 +1,18 @@
+{
+ "title": "Everyone gives $1 to a random person. Who gets rich?",
+ "description": "100 people, $100 each, and one fair rule. What was your guess for the end of the day?\n\nAll 8 questions in one quiz: @q01@\n\nCheck it yourself (Python). The long-run average is about 0.33 and 0.15, but every room turns out different:\n\nimport numpy as np\nI, m = np.arange(100), np.full(100, 100)\nfor second in range(24 * 60 * 60):\n    give = m != 0\n    to = (I + np.random.randint(1, 100, 100)) % 100\n    m = m - give + np.bincount(to[give], minlength=100)\nm.sort()\nprint(m[-10:].sum() / 10000, m[:50].sum() / 10000)\n\nAnyone with no money left skips a turn until they get a dollar. The animation shows one typical room.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #quiz #shorts",
+ "tags": [
+  "math",
+  "probability",
+  "paradox",
+  "quiz",
+  "brain teaser",
+  "shorts",
+  "inequality",
+  "random exchange",
+  "wealth",
+  "entropy",
+  "boltzmann distribution"
+ ],
+ "chapters": {}
+}

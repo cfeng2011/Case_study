@@ -15,7 +15,9 @@ def hook(c,t):
     elif t<f: text(c,"99%",1330,620,240,FG,1,900)
     else: text(c,"9%",1330,640,300,YEL,e(t,f),900)
 def count(c,t):
-    k="count"; title(c,"100,000 people take the test",t); a=e(t,at(k,"Say a")); dots(c,170,250,90,2700,5,17.6,DIM,a,min(1,max(0,t-at(k,"Say a"))/1.5)); 
+    k="count"; title(c,"100,000 people take the test",t); z0=at(k,"Say a"); q=1-e(t,z0-.4,.3)
+    if q>0: text(c,"P(sick | +)  =  P(+ | sick) · P(sick) / P(+)",W/2,500,82,DIM,q,700); strike(c,190,1730,472,t,at(k,"Forget formulas")+.35); [man(c,660+i*100,790,1.7,TEAL if i!=3 else RED,q*e(t,at(k,"just count")+i*.09)) for i in range(7)]
+    a=e(t,at(k,"Say a")); dots(c,170,250,90,2700,5,17.6,DIM,a,min(1,max(0,t-at(k,"Say a"))/1.5)); 
     text(c,"(illustration: each dot is about 37 people)",W/2,805,34,DIM,a,500); s,w=e(t,at(k,"A hundred of")),e(t,at(k,"The other"))
     if s>0 or w>0:
         rr(c,330,330,1260,330,30,BG,.94*max(s,w)); text(c,"sick",640,430,54,RED,s,700); text(c,"100",640,580,130,RED,s,900); text(c,"healthy",1240,430,54,TEAL,w,700); text(c,"99,900",1240,580,130,TEAL,w,900)
@@ -26,14 +28,16 @@ def pos(c,t):
     text(c,"99,900 × 1%",1130,640,56,DIM,e(t,at(k,"And one percent")),600,"l"); text(c,"999 false alarms",1130,755,76,YEL,e(t,z),900,"l")
 def ratio(c,t):
     k="ratio"; title(c,"Everyone who tested positive",t); a,b=at(k,"Ninety-nine are"),at(k,"Nine hundred"); f=e(t,at(k,"So only"))
+    rr(c,132,215,1126,582,26,DIM,e(t,.05),5); n0=int(1098*min(1,max(0,t-.15)/2.2))
     for i in range(1098):
         s=i%11==5 if False else i<99; g=a if s else b; u=e(t,g+(i%99)*.006)
+        if i<n0 and u<1: c.drawCircle(165+(i//18)*17.6,250+(i%18)*30,7,P("#5B6B8F",1))
         if u>0: c.drawCircle(165+(i//18)*17.6,250+(i%18)*30,7,P(RED if s else YEL,u*(1 if s else 1-.45*f)))
-    text(c,"99 sick",1300,370,66,RED,e(t,a),900,"l"); text(c,"999 false alarms",1300,470,66,YEL,e(t,b),900,"l"); text(c,"1/11",1300,690,170,FG,f,900,"l"); text(c,"≈ 9%",1300,825,80,DIM,f,800,"l")
+    text(c,"99 sick",1300,370,60,RED,e(t,a),900,"l"); text(c,"999 false alarms",1300,470,60,YEL,e(t,b),900,"l"); text(c,"1/11",1300,690,170,FG,f,900,"l"); text(c,"≈ 9%",1300,825,80,DIM,f,800,"l")
 def why(c,t):
-    k="why"; title(c,"Not a bad test. Just a huge crowd.",t); s=at(k,"A tiny"); m=at(k,"multiplied"); z=at(k,"drowns")
-    for i,(l1,l2,l3,w,col,t0) in enumerate((("99,900","× 1%","999",1110,YEL,s),("100","× 99%","99",110,RED,z))):
-        y=330+i*270; text(c,l1,190,y+75,60,FG,e(t,t0),800,"l"); text(c,l2,505,y+75,60,DIM,e(t,t0+.5 if i else m-.4),700,"l"); g=e(t,(t0+.8) if i else m+.5,.8); rr(c,740,y,max(1,w*.8*g),110,12,col,min(1,3*g)); text(c,l3,765+w*.8*g,y+80,76,col,g,900,"l")
+    k="why"; title(c,"Not a bad test. Just a huge crowd.",t); s=at(k,"A tiny"); m=at(k,"multiplied"); z=at(k,"drowns"); w0=at(k,"There are just"); dots(c,190,580,88,88*17,5.5,17.6,TEAL,.6*(1-e(t,z-.35,.3)),min(1,max(0,t-w0+.5)/2.2))
+    for i,(l1,l2,l3,w,col,t0) in enumerate((("99,900","× 1%","999",1110,YEL,at(k,"There are just")),("100","× 99%","99",110,RED,z))):
+        y=330+i*270; text(c,l1,190,y+75,60,FG,e(t,t0),800,"l"); text(c,l2,505,y+75,60,DIM,e(t,t0+.5 if i else s),700,"l"); g=e(t,(t0+.8) if i else m+.5,.8); rr(c,740,y,max(1,w*.8*g),110,12,col,min(1,3*g)); text(c,l3,765+w*.8*g,y+80,76,col,g,900,"l")
 def retest(c,t):
     k="retest"; title(c,"Test again",t); a,b=at(k,"a second"),at(k,"pushes"); 
     for i,(l,v,col,ts) in enumerate((("before",.1,DIM,.3),("one positive",9,YEL,at(k,"Testing again")),("two positives",91,TEAL,b+.3))):
@@ -47,4 +51,5 @@ def end(c,t):
     k="end"; text(c,"“99% accurate”",W/2,370,100,FG,e(t,.1),900); a=at(k,"How rare"); text(c,"But how rare is the thing?",W/2,600,105,YEL,e(t,a),900)
 def thumb(c):
     text(c,"99% accurate.",50,170,115,FG,1,900,"l"); text(c,"You test positive.",50,310,88,FG,1,900,"l"); text(c,"Sick?",50,570,130,DIM,1,900,"l"); text(c,"9%",430,640,225,YEL,1,900,"l"); c.save(); c.rotate(8,1065,480); card(c,1065,480,1); c.restore()
+E.snd("hook",at("hook","The real"),"ding"); E.snd("ratio",at("ratio","one in eleven"),"ding"); E.snd("retest",at("retest","ninety-one"),"ding")
 E.cli(dict(hook=hook,count=count,pos=pos,ratio=ratio,why=why,retest=retest,care=care,end=end),thumb)
