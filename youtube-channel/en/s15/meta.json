@@ -1,0 +1,17 @@
+{
+ "title": "1,000 people draw names from a hat. Does anyone get their own?",
+ "description": "Like Secret Santa, but nobody checks. What was your guess?\n\nAll 8 bets in one quiz: @q02@\n\nCheck it yourself (Python). It prints about 0.63 three times:\n\nimport random\ndef match(n):\n    names = list(range(n))\n    random.shuffle(names)\n    return any(i == x for i, x in enumerate(names))\nfor n in (10, 100, 1000):\n    print(n, sum(match(n) for _ in range(10000)) / 10000)\n\nThe exact chance settles at 1 - 1/e, which is 63.2%.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #quiz #shorts",
+ "tags": [
+  "math",
+  "probability",
+  "paradox",
+  "quiz",
+  "brain teaser",
+  "shorts",
+  "secret santa",
+  "derangement",
+  "hat problem",
+  "e"
+ ],
+ "chapters": {}
+}

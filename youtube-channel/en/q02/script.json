@@ -1,0 +1,74 @@
+[
+ [
+  "intro",
+  "Eight bets. They all sound fair. Only one of them is. For each one, go with your gut, pick an answer, and keep score. Then we check the math. Ready?"
+ ],
+ [
+  "q1",
+  "Bet one. I have three cards. One is red on both sides. One is blue on both sides. And one is red on one side, and blue on the other. I pull one out of a bag, and put it on the table. The side you see is red. I bet you ten dollars that the other side is red, too. How often do I win? A, half the time. B, two times out of three. C, three times out of four."
+ ],
+ [
+  "a1",
+  "It's B. Two times out of three. It feels like half, because only two cards can be lying there. But don't count the cards. Count the red sides. There are three of them, and each one is equally likely to be the side you see. Two of the three belong to the all-red card. So two times out of three, the other side is red as well. A million draws say the same."
+ ],
+ [
+  "q2",
+  "Bet two. You flip a coin a hundred times. I bet that somewhere in there, you get the same side six times in a row. How often do I win? A, about five percent of the time. B, about thirty percent. C, about eighty percent."
+ ],
+ [
+  "a2",
+  "It's C. About eighty percent. Look, here's one. And here's another. With only six flips, that's rare. It's one chance in thirty-two. But in a hundred flips, a streak has ninety-five places to start. A math professor used this to catch cheaters. His students had to flip a coin two hundred times, or just make the list up. If there was no streak of six, he called it a fake. And he caught nearly all of them."
+ ],
+ [
+  "q3",
+  "Bet three. Ten people put their names in a hat, and everyone draws one. I bet that at least one of them draws their own name. I win that bet sixty-three percent of the time. Now, what if a thousand people do it? A, I win almost every time. B, nothing changes. C, I almost never win."
+ ],
+ [
+  "a3",
+  "It's B. Nothing changes. With a thousand people, each of them is a hundred times less likely to draw their own name. But there are also a hundred times more people who could. The two cancel out. On average, exactly one person gets their own name. At an office party, or in a full stadium. And the chance that nobody does stays at about thirty-seven percent."
+ ],
+ [
+  "q4",
+  "Bet four. Here are four strange dice. You pick any one you like. Then I pick one of the other three. We both roll, and the higher number wins. Who's the favorite? A, me, every single time. B, you, because you choose first. C, nobody. It's even."
+ ],
+ [
+  "a4",
+  "It's A. Me, every single time. Because whichever one you pick, another one beats it two times out of three. Red beats blue. Blue beats green. Green beats yellow. And yellow beats red. It's like rock, paper, scissors. There is no best one, so you never want to choose first. Bill Gates says that Warren Buffett once tried this on him. Gates looked at the dice, and told Buffett to go first."
+ ],
+ [
+  "q5",
+  "Bet five. I flip a coin until it comes up heads. If that's the first flip, you get two dollars. The second flip, four dollars. The third, eight. It doubles every time. A ticket costs twenty-five dollars, and on paper, your average prize is infinite. How often do you make a profit? A, half the time. B, one time in four. C, one time in sixteen."
+ ],
+ [
+  "a5",
+  "It's C. One time in sixteen. Half of all games end on the very first flip, and pay two dollars. To make a profit, you have to start with four tails in a row. So where does that infinite average come from? Every line of this table adds one dollar to it, and the table never ends. But I'm not infinitely rich. If I can only pay you a million, the table stops after twenty lines, and your ticket is worth about twenty-one dollars. You paid twenty-five."
+ ],
+ [
+  "q6",
+  "Bet six. We keep rolling two dice. You're waiting for two sevens. I'm waiting for a six and an eight. And seven is the most common roll there is. Who's the favorite? A, you. B, me. C, nobody. It's even."
+ ],
+ [
+  "a6",
+  "It's B. Me. A seven is more common than a six, and more common than an eight. But I don't care which of my numbers comes first. So for a good start, I have ten ways to roll the dice, and you only have six. We played four hundred thousand games, and I won about fifty-five percent of them. That may not sound like much. But it's a bigger edge than a casino has at roulette."
+ ],
+ [
+  "q7",
+  "Bet seven. We flip a coin until one of two patterns shows up. You win with heads, heads, heads. I win with tails, heads, heads. In any three flips, both are equally likely. How often do I win? A, half the time. B, two times out of three. C, seven times out of eight."
+ ],
+ [
+  "a7",
+  "It's C. Seven times out of eight. You can only win if the very first three flips are all heads. That's one chance in eight. If they're not, there's a tails right before your first three heads. And look what that does. Tails, heads, heads. I'm done, one flip before you. And it works against every pattern. Whatever three flips you choose, I can find three that win at least two times out of three."
+ ],
+ [
+  "q8",
+  "Last bet. A shuffled deck, half red, half black. I turn over the cards, one by one. At some point, you have to say, now. If the next card is red, you win. So you can count the cards, and wait for a good moment. With a perfect strategy, how often do you win? A, half the time. B, about sixty percent. C, about seventy percent."
+ ],
+ [
+  "a8",
+  "It's A. Half the time, no matter what you do. Say you wait until there are more red cards left than black. That gives you a small edge. But in one deck out of twenty-seven, that moment never comes, and you lose for sure. That eats up the whole edge. Here's the neat part. When you say now, the next card is exactly as likely to be red as the very last card. So you're really betting on the last card, and that one was fixed before you started. I tried ten strategies, with a hundred thousand decks each. Every one of them came out at fifty percent. The only fair bet in this video."
+ ],
+ [
+  "end",
+  "So, how did you do? Zero to three, keep your money in your pocket. Four to six, that's really good. Seven or eight, remind me never to bet against you. Tell me your score in the comments, and which bet fooled you the most. This is Gut versus Math. Guess first. Then check."
+ ]
+]

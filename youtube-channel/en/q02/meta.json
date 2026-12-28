@@ -1,0 +1,33 @@
+{
+ "title": "8 Bets That Sound Fair. Only One Is.",
+ "description": "Eight bets. They all sound fair, and only one of them is. Go with your gut, pick A, B or C, and keep score. Then we check the math.\n\n@CHAPTERS@\n\nHow many did you get? Tell me in the comments, and which bet fooled you the most.\n\nThe small print, for the curious:\nBet 2: A streak of six or more, heads or tails. The exact chance is 80.7%. The story about the professor is from Malcolm Browne, \"Following Benford's Law, or Looking Out for No. 1\", New York Times, August 4, 1998.\nBet 3: The exact chance is 63.2% for ten people and for a thousand. It settles at 1 - 1/e.\nBet 4: These are Efron's dice. The Buffett and Gates story is told in Erica Klarreich, \"Mathematicians Roll Dice and Get Rock-Paper-Scissors\", Quanta Magazine, 2023. Their dice may have had different numbers.\nBet 5: This is the St. Petersburg paradox. If the prize is capped at one million dollars, a ticket is worth $20.91.\nBet 6: I win 54.6% of the games.\nBet 7: This is Penney's game.\nBet 8: 26 red and 26 black cards. If you never say it, you get the last card.\n\nEvery answer was also simulated. Check the last one yourself (Python). It waits until red is ahead by any number you like, and prints about 0.5 every time:\n\nimport random\ndef play(lead):\n    d = [1] * 26 + [0] * 26\n    random.shuffle(d)\n    for i in range(52):\n        red = sum(d[i:])\n        black = 52 - i - red\n        if red - black == lead or i == 51:\n            return d[i]\nfor lead in (1, 2, 3, 5):\n    print(lead, sum(play(lead) for _ in range(50000)) / 50000)\n\nThis is about math, not a tip to gamble.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #probability #quiz",
+ "tags": [
+  "math",
+  "probability",
+  "math quiz",
+  "brain teasers",
+  "paradox",
+  "statistics",
+  "puzzles",
+  "bets",
+  "dice",
+  "coin flip",
+  "intransitive dice",
+  "penney's game",
+  "st petersburg paradox",
+  "secret santa",
+  "intuition",
+  "simulation"
+ ],
+ "chapters": {
+  "intro": "1. The three cards",
+  "q2": "2. Six in a row",
+  "q3": "3. Names in a hat",
+  "q4": "4. The dice Buffett tried on Gates",
+  "q5": "5. The infinite ticket",
+  "q6": "6. Two sevens",
+  "q7": "7. Heads, heads, heads",
+  "q8": "8. Say now",
+  "end": "What's your score?"
+ }
+}

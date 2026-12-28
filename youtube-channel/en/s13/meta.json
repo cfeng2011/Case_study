@@ -1,0 +1,16 @@
+{
+ "title": "You see a red card. How often is the other side red?",
+ "description": "Three cards. One is red on both sides, one is blue on both sides, one is half and half. What was your guess?\n\nAll 8 bets in one quiz: @q02@\n\nCheck it yourself (Python). It prints about 0.667:\n\nimport random\ncards = [(\"red\", \"red\"), (\"blue\", \"blue\"), (\"red\", \"blue\")]\nseen = same = 0\nfor _ in range(300000):\n    up, down = random.sample(random.choice(cards), 2)\n    if up == \"red\":\n        seen += 1\n        same += down == \"red\"\nprint(same / seen)\n\nThis is Bertrand's box paradox, told with cards.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #quiz #shorts",
+ "tags": [
+  "math",
+  "probability",
+  "paradox",
+  "quiz",
+  "brain teaser",
+  "shorts",
+  "cards",
+  "bertrand's box",
+  "conditional probability"
+ ],
+ "chapters": {}
+}

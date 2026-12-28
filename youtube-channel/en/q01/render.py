@@ -29,18 +29,8 @@ def icon(c,i,t):
     elif i==6: c.save(); c.scale(.42,.42); [gdoor(c,-370+j*255,-190,j+1,0) for j in range(3)]; c.restore()
     else: die(c,-40,14,86,6,1,-10); die(c,56,-14,72,2,1,14)
 class Q1(Quiz):
-    def intro(s,c,t):
-        u=t-s.t0["intro"]; L=s.al["intro"][1][-1]; z=1+.05*max(0,min(1,u/L)); c.save(); c.translate(960,540); c.scale(z,z); c.translate(-960,-540)
-        text(c,"8 easy questions",960,150,112,FG,1,900); text(c,"Pick A, B or C. Keep score.",960,232,58,YEL,e(u,s.at("intro","pick an answer")-.2),800)
-        for i in range(8):
-            x,y=300+(i%4)*440,415+(i//4)*310; g=pop(t,-.3 if i==0 else .05+i*.24)
-            if g>0: c.save(); c.translate(x,y); c.scale(g,g); rr(c,-190,-130,380,260,26,"#1A2850"); rr(c,-190,-130,380,260,26,"#4A60A0",.9,3); icon(c,i,t); text(c,str(i+1),-160,-86,42,YEL,1,900); c.restore()
-        c.restore()
-    def score(s,c,u):
-        k="end"; text(c,"How did your gut do?",960,190,100,FG,e(u,0),900)
-        for j,(n,x,ph,col) in enumerate((("0–3","perfectly normal","Zero to three",DIM),("4–6","seriously impressive","Four to six",TEAL),("7–8","have you seen these before?","Seven or eight",YEL))):
-            g=e(u,s.at(k,ph)); y=300+j*165; rr(c,300,y,1320,135,26,"#1A2850",g); text(c,n,430,y+92,84,col,g,900); text(c,x,590,y+88,60,FG,g,800,"l")
-        text(c,"Your score? Tell me in the comments.",960,880,64,YEL,e(u,s.at(k,"Tell me")),900)
+    HEAD="8 easy questions"; icon=staticmethod(icon)
+    ROWS=(("0–3","perfectly normal","Zero to three",DIM),("4–6","seriously impressive","Four to six",TEAL),("7–8","have you seen these before?","Seven or eight",YEL))
 def thumb(c):
     backdrop(c,2,1280,720); globe(c,985,385,205,14); ropec(c,985,385,268,1,20); arrow(c,985,176,985,130,YEL,1,10,20,True); text(c,"+1 meter",48,215,146,YEL,1,900,"l"); text(c,"of rope.",48,345,120,FG,1,900,"l"); text(c,"How high?",48,600,122,FG,1,900,"l")
 E=Q1(D,QS)

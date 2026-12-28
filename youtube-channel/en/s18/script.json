@@ -1,0 +1,18 @@
+[
+ [
+  "hook",
+  "We keep rolling two dice. You're waiting for two sevens. I'm waiting for a six and an eight. And seven is the most common roll there is. Who has the edge?"
+ ],
+ [
+  "answer",
+  "Me. I win about fifty-five percent of the time."
+ ],
+ [
+  "why",
+  "A seven is more common than a six, and more common than an eight. But I don't care which of my numbers comes first. So for a good start, I have ten ways to roll the dice, and you only have six."
+ ],
+ [
+  "end",
+  "That's a bigger edge than a casino has at roulette."
+ ]
+]

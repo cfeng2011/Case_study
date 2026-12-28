@@ -1,0 +1,18 @@
+[
+ [
+  "hook",
+  "A shuffled deck. I turn over the cards, one by one. At some point, you have to say, now. If the next card is red, you win. With a perfect strategy, how often do you win?"
+ ],
+ [
+  "answer",
+  "Half the time. No matter what you do."
+ ],
+ [
+  "why",
+  "When you say now, the next card is exactly as likely to be red as the very last card. So you're really betting on the last card, and that one was fixed before you started."
+ ],
+ [
+  "end",
+  "I tried ten strategies, with a hundred thousand decks each. Every one of them came out at fifty percent."
+ ]
+]

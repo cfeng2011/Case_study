@@ -1,0 +1,19 @@
+{
+ "title": "The dice bet Warren Buffett tried on Bill Gates",
+ "description": "Four strange dice. You pick first, then I pick. Would you take the bet?\n\nAll 8 bets in one quiz: @q02@\n\nCheck it yourself (Python). It prints 24 out of 36 four times:\n\nfrom itertools import product\nred = (4, 4, 4, 4, 0, 0)\nblue = (3, 3, 3, 3, 3, 3)\ngreen = (6, 6, 2, 2, 2, 2)\nyellow = (5, 5, 5, 1, 1, 1)\nfor a, b in ((red, blue), (blue, green), (green, yellow), (yellow, red)):\n    print(sum(max(x, y) == x for x, y in product(a, b)), \"out of 36\")\n\nThese are Efron's dice. The Buffett and Gates story is told in Erica Klarreich, \"Mathematicians Roll Dice and Get Rock-Paper-Scissors\", Quanta Magazine, 2023. Their dice may have had different numbers.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #quiz #shorts",
+ "tags": [
+  "math",
+  "probability",
+  "paradox",
+  "quiz",
+  "brain teaser",
+  "shorts",
+  "dice",
+  "efron's dice",
+  "intransitive dice",
+  "warren buffett",
+  "bill gates",
+  "rock paper scissors"
+ ],
+ "chapters": {}
+}

@@ -1,0 +1,18 @@
+[
+ [
+  "hook",
+  "Ten people put their names in a hat, and everyone draws one. There's a sixty-three percent chance that somebody gets their own name. What if a thousand people do it?"
+ ],
+ [
+  "answer",
+  "Nothing changes. It's still sixty-three percent."
+ ],
+ [
+  "why",
+  "With a thousand people, each of them is a hundred times less likely to draw their own name. But there are also a hundred times more people who could. The two cancel out."
+ ],
+ [
+  "end",
+  "On average, exactly one person gets their own name. At an office party, or in a full stadium."
+ ]
+]

@@ -1,0 +1,17 @@
+{
+ "title": "Say NOW before a red card. How often can you win?",
+ "description": "You see every card before you decide. Does that help?\n\nAll 8 bets in one quiz: @q02@\n\nCheck it yourself (Python). It prints about 0.5 every time:\n\nimport random\ndef play(lead):\n    d = [1] * 26 + [0] * 26\n    random.shuffle(d)\n    for i in range(52):\n        red = sum(d[i:])\n        black = 52 - i - red\n        if red - black == lead or i == 51:\n            return d[i]\nfor lead in (1, 2, 3, 5):\n    print(lead, sum(play(lead) for _ in range(50000)) / 50000)\n\n26 red and 26 black cards. If you never say it, you get the last card.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #quiz #shorts",
+ "tags": [
+  "math",
+  "probability",
+  "paradox",
+  "quiz",
+  "brain teaser",
+  "shorts",
+  "cards",
+  "strategy",
+  "next card red",
+  "martingale"
+ ],
+ "chapters": {}
+}

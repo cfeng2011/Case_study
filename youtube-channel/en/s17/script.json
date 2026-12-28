@@ -1,0 +1,18 @@
+[
+ [
+  "hook",
+  "I flip a coin until it comes up heads. One flip pays two dollars. Two flips, four dollars. Three flips, eight dollars. It keeps doubling. A ticket costs twenty-five dollars, and the average prize is infinite. How often do you make a profit?"
+ ],
+ [
+  "answer",
+  "Only one time in sixteen."
+ ],
+ [
+  "why",
+  "To make a profit, you have to start with four tails in a row. So where does the infinite average come from? Every line of this table adds one dollar to it, and the table never ends."
+ ],
+ [
+  "end",
+  "But nobody is infinitely rich. If I can only pay you a million, your ticket is worth about twenty-one dollars."
+ ]
+]

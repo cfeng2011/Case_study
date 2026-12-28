@@ -1,0 +1,18 @@
+[
+ [
+  "hook",
+  "We keep flipping a coin. You win when heads, heads, heads shows up. I win when tails, heads, heads shows up. Whoever's first. How often do I win?"
+ ],
+ [
+  "answer",
+  "Seven times out of eight."
+ ],
+ [
+  "why",
+  "You can only win if the very first three flips are all heads. If they're not, there's a tails right before your first three heads. And look what that does. Tails, heads, heads. I'm done, one flip before you."
+ ],
+ [
+  "end",
+  "And whatever three flips you choose, I can find three that win at least two times out of three."
+ ]
+]

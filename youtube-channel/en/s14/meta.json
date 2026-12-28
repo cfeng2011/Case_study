@@ -1,0 +1,17 @@
+{
+ "title": "100 coin flips: do you get 6 in a row?",
+ "description": "Heads or tails, the same side six times in a row. What was your guess?\n\nAll 8 bets in one quiz: @q02@\n\nCheck it yourself (Python). It prints about 0.807:\n\nimport random, re\ndef streak():\n    s = \"\".join(random.choice(\"HT\") for _ in range(100))\n    return re.search(\"H{6}|T{6}\", s) is not None\nprint(sum(streak() for _ in range(50000)) / 50000)\n\nThe story about the professor: Malcolm Browne, New York Times, August 4, 1998. The homework there was 200 flips, and 200 flips contain a streak of six 96.5% of the time.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #quiz #shorts",
+ "tags": [
+  "math",
+  "probability",
+  "paradox",
+  "quiz",
+  "brain teaser",
+  "shorts",
+  "coin flip",
+  "streaks",
+  "randomness",
+  "fake data"
+ ],
+ "chapters": {}
+}

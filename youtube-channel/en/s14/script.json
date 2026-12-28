@@ -1,0 +1,18 @@
+[
+ [
+  "hook",
+  "You flip a coin a hundred times. How often do you get the same side six times in a row?"
+ ],
+ [
+  "answer",
+  "About eighty percent of the time. Look, here's one. And here's another."
+ ],
+ [
+  "why",
+  "With only six flips, that's rare. One chance in thirty-two. But in a hundred flips, a streak has ninety-five places to start."
+ ],
+ [
+  "end",
+  "A math professor used this to catch cheaters. Students who made up their coin flips avoided long streaks. And that gave them away."
+ ]
+]

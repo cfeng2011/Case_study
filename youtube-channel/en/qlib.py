@@ -53,4 +53,19 @@ class Quiz(lib.Episode):
         x=f"Said {'ABC'[q['ans']]}? +1 point"; text(c,x,RX+RW/2,y1+445,54,YEL,win(t,r+.3,r+2.2,.25),900); text(c,x,RX+RW/2,y1+205,54,YEL,win(t,r+2.65,T["take"]-.05,.25) if T["take"]>r+4 else 0,900)
         for j,x in enumerate(wrap(q["take"],60,900,RW)): text(c,x,RX,y1+215+j*74,60,YEL,e(t,T["take"]+j*.1),900,"l")
         if lay: c.restore()
+    # 开场八宫格和结尾计分：每期只改这几项
+    HEAD,SUB,SUBCUE,ROWS="8 questions","Pick A, B or C. Keep score.","pick an answer",()
+    icon=staticmethod(lambda c,i,t:None)
+    def intro(s,c,t):
+        u=t-s.t0["intro"]; L=s.al["intro"][1][-1]; z=1+.05*max(0,min(1,u/L)); c.save(); c.translate(960,540); c.scale(z,z); c.translate(-960,-540)
+        text(c,s.HEAD,960,150,112,FG,1,900); text(c,s.SUB,960,232,58,YEL,e(u,s.at("intro",s.SUBCUE)-.2),800)
+        for i in range(8):
+            x,y=300+(i%4)*440,415+(i//4)*310; g=pop(t,-.3 if i==0 else .05+i*.24)
+            if g>0: c.save(); c.translate(x,y); c.scale(g,g); rr(c,-190,-130,380,260,26,"#1A2850"); rr(c,-190,-130,380,260,26,"#4A60A0",.9,3); s.icon(c,i,t); text(c,str(i+1),-160,-86,42,YEL,1,900); c.restore()
+        c.restore()
+    def score(s,c,u):
+        k="end"; text(c,"How did your gut do?",960,190,100,FG,e(u,0),900)
+        for j,(n,x,ph,col) in enumerate(s.ROWS):
+            g=e(u,s.at(k,ph)); y=300+j*165; rr(c,300,y,1320,135,26,"#1A2850",g); text(c,n,430,y+92,84,col,g,900); text(c,x,590,y+88,fit(x,60,800,990),FG,g,800,"l")
+        text(c,"Your score? Tell me in the comments.",960,880,64,YEL,e(u,s.at(k,"Tell me")),900)
     def cli(s,thumb): super().cli({},thumb)

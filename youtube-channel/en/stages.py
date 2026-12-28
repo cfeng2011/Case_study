@@ -64,6 +64,10 @@ PIP={1:((0,0),),2:((-1,-1),(1,1)),3:((-1,-1),(0,0),(1,1)),4:((-1,-1),(1,-1),(-1,
 def die(c,x,y,s,n,a=1,deg=0,col=FG,pc=BG):
     c.save(); c.translate(x,y); c.rotate(deg); rr(c,-s/2,-s/2,s,s,s*.2,col,a); [c.drawCircle(px*s*.27,py*s*.27,s*.092,P(pc,a)) for px,py in PIP[n]]; c.restore()
 def dollar(c,x,y,r,a=1): c.drawCircle(x,y,r,P(YEL,a)); text(c,"$",x,y+r*.5,r*1.4,BG,a,900)
+def stamp(c,x,y,s,sz,col,t,t0,deg=-10,al=1):
+    g=1+.4*(1-sm(t,t0,.2)); a=al*e(t,t0,.18)
+    if a<=0: return
+    c.save(); c.translate(x,y); c.rotate(deg); c.scale(g,g); w=font(sz,900).measureText(s); rr(c,-w/2-34,-sz*.78,w+68,sz*1.16,18,BG,.82*a); rr(c,-w/2-34,-sz*.78,w+68,sz*1.16,18,col,a,10); text(c,s,0,sz*.18,sz,col,a,900); c.restore()
 def panel(c,x,y,w,h,a=1,r=24): rr(c,x,y,w,h,r,"#0B1326",.55*a); rr(c,x,y,w,h,r,"#3A4C7A",.7*a,3)
 
 # ---------- 1 绳子绕地球 ----------
@@ -98,16 +102,16 @@ def st_rope(c,t,T):
 # ---------- 2 土豆 ----------
 PO=[(x,y) for y,r in((0,7),(-46,6),(-90,5),(-132,4),(-170,2)) for x in [(i-(r-1)/2)*78 for i in range(r)]]
 def st_potato(c,t,T):
-    a=1-sm(t,T["ans"]+.2,.35)
+    a=1-sm(t,T["look"]-.3,.3); r=T["ans"]
     if a>0:
         dry=sm(t,T["sun"],2.5); q=e(t,T["sun"],.6); sun(c,930+260*(1-q),150-60*(1-q),70,t,a*q)
-        for i,(x,y) in enumerate(PO): g=max(0,min(1,(t-T["q"]-i*.05)/.4)); g>0 and potato(c,400+x,452+y-420*(1-g*g),.98-.1*dry,i,a*min(1,g*3))
-        rr(c,90,470,620,96,12,"#8A5F2F",a); [rr(c,90,470+j*50,620,42,8,"#A97840",a) for j in(0,1)]; rr(c,60,572,680,26,8,"#8FA3CF",a); rr(c,250,598,300,96,14,"#31456F",a); v=f"{int(100*min(1,max(0,(t-T['q']-.3)/1.4)))} kg" if t<T["how"] else "? kg"; text(c,v,400,668,64,YEL,a,900)
+        for i,(x,y) in enumerate(PO): g=max(0,min(1,(t-T["q"]-i*.05)/.4)); k=1-sm(t,r+.1+(23-i)*.045,.35) if i>12 else 1; g>0 and k>.02 and potato(c,400+x,452+y-420*(1-g*g),(.98-.1*dry)*k,i,a*min(1,g*3))
+        rr(c,90,470,620,96,12,"#8A5F2F",a); [rr(c,90,470+j*50,620,42,8,"#A97840",a) for j in(0,1)]; rr(c,60,572,680,26,8,"#8FA3CF",a); rr(c,250,598,300,96,14,"#31456F",a); v=f"{int(100*min(1,max(0,(t-T['q']-.3)/1.4)))} kg" if t<T["how"] else "? kg" if t<r else "50 kg"; t>=r and rr(c,250,598,300,96,14,TEAL,a); j=1+.22*max(0,math.sin((t-r)*8))*math.exp(-(t-r)*3) if t>=r else 1; text(c,v,400,668+(j-1)*30,64*j,BG if t>=r else YEL,a,900)
         w="99%" if t<T["to98"] else "98%"; text(c,w,925,430,150,BLUE,a*e(t,T["w99"]),900); text(c,"water",925,500,60,BLUE,a*e(t,T["w99"]),800)
         if t>T["to98"]: rr(c,742,296,366,234,26,YEL,a*win(t,T["to98"],T["to98"]+1.2),6)
-    b=e(t,T["ans"]+.35,.4)
+    b=e(t,T["look"]-.12,.4)
     if b>0:
-        n=100-50*sm(t,T["dry"]+.3,max(1.5,T["fifty"]-T["dry"]-.6)); N=int(math.ceil(n-1e-6)); g=62; hl=e(t,T["look"])
+        n=100-50*sm(t,T["dry"]+.3,max(1.5,T["fifty"]-T["dry"]-.6)); N=int(math.ceil(n-1e-6)); g=62; hl=e(t,T["look"]+.45)
         for i in range(100):   # 从上往下蒸发；左下角是不含水的 1 公斤
             r,q=divmod(i,10); x,y=40+q*g,60+r*g; solid=i==90; k=i if i<90 else i-1; gone=(100-n)-k if not solid else -1
             if gone>=1: rr(c,x+3,y+3,g-6,g-6,10,"#33456F",.35*b,2); continue
@@ -122,7 +126,7 @@ def st_speed(c,t,T):
         go,bk=T["go"],T["back"]; x=255+595*sm(t,go,max(1.2,min(2.6,bk-go-.3))); fl=False
         if t>bk: x=850-330*sm(t,bk,1.7); fl=True
         car(c,x,Y-8,1.15,RED,1,fl); rr(c,x-95,Y-190,190,70,16,"#0B1326",.8); text(c,"? mph" if fl else "30 mph",x,Y-138,52,YEL if fl else FG,1,900)
-        text(c,"whole trip: average 60 mph",560,470,66,YEL,e(t,T["avg"]),900)
+        text(c,"whole trip: average 60 mph",560,470,66,YEL,e(t,T["avg"]),900); stamp(c,560,640,"IMPOSSIBLE",112,RED,t,T["ans"]+.12,-5,1-sm(t,T["say"]-.2,.18))
     else:
         a=1-sm(t,T["thou"]-.25,.3); text(c,"30 miles",560,Y+72,50,DIM,a*e(t,T["say"]),800) if t<T["sixty"] else text(c,"there and back: 60 miles",560,Y+72,50,FG,a,800)
         x=255+595*sm(t,T["took"],2.2)
@@ -154,7 +158,7 @@ def st_hospital(c,t,T):
     b=e(t,T["ans"]+.35,.4)
     if b>0:
         if not _YR: _YR.append(_year())
-        n=int(365*min(1,max(0,t-T["sim"])/4.2)); r=np.random.default_rng(5); J=r.uniform(-7,7,(2,365))
+        t0=T["ans"]+.55; n=int(365*min(1,max(0,t-t0)/max(3,T["sim"]+3.4-t0))); r=np.random.default_rng(5); J=r.uniform(-7,7,(2,365))
         for j,(v,lab,col) in enumerate(zip(_YR[0],("small hospital","big hospital"),(TEAL,BLUE))):
             y0=60+j*350; h=280; Y=lambda q:y0+h-h*(q-10)/80; panel(c,20,y0-14,1080,h+28,b,18); hi=(j==0 and T["swing"]<t<T["close"]) or (j==1 and T["close"]<t<T["study"])
             if hi: s=v.std(); rr(c,30,Y(50+2*s),860,Y(50-2*s)-Y(50+2*s),10,YEL,.16)
@@ -191,7 +195,7 @@ def st_plane(c,t,T):
             if after and two: rr(c,x-20,y-22,40,44,10,YEL if i==99 else TEAL,f*e(t,T["two"])*(.65+.35*math.sin(t*7+i)),6)
         if not after:
             if t>T["first"]: j=S[0][0]; g=win(t,T["first"],T["rest"]+.6); x,y=SX(j),SY(j); arrow(c,x,y-150,x,y-30,RED,g,9,24); text(c,"first person: random seat",min(760,max(360,x)),y-168,46,RED,g,900) if y>300 else text(c,"first person: random seat",min(760,max(360,x)),y-168,46,RED,g,900)
-            g=win(t,T["last"],T["ans"]+.3); rr(c,SX(99)-16,SY(99)-18,32,36,8,BG,f*(1 if t>T["last"]-.9 else 0)); text(c,"?",SX(99),SY(99)+13,36,YEL,f*(1 if t>T["last"]-.9 else 0),900); rr(c,SX(99)-21,SY(99)-23,42,46,10,YEL,g,7); arrow(c,SX(99),SY(99)+140,SX(99),SY(99)+32,YEL,g,9,24); text(c,"last person's seat: free?",1100,SY(99)+190,50,YEL,g,900,"r")
+            g=win(t,T["last"],T["sim"]+.2); rr(c,SX(99)-16,SY(99)-18,32,36,8,BG,f*(1 if t>T["last"]-.9 else 0)); text(c,"?",SX(99),SY(99)+13,36,YEL,f*(1 if t>T["last"]-.9 else 0),900); rr(c,SX(99)-21,SY(99)-23,42,46,10,YEL,g,7); arrow(c,SX(99),SY(99)+140,SX(99),SY(99)+32,YEL,g,9,24); text(c,"last person's seat: free?" if t<T["ans"] else "free half the time",1100,SY(99)+190,50 if t<T["ans"] else 62,YEL if t<T["ans"] else TEAL,g,900,"r")
         else:
             g=e(t,T["two"]+.2); arrow(c,SX(0),130,SX(0),SY(0)-34,TEAL,g,9,24); text(c,"first person's seat",40,110,50,TEAL,g,900,"l"); arrow(c,SX(99),640,SX(99),SY(99)+34,YEL,g,9,24); text(c,"their own seat",1100,695,50,YEL,g,900,"r")
             g=win(t,T["any"],T["pick"]); i=57; rr(c,SX(i)-20,SY(i)-22,40,44,10,RED,g,6); text(c,"empty?",30,640,48,RED,g,900,"l"); text(c,"its owner would sit there",30,697,46,RED,g,800,"l")
@@ -257,7 +261,7 @@ def st_monty(c,t,T):
         if not classic:
             q=max(0,min(1,(t-T["trip"]-.25)/.75)); x=630+160*q; d=0 if q<=0 else 78*q*q; g=e(t,T["trip"]-.3)
             host(c,x if t<T["open"]+.5 else x-60*sm(t,T["open"]+.5,.5),580,d if t<T["open"]+.5 else 78+12*sm(t,T["open"]+.5,.4),2.6,a*g)
-            text(c,"oops!",700,110,80,RED,a*win(t,T["trip"]+.7,T["trip"]+2.1),900); g=a*e(t,T["sw"]); arrow(c,300,90,445,90,YEL,g,11,30) if 0 else None; text(c,"switch?",560,640,70,YEL,g,900);
+            text(c,"oops!",700,110,80,RED,a*win(t,T["trip"]+.7,T["trip"]+2.1),900); g=a*e(t,T["sw"]); arrow(c,300,90,445,90,YEL,g,11,30) if 0 else None; text(c,"switch?",560,640,70,YEL,g*(1-sm(t,T["ans"]-.05,.15)),900); [text(c,"50%",x,y,96*(1+.2*max(0,math.sin((t-T["ans"])*8))*math.exp(-(t-T["ans"])*3)),TEAL,a*e(t,T["ans"]+.05,.2),900) for x,y in((185,728),(560,728))] if t>=T["ans"] else 0
         else:
             host(c,715,580,0,2.6,a); k=a*e(t,T["host"]); c.drawCircle(760,310,9,P(FG,k)); c.drawCircle(748,270,14,P(FG,k)); rr(c,610,70,230,160,50,FG,k); car(c,725,190,1.0,RED,k); text(c,"knows",725,112,38,BG,k,800)
             g=a*e(t,T["clue"]); rr(c,150,660,820,66,12,"#33456F",g); rr(c,150,660,820*2/3*sm(t,T["clue"],.8),66,12,TEAL,g); text(c,"switching wins: 2 in 3",150+820/3,709,44,BG,g,900)
@@ -284,17 +288,17 @@ def _games(n=26):
     return O
 _GM=_games()
 def st_dice(c,t,T):
-    a=1-sm(t,T["gut"]-.3,.3)
+    a=1-sm(t,T["gut"]-.2,.22)
     if a>0:
         w=1-sm(t,T["roll"]-.1,.3); w>0 and die(c,560,330-26*abs(math.sin((t-T["q"])*4)),250,int(np.random.default_rng(int((t-T["q"])*4)).integers(1,7)),w*e(t,T["q"]),11*math.sin((t-T["q"])*5))
         for i,n in enumerate((4,2,2,6)):
             t0=T["roll"]+.15+i*.62; u=(t-t0)/.42
             if u<0: continue
             f=n if u>=1 else int(np.random.default_rng(int(t*18)+i).integers(1,7)); x=175+i*257; y=330-90*(1-min(1,u))*abs(math.cos(min(1,u)*4.7)); die(c,x,y,190,f,a,0 if u>=1 else 240*(1-u)); g=a*e(t,T["back"]+.2+i*.16); rr(c,x-108,330-108,216,216,44,TEAL,g,9); text(c,"even",x,500,56,TEAL,g,900)
-        text(c,"average number of rolls = ?",560,650,68,YEL,a*e(t,T["how"]),900)
-    a=win(t,T["gut"],T["play"])
+        text(c,"average number of rolls = "+("?" if t<T["ans"] else "1.5"),560,650,68,YEL if t<T["ans"] else TEAL,a*e(t,T["how"]),900)
+    a=win(t,T["gut"]-.16,T["play"])
     if a>0:
-        for i,n in enumerate((2,4,6)): die(c,290+i*270,250,200,n,a*e(t,T["gut"]+.5+i*.18),0,FG if n!=6 else YEL)
+        for i,n in enumerate((2,4,6)): die(c,290+i*270,250,200,n,a*e(t,T["gut"]-.1+i*.3),0,FG if n!=6 else YEL)
         text(c,"1 in 3 is a six",560,480,72,FG,a*e(t,T["chance"]),900); text(c,"so: 3 rolls?",560,620,96,YEL,a*e(t,T["three"]),900); strike(c,330,790,588,t,T["play"]-.75,RED,14)
     a=win(t,T["play"],T["surv"])
     if a>0:

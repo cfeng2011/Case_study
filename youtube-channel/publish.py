@@ -4,7 +4,7 @@
  publish.py check                            查看授权的是哪个频道
  publish.py upload ep01 [2027-01-09T12:00:00Z]  以私享上传（长视频含封面）；给出时间就同时定时公开（省一次额度）
  publish.py replace ep02 2027-01-09T12:00:00Z   用本地新版换掉还没公开的旧版（公开过或有播放的会拒绝）
- publish.py cleanup                          删除被取代的私享旧片（en/old_uploads.json，每支 50）
+ publish.py cleanup [小时|all]               删除被取代的私享旧片（en/old_uploads.json，每支 50）；默认只删 36 小时内会自动公开的，all 全删
  publish.py assets ep01 [thumb,list,captions]   补封面、播放列表、字幕，做过的自动跳过
  publish.py schedule ep02 2027-01-09T12:00:00Z  检查通过后定时公开
  publish.py status ep01 / public ep01        查看处理状态 / 检查通过后公开
@@ -16,7 +16,7 @@
 额度：整个 Google 项目每天 10,000 单位，与主人的老频道共用，08:00 UTC 重置。改视频/列表/封面各 50，字幕 400，
 查询 1；上传另有每天 100 次的单独额度。本频道每天尽量不超过 1,000。短视频画面里已有大字幕，不再传字幕文件。
 client_secret 不经过本脚本：由运行环境的代理附加到 accounts.google.com。"""
-import re,sys,os,json,base64,hashlib,secrets,time,csv,urllib.parse as U,urllib.request as R,urllib.error
+import re,sys,os,json,base64,hashlib,secrets,time,calendar,csv,urllib.parse as U,urllib.request as R,urllib.error
 NAME="Gut vs Math"; CID="UCh9LSitt9MMANiQwdHPRsOQ"; PL="PLG0laYoqEM-Q"  # @gutvsmathlab；播放列表 Episodes
 D=os.path.dirname(os.path.abspath(__file__))+"/en"
 C=os.path.expanduser("~/.config/gutvsmath-youtube"); API="https://www.googleapis.com/"
@@ -154,10 +154,15 @@ def main(a):
         o=ids(); o.pop(ep); json.dump(o,open(D+"/published.json","w"),indent=1); upload(h,ep,a[2] if len(a)>2 else None)
     elif a[0]=="cleanup":
         h=H(); guard(h)
+        lim=float(a[1]) if len(a)>1 and a[1]!="all" else 36; Q=[]
         for i in old():
             if i in ids().values(): sys.exit("拒绝：在用的视频 "+i)
-            if mine_private(h,i): drop(h,i)
-            old(i,False)
+            v=mine_private(h,i)
+            if v is None: old(i,False); continue
+            p=v["status"].get("publishAt"); Q.append(((calendar.timegm(time.strptime(p[:19],"%Y-%m-%dT%H:%M:%S"))-time.time())/3600 if p else 1e9,i,p,v["snippet"]["title"]))
+        for x,i,p,n in sorted(Q):   # 最先要公开的先删
+            if x<lim or "all" in a: drop(h,i); old(i,False)
+            else: print("以后再删",i,p or "没有定时",n[:50])
     elif a[0]=="assets": h=H(); guard(h); assets(h,a[1],a[2].split(",") if len(a)>2 else ["thumb","list","captions"])
     elif a[0]=="comments": h=H(); guard(h); comments(h)
     elif a[0]=="reply":

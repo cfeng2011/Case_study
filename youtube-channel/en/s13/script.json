@@ -1,0 +1,18 @@
+[
+ [
+  "hook",
+  "Three cards. One is red on both sides, one is blue on both sides, and one is half red, half blue. I put one on the table, and you see red. How often is the other side red, too?"
+ ],
+ [
+  "answer",
+  "Two times out of three. Not half."
+ ],
+ [
+  "why",
+  "It feels like half, because only two cards can be lying there. But don't count the cards. Count the red sides. There are three of them, and each one is equally likely to be the side you see."
+ ],
+ [
+  "end",
+  "Two of the three belong to the all-red card. A million draws say the same."
+ ]
+]

@@ -1,0 +1,839 @@
+1
+00:00:00,400 --> 00:00:01,249
+Eight bets.
+
+2
+00:00:01,259 --> 00:00:02,545
+They all sound fair.
+
+3
+00:00:02,555 --> 00:00:03,969
+Only one of them is.
+
+4
+00:00:03,979 --> 00:00:05,994
+For each one, go with your gut, pick an answer,
+
+5
+00:00:06,004 --> 00:00:07,139
+and keep score.
+
+6
+00:00:07,149 --> 00:00:08,474
+Then we check the math.
+
+7
+00:00:08,484 --> 00:00:08,882
+Ready?
+
+8
+00:00:09,754 --> 00:00:10,534
+Bet one.
+
+9
+00:00:10,544 --> 00:00:11,918
+I have three cards.
+
+10
+00:00:11,928 --> 00:00:13,688
+One is red on both sides.
+
+11
+00:00:13,698 --> 00:00:15,648
+One is blue on both sides.
+
+12
+00:00:15,658 --> 00:00:18,298
+And one is red on one side, and blue on the other.
+
+13
+00:00:18,308 --> 00:00:21,008
+I pull one out of a bag, and put it on the table.
+
+14
+00:00:21,018 --> 00:00:22,698
+The side you see is red.
+
+15
+00:00:22,708 --> 00:00:25,138
+I bet you ten dollars that the other side is red,
+
+16
+00:00:25,148 --> 00:00:25,836
+too.
+
+17
+00:00:25,846 --> 00:00:27,246
+How often do I win?
+
+18
+00:00:27,256 --> 00:00:28,366
+A, half the time.
+
+19
+00:00:28,376 --> 00:00:30,156
+B, two times out of three.
+
+20
+00:00:30,166 --> 00:00:31,819
+C, three times out of four.
+
+21
+00:00:37,019 --> 00:00:37,879
+It's B.
+
+22
+00:00:37,889 --> 00:00:39,445
+Two times out of three.
+
+23
+00:00:39,455 --> 00:00:41,210
+It feels like half, because only two
+
+24
+00:00:41,220 --> 00:00:42,844
+cards can be lying there.
+
+25
+00:00:42,854 --> 00:00:44,324
+But don't count the cards.
+
+26
+00:00:44,334 --> 00:00:45,819
+Count the red sides.
+
+27
+00:00:45,829 --> 00:00:46,884
+There are three of them,
+
+28
+00:00:46,894 --> 00:00:48,424
+and each one is equally likely to
+
+29
+00:00:48,434 --> 00:00:49,939
+be the side you see.
+
+30
+00:00:49,949 --> 00:00:52,477
+Two of the three belong to the all-red card.
+
+31
+00:00:52,487 --> 00:00:53,877
+So two times out of three,
+
+32
+00:00:53,887 --> 00:00:55,827
+the other side is red as well.
+
+33
+00:00:55,837 --> 00:00:57,467
+A million draws say the same.
+
+34
+00:00:58,253 --> 00:00:59,078
+Bet two.
+
+35
+00:00:59,088 --> 00:01:01,228
+You flip a coin a hundred times.
+
+36
+00:01:01,238 --> 00:01:02,798
+I bet that somewhere in there,
+
+37
+00:01:02,808 --> 00:01:05,245
+you get the same side six times in a row.
+
+38
+00:01:05,255 --> 00:01:06,710
+How often do I win?
+
+39
+00:01:06,720 --> 00:01:08,740
+A, about five percent of the time.
+
+40
+00:01:08,750 --> 00:01:10,615
+B, about thirty percent.
+
+41
+00:01:10,625 --> 00:01:12,155
+C, about eighty percent.
+
+42
+00:01:17,335 --> 00:01:18,155
+It's C.
+
+43
+00:01:18,165 --> 00:01:19,485
+About eighty percent.
+
+44
+00:01:19,495 --> 00:01:20,600
+Look, here's one.
+
+45
+00:01:20,610 --> 00:01:21,815
+And here's another.
+
+46
+00:01:21,825 --> 00:01:23,795
+With only six flips, that's rare.
+
+47
+00:01:23,805 --> 00:01:25,639
+It's one chance in thirty-two.
+
+48
+00:01:25,649 --> 00:01:27,039
+But in a hundred flips,
+
+49
+00:01:27,049 --> 00:01:29,794
+a streak has ninety-five places to start.
+
+50
+00:01:29,804 --> 00:01:32,365
+A math professor used this to catch cheaters.
+
+51
+00:01:32,375 --> 00:01:35,225
+His students had to flip a coin two hundred times,
+
+52
+00:01:35,235 --> 00:01:36,920
+or just make the list up.
+
+53
+00:01:36,930 --> 00:01:39,865
+If there was no streak of six, he called it a fake.
+
+54
+00:01:39,875 --> 00:01:41,393
+And he caught nearly all of them.
+
+55
+00:01:42,193 --> 00:01:43,048
+Bet three.
+
+56
+00:01:43,058 --> 00:01:44,968
+Ten people put their names in a hat,
+
+57
+00:01:44,978 --> 00:01:46,833
+and everyone draws one.
+
+58
+00:01:46,843 --> 00:01:47,948
+I bet that at least one of them
+
+59
+00:01:47,958 --> 00:01:49,471
+draws their own name.
+
+60
+00:01:49,481 --> 00:01:52,251
+I win that bet sixty-three percent of the time.
+
+61
+00:01:52,261 --> 00:01:54,401
+Now, what if a thousand people do it?
+
+62
+00:01:54,411 --> 00:01:56,491
+A, I win almost every time.
+
+63
+00:01:56,501 --> 00:01:58,181
+B, nothing changes.
+
+64
+00:01:58,191 --> 00:01:59,763
+C, I almost never win.
+
+65
+00:02:04,947 --> 00:02:05,752
+It's B.
+
+66
+00:02:05,762 --> 00:02:07,252
+Nothing changes.
+
+67
+00:02:07,262 --> 00:02:08,588
+With a thousand people,
+
+68
+00:02:08,597 --> 00:02:10,127
+each of them is a hundred times less
+
+69
+00:02:10,137 --> 00:02:12,059
+likely to draw their own name.
+
+70
+00:02:12,069 --> 00:02:13,479
+But there are also a hundred times
+
+71
+00:02:13,489 --> 00:02:15,049
+more people who could.
+
+72
+00:02:15,059 --> 00:02:16,488
+The two cancel out.
+
+73
+00:02:16,498 --> 00:02:19,805
+On average, exactly one person gets their own name.
+
+74
+00:02:19,815 --> 00:02:22,880
+At an office party, or in a full stadium.
+
+75
+00:02:22,890 --> 00:02:24,785
+And the chance that nobody does stays at
+
+76
+00:02:24,795 --> 00:02:26,251
+about thirty-seven percent.
+
+77
+00:02:27,046 --> 00:02:27,851
+Bet four.
+
+78
+00:02:27,861 --> 00:02:29,359
+Here are four strange dice.
+
+79
+00:02:29,369 --> 00:02:30,844
+You pick any one you like.
+
+80
+00:02:30,854 --> 00:02:32,664
+Then I pick one of the other three.
+
+81
+00:02:32,674 --> 00:02:35,125
+We both roll, and the higher number wins.
+
+82
+00:02:35,135 --> 00:02:36,245
+Who's the favorite?
+
+83
+00:02:36,255 --> 00:02:38,087
+A, me, every single time.
+
+84
+00:02:38,097 --> 00:02:40,029
+B, you, because you choose first.
+
+85
+00:02:40,039 --> 00:02:41,049
+C, nobody.
+
+86
+00:02:41,059 --> 00:02:41,655
+It's even.
+
+87
+00:02:46,847 --> 00:02:48,067
+It's A.
+
+88
+00:02:48,077 --> 00:02:49,572
+Me, every single time.
+
+89
+00:02:49,582 --> 00:02:51,137
+Because whichever one you pick,
+
+90
+00:02:51,147 --> 00:02:53,501
+another one beats it two times out of three.
+
+91
+00:02:53,511 --> 00:02:54,726
+Red beats blue.
+
+92
+00:02:54,736 --> 00:02:55,961
+Blue beats green.
+
+93
+00:02:55,971 --> 00:02:57,271
+Green beats yellow.
+
+94
+00:02:57,281 --> 00:02:58,636
+And yellow beats red.
+
+95
+00:02:58,646 --> 00:03:00,697
+It's like rock, paper, scissors.
+
+96
+00:03:00,707 --> 00:03:01,817
+There is no best one,
+
+97
+00:03:01,827 --> 00:03:03,862
+so you never want to choose first.
+
+98
+00:03:03,872 --> 00:03:05,437
+Bill Gates says that Warren Buffett
+
+99
+00:03:05,447 --> 00:03:07,162
+once tried this on him.
+
+100
+00:03:07,172 --> 00:03:08,437
+Gates looked at the dice,
+
+101
+00:03:08,447 --> 00:03:09,996
+and told Buffett to go first.
+
+102
+00:03:10,793 --> 00:03:11,719
+Bet five.
+
+103
+00:03:11,728 --> 00:03:14,043
+I flip a coin until it comes up heads.
+
+104
+00:03:14,053 --> 00:03:16,619
+If that's the first flip, you get two dollars.
+
+105
+00:03:16,629 --> 00:03:18,423
+The second flip, four dollars.
+
+106
+00:03:18,433 --> 00:03:19,398
+The third, eight.
+
+107
+00:03:19,408 --> 00:03:21,168
+It doubles every time.
+
+108
+00:03:21,178 --> 00:03:23,908
+A ticket costs twenty-five dollars, and on paper,
+
+109
+00:03:23,918 --> 00:03:25,813
+your average prize is infinite.
+
+110
+00:03:25,823 --> 00:03:27,523
+How often do you make a profit?
+
+111
+00:03:27,533 --> 00:03:28,653
+A, half the time.
+
+112
+00:03:28,663 --> 00:03:30,298
+B, one time in four.
+
+113
+00:03:30,308 --> 00:03:32,016
+C, one time in sixteen.
+
+114
+00:03:37,195 --> 00:03:37,975
+It's C.
+
+115
+00:03:37,985 --> 00:03:39,815
+One time in sixteen.
+
+116
+00:03:39,825 --> 00:03:42,230
+Half of all games end on the very first flip,
+
+117
+00:03:42,240 --> 00:03:43,825
+and pay two dollars.
+
+118
+00:03:43,835 --> 00:03:45,450
+To make a profit, you have to start
+
+119
+00:03:45,460 --> 00:03:47,246
+with four tails in a row.
+
+120
+00:03:47,256 --> 00:03:49,906
+So where does that infinite average come from?
+
+121
+00:03:49,916 --> 00:03:52,426
+Every line of this table adds one dollar to it,
+
+122
+00:03:52,436 --> 00:03:54,231
+and the table never ends.
+
+123
+00:03:54,241 --> 00:03:56,196
+But I'm not infinitely rich.
+
+124
+00:03:56,206 --> 00:03:58,131
+If I can only pay you a million,
+
+125
+00:03:58,141 --> 00:04:00,272
+the table stops after twenty lines,
+
+126
+00:04:00,281 --> 00:04:03,182
+and your ticket is worth about twenty-one dollars.
+
+127
+00:04:03,191 --> 00:04:04,436
+You paid twenty-five.
+
+128
+00:04:05,221 --> 00:04:06,131
+Bet six.
+
+129
+00:04:06,141 --> 00:04:07,892
+We keep rolling two dice.
+
+130
+00:04:07,902 --> 00:04:09,551
+You're waiting for two sevens.
+
+131
+00:04:09,561 --> 00:04:11,526
+I'm waiting for a six and an eight.
+
+132
+00:04:11,536 --> 00:04:14,088
+And seven is the most common roll there is.
+
+133
+00:04:14,098 --> 00:04:15,308
+Who's the favorite?
+
+134
+00:04:15,318 --> 00:04:16,167
+A, you.
+
+135
+00:04:16,177 --> 00:04:17,158
+B, me.
+
+136
+00:04:17,168 --> 00:04:18,178
+C, nobody.
+
+137
+00:04:18,188 --> 00:04:18,784
+It's even.
+
+138
+00:04:23,967 --> 00:04:24,912
+It's B.
+
+139
+00:04:24,922 --> 00:04:25,647
+Me.
+
+140
+00:04:25,657 --> 00:04:27,847
+A seven is more common than a six,
+
+141
+00:04:27,857 --> 00:04:29,667
+and more common than an eight.
+
+142
+00:04:29,677 --> 00:04:32,068
+But I don't care which of my numbers comes first.
+
+143
+00:04:32,078 --> 00:04:33,328
+So for a good start,
+
+144
+00:04:33,338 --> 00:04:35,288
+I have ten ways to roll the dice,
+
+145
+00:04:35,298 --> 00:04:37,068
+and you only have six.
+
+146
+00:04:37,078 --> 00:04:39,208
+We played four hundred thousand games,
+
+147
+00:04:39,218 --> 00:04:41,511
+and I won about fifty-five percent of them.
+
+148
+00:04:41,521 --> 00:04:43,376
+That may not sound like much.
+
+149
+00:04:43,386 --> 00:04:44,591
+But it's a bigger edge than a
+
+150
+00:04:44,601 --> 00:04:45,975
+casino has at roulette.
+
+151
+00:04:46,761 --> 00:04:47,667
+Bet seven.
+
+152
+00:04:47,676 --> 00:04:50,411
+We flip a coin until one of two patterns shows up.
+
+153
+00:04:50,421 --> 00:04:52,296
+You win with heads, heads, heads.
+
+154
+00:04:52,306 --> 00:04:54,344
+I win with tails, heads, heads.
+
+155
+00:04:54,354 --> 00:04:56,989
+In any three flips, both are equally likely.
+
+156
+00:04:56,999 --> 00:04:58,424
+How often do I win?
+
+157
+00:04:58,434 --> 00:04:59,599
+A, half the time.
+
+158
+00:04:59,609 --> 00:05:01,444
+B, two times out of three.
+
+159
+00:05:01,454 --> 00:05:03,264
+C, seven times out of eight.
+
+160
+00:05:08,459 --> 00:05:09,234
+It's C.
+
+161
+00:05:09,244 --> 00:05:10,869
+Seven times out of eight.
+
+162
+00:05:10,879 --> 00:05:12,439
+You can only win if the very first
+
+163
+00:05:12,449 --> 00:05:14,324
+three flips are all heads.
+
+164
+00:05:14,334 --> 00:05:15,881
+That's one chance in eight.
+
+165
+00:05:15,891 --> 00:05:17,441
+If they're not, there's a tails right
+
+166
+00:05:17,451 --> 00:05:19,281
+before your first three heads.
+
+167
+00:05:19,291 --> 00:05:20,726
+And look what that does.
+
+168
+00:05:20,736 --> 00:05:22,196
+Tails, heads, heads.
+
+169
+00:05:22,206 --> 00:05:24,126
+I'm done, one flip before you.
+
+170
+00:05:24,136 --> 00:05:26,236
+And it works against every pattern.
+
+171
+00:05:26,246 --> 00:05:28,006
+Whatever three flips you choose,
+
+172
+00:05:28,016 --> 00:05:29,546
+I can find three that win at least
+
+173
+00:05:29,556 --> 00:05:30,833
+two times out of three.
+
+174
+00:05:31,613 --> 00:05:32,443
+Last bet.
+
+175
+00:05:32,453 --> 00:05:34,818
+A shuffled deck, half red, half black.
+
+176
+00:05:34,828 --> 00:05:36,968
+I turn over the cards, one by one.
+
+177
+00:05:36,978 --> 00:05:38,854
+At some point, you have to say, now.
+
+178
+00:05:38,864 --> 00:05:40,999
+If the next card is red, you win.
+
+179
+00:05:41,009 --> 00:05:42,194
+So you can count the cards,
+
+180
+00:05:42,204 --> 00:05:43,879
+and wait for a good moment.
+
+181
+00:05:43,889 --> 00:05:46,845
+With a perfect strategy, how often do you win?
+
+182
+00:05:46,855 --> 00:05:48,055
+A, half the time.
+
+183
+00:05:48,065 --> 00:05:49,785
+B, about sixty percent.
+
+184
+00:05:49,795 --> 00:05:51,406
+C, about seventy percent.
+
+185
+00:05:56,599 --> 00:05:57,324
+It's A.
+
+186
+00:05:57,334 --> 00:05:59,469
+Half the time, no matter what you do.
+
+187
+00:05:59,479 --> 00:06:00,984
+Say you wait until there are more red
+
+188
+00:06:00,994 --> 00:06:02,699
+cards left than black.
+
+189
+00:06:02,709 --> 00:06:04,374
+That gives you a small edge.
+
+190
+00:06:04,384 --> 00:06:06,314
+But in one deck out of twenty-seven,
+
+191
+00:06:06,324 --> 00:06:09,349
+that moment never comes, and you lose for sure.
+
+192
+00:06:09,359 --> 00:06:11,014
+That eats up the whole edge.
+
+193
+00:06:11,024 --> 00:06:12,494
+Here's the neat part.
+
+194
+00:06:12,504 --> 00:06:15,154
+When you say now, the next card is exactly as
+
+195
+00:06:15,164 --> 00:06:17,804
+likely to be red as the very last card.
+
+196
+00:06:17,814 --> 00:06:20,004
+So you're really betting on the last card,
+
+197
+00:06:20,014 --> 00:06:22,559
+and that one was fixed before you started.
+
+198
+00:06:22,569 --> 00:06:24,064
+I tried ten strategies,
+
+199
+00:06:24,074 --> 00:06:26,127
+with a hundred thousand decks each.
+
+200
+00:06:26,137 --> 00:06:28,632
+Every one of them came out at fifty percent.
+
+201
+00:06:28,642 --> 00:06:30,361
+The only fair bet in this video.
+
+202
+00:06:31,153 --> 00:06:32,558
+So, how did you do?
+
+203
+00:06:32,568 --> 00:06:35,188
+Zero to three, keep your money in your pocket.
+
+204
+00:06:35,198 --> 00:06:37,138
+Four to six, that's really good.
+
+205
+00:06:37,148 --> 00:06:39,800
+Seven or eight, remind me never to bet against you.
+
+206
+00:06:39,810 --> 00:06:41,180
+Tell me your score in the comments,
+
+207
+00:06:41,190 --> 00:06:43,014
+and which bet fooled you the most.
+
+208
+00:06:43,024 --> 00:06:44,604
+This is Gut versus Math.
+
+209
+00:06:44,614 --> 00:06:45,584
+Guess first.
+
+210
+00:06:45,594 --> 00:06:46,233
+Then check.

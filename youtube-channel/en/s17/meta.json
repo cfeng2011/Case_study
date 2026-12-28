@@ -1,0 +1,17 @@
+{
+ "title": "This ticket has an infinite average prize. Would you pay $25?",
+ "description": "The prize doubles with every flip. How often do you make a profit?\n\nAll 8 bets in one quiz: @q02@\n\nCheck it yourself (Python). It prints about 0.0625, which is 1 in 16:\n\nimport random\ndef prize():\n    p = 2\n    while random.choice(\"HT\") == \"T\":\n        p *= 2\n    return p\nn = 400000\nprofit = sum(prize() not in (2, 4, 8, 16) for _ in range(n))\nprint(profit / n)\n\nThis is the St. Petersburg paradox. If the prize is capped at one million dollars, a ticket is worth $20.91.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #quiz #shorts",
+ "tags": [
+  "math",
+  "probability",
+  "paradox",
+  "quiz",
+  "brain teaser",
+  "shorts",
+  "st petersburg paradox",
+  "expected value",
+  "infinity",
+  "coin flip"
+ ],
+ "chapters": {}
+}

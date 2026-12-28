@@ -1,7 +1,7 @@
 """竖版问答短视频：把 stages.py 的画面放进 1080×1920。每支一个文件夹 en/sNN（script.json、meta.json、render.py 只有一行）。
 段落固定 hook（提问，后接 3-2-1 倒数）→ answer → why → end。三个选项在问句说到 opt_at 时弹出。"""
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-from stages import *; from vlib import *   # 顺序不能反：竖版的 W、H 要覆盖横版的
+from stages import *; from stages2 import *; from vlib import *   # 顺序不能反：竖版的 W、H 要覆盖横版的
 h,a,w,z="hook","answer","why","end"; HERE=os.path.dirname(os.path.abspath(__file__))
 S=dict(
 s05=dict(st=st_rope,ask="Add 1 meter of rope.\nHow high does it lift?",opts=("under 1 mm","16 cm","1 meter"),ans=1,big="16 cm",sub="that's 6 inches",
@@ -20,8 +20,26 @@ s11=dict(st=st_monty,ask="The host tripped.\nDo you switch?",opts=("switch","sta
  ev=dict(doors=(h,"Three doors"),hide=(h,"One car"),pick=(h,"You pick"),trip=(h,"Then the host"),open=(h,"and you see"),sw=(h,"Do you"),know=(w,"In the famous"),host=(w,"the host knows"),goat2=(w,"shows you a goat"),clue=(w,"That's a clue"),fell=(w,"But this host"),could=(w,"It could have"),games=(z,"In three hundred"),third=(z,"a third"),rest=(z,"In the rest"),look=(z,"half the time"))),
 s12=dict(st=st_dice,ask="All rolls were even.\nHow many rolls?",opts=("6","3","1.5"),ans=2,big="1.5 rolls",sub="on average, not 3",
  ev=dict(roll=(h,"You roll"),back=(h,"every single roll"),how=(h,"On average"),gut=(w,"Your gut"),chance=(w,"one chance in"),three=(w,"Three rolls"),play=(w,"But play"),surv=(z,"So the games"),two=(z,"Two out of three"),avg=(z,"very first"))),
+# —— 第二期：8 个赌局 ——
+s13=dict(quiz=2,st=st_cards,ask="You see red. How often\nis the other side red?",opts=("1 in 2","2 in 3","3 in 4"),ans=1,big="2 out of 3",sub="not half",
+ ev=dict(rr=(h,"One is red"),bb=(h,"one is blue"),rb=(h,"and one is half"),pull=(h,"I put one"),table=(h,"on the table"),see=(h,"and you see"),feel=(w,"It feels like"),dont=(w,"But don't"),sides=(w,"Count the red"),three=(w,"There are three"),two3=(z,"Two of the three"),so=(z,"belong"),mil=(z,"A million"))),
+s14=dict(quiz=2,st=st_run,ask="100 coin flips. How often\ndo you get 6 in a row?",opts=("5%","30%","80%"),ans=2,big="80%",sub="4 out of 5 tries",
+ ev=dict(flip=(h,"You flip"),six=(h,"six times"),look=(a,"here's one"),look2=(a,"here's another"),rare=(w,"With only six"),odds=(w,"One chance"),hundred=(w,"But in a"),prof=(z,"A math professor"),coin=(z,"Students who"),made=(z,"made up"),none=(z,"avoided long"),fake=(z,"And that gave"))),
+s15=dict(quiz=2,st=st_names,ask="1,000 people draw names.\nDoes somebody get their own?",opts=("over 99%","still 63%","under 1%"),ans=1,big="Still 63%",sub="nothing changes",
+ ev=dict(put=(h,"Ten people"),draw=(h,"and everyone"),win=(h,"There's a sixty"),thou=(h,"What if"),less=(w,"With a thousand"),more=(w,"But there are"),cancel=(w,"The two cancel"),nobody=(z,"At an office"))),
+s16=dict(quiz=2,st=st_efron,ask="You pick a die, then I pick.\nWho has the edge?",opts=("1st to pick","2nd to pick","it's even"),ans=1,big="The 2nd to pick",sub="every single time",
+ ev=dict(pre=(h,"Bill Gates says",-1),show=(h,"Four strange"),pick=(h,"You pick one"),then=(h,"Then I pick"),roll=(h,"We both roll"),high=(h,"and the higher"),who=(h,"Who has"),beat=(w,"Red beats",-.2),r=(w,"Red beats"),b=(w,"Blue beats"),g=(w,"Green beats"),y=(w,"And yellow"),best=(w,"Whichever one"),gates=(z,"So what did"),look=(z,"He looked"),told=(z,"and told Buffett"))),
+s17=dict(quiz=2,st=st_petersburg,ask="Average prize: infinite.\nHow often do you profit?",opts=("1 in 2","1 in 4","1 in 16"),ans=2,big="1 in 16",sub="for a $25 ticket",
+ ev=dict(flip=(h,"I flip a coin"),one=(h,"One flip"),two=(h,"Two flips"),three=(h,"Three flips"),dbl=(h,"It keeps"),ticket=(h,"A ticket"),paper=(h,"and the average"),how=(h,"How often"),profit=(w,"To make a profit"),four=(w,"four tails"),where=(w,"So where does"),line=(w,"Every line"),never=(w,"and the table"),rich=(z,"But nobody"),million=(z,"pay you a million"),stops=(z,"a million",.5),worth=(z,"your ticket"),paid=(z,"about twenty",.9))),
+s18=dict(quiz=2,st=st_sixeight,ask="Two 7s, or a 6 and an 8:\nwhich comes first?",opts=("two 7s","6 and 8","it's even"),ans=1,big="6 and 8",sub="55% of the time",
+ ev=dict(roll=(h,"We keep"),you=(h,"You're waiting"),me=(h,"I'm waiting"),seven=(h,"And seven"),start=(w,"So for a good"),six=(w,"and you only"),games=(z,"That's a bigger"),edge=(z,"That's a bigger"),roul=(z,"than a casino"))),
+s19=dict(quiz=2,st=st_penney,ask="You: HHH. Me: THH.\nHow often do I win?",opts=("1 in 2","2 in 3","7 in 8"),ans=2,big="7 out of 8",sub="not 50 / 50",
+ ev=dict(you=(h,"You win when"),me=(h,"I win when"),only=(w,"You can only"),eight=(w,"are all heads"),tails=(w,"If they're not"),right=(w,"right before"),l1=(w,"Tails, heads, heads"),l2=(w,"heads, heads. I'm"),l3=(w,"heads. I'm done"),done=(w,"one flip before"),every=(z,"And whatever"))),
+s20=dict(quiz=2,st=st_deck,ask="Say NOW before a red card.\nHow often can you win?",opts=("50%","60%","70%"),ans=0,big="50%",sub="whatever you do",
+ ev=dict(turn=(h,"I turn over"),now=(h,"say, now"),red=(h,"If the next"),wait=(w,"When you say"),neat=(w,"When you say"),next=(w,"the next card is"),last=(w,"as the very last"),really=(w,"So you're"),fixed=(w,"and that one"),ten=(z,"I tried ten"),fair=(z,"came out at",.6))),
 )
-DISP=[("one meter","1 meter"),("sixteen","16"),("ninety-nine percent","99%"),("ninety-eight percent","98%"),("one percent","1%"),("two percent","2%"),("sixty percent","60%"),("fifty percent","50%"),("fifteen percent","15%"),("a hundred kilos","100 kilos"),("a hundred people","100 people"),("a hundred seats","100 seats"),("a hundred dollars","$100"),("a hundred thousand","100,000"),("three hundred thousand","300,000"),("a thousand","1,000"),("one dollar","$1"),
+QUIZ={1:"8 easy questions",2:"8 bets, only 1 is fair"}   # 结尾指向哪一期长片
+DISP=[("a hundred times","100 times"),("a hundred flips","100 flips"),("ninety-five","95"),("thirty-two","32"),("sixty-three percent","63%"),("eighty percent","80%"),("fifty-five percent","55%"),("twenty-five dollars","$25"),("twenty-one dollars","$21"),("two dollars","$2"),("four dollars","$4"),("eight dollars","$8"),("a million draws","1,000,000 draws"),("pay you a million","pay you $1,000,000"),("one meter","1 meter"),("sixteen","16"),("ninety-nine percent","99%"),("ninety-eight percent","98%"),("one percent","1%"),("two percent","2%"),("sixty percent","60%"),("fifty percent","50%"),("fifteen percent","15%"),("a hundred kilos","100 kilos"),("a hundred people","100 people"),("a hundred seats","100 seats"),("a hundred dollars","$100"),("a hundred thousand","100,000"),("three hundred thousand","300,000"),("a thousand","1,000"),("one dollar","$1"),
  ("thirty","30"),("sixty","60"),("forty-five","45"),("fifty-five","55"),("fifty-eight","58"),("twenty-five","25"),("fifteen","15"),("nineteen seventy-two","1972"),("fifty-fifty","50/50"),("fifty","50"),("ten people","10 people"),("one and a half","1.5"),("one kilo","1 kilo"),("two pi","2π")]
 class QShort(Short):
     def __init__(s,ep):
@@ -43,7 +61,7 @@ class QShort(Short):
                 f=fit(o,60,900,258); text(c,o,0,20+f*.34,f,BG if hot else FG,al,900); c.drawCircle(0,-66,31,P(BG if hot else YEL,al)); text(c,"ABC"[i],0,-51,42,TEAL if hot else BG,al,900); c.restore()
         countdown(c,t,T["cd"],490,1345,84)
         v=e(t,s.t0[z]+.3,.4)
-        if v>0: logo(c,150,1155,.5,v); text(c,"8 easy questions",225,1150,62,FG,v,900,"l"); text(c,"Full quiz on the channel",227,1212,44,YEL,v,800,"l")
+        if v>0: logo(c,150,1155,.5,v); text(c,QUIZ[q.get("quiz",1)],225,1150,62,FG,v,900,"l"); text(c,"Full quiz on the channel",227,1212,44,YEL,v,800,"l")
         for u,b,g in s.caps:
             if u<=t<b:
                 sp=font(76,900).measureText(" "); ws=[font(76,900).measureText(x) for _,x in g]; tw=sum(ws)+sp*(len(g)-1); X=490-tw/2 if tw<860 else CX-tw/2

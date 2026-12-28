@@ -1,0 +1,17 @@
+{
+ "title": "I beat heads-heads-heads 7 times out of 8",
+ "description": "You wait for heads, heads, heads. I wait for tails, heads, heads. How often do I win?\n\nAll 8 bets in one quiz: @q02@\n\nCheck it yourself (Python). It prints 0.875, give or take a little:\n\nimport random\ndef me():\n    s = \"\"\n    while True:\n        s = (s + random.choice(\"HT\"))[-3:]\n        if s == \"THH\": return 1\n        if s == \"HHH\": return 0\nprint(sum(me() for _ in range(200000)) / 200000)\n\nThis is Penney's game. Whatever three flips you choose, the one who chooses second can win at least 2 times out of 3.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #quiz #shorts",
+ "tags": [
+  "math",
+  "probability",
+  "paradox",
+  "quiz",
+  "brain teaser",
+  "shorts",
+  "penney's game",
+  "coin flip",
+  "patterns",
+  "intransitive"
+ ],
+ "chapters": {}
+}

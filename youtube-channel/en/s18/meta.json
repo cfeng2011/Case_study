@@ -1,0 +1,17 @@
+{
+ "title": "Two 7s, or a 6 and an 8: which comes first?",
+ "description": "Seven is the most common roll with two dice. So who has the edge?\n\nAll 8 bets in one quiz: @q02@\n\nCheck it yourself (Python). It prints about 0.546:\n\nimport random\ndef me():\n    sevens, six, eight = 0, False, False\n    while True:\n        r = random.randint(1, 6) + random.randint(1, 6)\n        sevens += r == 7\n        six |= r == 6\n        eight |= r == 8\n        if six and eight: return 1\n        if sevens == 2: return 0\nprint(sum(me() for _ in range(100000)) / 100000)\n\nI win 54.6% of the games, so on an even bet the edge is 9.1%. Roulette: 5.3% with two zeros, 2.7% with one.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #quiz #shorts",
+ "tags": [
+  "math",
+  "probability",
+  "paradox",
+  "quiz",
+  "brain teaser",
+  "shorts",
+  "dice",
+  "craps",
+  "casino math",
+  "roulette"
+ ],
+ "chapters": {}
+}
