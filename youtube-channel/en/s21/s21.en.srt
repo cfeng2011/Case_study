@@ -1,0 +1,39 @@
+1
+00:00:00,120 --> 00:00:02,469
+A million seconds is about twelve days.
+
+2
+00:00:02,479 --> 00:00:04,369
+So how long is a billion seconds?
+
+3
+00:00:07,440 --> 00:00:08,709
+Almost thirty-two years.
+
+4
+00:00:09,248 --> 00:00:12,123
+A billion sounds like the next step after a million.
+
+5
+00:00:12,133 --> 00:00:13,853
+But it's a thousand times more.
+
+6
+00:00:13,863 --> 00:00:16,493
+So twelve days turn into twelve thousand days.
+
+7
+00:00:17,032 --> 00:00:18,541
+And a trillion seconds?
+
+8
+00:00:18,551 --> 00:00:20,971
+That's more than thirty-one thousand years.
+
+9
+00:00:20,981 --> 00:00:22,296
+Back then, people were painting
+
+10
+00:00:22,306 --> 00:00:24,003
+animals on the walls of caves.

@@ -1,0 +1,17 @@
+{
+ "title": "A million seconds is 12 days. How long is a billion?",
+ "description": "Million, billion, trillion. They sound like neighbors. What was your guess?\n\nAll 8 numbers in one quiz: @q03@\n\nCheck it yourself (Python):\n\nprint(10**6 / 86400, \"days in a million seconds\")\nprint(10**9 / 86400 / 365.25, \"years in a billion seconds\")\nprint(10**12 / 86400 / 365.25, \"years in a trillion seconds\")\n\nAnimal paintings in Chauvet Cave in France are dated to about 37,000 to 28,000 years ago (Quiles and others, PNAS, 2016).\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #quiz #shorts",
+ "tags": [
+  "math",
+  "quiz",
+  "brain teaser",
+  "shorts",
+  "big numbers",
+  "science",
+  "billion seconds",
+  "million vs billion",
+  "trillion",
+  "how big is a billion"
+ ],
+ "chapters": {}
+}

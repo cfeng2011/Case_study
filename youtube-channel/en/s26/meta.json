@@ -1,0 +1,19 @@
+{
+ "title": "Fold paper 42 times. How high does it get?",
+ "description": "A sheet of paper, 0.1 mm thick, folded in half 42 times. What was your guess?\n\nAll 8 numbers in one quiz: @q03@\n\nCheck it yourself (Python):\n\nheight = 0.0001\nfor fold in range(1, 43):\n    height = height * 2\n    print(fold, \"folds:\", height / 1000, \"km\")\n\nThe record of 12 folds was set by Britney Gallivan in 2002, with 1.2 km of paper (Guinness World Records).\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #quiz #shorts",
+ "tags": [
+  "math",
+  "quiz",
+  "brain teaser",
+  "shorts",
+  "big numbers",
+  "science",
+  "folding paper",
+  "paper to the moon",
+  "exponential growth",
+  "doubling",
+  "moon",
+  "world record"
+ ],
+ "chapters": {}
+}

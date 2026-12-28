@@ -1,0 +1,47 @@
+1
+00:00:00,120 --> 00:00:01,785
+Think of any person on Earth.
+
+2
+00:00:01,795 --> 00:00:04,215
+I can only ask yes or no questions.
+
+3
+00:00:04,225 --> 00:00:06,272
+How many do I need to find them, every time?
+
+4
+00:00:09,335 --> 00:00:10,251
+Just thirty-three.
+
+5
+00:00:10,783 --> 00:00:12,763
+Put everyone in one long list.
+
+6
+00:00:12,773 --> 00:00:14,483
+Is your person in the first half?
+
+7
+00:00:14,493 --> 00:00:16,818
+Yes or no, half the world is out.
+
+8
+00:00:16,828 --> 00:00:18,918
+Then I ask the same about the half that's left.
+
+9
+00:00:19,455 --> 00:00:20,845
+After ten questions,
+
+10
+00:00:20,855 --> 00:00:23,660
+eight billion people are down to eight million.
+
+11
+00:00:23,670 --> 00:00:25,735
+After twenty, to eight thousand.
+
+12
+00:00:25,745 --> 00:00:27,579
+And after thirty-three, there's only one.

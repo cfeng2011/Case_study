@@ -297,7 +297,7 @@ def st_fold(c,t,T):
         line(c,x0,520,X(384400),520,"#5870AD",a,5); globe(c,x0,520,30,t,a); moon(c,X(384400),520,18,a); text(c,"Earth",x0-28,600,46,FG,a,800,"l"); text(c,"Moon: 384,400 km",X(384400)+60,600,46,FG,a,800,"r")
     a=win(t,T["try"],INF)
     if a>0:
-        g=a*(1-sm(t,T["record"]-.2,.25)); text(c,"please don't try this at home",560,330,68,FG,g,900); fside(c,560,620,min(4,max(0,(t-T["try"]-.1)/.38)),760,8,g)
+        g=a*(1-sm(t,T["record"]-.2,.25)); text(c,"please don't try this at home",560,330,68,FG,g,900); fside(c,560,640,min(4,max(0,(t-T["try"]-.1)/.38)),440,9,g)
         g=a*e(t,T["record"]-.1); text(c,"world record",560,150,80,FG,g,900); big(c,"12 folds",560,390,220,YEL,t,T["record"]+.3,a); text(c,"Britney Gallivan, 2002",560,520,60,TEAL,g,800); text(c,"with 1.2 km of tissue paper",560,600,50,DIM,g,700)
 # ---------- 7 一副牌的顺序 ----------
 F52=str(math.factorial(52)); _O=np.random.default_rng(77).permutation(52).tolist()

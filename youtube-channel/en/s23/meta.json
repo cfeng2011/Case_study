@@ -1,0 +1,19 @@
+{
+ "title": "If Earth is a basketball, how far away is the Moon?",
+ "description": "Earth is a basketball, the Moon is a tennis ball. How far apart do you put them?\n\nAll 8 numbers in one quiz: @q03@\n\nCheck it yourself (Python):\n\nearth, moon, distance = 12742, 3475, 384400\nprint(24 * moon / earth, \"cm for the Moon\")\nprint(24 * distance / earth / 100, \"meters apart\")\nplanets = [4879, 12104, 6779, 139822, 116464, 50724, 49244]\nprint(sum(planets), \"km for the seven other planets\")\nprint(405500 - (earth + moon) / 2, \"km of space when the Moon is farthest\")\n\nA basketball is 24 cm wide. Saturn goes in without its rings. Sizes and distances: NASA fact sheets.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #quiz #shorts",
+ "tags": [
+  "math",
+  "quiz",
+  "brain teaser",
+  "shorts",
+  "big numbers",
+  "science",
+  "earth moon distance",
+  "solar system",
+  "planets",
+  "moon",
+  "space",
+  "to scale"
+ ],
+ "chapters": {}
+}

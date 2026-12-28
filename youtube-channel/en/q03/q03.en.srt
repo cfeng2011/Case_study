@@ -1,0 +1,659 @@
+1
+00:00:00,400 --> 00:00:01,470
+Eight numbers.
+
+2
+00:00:01,480 --> 00:00:03,394
+Your brain was never built for them.
+
+3
+00:00:03,404 --> 00:00:05,489
+For each one, go with your gut, pick an answer,
+
+4
+00:00:05,499 --> 00:00:06,674
+and keep score.
+
+5
+00:00:06,684 --> 00:00:08,159
+Then we check the math.
+
+6
+00:00:08,169 --> 00:00:08,552
+Ready?
+
+7
+00:00:09,418 --> 00:00:10,383
+Number one.
+
+8
+00:00:10,392 --> 00:00:12,693
+A million seconds is about twelve days.
+
+9
+00:00:12,703 --> 00:00:14,908
+So how long is a billion seconds?
+
+10
+00:00:14,918 --> 00:00:16,127
+A, three years.
+
+11
+00:00:16,137 --> 00:00:17,677
+B, thirty-two years.
+
+12
+00:00:17,687 --> 00:00:19,263
+C, three hundred years.
+
+13
+00:00:24,444 --> 00:00:25,243
+It's B.
+
+14
+00:00:25,253 --> 00:00:26,928
+Almost thirty-two years.
+
+15
+00:00:26,938 --> 00:00:29,798
+A billion sounds like the next step after a million.
+
+16
+00:00:29,808 --> 00:00:31,504
+But it's a thousand times more.
+
+17
+00:00:31,514 --> 00:00:34,569
+So twelve days turn into twelve thousand days.
+
+18
+00:00:34,579 --> 00:00:36,034
+And a trillion seconds?
+
+19
+00:00:36,044 --> 00:00:38,363
+That's more than thirty-one thousand years.
+
+20
+00:00:38,373 --> 00:00:39,563
+Back then, people were painting
+
+21
+00:00:39,573 --> 00:00:41,743
+animals on the walls of caves.
+
+22
+00:00:41,753 --> 00:00:43,633
+Million, billion, trillion.
+
+23
+00:00:43,643 --> 00:00:45,753
+They rhyme, so they feel like neighbors.
+
+24
+00:00:45,763 --> 00:00:46,317
+They're not.
+
+25
+00:00:47,117 --> 00:00:48,032
+Number two.
+
+26
+00:00:48,042 --> 00:00:49,712
+Think of any person on Earth.
+
+27
+00:00:49,722 --> 00:00:52,513
+I'm only allowed to ask yes or no questions.
+
+28
+00:00:52,522 --> 00:00:55,222
+How many do I need to find them, every single time?
+
+29
+00:00:55,232 --> 00:00:56,662
+A, thirty-three.
+
+30
+00:00:56,672 --> 00:00:58,222
+B, about a thousand.
+
+31
+00:00:58,232 --> 00:00:59,578
+C, about a million.
+
+32
+00:01:04,759 --> 00:01:05,644
+It's A.
+
+33
+00:01:05,654 --> 00:01:06,922
+Just thirty-three.
+
+34
+00:01:06,932 --> 00:01:09,337
+Put everyone on Earth in one long list.
+
+35
+00:01:09,347 --> 00:01:11,087
+Is your person in the first half?
+
+36
+00:01:11,097 --> 00:01:13,392
+Yes or no, half the world is out.
+
+37
+00:01:13,402 --> 00:01:16,012
+Then I ask the same about the half that's left.
+
+38
+00:01:16,022 --> 00:01:17,452
+After ten questions,
+
+39
+00:01:17,462 --> 00:01:20,016
+eight billion people are down to eight million.
+
+40
+00:01:20,026 --> 00:01:22,221
+After twenty, to eight thousand.
+
+41
+00:01:22,231 --> 00:01:24,416
+And after thirty-three, there's one.
+
+42
+00:01:24,426 --> 00:01:26,666
+Every answer cuts the crowd in half.
+
+43
+00:01:26,676 --> 00:01:28,416
+And no crowd stays big for long if
+
+44
+00:01:28,426 --> 00:01:29,375
+you keep doing that.
+
+45
+00:01:30,169 --> 00:01:31,079
+Number three.
+
+46
+00:01:31,089 --> 00:01:32,674
+Shrink the Earth to a basketball,
+
+47
+00:01:32,684 --> 00:01:34,474
+and the Moon to a tennis ball.
+
+48
+00:01:34,484 --> 00:01:36,369
+How far apart do you have to put them?
+
+49
+00:01:36,379 --> 00:01:37,459
+A, half a meter.
+
+50
+00:01:37,469 --> 00:01:38,759
+B, two meters.
+
+51
+00:01:38,769 --> 00:01:40,122
+C, seven meters.
+
+52
+00:01:45,315 --> 00:01:46,100
+It's C.
+
+53
+00:01:46,110 --> 00:01:47,315
+Seven meters.
+
+54
+00:01:47,326 --> 00:01:49,375
+That's thirty Earths in a row.
+
+55
+00:01:49,386 --> 00:01:51,330
+In most pictures they're close together,
+
+56
+00:01:51,341 --> 00:01:53,913
+because the real distance doesn't fit on the page.
+
+57
+00:01:53,923 --> 00:01:55,918
+This is what it really looks like.
+
+58
+00:01:55,928 --> 00:01:57,753
+And when the Moon is at its farthest,
+
+59
+00:01:57,763 --> 00:02:00,153
+you could park every other planet in the gap.
+
+60
+00:02:00,163 --> 00:02:02,973
+Mercury, Venus, Mars, Jupiter, Saturn, Uranus,
+
+61
+00:02:02,983 --> 00:02:03,933
+Neptune.
+
+62
+00:02:03,943 --> 00:02:04,663
+They all fit.
+
+63
+00:02:05,445 --> 00:02:06,370
+Number four.
+
+64
+00:02:06,380 --> 00:02:08,820
+The bacteria in a jar double every minute.
+
+65
+00:02:08,830 --> 00:02:10,625
+At noon, the jar is full.
+
+66
+00:02:10,635 --> 00:02:11,895
+When was it half full?
+
+67
+00:02:11,905 --> 00:02:13,455
+A, at eleven thirty.
+
+68
+00:02:13,465 --> 00:02:15,300
+B, at eleven forty-five.
+
+69
+00:02:15,310 --> 00:02:16,970
+C, at eleven fifty-nine.
+
+70
+00:02:22,152 --> 00:02:22,936
+It's C.
+
+71
+00:02:22,946 --> 00:02:24,686
+One minute before noon.
+
+72
+00:02:24,696 --> 00:02:26,121
+If they double every minute,
+
+73
+00:02:26,131 --> 00:02:28,779
+then half full is just one minute before full.
+
+74
+00:02:28,789 --> 00:02:30,574
+Now go back a little further.
+
+75
+00:02:30,584 --> 00:02:32,039
+At eleven fifty-five,
+
+76
+00:02:32,049 --> 00:02:34,429
+the jar was only three percent full.
+
+77
+00:02:34,439 --> 00:02:36,039
+Five minutes to go, and it still
+
+78
+00:02:36,049 --> 00:02:37,611
+looked almost empty.
+
+79
+00:02:37,621 --> 00:02:39,351
+That's the trouble with doubling.
+
+80
+00:02:39,361 --> 00:02:41,811
+For a long time, nothing seems to happen.
+
+81
+00:02:41,821 --> 00:02:43,053
+And then everything does.
+
+82
+00:02:43,841 --> 00:02:44,872
+Number five.
+
+83
+00:02:44,881 --> 00:02:47,586
+Everyone on Earth stands shoulder to shoulder.
+
+84
+00:02:47,596 --> 00:02:50,096
+Each person gets a square, half a meter wide.
+
+85
+00:02:50,106 --> 00:02:51,641
+How much space do we need?
+
+86
+00:02:51,651 --> 00:02:53,091
+A, one big city.
+
+87
+00:02:53,101 --> 00:02:54,501
+B, all of France.
+
+88
+00:02:54,511 --> 00:02:55,807
+C, all of Africa.
+
+89
+00:03:01,004 --> 00:03:01,764
+It's A.
+
+90
+00:03:01,774 --> 00:03:02,921
+One big city.
+
+91
+00:03:02,931 --> 00:03:04,971
+Four people fit on a square meter.
+
+92
+00:03:04,981 --> 00:03:07,468
+So four million fit on a square kilometer.
+
+93
+00:03:07,478 --> 00:03:08,928
+And eight point three billion of us
+
+94
+00:03:08,938 --> 00:03:10,593
+need about two thousand.
+
+95
+00:03:10,603 --> 00:03:12,223
+Tokyo is bigger than that.
+
+96
+00:03:12,233 --> 00:03:13,298
+Here's Africa.
+
+97
+00:03:13,308 --> 00:03:14,376
+Here's France.
+
+98
+00:03:14,386 --> 00:03:16,836
+And here's everyone who's alive today.
+
+99
+00:03:16,846 --> 00:03:18,456
+France alone could hold us more than
+
+100
+00:03:18,466 --> 00:03:19,977
+two hundred and fifty times.
+
+101
+00:03:20,774 --> 00:03:21,798
+Number six.
+
+102
+00:03:21,808 --> 00:03:24,609
+A sheet of paper is a tenth of a millimeter thick.
+
+103
+00:03:24,619 --> 00:03:26,919
+You fold it in half, forty-two times.
+
+104
+00:03:26,929 --> 00:03:28,228
+How high does it get?
+
+105
+00:03:28,238 --> 00:03:30,063
+A, higher than Mount Everest.
+
+106
+00:03:30,073 --> 00:03:31,418
+B, higher than the Moon.
+
+107
+00:03:31,428 --> 00:03:32,709
+C, higher than the Sun.
+
+108
+00:03:37,888 --> 00:03:38,708
+It's B.
+
+109
+00:03:38,718 --> 00:03:40,183
+It goes past the Moon.
+
+110
+00:03:40,193 --> 00:03:41,898
+Every fold doubles it.
+
+111
+00:03:41,908 --> 00:03:44,858
+After seven folds, it's as thick as a finger.
+
+112
+00:03:44,868 --> 00:03:46,523
+After twenty-four, it's taller than
+
+113
+00:03:46,533 --> 00:03:48,090
+any building in the world.
+
+114
+00:03:48,100 --> 00:03:50,165
+After thirty, you're in space.
+
+115
+00:03:50,175 --> 00:03:52,230
+And the last fold alone covers more than
+
+116
+00:03:52,240 --> 00:03:53,655
+half the way to the Moon.
+
+117
+00:03:53,665 --> 00:03:55,260
+Just don't try it at home.
+
+118
+00:03:55,270 --> 00:03:56,844
+The world record is twelve.
+
+119
+00:03:57,634 --> 00:03:58,708
+Number seven.
+
+120
+00:03:58,718 --> 00:04:01,468
+You give a deck of cards a really good shuffle.
+
+121
+00:04:01,478 --> 00:04:03,143
+Has anyone ever held the cards in
+
+122
+00:04:03,153 --> 00:04:04,707
+exactly this order?
+
+123
+00:04:04,717 --> 00:04:06,532
+A, sure, thousands of times.
+
+124
+00:04:06,542 --> 00:04:08,207
+B, maybe once or twice.
+
+125
+00:04:08,217 --> 00:04:09,782
+C, almost certainly never.
+
+126
+00:04:14,964 --> 00:04:15,764
+It's C.
+
+127
+00:04:15,774 --> 00:04:17,233
+Almost certainly never.
+
+128
+00:04:17,243 --> 00:04:19,758
+For the first card, there are fifty-two choices.
+
+129
+00:04:19,768 --> 00:04:21,311
+For the next one, fifty-one.
+
+130
+00:04:21,321 --> 00:04:23,196
+Then fifty, and so on.
+
+131
+00:04:23,206 --> 00:04:24,831
+Multiply them all, and you get a number
+
+132
+00:04:24,841 --> 00:04:26,601
+with sixty-eight digits.
+
+133
+00:04:26,611 --> 00:04:28,687
+That's more than all the atoms on Earth.
+
+134
+00:04:28,697 --> 00:04:31,167
+If everyone alive had shuffled once a second since
+
+135
+00:04:31,177 --> 00:04:33,227
+the Big Bang, we still wouldn't have seen
+
+136
+00:04:33,237 --> 00:04:34,948
+even a tiny part of them.
+
+137
+00:04:34,958 --> 00:04:36,968
+So after your next good shuffle,
+
+138
+00:04:36,978 --> 00:04:39,008
+you're almost certainly the first person in
+
+139
+00:04:39,018 --> 00:04:41,024
+history to hold the cards like that.
+
+140
+00:04:41,814 --> 00:04:42,539
+Number eight.
+
+141
+00:04:42,549 --> 00:04:44,179
+You have one glass of water.
+
+142
+00:04:44,189 --> 00:04:45,543
+Which number is bigger?
+
+143
+00:04:45,553 --> 00:04:48,349
+A, the glasses of water in all the oceans.
+
+144
+00:04:48,359 --> 00:04:50,434
+B, the molecules in your one glass.
+
+145
+00:04:50,444 --> 00:04:51,804
+C, they're about the same.
+
+146
+00:04:56,984 --> 00:04:57,804
+It's B.
+
+147
+00:04:57,814 --> 00:04:59,513
+The molecules in your glass.
+
+148
+00:04:59,523 --> 00:05:01,118
+And it's not even close.
+
+149
+00:05:01,128 --> 00:05:03,108
+There are fifteen hundred times more.
+
+150
+00:05:03,118 --> 00:05:04,893
+So pour your glass into the sea,
+
+151
+00:05:04,903 --> 00:05:06,333
+and wait until it has mixed with
+
+152
+00:05:06,343 --> 00:05:07,814
+every ocean on Earth.
+
+153
+00:05:07,824 --> 00:05:10,559
+Then fill it up again, anywhere you like.
+
+154
+00:05:10,569 --> 00:05:12,054
+About fifteen hundred of your old
+
+155
+00:05:12,064 --> 00:05:13,897
+molecules will be back in the glass.
+
+156
+00:05:14,690 --> 00:05:16,065
+So, how did you do?
+
+157
+00:05:16,075 --> 00:05:17,640
+Zero to three, your brain works
+
+158
+00:05:17,650 --> 00:05:19,420
+like everybody else's.
+
+159
+00:05:19,430 --> 00:05:21,277
+Four to six, that's really good.
+
+160
+00:05:21,287 --> 00:05:23,337
+Seven or eight, are you sure you're human?
+
+161
+00:05:23,347 --> 00:05:24,777
+Tell me your score in the comments,
+
+162
+00:05:24,787 --> 00:05:26,791
+and which number surprised you the most.
+
+163
+00:05:26,801 --> 00:05:28,491
+This is Gut versus Math.
+
+164
+00:05:28,501 --> 00:05:29,556
+Guess first.
+
+165
+00:05:29,566 --> 00:05:30,195
+Then check.

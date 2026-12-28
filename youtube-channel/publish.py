@@ -47,7 +47,9 @@ def channel(h,soft=False):
     return it[0]
 def ids():
     f=D+"/published.json"; return json.load(open(f)) if os.path.exists(f) else {}
-def remember(ep,i): o=ids(); o[ep]=i; json.dump(o,open(D+"/published.json","w"),indent=1)
+def remember(ep,i):
+    """记下新传的 ID；原来那份自动记入待删清单，中途出错也不会漏掉"""
+    o=ids(); p=o.get(ep); p and p!=i and old(p,True); o[ep]=i; json.dump(o,open(D+"/published.json","w"),indent=1)
 def guard(h):
     c=channel(h); t=c["snippet"]["title"].strip()
     if c["id"]!=CID: sys.exit(f"拒绝：授权的频道「{t}」({c['id']}) 不是指定的新频道")
@@ -95,11 +97,10 @@ def old(i=None,add=None):
     if i: o=[x for x in o if x!=i]+([i] if add else []); json.dump(o,open(f,"w"),indent=1)
     return o
 def swap(h,ep,at=None,later=False):
-    """用本地新版换掉还没公开的旧版"""
-    i=ids()[ep]; v=mine_private(h,i)
-    if v and v["status"].get("publishAt") and not later: drop(h,i)   # 旧版已定时：必须先删掉，免得两份都公开；删不掉就停在这里（later：确定会在旧版公开前 cleanup 时才用）
-    elif v: old(i,True)                                 # 旧版没定时：先传新的，旧的记入待删，额度够时 cleanup
-    o=ids(); o.pop(ep); json.dump(o,open(D+"/published.json","w"),indent=1); upload(h,ep,at)
+    """用本地新版换掉还没公开的旧版：先传新的，传成功了才删旧的。传不上去时旧版照常公开；删不掉时旧版留在待删清单里，cleanup 会在它公开前删"""
+    i=ids()[ep]; v=mine_private(h,i); upload(h,ep,at)   # upload 会把旧 ID 记入 old_uploads.json
+    if v is None: old(i,False)
+    elif v["status"].get("publishAt") and not later: drop(h,i); old(i,False)   # 没定时的旧版不急，留给 cleanup all
 def plan(h,cap):
     """按 en/plan.json 的日期顺序把该传的都传上去：schedule 是 [名字, 公开时间]，replace 是线上那份已经过时、要在公开前换掉的。额度用到 cap 就停，下次接着来"""
     f=D+"/plan.json"; p=json.load(open(f)); now=time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime(time.time()+1800)); L=sorted(((at,ep) for ep,at in p["schedule"] if at>now)); I=ids(); V={}
@@ -110,12 +111,19 @@ def plan(h,cap):
         if ep in I and not st: print("线上找不到，请查：",ep,I[ep]); continue
         if ep in I and not swp:
             if st.get("publishAt","")[:19]!=at[:19]: print("时间不一致：",ep,"线上",st.get("publishAt") or st["privacyStatus"],"计划",at)
+            if ep[0]!="s" and not done(ep,"thumb"): assets(h,ep,["thumb"])   # 上次封面没传成：补上
             continue
         src=[f"{D}/{ep}/audio/{x}" for x in os.listdir(f"{D}/{ep}/audio")]+[f"{D}/{ep}/script.json"]
         if not os.path.exists(m) or os.path.getmtime(m)<max(map(os.path.getmtime,src)): print("先渲染：python3 en/%s/render.py video"%ep); continue
+        try: meta(ep)
+        except (OSError,KeyError,ValueError,AssertionError) as x: print("说明文件没准备好：",ep,at,repr(x)[:160]); continue
+        if ep[0]!="s" and not os.path.exists(f"{D}/{ep}/thumbnail.png"): print("缺封面：",ep,at); continue
         if used()+q>cap: print("额度到上限，下次从这里继续：",ep,at); break
-        swap(h,ep,at) if swp else upload(h,ep,at)
-        if swp: p["replace"].remove(ep); json.dump(p,open(f,"w"),indent=1)
+        err=""
+        try: swap(h,ep,at) if swp else upload(h,ep,at)
+        except SystemExit as x: err=str(x); print("没做完：",ep,at,err,flush=True)
+        if ids().get(ep) not in(None,I.get(ep)) and ep in p["replace"]: p["replace"].remove(ep); json.dump(p,open(f,"w"),indent=1)
+        if err and "拒绝" not in err: break   # 额度或上传次数用完：停下，下次接着来；只是这一支不能换：跳过它
 def report(h,metrics,dims="",flt="",sort="",n=200):
     """分析接口（不占上面的额度）；读不到就返回 None"""
     q=dict(ids="channel=="+CID,startDate="2026-12-27",endDate=time.strftime("%Y-%m-%d",time.gmtime()),metrics=metrics)

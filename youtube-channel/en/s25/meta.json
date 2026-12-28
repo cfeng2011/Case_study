@@ -1,0 +1,19 @@
+{
+ "title": "How much space would everyone on Earth need?",
+ "description": "8.3 billion people, shoulder to shoulder. A city, a country or a continent?\n\nAll 8 numbers in one quiz: @q03@\n\nCheck it yourself (Python):\n\npeople = 8300000000\nprint(people * 0.5 * 0.5 / 1000000, \"square km\")\n\nTokyo means the whole Tokyo Metropolis, 2,194 square km. Country outlines: Natural Earth.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #quiz #shorts",
+ "tags": [
+  "math",
+  "quiz",
+  "brain teaser",
+  "shorts",
+  "big numbers",
+  "science",
+  "world population",
+  "geography",
+  "tokyo",
+  "africa",
+  "france",
+  "maps"
+ ],
+ "chapters": {}
+}

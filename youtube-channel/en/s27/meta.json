@@ -1,0 +1,18 @@
+{
+ "title": "Has a deck of cards ever been in this exact order?",
+ "description": "You shuffle a deck of cards really well. Has anyone ever held that exact order before?\n\nAll 8 numbers in one quiz: @q03@\n\nCheck it yourself (Python):\n\nimport math\norders = math.factorial(52)\nprint(orders)\nprint(len(str(orders)), \"digits\")\n\nThis is about a thorough shuffle, where every order is equally likely. New decks all start in the same order, so a lazy shuffle can repeat. Earth has about 1.3 x 10^50 atoms.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #quiz #shorts",
+ "tags": [
+  "math",
+  "quiz",
+  "brain teaser",
+  "shorts",
+  "big numbers",
+  "science",
+  "deck of cards",
+  "52 factorial",
+  "shuffle",
+  "playing cards",
+  "probability"
+ ],
+ "chapters": {}
+}

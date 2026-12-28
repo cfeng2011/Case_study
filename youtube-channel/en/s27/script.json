@@ -1,0 +1,18 @@
+[
+ [
+  "hook",
+  "You give a deck of cards a really good shuffle. Has anyone ever held the cards in exactly this order?"
+ ],
+ [
+  "answer",
+  "Almost certainly never."
+ ],
+ [
+  "why",
+  "For the first card, there are fifty-two choices. For the next one, fifty-one. Then fifty, and so on. Multiply them all, and you get a number with sixty-eight digits. That's more than all the atoms on Earth."
+ ],
+ [
+  "end",
+  "So after your next good shuffle, you're almost certainly the first person in history to hold the cards like that."
+ ]
+]

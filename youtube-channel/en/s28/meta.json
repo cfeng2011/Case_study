@@ -1,0 +1,18 @@
+{
+ "title": "Molecules in a glass or glasses in the oceans: which is more?",
+ "description": "One glass of water. What's more: the molecules in it, or the glasses of water in all the oceans?\n\nAll 8 numbers in one quiz: @q03@\n\nCheck it yourself (Python):\n\nmolecules = 250 / 18.015 * 6.022e23\nglasses = 1.335e24 / 250\nprint(molecules / glasses)\n\nA glass is 250 ml, and the oceans hold 1.335 billion cubic km (NOAA). Water molecules keep swapping hydrogen atoms, so \"your old molecules\" is a way of counting.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #quiz #shorts",
+ "tags": [
+  "math",
+  "quiz",
+  "brain teaser",
+  "shorts",
+  "big numbers",
+  "science",
+  "water",
+  "molecules",
+  "ocean",
+  "chemistry",
+  "avogadro"
+ ],
+ "chapters": {}
+}

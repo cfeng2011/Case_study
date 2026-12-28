@@ -19,7 +19,7 @@ f=lambda m:2.0**(m-60); print("4 jar: 11:59",f(59),"11:55",f"{f(55):.3%}","11:50
 # 5 everyone in one place, 50 cm x 50 cm each
 a=P*.25/1e6; T=2194; F=543940; print(f"5 space: {a:,.0f} km2, a square of {math.sqrt(a):.1f} km; Tokyo {T} km2 (Tokyo Metropolitan Government), France {F:,}, Africa 30,370,000; France / need = {F/a:.0f}"); assert a<T
 # 6 folding paper 0.1 mm thick
-th=lambda n:2**n*1e-4; print("6 fold",{n:f"{th(n):,.4g} m" for n in (7,10,23,26,27,30,41,42,50,51)}); assert th(41)<D*1e3<th(42) and th(26)<8849<th(27) and th(30)>1e5 and th(50)<149.6e9<th(51) and th(23)>828
+th=lambda n:2**n*1e-4; print("6 fold",{n:f"{th(n):,.4g} m" for n in (7,10,23,26,27,30,41,42,50,51)}); assert th(41)<D*1e3<th(42) and th(26)<8849<th(27) and th(30)>1e5 and th(50)<149.6e9<th(51) and th(23)>828 and th(24)>828 and th(42)<149.6e9 and A*1e3<th(42) and .01<th(7)<.02 and (th(42)-th(41))>D*1e3/2
 # 7 orders of a deck
 N=math.factorial(52); age=13.8e9*Y; h=P*age; print(f"7 52! = {N} ({len(str(N))} digits, {N:.3e}); everyone shuffling once a second since the Big Bang: {h:.2e}, one in {N/h:.1e}; atoms on Earth about 1.33e50, 52! is {N/1.33e50:.1e} times more"); assert len(str(N))==68 and N>1.33e50
 # 8 a glass of water, 250 ml; oceans 1.335 billion km3 (NOAA)

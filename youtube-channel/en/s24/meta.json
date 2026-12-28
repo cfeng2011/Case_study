@@ -1,0 +1,18 @@
+{
+ "title": "Bacteria double every minute. When was the jar half full?",
+ "description": "The jar is full at noon. When was it half full?\n\nAll 8 numbers in one quiz: @q03@\n\nCheck it yourself (Python):\n\nfor minutes in range(11):\n    print(minutes, \"minutes before noon:\", 100 / 2**minutes, \"percent full\")\n\nThis is a classic puzzle about exponential growth.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #quiz #shorts",
+ "tags": [
+  "math",
+  "quiz",
+  "brain teaser",
+  "shorts",
+  "big numbers",
+  "science",
+  "exponential growth",
+  "doubling",
+  "bacteria",
+  "jar puzzle",
+  "riddle"
+ ],
+ "chapters": {}
+}

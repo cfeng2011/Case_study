@@ -1,0 +1,51 @@
+1
+00:00:00,120 --> 00:00:02,679
+The bacteria in a jar double every minute.
+
+2
+00:00:02,689 --> 00:00:04,395
+At noon, the jar is full.
+
+3
+00:00:04,405 --> 00:00:05,400
+When was it half full?
+
+4
+00:00:08,472 --> 00:00:09,856
+At eleven fifty-nine.
+
+5
+00:00:09,866 --> 00:00:11,059
+One minute before noon.
+
+6
+00:00:11,600 --> 00:00:13,130
+If they double every minute,
+
+7
+00:00:13,140 --> 00:00:15,955
+then half full is just one minute before full.
+
+8
+00:00:15,965 --> 00:00:17,490
+And at eleven fifty-five,
+
+9
+00:00:17,500 --> 00:00:19,804
+the jar was only three percent full.
+
+10
+00:00:19,814 --> 00:00:21,436
+It still looked almost empty.
+
+11
+00:00:21,976 --> 00:00:23,655
+That's the trouble with doubling.
+
+12
+00:00:23,665 --> 00:00:26,045
+For a long time, nothing seems to happen.
+
+13
+00:00:26,055 --> 00:00:27,221
+And then everything does.

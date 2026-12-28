@@ -1,0 +1,18 @@
+{
+ "title": "How many yes-or-no questions to find anyone on Earth?",
+ "description": "8.3 billion people, and I can only ask yes-or-no questions. How many do I need?\n\nAll 8 numbers in one quiz: @q03@\n\nCheck it yourself (Python):\n\nimport random\npeople = 8300000000\nyou = random.randrange(people)\nlow, high, questions = 0, people, 0\nwhile high - low != 1:\n    middle = (low + high) // 2\n    questions += 1\n    if you in range(low, middle):\n        high = middle\n    else:\n        low = middle\nprint(questions, \"questions\")\n\nIt prints 32 or 33, never more. 33 questions are enough for up to 8.59 billion people. Computers call this binary search.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #quiz #shorts",
+ "tags": [
+  "math",
+  "quiz",
+  "brain teaser",
+  "shorts",
+  "big numbers",
+  "science",
+  "binary search",
+  "20 questions",
+  "yes or no",
+  "world population",
+  "computer science"
+ ],
+ "chapters": {}
+}

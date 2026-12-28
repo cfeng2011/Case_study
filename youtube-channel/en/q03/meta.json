@@ -1,0 +1,33 @@
+{
+ "title": "8 Numbers Your Brain Can't Handle",
+ "description": "Eight numbers your brain was never built for. Go with your gut, pick A, B or C, and keep score. Then we check the math.\n\n@CHAPTERS@\n\nHow many did you get? Tell me in the comments, and which number surprised you the most.\n\nThe small print, for the curious:\nNumber 1: A trillion seconds is 31,688 years. Animal paintings in Chauvet Cave in France are dated to about 37,000 to 28,000 years ago (Quiles and others, PNAS, 2016).\nNumber 2: I count 8.3 billion people (United Nations, World Population Prospects 2024). 33 questions are enough for up to 8.59 billion.\nNumber 3: A basketball is 24 cm wide. The Moon is 384,400 km away on average. The other planets only fit when it is close to its farthest point, 405,500 km, and only without Saturn's rings (NASA fact sheets).\nNumber 5: Tokyo means the whole Tokyo Metropolis, 2,194 square km. We would need 2,075.\nNumber 6: 42 folds would be 439,805 km. The record of 12 was set by Britney Gallivan in 2002, with 1.2 km of paper (Guinness World Records).\nNumber 7: This is about a thorough shuffle, where every order is equally likely. New decks all start in the same order, so a lazy shuffle can repeat.\nNumber 8: A glass is 250 ml, and the oceans hold 1.335 billion cubic km (NOAA). Water molecules keep swapping hydrogen atoms, so \"your old molecules\" is a way of counting.\n\nCheck it yourself (Python):\n\nimport math\nprint(10**9 / 86400 / 365.25, \"years in a billion seconds\")\nprint(math.ceil(math.log2(8.3e9)), \"yes-or-no questions\")\nprint(0.0001 * 2**42 / 1000, \"km after 42 folds\")\nprint(len(str(math.factorial(52))), \"digits for one deck\")\nprint(250 / 18.015 * 6.022e23 / (1.335e24 / 250), \"old molecules\")\n\nAnimation generated with code. Narration is an AI voice. Country outlines: Natural Earth.\n\n#math #bignumbers #quiz",
+ "tags": [
+  "math",
+  "big numbers",
+  "math quiz",
+  "billion seconds",
+  "million vs billion",
+  "brain teasers",
+  "exponential growth",
+  "folding paper to the moon",
+  "deck of cards",
+  "52 factorial",
+  "earth moon distance",
+  "binary search",
+  "world population",
+  "puzzles",
+  "intuition",
+  "science"
+ ],
+ "chapters": {
+  "intro": "1. A billion seconds",
+  "q2": "2. Find anyone on Earth",
+  "q3": "3. The Moon and the tennis ball",
+  "q4": "4. The jar",
+  "q5": "5. Everyone in one place",
+  "q6": "6. Fold it 42 times",
+  "q7": "7. The deck of cards",
+  "q8": "8. A glass of water",
+  "end": "What's your score?"
+ }
+}

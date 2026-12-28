@@ -1,0 +1,18 @@
+[
+ [
+  "hook",
+  "Think of any person on Earth. I can only ask yes or no questions. How many do I need to find them, every time?"
+ ],
+ [
+  "answer",
+  "Just thirty-three."
+ ],
+ [
+  "why",
+  "Put everyone in one long list. Is your person in the first half? Yes or no, half the world is out. Then I ask the same about the half that's left."
+ ],
+ [
+  "end",
+  "After ten questions, eight billion people are down to eight million. After twenty, to eight thousand. And after thirty-three, there's only one."
+ ]
+]

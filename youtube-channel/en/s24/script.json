@@ -1,0 +1,18 @@
+[
+ [
+  "hook",
+  "The bacteria in a jar double every minute. At noon, the jar is full. When was it half full?"
+ ],
+ [
+  "answer",
+  "At eleven fifty-nine. One minute before noon."
+ ],
+ [
+  "why",
+  "If they double every minute, then half full is just one minute before full. And at eleven fifty-five, the jar was only three percent full. It still looked almost empty."
+ ],
+ [
+  "end",
+  "That's the trouble with doubling. For a long time, nothing seems to happen. And then everything does."
+ ]
+]
