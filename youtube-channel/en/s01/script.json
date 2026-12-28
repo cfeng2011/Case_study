@@ -1,0 +1,22 @@
+[
+[
+"hook",
+"The sign says a bus every ten minutes, on average. You show up at a random time. How long will you wait? Take a guess."
+],
+[
+"answer",
+"Five minutes? Nope. If the buses come at random, it's ten."
+],
+[
+"why",
+"The gaps between buses aren't equal. Some are two minutes. Some are twenty-six. And when you show up at random, you'll probably land in a long one."
+],
+[
+"proof",
+"I simulated two hundred thousand passengers. Average wait? Ten minutes."
+],
+[
+"end",
+"So you're not unlucky. It's just math."
+]
+]

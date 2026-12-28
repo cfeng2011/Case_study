@@ -1,0 +1,17 @@
+{
+ "title": "23 people at a New Year's party. Do two share a birthday?",
+ "description": "Your gut counts people. The math counts pairs. How many people will be at your party?\n\nCheck it yourself (Python). It prints about 0.51:\n\nimport numpy as np\nb = np.sort(np.random.randint(0, 365, (100000, 23)), axis=1)\nprint((b[:, 1:] == b[:, :-1]).any(axis=1).mean())\n\nAssumes 365 equally likely birthdays and no twins. Exact answers: 23 people 50.7%, 50 people 97.0%.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #probability #shorts",
+ "tags": [
+  "math",
+  "probability",
+  "paradox",
+  "statistics",
+  "simulation",
+  "shorts",
+  "birthday paradox",
+  "birthday problem",
+  "new year",
+  "party"
+ ],
+ "chapters": {}
+}

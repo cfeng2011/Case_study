@@ -1,6 +1,6 @@
 {
  "title": "A 99% Accurate Test Says You're Sick. It's Probably Wrong.",
- "description": "A rare disease, a very accurate test, and a positive result that is usually a false alarm. This is the base rate fallacy.\n\n@CHAPTERS@\n\nFormula: (0.001 x 0.99) / (0.001 x 0.99 + 0.999 x 0.01) = 9.0%\nThe numbers are a made-up example with 99% sensitivity and 99% specificity. The 91% retest figure assumes independent errors. This video is about math. It is not medical advice.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #probability #paradox",
+ "description": "A rare disease, a very accurate test, and a positive result that is usually a false alarm. This is the base rate fallacy.\n\n@CHAPTERS@\n\nFormula: (0.001 x 0.99) / (0.001 x 0.99 + 0.999 x 0.01) = 9.0%\nThe numbers are a made-up example with 99% sensitivity and 99% specificity. The 91% retest figure assumes independent errors. This video is about math. It is not medical advice.\n\nCheck it yourself (Python). It prints about 0.09:\n\nimport numpy as np\nsick = np.less(np.random.rand(10**7), 0.001)\nwrong = np.less(np.random.rand(10**7), 0.01)\npositive = sick ^ wrong\nprint(sick[positive].mean())\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #probability #paradox",
  "tags": [
   "math",
   "probability",

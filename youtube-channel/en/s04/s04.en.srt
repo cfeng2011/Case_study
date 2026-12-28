@@ -1,0 +1,91 @@
+1
+00:00:00,120 --> 00:00:01,538
+A hundred prisoners.
+
+2
+00:00:01,548 --> 00:00:02,869
+A hundred boxes.
+
+3
+00:00:02,879 --> 00:00:04,789
+Each one must find their own number,
+
+4
+00:00:04,799 --> 00:00:06,376
+and can open only fifty.
+
+5
+00:00:06,386 --> 00:00:08,731
+If even one fails, nobody goes free.
+
+6
+00:00:08,741 --> 00:00:10,057
+What are their odds?
+
+7
+00:00:10,067 --> 00:00:10,607
+Take a guess.
+
+8
+00:00:13,775 --> 00:00:16,840
+Opening boxes at random, it's basically zero.
+
+9
+00:00:16,850 --> 00:00:18,590
+About one in a million trillion trillion.
+
+10
+00:00:19,400 --> 00:00:21,942
+But one rule takes them to thirty-one percent.
+
+11
+00:00:21,952 --> 00:00:24,147
+Open the box with your own number on it.
+
+12
+00:00:24,157 --> 00:00:25,566
+It hides another number.
+
+13
+00:00:25,576 --> 00:00:27,172
+Open that box next.
+
+14
+00:00:27,182 --> 00:00:27,742
+Keep going.
+
+15
+00:00:29,406 --> 00:00:30,895
+The boxes form loops,
+
+16
+00:00:30,906 --> 00:00:33,217
+and your number is always at the end of yours.
+
+17
+00:00:33,227 --> 00:00:34,577
+So they all walk free,
+
+18
+00:00:34,587 --> 00:00:36,167
+unless a loop is longer than fifty.
+
+19
+00:00:36,974 --> 00:00:39,333
+I simulated it twenty thousand times.
+
+20
+00:00:39,343 --> 00:00:40,933
+Thirty-one percent of the time,
+
+21
+00:00:40,943 --> 00:00:41,883
+everyone walked free.
+
+22
+00:00:42,550 --> 00:00:43,935
+Nobody got luckier.
+
+23
+00:00:43,945 --> 00:00:45,665
+They just win together, or lose together.

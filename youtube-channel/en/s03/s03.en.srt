@@ -1,0 +1,55 @@
+1
+00:00:00,120 --> 00:00:01,880
+Twenty-three people at a party.
+
+2
+00:00:01,890 --> 00:00:04,412
+What are the odds that two of them share a birthday?
+
+3
+00:00:04,422 --> 00:00:04,962
+Take a guess.
+
+4
+00:00:08,112 --> 00:00:09,714
+It's better than a coin flip.
+
+5
+00:00:09,724 --> 00:00:10,904
+Fifty point seven percent.
+
+6
+00:00:11,672 --> 00:00:13,139
+Your gut counts people.
+
+7
+00:00:13,149 --> 00:00:14,622
+The math counts pairs.
+
+8
+00:00:14,632 --> 00:00:16,222
+And twenty-three people make two
+
+9
+00:00:16,232 --> 00:00:17,933
+hundred and fifty-three pairs.
+
+10
+00:00:17,943 --> 00:00:19,363
+That's a lot of chances for a match.
+
+11
+00:00:20,104 --> 00:00:22,538
+I simulated a hundred thousand parties.
+
+12
+00:00:22,548 --> 00:00:23,768
+About half of them had a match.
+
+13
+00:00:24,528 --> 00:00:27,205
+With fifty people, it's ninety-seven percent.
+
+14
+00:00:27,215 --> 00:00:28,315
+Try it at your next party.

@@ -1,0 +1,16 @@
+{
+ "title": "Heads-tails or heads-heads: which takes longer?",
+ "description": "Same coin, same odds on every flip. So why does one pattern take 50% longer to show up? What was your guess?\n\nCheck it yourself (Python). It prints about 4, then about 6:\n\nimport numpy as np\nf = np.random.randint(0, 2, (200000, 200))\nh = f[:, :-1] == 1\nprint((h * (f[:, 1:] == 0)).argmax(axis=1).mean() + 2)\nprint((h * (f[:, 1:] == 1)).argmax(axis=1).mean() + 2)\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #probability #shorts",
+ "tags": [
+  "math",
+  "probability",
+  "paradox",
+  "statistics",
+  "simulation",
+  "shorts",
+  "coin flip",
+  "penneys game",
+  "expected value"
+ ],
+ "chapters": {}
+}

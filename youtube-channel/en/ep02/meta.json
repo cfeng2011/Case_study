@@ -1,6 +1,6 @@
 {
  "title": "100 Prisoners: From Impossible to 31%",
- "description": "Each prisoner may open only half the boxes, and all of them must find their own number. Guessing is hopeless. One simple rule gives them a 31% chance.\n\n@CHAPTERS@\n\nFormula: survival = 1 - (1/51 + 1/52 + ... + 1/100) = 31.2%\nAssumes the numbers are placed uniformly at random. Problem by Gal and Miltersen (2003).\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #probability #paradox",
+ "description": "Each prisoner may open only half the boxes, and all of them must find their own number. Guessing is hopeless. One simple rule gives them a 31% chance.\n\n@CHAPTERS@\n\nFormula: survival = 1 - (1/51 + 1/52 + ... + 1/100) = 31.2%\nAssumes the numbers are placed uniformly at random. Problem by Gal and Miltersen (2003).\n\nCheck it yourself (Python). It prints about 0.31:\n\nimport numpy as np\nn = np.arange(100)\nboxes = np.argsort(np.random.rand(20000, 100), axis=1)\nat, found = np.tile(n, (20000, 1)), np.zeros((20000, 100), bool)\nfor i in range(50): at = np.take_along_axis(boxes, at, 1); found |= at == n\nprint(found.all(axis=1).mean())\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #probability #paradox",
  "tags": [
   "math",
   "probability",

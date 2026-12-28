@@ -1,0 +1,79 @@
+1
+00:00:00,120 --> 00:00:02,295
+Flip a coin until you get heads, tails.
+
+2
+00:00:02,305 --> 00:00:04,602
+Or keep flipping until you get heads, heads.
+
+3
+00:00:04,612 --> 00:00:06,228
+Which one takes longer?
+
+4
+00:00:06,238 --> 00:00:06,778
+Take a guess.
+
+5
+00:00:09,936 --> 00:00:11,167
+They sound the same.
+
+6
+00:00:11,177 --> 00:00:13,838
+But heads, tails takes four flips on average.
+
+7
+00:00:13,848 --> 00:00:14,928
+Heads, heads takes six.
+
+8
+00:00:15,680 --> 00:00:17,146
+Say you just flipped heads.
+
+9
+00:00:17,156 --> 00:00:19,166
+If you're waiting for tails and you miss,
+
+10
+00:00:19,176 --> 00:00:20,627
+that's just another heads.
+
+11
+00:00:20,637 --> 00:00:22,137
+You're still one flip away.
+
+12
+00:00:22,147 --> 00:00:24,097
+But if you're waiting for heads and you miss,
+
+13
+00:00:24,107 --> 00:00:25,080
+that's a tails.
+
+14
+00:00:25,090 --> 00:00:25,670
+Back to zero.
+
+15
+00:00:26,488 --> 00:00:29,036
+I simulated it two hundred thousand times.
+
+16
+00:00:29,046 --> 00:00:30,068
+Four flips.
+
+17
+00:00:30,078 --> 00:00:30,598
+Six flips.
+
+18
+00:00:31,392 --> 00:00:32,413
+Same coin.
+
+19
+00:00:32,423 --> 00:00:33,481
+Same odds.
+
+20
+00:00:33,491 --> 00:00:35,051
+One of them just forgives your mistakes.

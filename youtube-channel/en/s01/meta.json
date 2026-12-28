@@ -1,0 +1,16 @@
+{
+ "title": "Your bus wait is twice what you think",
+ "description": "A bus comes every 10 minutes on average, so you wait 5, right? What was your guess?\n\nFull episode: https://youtu.be/TPAWFN22CVQ\n\nCheck it yourself (Python). It prints about 10:\n\nimport numpy as np\ngaps = np.random.exponential(10, 10**6)\nbuses = np.cumsum(gaps)\nyou = np.random.uniform(0, buses[-1], 200000)\nwait = buses[np.searchsorted(buses, you)] - you\nprint(wait.mean())\n\nAssumes buses arrive completely at random (exponential gaps). Real bus lines sit somewhere in between.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #probability #shorts",
+ "tags": [
+  "math",
+  "probability",
+  "paradox",
+  "statistics",
+  "simulation",
+  "shorts",
+  "bus",
+  "inspection paradox",
+  "waiting time paradox"
+ ],
+ "chapters": {}
+}

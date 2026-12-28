@@ -1,0 +1,22 @@
+[
+[
+"hook",
+"Twenty-three people at a party. What are the odds that two of them share a birthday? Take a guess."
+],
+[
+"answer",
+"It's better than a coin flip. Fifty point seven percent."
+],
+[
+"why",
+"Your gut counts people. The math counts pairs. And twenty-three people make two hundred and fifty-three pairs. That's a lot of chances for a match."
+],
+[
+"proof",
+"I simulated a hundred thousand parties. About half of them had a match."
+],
+[
+"end",
+"With fifty people, it's ninety-seven percent. Try it at your next party."
+]
+]

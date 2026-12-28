@@ -1,0 +1,26 @@
+[
+[
+"hook",
+"A hundred prisoners. A hundred boxes. Each one must find their own number, and can open only fifty. If even one fails, nobody goes free. What are their odds? Take a guess."
+],
+[
+"answer",
+"Opening boxes at random, it's basically zero. About one in a million trillion trillion."
+],
+[
+"trick",
+"But one rule takes them to thirty-one percent. Open the box with your own number on it. It hides another number. Open that box next. Keep going."
+],
+[
+"why",
+"The boxes form loops, and your number is always at the end of yours. So they all walk free, unless a loop is longer than fifty."
+],
+[
+"proof",
+"I simulated it twenty thousand times. Thirty-one percent of the time, everyone walked free."
+],
+[
+"end",
+"Nobody got luckier. They just win together, or lose together."
+]
+]

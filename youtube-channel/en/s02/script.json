@@ -1,0 +1,22 @@
+[
+[
+"hook",
+"Flip a coin until you get heads, tails. Or keep flipping until you get heads, heads. Which one takes longer? Take a guess."
+],
+[
+"answer",
+"They sound the same. But heads, tails takes four flips on average. Heads, heads takes six."
+],
+[
+"why",
+"Say you just flipped heads. If you're waiting for tails and you miss, that's just another heads. You're still one flip away. But if you're waiting for heads and you miss, that's a tails. Back to zero."
+],
+[
+"proof",
+"I simulated it two hundred thousand times. Four flips. Six flips."
+],
+[
+"end",
+"Same coin. Same odds. One of them just forgives your mistakes."
+]
+]

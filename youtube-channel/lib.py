@@ -55,6 +55,17 @@ def music(f,TOTAL):
     fade=np.minimum(1,np.arange(n)[::-1]/sr/3); x*=fade
     import wave; o=wave.open(f,"wb"); o.setparams((1,2,sr,0,"NONE","")); o.writeframes((x/abs(x).max()*32000).astype(np.int16).tobytes()); o.close()
 
+def sfx(f,TOTAL,ev):
+    """音效：ev=[(时刻, tick|ding|pop|whoosh)]"""
+    sr=44100; n=int(TOTAL*sr); x=np.zeros(n+sr); R=np.random.default_rng(0)
+    for t0,k in ev:
+        if k=="tick": u=np.arange(int(.09*sr))/sr; y=np.sin(2*np.pi*1500*u)*np.exp(-u*60)*.7
+        elif k=="ding": u=np.arange(int(.9*sr))/sr; y=sum(np.sin(2*np.pi*h*u)*w for h,w in((880,.5),(1318.5,.35),(1760,.2)))*np.exp(-u*5)
+        elif k=="pop": u=np.arange(int(.08*sr))/sr; y=np.sin(2*np.pi*(320*u+2600*u*u))*np.exp(-u*35)*.6
+        else: u=np.arange(int(.35*sr))/sr; y=np.convolve(R.normal(size=len(u)),np.ones(24)/24,"same")*np.sin(np.pi*u/.35)**2*1.3
+        i=int(max(0,t0)*sr); m=min(len(y),len(x)-i); x[i:i+m]+=y[:m]
+    import wave; o=wave.open(f,"wb"); o.setparams((1,2,sr,0,"NONE","")); o.writeframes((np.clip(x[:n],-1,1)*32000).astype(np.int16).tobytes()); o.close()
+
 def title(c,s,t): text(c,s,W/2,150,60,FG,e(t,0),700)
 def curves(c,t,t1,series,ymax,yticks,unit,idx,fmt=str):
     """series: (数组, 颜色, 标签, 标签出现时刻)"""
@@ -77,9 +88,10 @@ def cues(x):
         out.append((i,j))
     return out
 class Episode:
+    LEAD,GAP,TAIL,PAUSE,SFX,CHAP=.4,.45,2.5,{},[],True   # 竖版短视频会改这些
     def __init__(s,d):
         s.d=os.path.abspath(d); s.name=os.path.basename(s.d); s.sc=json.load(open(s.d+"/script.json")); s.txt=dict(s.sc)
-        s.voiced=all(os.path.exists(f"{s.d}/audio/{k}.mp3") for k,_ in s.sc); s.al={}; s.t0={}; t=.4
+        s.voiced=all(os.path.exists(f"{s.d}/audio/{k}.mp3") for k,_ in s.sc); s.al={}; s.t0={}; t=s.LEAD
         for k,x in s.sc:
             if s.voiced:
                 a=json.load(open(f"{s.d}/audio/{k}.json")); s.al[k]=(a["character_start_times_seconds"],a["character_end_times_seconds"])
@@ -88,8 +100,8 @@ class Episode:
                 n=.1; st=[]; en=[]
                 for ch in x: st.append(n); n+=(.42 if ch in "，。：？" else .235) if LANG=="zh" else (.32 if ch in ",.?!:" else .058); en.append(n)
                 s.al[k]=(st,en)
-            s.t0[k]=t; t+=n+.45
-        s.total=t+2.5; s.subs=[]
+            s.t0[k]=t; t+=n+s.GAP+s.PAUSE.get(k,0)
+        s.total=t+s.TAIL; s.subs=[]
         for k,x in s.sc:
             for i,j in cues(x): s.subs.append((s.t0[k]+s.al[k][0][i],s.t0[k]+s.al[k][1][min(j,len(x)-1)],x[i:j].strip()))
         s.subs=[(p,min(q,s.subs[i+1][0]-.01) if i+1<len(s.subs) else q,x) for i,(p,q,x) in enumerate(s.subs)]
@@ -117,13 +129,15 @@ class Episode:
         inp=[]; fl=""
         if s.voiced:
             for i,(k,_) in enumerate(s.sc): inp+=["-i",f"{s.d}/audio/{k}.mp3"]; fl+=f"[{i+2}:a]aresample=44100,adelay={int(s.t0[k]*1000)}:all=1[a{i}];"
-            fl+="".join(f"[a{i}]" for i in range(len(s.sc)))+f"amix={len(s.sc)}:normalize=0,apad[v];[1:a]volume=0.10[m];[v][m]amix=2:normalize=0,loudnorm=I=-14:TP=-1.5,aresample=48000[o]"
+            fl+="".join(f"[a{i}]" for i in range(len(s.sc)))+f"amix={len(s.sc)}:normalize=0,apad[v];[1:a]volume=0.10[m];[v][m]amix=2:normalize=0{'[w];[w][x]amix=2:normalize=0' if s.SFX else ''},loudnorm=I=-14:TP=-1.5,aresample=48000[o]"
+            if s.SFX: sfx(out+"/x.wav",s.total,s.SFX); inp+=["-i",out+"/x.wav"]; fl=f"[{len(s.sc)+2}:a]volume=0.30[x];"+fl
         else: fl="[1:a]volume=0.2,aresample=48000[o]"
         f=f"{s.d}/{s.name}{'' if s.voiced else '_draft'}.mp4"
         subprocess.check_call(["ffmpeg","-v","error","-y","-f","concat","-i",out+"/l.txt","-i",out+"/m.wav",*inp,"-filter_complex",fl,"-map","0:v","-map","[o]","-c:v","copy","-c:a","aac","-b:a","192k","-t",str(s.total),"-movflags","+faststart",f])
         ts=lambda v:f"{int(v//3600):02}:{int(v//60%60):02}:{int(v%60):02},{int(v*1000%1000):03}"
         if s.voiced:
             open(f"{s.d}/{s.name}.{LANG}.srt","w").write("\n".join(f"{i+1}\n{ts(a)} --> {ts(b)}\n{x}\n" for i,(a,b,x) in enumerate(s.subs)))
+            if not s.CHAP: print(f,round(s.total,1)); return
             m=json.load(open(s.d+"/meta.json"))["chapters"]; z=lambda k:0 if k==s.sc[0][0] else int(s.t0[k])
             open(s.d+"/chapters.txt","w").write("\n".join(f"{z(k)//60}:{z(k)%60:02} {v}" for k,v in m.items())+"\n")
         print(f,round(s.total,1))
