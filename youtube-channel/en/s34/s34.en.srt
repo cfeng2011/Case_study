@@ -1,0 +1,59 @@
+1
+00:00:00,120 --> 00:00:02,395
+A flight instructor notices something.
+
+2
+00:00:02,405 --> 00:00:05,295
+After praise, the next flight is usually worse.
+
+3
+00:00:05,305 --> 00:00:07,215
+After yelling, it's usually better.
+
+4
+00:00:07,225 --> 00:00:08,128
+What does that prove?
+
+5
+00:00:11,183 --> 00:00:11,979
+Nothing at all.
+
+6
+00:00:12,511 --> 00:00:15,256
+A perfect flight is skill, plus good luck.
+
+7
+00:00:15,266 --> 00:00:17,606
+And next time, the luck is probably gone.
+
+8
+00:00:17,616 --> 00:00:20,436
+A terrible flight is skill, plus bad luck.
+
+9
+00:00:20,446 --> 00:00:21,703
+And that goes away, too.
+
+10
+00:00:22,239 --> 00:00:23,454
+Watch it with dice.
+
+11
+00:00:23,464 --> 00:00:24,689
+We praise the ten best,
+
+12
+00:00:24,699 --> 00:00:26,414
+and we yell at the ten worst.
+
+13
+00:00:26,424 --> 00:00:28,009
+Then everyone rolls again.
+
+14
+00:00:28,019 --> 00:00:29,284
+The best got worse.
+
+15
+00:00:29,294 --> 00:00:30,239
+The worst got better.

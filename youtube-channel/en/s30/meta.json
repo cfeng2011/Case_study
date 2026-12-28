@@ -1,0 +1,18 @@
+{
+ "title": "Down 50%, then up 50%. Where are you now?",
+ "description": "A stock falls by 50%. Then it rises by 50%. Are you back where you started?\n\nAll 8 statistics in one quiz: @q04@\n\nCheck it yourself (Python):\n\nmoney = 100\nmoney = money * 0.5\nprint(money)\nmoney = money * 1.5\nprint(money)\n\nThe other way round it's the same: up 50% and then down 50% also leaves 75.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #statistics #shorts",
+ "tags": [
+  "math",
+  "statistics",
+  "quiz",
+  "brain teaser",
+  "shorts",
+  "critical thinking",
+  "percentages",
+  "stock market",
+  "investing",
+  "percent",
+  "money"
+ ],
+ "chapters": {}
+}

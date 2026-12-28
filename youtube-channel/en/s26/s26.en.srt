@@ -1,0 +1,51 @@
+1
+00:00:00,120 --> 00:00:02,859
+A sheet of paper is a tenth of a millimeter thick.
+
+2
+00:00:02,869 --> 00:00:05,149
+You fold it in half, forty-two times.
+
+3
+00:00:05,159 --> 00:00:06,002
+How high does it get?
+
+4
+00:00:09,072 --> 00:00:10,227
+It goes past the Moon.
+
+5
+00:00:10,760 --> 00:00:12,324
+Every fold doubles it.
+
+6
+00:00:12,334 --> 00:00:15,164
+After seven folds, it's as thick as a finger.
+
+7
+00:00:15,174 --> 00:00:16,749
+After twenty-four, it's taller than
+
+8
+00:00:16,759 --> 00:00:18,314
+any building in the world.
+
+9
+00:00:18,324 --> 00:00:19,962
+After thirty, you're in space.
+
+10
+00:00:20,512 --> 00:00:22,522
+And the last fold alone covers more than
+
+11
+00:00:22,532 --> 00:00:23,951
+half the way to the Moon.
+
+12
+00:00:23,961 --> 00:00:25,536
+Just don't try it at home.
+
+13
+00:00:25,546 --> 00:00:27,046
+The world record is twelve.

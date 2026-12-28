@@ -1,0 +1,55 @@
+1
+00:00:00,120 --> 00:00:02,145
+A stock falls by fifty percent.
+
+2
+00:00:02,155 --> 00:00:03,980
+Then it goes up by fifty percent.
+
+3
+00:00:03,990 --> 00:00:04,690
+Where are you now?
+
+4
+00:00:07,752 --> 00:00:09,105
+Down twenty-five percent.
+
+5
+00:00:09,655 --> 00:00:12,230
+You start with a hundred dollars, and you lose half.
+
+6
+00:00:12,240 --> 00:00:13,605
+That leaves fifty.
+
+7
+00:00:13,615 --> 00:00:15,405
+Now you win fifty percent.
+
+8
+00:00:15,415 --> 00:00:17,350
+But that's fifty percent of fifty.
+
+9
+00:00:17,360 --> 00:00:18,645
+Twenty-five dollars.
+
+10
+00:00:18,655 --> 00:00:20,362
+So you end up with seventy-five.
+
+11
+00:00:20,895 --> 00:00:22,185
+To get all your money back,
+
+12
+00:00:22,195 --> 00:00:23,780
+you'd need a hundred percent.
+
+13
+00:00:23,790 --> 00:00:26,530
+So whenever you hear a percentage, ask one thing.
+
+14
+00:00:26,540 --> 00:00:27,159
+Percent of what?

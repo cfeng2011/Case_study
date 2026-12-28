@@ -1,0 +1,19 @@
+{
+ "title": "Does yelling work?",
+ "description": "After praise, the next flight is worse. After yelling, it's better. What does that prove?\n\nAll 8 statistics in one quiz: @q04@\n\nCheck it yourself (Python):\n\nimport random\ndef roll():\n    return random.randint(1, 6) + random.randint(1, 6)\nfirst = sorted(roll() for person in range(100))\nprint(\"ten worst:\", sum(first[:10]) / 10, \"then\", sum(roll() for i in range(10)) / 10)\nprint(\"ten best:\", sum(first[-10:]) / 10, \"then\", sum(roll() for i in range(10)) / 10)\n\nThe story comes from Daniel Kahneman's autobiography for the Nobel Prize. Feedback can really help. This pattern alone just doesn't prove it.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #statistics #shorts",
+ "tags": [
+  "math",
+  "statistics",
+  "quiz",
+  "brain teaser",
+  "shorts",
+  "critical thinking",
+  "regression to the mean",
+  "kahneman",
+  "psychology",
+  "praise",
+  "luck",
+  "dice"
+ ],
+ "chapters": {}
+}

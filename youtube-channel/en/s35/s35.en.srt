@@ -1,0 +1,47 @@
+1
+00:00:00,120 --> 00:00:01,285
+Fifty voters.
+
+2
+00:00:01,295 --> 00:00:03,425
+Thirty are yellow, twenty are purple.
+
+3
+00:00:03,435 --> 00:00:05,659
+You split them into five districts of ten.
+
+4
+00:00:05,669 --> 00:00:07,301
+How many districts can purple win?
+
+5
+00:00:10,367 --> 00:00:11,319
+Three out of five.
+
+6
+00:00:11,863 --> 00:00:14,543
+Cut the map into rows, and purple wins two.
+
+7
+00:00:14,553 --> 00:00:17,023
+Cut it into columns, and purple wins none.
+
+8
+00:00:17,034 --> 00:00:18,247
+But now watch this.
+
+9
+00:00:18,257 --> 00:00:20,587
+We pack two districts with yellow voters.
+
+10
+00:00:20,597 --> 00:00:22,104
+And purple wins the other three.
+
+11
+00:00:22,647 --> 00:00:24,042
+Nobody changed their vote.
+
+12
+00:00:24,052 --> 00:00:25,268
+Only the lines moved.

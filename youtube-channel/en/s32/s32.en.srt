@@ -1,0 +1,59 @@
+1
+00:00:00,120 --> 00:00:02,125
+Two treatments for kidney stones.
+
+2
+00:00:02,135 --> 00:00:04,249
+Blue does better on small stones.
+
+3
+00:00:04,259 --> 00:00:06,760
+Blue also does better on large stones.
+
+4
+00:00:06,770 --> 00:00:08,129
+Which one does better overall?
+
+5
+00:00:11,183 --> 00:00:11,793
+Yellow.
+
+6
+00:00:11,803 --> 00:00:13,059
+And these are real numbers.
+
+7
+00:00:13,591 --> 00:00:14,736
+Small stones.
+
+8
+00:00:14,746 --> 00:00:17,026
+Ninety-three percent against eighty-seven.
+
+9
+00:00:17,037 --> 00:00:18,151
+Large stones.
+
+10
+00:00:18,162 --> 00:00:20,191
+Seventy-three against sixty-nine.
+
+11
+00:00:20,201 --> 00:00:22,600
+All together, seventy-eight against eighty-three.
+
+12
+00:00:23,151 --> 00:00:25,001
+Most of the hard cases went to blue,
+
+13
+00:00:25,011 --> 00:00:27,256
+and most of the easy ones to yellow.
+
+14
+00:00:27,266 --> 00:00:29,381
+So yellow didn't do a better job.
+
+15
+00:00:29,391 --> 00:00:30,476
+It had an easier one.

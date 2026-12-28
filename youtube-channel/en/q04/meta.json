@@ -1,0 +1,33 @@
+{
+ "title": "8 Ways Statistics Lie to You",
+ "description": "Eight statistics. Every number is true, and every one will try to fool you. Go with your gut, pick A, B or C, and keep score.\n\n@CHAPTERS@\n\nHow many did you get? Tell me in the comments, and which one got you.\n\nThe small print, for the curious:\nNumber 1: 997 people with two legs, 2 with one leg and 1 with none is my own example. It works with any realistic numbers, because far more people have lost a leg than were born with an extra one.\nNumber 3: The hits on the plane are my own simulation, not wartime data. Abraham Wald's memos from 1943 are about working out how vulnerable each part of a plane is, using only the planes that came back. There is little evidence for the popular story about Wald and the generals.\nNumber 4: Charig and others, British Medical Journal, 1986. Blue is open surgery, yellow is keyhole surgery (percutaneous nephrolithotomy). This is about statistics, not medical advice.\nNumber 5: Twenty independent tests, each with a 5% chance of a false alarm.\nNumber 6: The story comes from Daniel Kahneman's autobiography for the Nobel Prize. Feedback can really help. This pattern alone just doesn't prove it.\nNumber 7: Governor Elbridge Gerry of Massachusetts. The cartoon \"The Gerry-mander\" was printed in the Boston Gazette on March 26, 1812. The salamander in the video is my own drawing.\nNumber 8: Ugander, Karrer, Backstrom and Marlow, \"The Anatomy of the Facebook Social Graph\", 2011. 92.7% of users had fewer friends than the average of their friends.\n\nCheck it yourself (Python):\n\nlegs = [2] * 997 + [1] * 2 + [0]\nprint(sum(legs) / len(legs), \"legs on average\")\nprint(100 * 0.5 * 1.5, \"dollars left\")\nprint(round((81 + 192) / 350, 2), \"for blue,\", round((234 + 55) / 350, 2), \"for yellow\")\nprint(round(1 - 0.95**20, 2), \"chance of at least one false alarm\")\nimport random\nfirst = sorted(random.randint(1, 6) + random.randint(1, 6) for person in range(100))\nsecond = [random.randint(1, 6) + random.randint(1, 6) for person in range(10)]\nprint(sum(first[-10:]) / 10, \"for the ten best, then\", sum(second) / 10)\n\nAnimation generated with code. Narration is an AI voice.\n\n#statistics #math #quiz",
+ "tags": [
+  "statistics",
+  "how to lie with statistics",
+  "math quiz",
+  "math",
+  "survivorship bias",
+  "simpson's paradox",
+  "gerrymandering",
+  "friendship paradox",
+  "regression to the mean",
+  "p-hacking",
+  "average vs median",
+  "percentages",
+  "probability",
+  "brain teasers",
+  "critical thinking",
+  "quiz"
+ ],
+ "chapters": {
+  "intro": "1. More legs than average",
+  "q2": "2. Down 50%, up 50%",
+  "q3": "3. The bullet holes",
+  "q4": "4. Two treatments",
+  "q5": "5. Twenty sugar pills",
+  "q6": "6. Praise or yell?",
+  "q7": "7. Fifty voters",
+  "q8": "8. Your friends have more friends",
+  "end": "What's your score?"
+ }
+}

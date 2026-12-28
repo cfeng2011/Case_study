@@ -1,0 +1,19 @@
+{
+ "title": "Test 20 useless pills. One will probably work.",
+ "description": "20 pills, all of them just sugar. How likely is it that at least one looks like it works?\n\nAll 8 statistics in one quiz: @q04@\n\nCheck it yourself (Python):\n\nimport random\nlucky = 0\nfor study in range(100000):\n    alarms = sum(random.randrange(20) == 0 for pill in range(20))\n    if alarms:\n        lucky += 1\nprint(lucky / 100000)\n\nTwenty independent tests, each with a 5% chance of a false alarm.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #statistics #shorts",
+ "tags": [
+  "math",
+  "statistics",
+  "quiz",
+  "brain teaser",
+  "shorts",
+  "critical thinking",
+  "p-hacking",
+  "p value",
+  "science",
+  "false positive",
+  "probability",
+  "placebo"
+ ],
+ "chapters": {}
+}

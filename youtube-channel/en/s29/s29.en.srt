@@ -1,0 +1,43 @@
+1
+00:00:00,120 --> 00:00:02,600
+How many people have more legs than average?
+
+2
+00:00:02,610 --> 00:00:05,511
+About half, almost everybody, or almost nobody?
+
+3
+00:00:08,568 --> 00:00:09,637
+Almost everybody.
+
+4
+00:00:10,184 --> 00:00:12,218
+Practically nobody has three legs.
+
+5
+00:00:12,228 --> 00:00:14,318
+But some people have one, or none.
+
+6
+00:00:14,328 --> 00:00:16,968
+So the average is a tiny bit less than two.
+
+7
+00:00:16,978 --> 00:00:18,605
+And if you have two, you're above it.
+
+8
+00:00:19,144 --> 00:00:21,033
+When a billionaire walks into a bar,
+
+9
+00:00:21,043 --> 00:00:22,593
+the average guest is suddenly worth
+
+10
+00:00:22,604 --> 00:00:24,318
+ten million dollars.
+
+11
+00:00:24,328 --> 00:00:25,930
+And nobody else got a cent richer.

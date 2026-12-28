@@ -1,0 +1,731 @@
+1
+00:00:00,400 --> 00:00:01,734
+Eight statistics.
+
+2
+00:00:01,744 --> 00:00:03,779
+Every single number in them is true.
+
+3
+00:00:03,789 --> 00:00:06,039
+And every single one will try to fool you.
+
+4
+00:00:06,049 --> 00:00:08,974
+Go with your gut, pick an answer, and keep score.
+
+5
+00:00:08,984 --> 00:00:09,377
+Ready?
+
+6
+00:00:10,258 --> 00:00:11,102
+Number one.
+
+7
+00:00:11,112 --> 00:00:13,437
+How many people have more legs than average?
+
+8
+00:00:13,447 --> 00:00:14,532
+A, about half.
+
+9
+00:00:14,542 --> 00:00:16,212
+B, almost everybody.
+
+10
+00:00:16,222 --> 00:00:17,633
+C, almost nobody.
+
+11
+00:00:22,811 --> 00:00:23,611
+It's B.
+
+12
+00:00:23,621 --> 00:00:24,890
+Almost everybody.
+
+13
+00:00:24,900 --> 00:00:27,045
+Practically nobody has three legs.
+
+14
+00:00:27,055 --> 00:00:29,195
+But some people have one, or none.
+
+15
+00:00:29,205 --> 00:00:31,780
+So the average is a tiny bit less than two.
+
+16
+00:00:31,790 --> 00:00:34,055
+And if you have two, you're above it.
+
+17
+00:00:34,065 --> 00:00:37,500
+It only takes one extreme value to bend an average.
+
+18
+00:00:37,510 --> 00:00:39,340
+When a billionaire walks into a bar,
+
+19
+00:00:39,350 --> 00:00:41,040
+the average guest is suddenly worth
+
+20
+00:00:41,050 --> 00:00:42,795
+ten million dollars.
+
+21
+00:00:42,805 --> 00:00:44,516
+And nobody else got a cent richer.
+
+22
+00:00:45,318 --> 00:00:46,263
+Number two.
+
+23
+00:00:46,272 --> 00:00:48,508
+A stock falls by fifty percent.
+
+24
+00:00:48,518 --> 00:00:50,457
+Then it goes up by fifty percent.
+
+25
+00:00:50,467 --> 00:00:51,442
+Where are you now?
+
+26
+00:00:51,452 --> 00:00:53,367
+A, down twenty-five percent.
+
+27
+00:00:53,377 --> 00:00:55,082
+B, back where you started.
+
+28
+00:00:55,092 --> 00:00:56,842
+C, up twenty-five percent.
+
+29
+00:01:02,024 --> 00:01:02,804
+It's A.
+
+30
+00:01:02,814 --> 00:01:04,382
+Down twenty-five percent.
+
+31
+00:01:04,392 --> 00:01:06,937
+You start with a hundred dollars, and you lose half.
+
+32
+00:01:06,947 --> 00:01:08,232
+That leaves fifty.
+
+33
+00:01:08,242 --> 00:01:09,947
+Now you win fifty percent.
+
+34
+00:01:09,957 --> 00:01:11,937
+But that's fifty percent of fifty.
+
+35
+00:01:11,947 --> 00:01:13,207
+Twenty-five dollars.
+
+36
+00:01:13,217 --> 00:01:15,337
+So you end up with seventy-five.
+
+37
+00:01:15,347 --> 00:01:18,501
+The percentage is the same, but the pile is smaller.
+
+38
+00:01:18,511 --> 00:01:19,841
+To get all your money back,
+
+39
+00:01:19,851 --> 00:01:21,496
+you'd need a hundred percent.
+
+40
+00:01:21,506 --> 00:01:24,396
+So whenever you hear a percentage, ask one thing.
+
+41
+00:01:24,406 --> 00:01:25,025
+Percent of what?
+
+42
+00:01:25,898 --> 00:01:26,812
+Number three.
+
+43
+00:01:26,823 --> 00:01:28,082
+World War Two.
+
+44
+00:01:28,092 --> 00:01:30,157
+The bombers come home full of holes.
+
+45
+00:01:30,167 --> 00:01:32,017
+In the wings, the body, the tail.
+
+46
+00:01:32,027 --> 00:01:33,837
+But hardly any in the engines.
+
+47
+00:01:33,847 --> 00:01:35,042
+Where do you add armor?
+
+48
+00:01:35,052 --> 00:01:36,252
+A, where the holes are.
+
+49
+00:01:36,262 --> 00:01:37,817
+B, the same everywhere.
+
+50
+00:01:37,827 --> 00:01:39,350
+C, where there are no holes.
+
+51
+00:01:44,548 --> 00:01:45,353
+It's C.
+
+52
+00:01:45,363 --> 00:01:46,762
+Where there are no holes.
+
+53
+00:01:46,772 --> 00:01:48,648
+Bullets don't avoid engines.
+
+54
+00:01:48,658 --> 00:01:51,088
+But the planes that were hit there didn't come home.
+
+55
+00:01:51,098 --> 00:01:53,012
+So they're missing from your picture.
+
+56
+00:01:53,023 --> 00:01:55,068
+A hole on a returning plane only shows
+
+57
+00:01:55,078 --> 00:01:56,927
+you where it can take a hit.
+
+58
+00:01:56,937 --> 00:01:59,587
+During the war, the statistician Abraham Wald
+
+59
+00:01:59,597 --> 00:02:01,747
+worked on exactly this problem.
+
+60
+00:02:01,757 --> 00:02:03,392
+And you see it everywhere.
+
+61
+00:02:03,402 --> 00:02:05,087
+A dropout becomes a billionaire,
+
+62
+00:02:05,097 --> 00:02:06,457
+and you read the book.
+
+63
+00:02:06,467 --> 00:02:07,809
+The others never wrote one.
+
+64
+00:02:08,590 --> 00:02:09,520
+Number four.
+
+65
+00:02:09,530 --> 00:02:11,594
+Two treatments for kidney stones.
+
+66
+00:02:11,604 --> 00:02:13,769
+Blue does better on small stones.
+
+67
+00:02:13,779 --> 00:02:16,197
+Blue also does better on large stones.
+
+68
+00:02:16,207 --> 00:02:17,972
+Now put all the patients together.
+
+69
+00:02:17,982 --> 00:02:19,410
+Which one does better?
+
+70
+00:02:19,420 --> 00:02:20,404
+A, yellow.
+
+71
+00:02:20,414 --> 00:02:21,254
+B, blue.
+
+72
+00:02:21,264 --> 00:02:22,120
+C, it's a tie.
+
+73
+00:02:27,312 --> 00:02:28,062
+It's A.
+
+74
+00:02:28,072 --> 00:02:28,737
+Yellow.
+
+75
+00:02:28,747 --> 00:02:30,067
+And these are real numbers,
+
+76
+00:02:30,077 --> 00:02:31,751
+from nineteen eighty-six.
+
+77
+00:02:31,761 --> 00:02:33,011
+Small stones.
+
+78
+00:02:33,021 --> 00:02:35,360
+Ninety-three percent against eighty-seven.
+
+79
+00:02:35,370 --> 00:02:36,310
+Blue wins.
+
+80
+00:02:36,320 --> 00:02:37,510
+Large stones.
+
+81
+00:02:37,520 --> 00:02:39,575
+Seventy-three against sixty-nine.
+
+82
+00:02:39,585 --> 00:02:40,780
+Blue wins again.
+
+83
+00:02:40,790 --> 00:02:43,461
+All together, seventy-eight against eighty-three.
+
+84
+00:02:43,471 --> 00:02:44,806
+Now yellow wins.
+
+85
+00:02:44,816 --> 00:02:46,126
+How can that be?
+
+86
+00:02:46,136 --> 00:02:48,041
+Most of the hard cases went to blue,
+
+87
+00:02:48,051 --> 00:02:50,118
+and most of the easy ones to yellow.
+
+88
+00:02:50,128 --> 00:02:52,218
+So yellow didn't do a better job.
+
+89
+00:02:52,228 --> 00:02:53,673
+It had an easier one.
+
+90
+00:02:53,683 --> 00:02:55,543
+This is called Simpson's paradox.
+
+91
+00:02:56,322 --> 00:02:57,327
+Number five.
+
+92
+00:02:57,337 --> 00:02:59,202
+You test twenty smart pills.
+
+93
+00:02:59,212 --> 00:03:01,352
+In truth, they're all just sugar.
+
+94
+00:03:01,362 --> 00:03:03,052
+But every test has a five percent
+
+95
+00:03:03,062 --> 00:03:04,762
+chance of a false alarm.
+
+96
+00:03:04,772 --> 00:03:06,222
+How likely is it that at least one of
+
+97
+00:03:06,232 --> 00:03:07,707
+them looks like it works?
+
+98
+00:03:07,717 --> 00:03:09,202
+A, five percent.
+
+99
+00:03:09,212 --> 00:03:11,097
+B, sixty-four percent.
+
+100
+00:03:11,107 --> 00:03:12,489
+C, a hundred percent.
+
+101
+00:03:17,684 --> 00:03:18,499
+It's B.
+
+102
+00:03:18,509 --> 00:03:19,899
+Sixty-four percent.
+
+103
+00:03:19,909 --> 00:03:21,819
+One test is fairly safe.
+
+104
+00:03:21,829 --> 00:03:24,830
+It stays quiet ninety-five times out of a hundred.
+
+105
+00:03:24,840 --> 00:03:28,070
+But now twenty tests in a row have to stay quiet.
+
+106
+00:03:28,080 --> 00:03:29,650
+And that only happens thirty-six
+
+107
+00:03:29,660 --> 00:03:30,953
+percent of the time.
+
+108
+00:03:30,963 --> 00:03:33,778
+So most of the time, some pill gets lucky.
+
+109
+00:03:33,788 --> 00:03:35,858
+That's the one that makes the headlines.
+
+110
+00:03:35,868 --> 00:03:38,091
+And nobody tells you about the other nineteen.
+
+111
+00:03:38,870 --> 00:03:39,920
+Number six.
+
+112
+00:03:39,930 --> 00:03:42,250
+A flight instructor notices something.
+
+113
+00:03:42,260 --> 00:03:45,250
+After praise, the next flight is usually worse.
+
+114
+00:03:45,260 --> 00:03:47,997
+After yelling, the next flight is usually better.
+
+115
+00:03:48,007 --> 00:03:49,092
+What does that prove?
+
+116
+00:03:49,102 --> 00:03:50,322
+A, yelling works.
+
+117
+00:03:50,332 --> 00:03:51,937
+B, praise makes you lazy.
+
+118
+00:03:51,947 --> 00:03:53,137
+C, nothing at all.
+
+119
+00:03:58,336 --> 00:03:59,096
+It's C.
+
+120
+00:03:59,106 --> 00:04:00,132
+Nothing at all.
+
+121
+00:04:00,142 --> 00:04:02,922
+A perfect flight is skill, plus good luck.
+
+122
+00:04:02,932 --> 00:04:05,258
+And next time, the luck is probably gone.
+
+123
+00:04:05,268 --> 00:04:08,103
+A terrible flight is skill, plus bad luck.
+
+124
+00:04:08,113 --> 00:04:09,648
+And that goes away, too.
+
+125
+00:04:09,658 --> 00:04:11,183
+Watch it happen with dice.
+
+126
+00:04:11,193 --> 00:04:13,150
+A hundred people roll two dice.
+
+127
+00:04:13,160 --> 00:04:14,510
+We praise the ten best,
+
+128
+00:04:14,520 --> 00:04:16,430
+and we yell at the ten worst.
+
+129
+00:04:16,440 --> 00:04:18,150
+Then everyone rolls again.
+
+130
+00:04:18,160 --> 00:04:19,495
+The best got worse.
+
+131
+00:04:19,505 --> 00:04:20,800
+The worst got better.
+
+132
+00:04:20,810 --> 00:04:22,218
+And the dice didn't hear a word.
+
+133
+00:04:23,002 --> 00:04:24,012
+Number seven.
+
+134
+00:04:24,022 --> 00:04:25,367
+Fifty voters.
+
+135
+00:04:25,377 --> 00:04:27,476
+Thirty are yellow, twenty are purple.
+
+136
+00:04:27,486 --> 00:04:29,852
+You split them into five districts of ten.
+
+137
+00:04:29,862 --> 00:04:31,802
+How many districts can purple win?
+
+138
+00:04:31,812 --> 00:04:32,751
+A, two.
+
+139
+00:04:32,761 --> 00:04:33,646
+B, three.
+
+140
+00:04:33,656 --> 00:04:34,364
+C, four.
+
+141
+00:04:39,564 --> 00:04:40,304
+It's B.
+
+142
+00:04:40,314 --> 00:04:41,618
+Three out of five.
+
+143
+00:04:41,628 --> 00:04:44,393
+Cut the map into rows, and purple wins two.
+
+144
+00:04:44,403 --> 00:04:46,868
+Cut it into columns, and purple wins none.
+
+145
+00:04:46,878 --> 00:04:48,153
+But now watch this.
+
+146
+00:04:48,163 --> 00:04:50,508
+We pack two districts with yellow voters.
+
+147
+00:04:50,518 --> 00:04:52,978
+Purple loses those, nine to one.
+
+148
+00:04:52,988 --> 00:04:55,428
+And it wins the other three, six to four.
+
+149
+00:04:55,438 --> 00:04:57,248
+Nobody changed their vote.
+
+150
+00:04:57,258 --> 00:04:59,063
+Only the lines moved.
+
+151
+00:04:59,073 --> 00:05:01,988
+In eighteen twelve, a governor named Gerry signed a
+
+152
+00:05:01,998 --> 00:05:04,858
+map with a district shaped like a salamander.
+
+153
+00:05:04,868 --> 00:05:06,859
+A newspaper called it a gerrymander.
+
+154
+00:05:07,638 --> 00:05:08,483
+Number eight.
+
+155
+00:05:08,493 --> 00:05:09,668
+Count your friends.
+
+156
+00:05:09,678 --> 00:05:11,817
+Then count how many friends they have.
+
+157
+00:05:11,827 --> 00:05:14,217
+On Facebook, how many people have fewer friends
+
+158
+00:05:14,227 --> 00:05:16,128
+than their friends have on average?
+
+159
+00:05:16,138 --> 00:05:17,178
+A, half of them.
+
+160
+00:05:17,188 --> 00:05:18,573
+B, seventy percent.
+
+161
+00:05:18,583 --> 00:05:20,125
+C, ninety-three percent.
+
+162
+00:05:25,304 --> 00:05:26,134
+It's C.
+
+163
+00:05:26,144 --> 00:05:27,683
+Ninety-three percent.
+
+164
+00:05:27,693 --> 00:05:28,908
+Researchers counted it,
+
+165
+00:05:28,918 --> 00:05:31,688
+for seven hundred and twenty-one million people.
+
+166
+00:05:31,698 --> 00:05:33,202
+It sounds impossible.
+
+167
+00:05:33,212 --> 00:05:35,117
+But think about who's on your list.
+
+168
+00:05:35,127 --> 00:05:36,722
+Someone with a thousand friends is
+
+169
+00:05:36,732 --> 00:05:38,317
+on a thousand lists.
+
+170
+00:05:38,327 --> 00:05:40,915
+Someone with three friends is only on three.
+
+171
+00:05:40,925 --> 00:05:43,495
+So every list is full of popular people.
+
+172
+00:05:43,505 --> 00:05:44,555
+Yours, too.
+
+173
+00:05:44,565 --> 00:05:45,910
+So no, it's not you.
+
+174
+00:05:45,920 --> 00:05:46,689
+It's just math.
+
+175
+00:05:47,474 --> 00:05:48,819
+So, how did you do?
+
+176
+00:05:48,829 --> 00:05:51,819
+Zero to three, statistics can sell you anything.
+
+177
+00:05:51,829 --> 00:05:53,844
+Four to six, you're hard to fool.
+
+178
+00:05:53,854 --> 00:05:56,029
+Seven or eight, nobody can lie to you.
+
+179
+00:05:56,039 --> 00:05:57,389
+Tell me your score in the comments,
+
+180
+00:05:57,399 --> 00:05:58,654
+and which one got you.
+
+181
+00:05:58,664 --> 00:06:00,283
+This is Gut versus Math.
+
+182
+00:06:00,293 --> 00:06:01,293
+Guess first.
+
+183
+00:06:01,303 --> 00:06:01,942
+Then check.

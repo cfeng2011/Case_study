@@ -1,0 +1,51 @@
+1
+00:00:00,120 --> 00:00:02,980
+You give a deck of cards a really good shuffle.
+
+2
+00:00:02,990 --> 00:00:04,610
+Has anyone ever held the cards in
+
+3
+00:00:04,620 --> 00:00:05,813
+exactly this order?
+
+4
+00:00:08,879 --> 00:00:10,008
+Almost certainly never.
+
+5
+00:00:10,543 --> 00:00:13,193
+For the first card, there are fifty-two choices.
+
+6
+00:00:13,203 --> 00:00:14,788
+For the next one, fifty-one.
+
+7
+00:00:14,798 --> 00:00:16,638
+Then fifty, and so on.
+
+8
+00:00:16,648 --> 00:00:18,273
+Multiply them all, and you get a number
+
+9
+00:00:18,283 --> 00:00:19,998
+with sixty-eight digits.
+
+10
+00:00:20,008 --> 00:00:21,741
+That's more than all the atoms on Earth.
+
+11
+00:00:22,287 --> 00:00:24,217
+So after your next good shuffle,
+
+12
+00:00:24,227 --> 00:00:26,217
+you're almost certainly the first person in
+
+13
+00:00:26,227 --> 00:00:28,066
+history to hold the cards like that.

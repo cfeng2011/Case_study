@@ -1,0 +1,18 @@
+{
+ "title": "Do your friends have more friends than you?",
+ "description": "How many Facebook users have fewer friends than their friends have on average?\n\nAll 8 statistics in one quiz: @q04@\n\nCheck it yourself (Python):\n\nimport random\nfriends = {0: [1], 1: [0]}\nends = [0, 1]\nfor new in range(2, 2000):\n    chosen = {random.choice(ends) for i in range(3)}\n    friends[new] = list(chosen)\n    for old in chosen:\n        friends[old].append(new)\n        ends += [new, old]\nfewer = 0\nfor me, mine in friends.items():\n    average = sum(len(friends[x]) for x in mine) / len(mine)\n    if max(average, len(mine)) != len(mine):\n        fewer += 1\nprint(round(100 * fewer / len(friends)), \"percent in this made-up network\")\n\nUgander, Karrer, Backstrom and Marlow, The Anatomy of the Facebook Social Graph, 2011: 92.7% of 721 million users.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #statistics #shorts",
+ "tags": [
+  "math",
+  "statistics",
+  "quiz",
+  "brain teaser",
+  "shorts",
+  "critical thinking",
+  "friendship paradox",
+  "facebook",
+  "friends",
+  "social media",
+  "networks"
+ ],
+ "chapters": {}
+}

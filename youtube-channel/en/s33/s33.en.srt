@@ -1,0 +1,51 @@
+1
+00:00:00,120 --> 00:00:02,035
+You test twenty smart pills.
+
+2
+00:00:02,045 --> 00:00:04,279
+In truth, they're all just sugar.
+
+3
+00:00:04,289 --> 00:00:05,969
+But every test has a five percent
+
+4
+00:00:05,979 --> 00:00:07,664
+chance of a false alarm.
+
+5
+00:00:07,674 --> 00:00:09,129
+How likely is it that at least one
+
+6
+00:00:09,139 --> 00:00:10,149
+looks like it works?
+
+7
+00:00:13,199 --> 00:00:14,348
+Sixty-four percent.
+
+8
+00:00:14,887 --> 00:00:17,482
+Twenty tests in a row have to stay quiet.
+
+9
+00:00:17,492 --> 00:00:19,037
+And that only happens thirty-six
+
+10
+00:00:19,047 --> 00:00:20,382
+percent of the time.
+
+11
+00:00:20,392 --> 00:00:22,692
+So most of the time, some pill gets lucky.
+
+12
+00:00:23,223 --> 00:00:25,258
+That's the one that makes the headlines.
+
+13
+00:00:25,268 --> 00:00:27,348
+And nobody tells you about the other nineteen.

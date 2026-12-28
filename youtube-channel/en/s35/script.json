@@ -1,0 +1,18 @@
+[
+ [
+  "hook",
+  "Fifty voters. Thirty are yellow, twenty are purple. You split them into five districts of ten. How many districts can purple win?"
+ ],
+ [
+  "answer",
+  "Three out of five."
+ ],
+ [
+  "why",
+  "Cut the map into rows, and purple wins two. Cut it into columns, and purple wins none. But now watch this. We pack two districts with yellow voters. And purple wins the other three."
+ ],
+ [
+  "end",
+  "Nobody changed their vote. Only the lines moved."
+ ]
+]

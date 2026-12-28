@@ -1,0 +1,19 @@
+{
+ "title": "Where would you put the armor?",
+ "description": "The bombers come home full of holes, but hardly any in the engines. Where do you add armor?\n\nAll 8 statistics in one quiz: @q04@\n\nCheck it yourself (Python):\n\nimport random\nhome, home_engine, every, every_engine = 0, 0, 0, 0\nfor plane in range(20000):\n    engine = [random.randrange(100) in range(18) for hit in range(3)]\n    lost = any(random.randrange(100) in range(90 if e else 2) for e in engine)\n    every += 3\n    every_engine += sum(engine)\n    if not lost:\n        home += 3\n        home_engine += sum(engine)\nprint(round(100 * every_engine / every), \"percent of all hits are in the engines\")\nprint(round(100 * home_engine / home), \"percent of the holes you see at home\")\n\nThe hits are my own simulation, not wartime data. The statistician Abraham Wald worked on this problem in 1943. There is little evidence for the popular story about Wald and the generals.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #statistics #shorts",
+ "tags": [
+  "math",
+  "statistics",
+  "quiz",
+  "brain teaser",
+  "shorts",
+  "critical thinking",
+  "survivorship bias",
+  "abraham wald",
+  "world war 2",
+  "ww2",
+  "bombers",
+  "airplanes"
+ ],
+ "chapters": {}
+}

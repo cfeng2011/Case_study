@@ -1,0 +1,18 @@
+[
+ [
+  "hook",
+  "A stock falls by fifty percent. Then it goes up by fifty percent. Where are you now?"
+ ],
+ [
+  "answer",
+  "Down twenty-five percent."
+ ],
+ [
+  "why",
+  "You start with a hundred dollars, and you lose half. That leaves fifty. Now you win fifty percent. But that's fifty percent of fifty. Twenty-five dollars. So you end up with seventy-five."
+ ],
+ [
+  "end",
+  "To get all your money back, you'd need a hundred percent. So whenever you hear a percentage, ask one thing. Percent of what?"
+ ]
+]

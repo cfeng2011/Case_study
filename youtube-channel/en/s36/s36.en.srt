@@ -1,0 +1,47 @@
+1
+00:00:00,120 --> 00:00:01,194
+Count your friends.
+
+2
+00:00:01,204 --> 00:00:03,249
+Then count how many friends they have.
+
+3
+00:00:03,259 --> 00:00:05,229
+On Facebook, how many people have fewer
+
+4
+00:00:05,239 --> 00:00:06,543
+friends than their friends do?
+
+5
+00:00:09,600 --> 00:00:10,726
+Ninety-three percent.
+
+6
+00:00:11,264 --> 00:00:12,973
+Think about who's on your list.
+
+7
+00:00:12,983 --> 00:00:14,473
+Someone with a thousand friends is
+
+8
+00:00:14,483 --> 00:00:16,038
+on a thousand lists.
+
+9
+00:00:16,048 --> 00:00:18,603
+Someone with three friends is only on three.
+
+10
+00:00:18,613 --> 00:00:20,919
+So every list is full of popular people.
+
+11
+00:00:21,448 --> 00:00:22,802
+So no, it's not you.
+
+12
+00:00:22,813 --> 00:00:23,453
+It's just math.

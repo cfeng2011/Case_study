@@ -1,0 +1,18 @@
+{
+ "title": "Blue wins twice. Then yellow wins.",
+ "description": "Blue does better on small stones and on large stones. Who does better overall?\n\nAll 8 statistics in one quiz: @q04@\n\nCheck it yourself (Python):\n\nblue = {\"small\": (81, 87), \"large\": (192, 263)}\nyellow = {\"small\": (234, 270), \"large\": (55, 80)}\nfor name, group in ((\"blue\", blue), (\"yellow\", yellow)):\n    for size, (good, patients) in group.items():\n        print(name, size, round(100 * good / patients), \"%\")\n    good = sum(x[0] for x in group.values())\n    patients = sum(x[1] for x in group.values())\n    print(name, \"together\", round(100 * good / patients), \"%\")\n\nReal numbers: Charig and others, British Medical Journal, 1986. Blue is open surgery, yellow is keyhole surgery. This is about statistics, not medical advice.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #statistics #shorts",
+ "tags": [
+  "math",
+  "statistics",
+  "quiz",
+  "brain teaser",
+  "shorts",
+  "critical thinking",
+  "simpson's paradox",
+  "paradox",
+  "medicine",
+  "kidney stones",
+  "data"
+ ],
+ "chapters": {}
+}

@@ -1,7 +1,7 @@
 """竖版问答短视频：把 stages.py 的画面放进 1080×1920。每支一个文件夹 en/sNN（script.json、meta.json、render.py 只有一行）。
 段落固定 hook（提问，后接 3-2-1 倒数）→ answer → why → end。三个选项在问句说到 opt_at 时弹出。"""
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-from stages import *; from stages2 import *; from stages3 import *; from vlib import *   # 顺序不能反：竖版的 W、H 要覆盖横版的
+from stages import *; from stages2 import *; from stages3 import *; from stages4 import *; from vlib import *   # 顺序不能反：竖版的 W、H 要覆盖横版的
 h,a,w,z="hook","answer","why","end"; HERE=os.path.dirname(os.path.abspath(__file__))
 S=dict(
 s05=dict(st=st_rope,ask="Add 1 meter of rope.\nHow high does it lift?",opts=("under 1 mm","16 cm","1 meter"),ans=1,big="16 cm",sub="that's 6 inches",
@@ -54,14 +54,32 @@ s27=dict(quiz=3,st=st_order,ask="Has anyone ever held\nthis exact order?",opts=(
  ev=dict(deck=(h,"You give a deck"),anyone=(h,"Has anyone"),first=(w,"For the first card"),next=(w,"For the next"),then=(w,"Then fifty"),mult=(w,"Multiply them"),atoms=(w,"That's more than all"),every=(z,"So after your",99),so=(z,"So after your"))),
 s28=dict(quiz=3,st=st_glass,ask="More molecules in a glass, or\nmore glasses in the oceans?",opts=("molecules","glasses","about even"),ans=0,big="The molecules",sub="1,500 times more",
  ev=dict(glass=(h,"You have one"),which=(h,"What's more"),times=(a,"There are fifteen"),pour=(w,"So pour"),mixed=(w,"and wait until"),fill=(w,"Then fill it"),about=(z,"About fifteen hundred"))),
+# —— 第四期：统计怎么骗你（用不到的段落：起止两个时刻设成一样，画面里就跳过） ——
+s29=dict(quiz=4,st=st_legs,ask="How many people have more\nlegs than average?",opts=("about half","almost all","almost none"),ans=1,big="Almost everybody",sub="the average is a bit below 2",
+ ev=dict(how=(h,"How many people"),three=(w,"Practically nobody"),some=(w,"But some people"),avg=(w,"So the average"),you=(w,"And if you have"),one=(z,"When a billionaire"),bar=(z,"When a billionaire"),ten=(z,"the average guest"),cent=(z,"And nobody else"))),
+s30=dict(quiz=4,st=st_half,ask="Down 50%, then up 50%.\nWhere are you now?",opts=("25% down","even","25% up"),ans=0,big="25% down",sub="$100 turns into $75",
+ ev=dict(fall=(h,"A stock falls"),rise=(h,"Then it goes up"),where=(h,"Where are you"),start=(w,"You start with"),lose=(w,"and you lose half"),fifty=(w,"That leaves"),win=(w,"Now you win"),of=(w,"But that's fifty"),t25=(w,"Twenty-five dollars"),so=(w,"So you end"),same=(z,"To get all"),back=(z,"To get all"),ask=(z,"So whenever"),what=(z,"Percent of what"))),
+s31=dict(quiz=4,st=st_bomber,ask="Hardly any holes in the engines.\nWhere do you add armor?",opts=("on the holes","everywhere","the engines"),ans=2,big="On the engines",sub="planes hit there didn't come home",
+ ev=dict(home=(h,"The bombers come"),wings=(h,"full of holes"),body=(h,"full of holes",.3),tail=(h,"full of holes",.6),eng=(h,"But there are hardly"),armor=(h,"Where do you add"),avoid=(w,"Bullets don't"),but=(w,"But the planes"),miss=(w,"So they're missing"),hole=(w,"So they're missing",99),wald=(z,"And you see it"),every=(z,"And you see it"),drop=(z,"A dropout"),book=(z,"and you read"),others=(z,"The others"))),
+s32=dict(quiz=4,st=st_stones,ask="Blue does better twice.\nWho does better overall?",opts=("Yellow","Blue","a tie"),ans=0,big="Yellow",sub="real numbers, from 1986",
+ ev=dict(two=(h,"Two treatments"),small=(h,"Blue does better"),large=(h,"Blue also"),all=(h,"Which one does"),which=(h,"Which one does",.3),s=(w,"Small stones"),s1=(w,"against eighty-seven",.7),l=(w,"Large stones"),l1=(w,"against sixty-nine",.7),t=(w,"All together"),t1=(w,"against eighty-three",.7),how=(z,"Most of the hard"),hard=(z,"Most of the hard",.1),easy=(z,"and most of the easy"),so=(z,"So yellow didn't"),name=(z,"It had an easier",99))),
+s33=dict(quiz=4,st=st_pills,ask="20 sugar pills. How likely is it\nthat one looks like it works?",opts=("5%","64%","100%"),ans=1,big="64%",sub="at least one false alarm",
+ ev=dict(test=(h,"You test twenty"),sugar=(h,"In truth"),false=(h,"But every test"),how=(h,"How likely"),safe=(w,"Twenty tests"),now=(w,"Twenty tests"),t36=(w,"And that only"),so=(w,"So most of"),lucky=(w,"some pill gets"),head=(z,"That's the one"),other=(z,"And nobody"))),
+s34=dict(quiz=4,st=st_praise,ask="They do better after yelling.\nWhat does that prove?",opts=("yell more","never praise","nothing"),ans=2,big="Nothing at all",sub="next time, the luck is different",
+ ev=dict(praise=(h,"After praise"),yell=(h,"After yelling"),prove=(h,"What does that prove"),perfect=(w,"A perfect flight"),gone=(w,"And next time"),terrible=(w,"A terrible flight"),too=(w,"And that goes"),dice=(z,"Watch it with"),best=(z,"We praise"),worst=(z,"and we yell"),again=(z,"Then everyone"),bw=(z,"The best got"),wb=(z,"The worst got"),word=(z,"The worst got",99))),
+s35=dict(quiz=4,st=st_votes,ask="20 purple votes, 30 yellow votes.\nHow many of 5 can purple win?",opts=("2","3","4"),ans=1,big="3 out of 5",sub="with only 40% of the votes",
+ ev=dict(thirty=(h,"Thirty are"),twenty=(h,"twenty are"),split=(h,"You split"),how=(h,"How many districts"),rows=(w,"Cut the map"),r2=(w,"and purple wins two"),cols=(w,"Cut it into columns"),c0=(w,"and purple wins none"),watch=(w,"But now watch"),pack=(w,"We pack"),lose=(w,"with yellow voters"),winn=(w,"And purple wins"),nobody=(z,"Nobody changed"),lines=(z,"Only the lines"),gerry=(z,"Only the lines",99),shape=(z,"Only the lines",99),name=(z,"Only the lines",99))),
+s36=dict(quiz=4,st=st_friends,ask="How many people have fewer\nfriends than their friends?",opts=("50%","70%","93%"),ans=2,big="93%",sub="of 721 million Facebook users",
+ ev=dict(count=(h,"Count your"),then=(h,"Then count"),fb=(h,"On Facebook"),res=(a,"Ninety-three",.7),sounds=(w,"Think about who",99),who=(w,"Think about who"),thou=(w,"Someone with a thousand"),three=(w,"Someone with three"),every=(w,"So every list"),yours=(w,"So every list",1.1),no=(z,"So no"),just=(z,"It's just math"))),
 )
-QUIZ={1:"8 easy questions",2:"8 bets, only 1 is fair",3:"8 numbers vs. your brain"}   # 结尾指向哪一期长片
+QUIZ={1:"8 easy questions",2:"8 bets, only 1 is fair",3:"8 numbers vs. your brain",4:"8 ways statistics lie"}   # 结尾指向哪一期长片
 DISP=[("a hundred times","100 times"),("a hundred flips","100 flips"),("ninety-five","95"),("thirty-two","32"),("sixty-three percent","63%"),("eighty percent","80%"),("fifty-five percent","55%"),("twenty-five dollars","$25"),("twenty-one dollars","$21"),("two dollars","$2"),("four dollars","$4"),("eight dollars","$8"),("a million draws","1,000,000 draws"),("pay you a million","pay you $1,000,000"),("one meter","1 meter"),("sixteen","16"),("ninety-nine percent","99%"),("ninety-eight percent","98%"),("one percent","1%"),("two percent","2%"),("sixty percent","60%"),("fifty percent","50%"),("fifteen percent","15%"),("a hundred kilos","100 kilos"),("a hundred people","100 people"),("a hundred seats","100 seats"),("a hundred dollars","$100"),("a hundred thousand","100,000"),("three hundred thousand","300,000"),("a thousand","1,000"),("one dollar","$1"),
  ("thirty","30"),("sixty","60"),("forty-five","45"),("fifty-five","55"),("fifty-eight","58"),("twenty-five","25"),("fifteen","15"),("nineteen seventy-two","1972"),("fifty-fifty","50/50"),("fifty","50"),("ten people","10 people"),("one and a half","1.5"),("one kilo","1 kilo"),("two pi","2π")]
 DISP3=[("twelve days","12 days"),("twelve thousand days","12,000 days"),("thirty-one thousand years","31,000 years"),("thirty-three","33"),("After ten questions","After 10 questions"),("After twenty,","After 20,"),("eight billion","8 billion"),("eight million","8 million"),("eight thousand","8,000"),("Seven meters","7 meters"),("eleven fifty-nine","11:59"),("eleven fifty-five","11:55"),("three percent","3%"),("Four people","4 people"),("four million","4 million"),("eight point three billion","8.3 billion"),("two thousand","2,000"),("forty-two times","42 times"),("seven folds","7 folds"),("twenty-four","24"),("record is twelve","record is 12"),("fifty-two","52"),("fifty-one","51"),("sixty-eight digits","68 digits"),("fifteen hundred","1,500")]   # 只给第三期用，免得改动以前的字幕
+DISP4=[("ten million dollars","$10 million"),("fifty percent of fifty","50% of 50"),("a hundred percent","100%"),("twenty-five percent","25%"),("Twenty-five dollars","$25"),("seventy-five","75"),("Ninety-three percent","93%"),("eighty-seven","87%"),("Seventy-three","73%"),("sixty-nine","69%"),("seventy-eight","78%"),("eighty-three","83%"),("twenty smart pills","20 smart pills"),("a five percent","a 5%"),("Sixty-four percent","64%"),("Twenty tests","20 tests"),("thirty-six percent","36%"),("nineteen","19"),("ten best","10 best"),("ten worst","10 worst"),("Fifty voters","50 voters"),("twenty are","20 are"),("five districts of ten","5 districts of 10"),("Three out of five","3 out of 5"),("a thousand friends","1,000 friends"),("a thousand lists","1,000 lists")]   # 只给第四期用
 class QShort(Short):
     def __init__(s,ep):
-        d=f"{HERE}/{ep}"; q=s.q=S[ep]; super().__init__(d,DISP+(DISP3 if q.get("quiz")==3 else [])); T=s.T={n:s.t0[v[0]]+s.at(v[0],v[1])+(v[2] if len(v)>2 else 0) for n,v in q["ev"].items()}
+        d=f"{HERE}/{ep}"; q=s.q=S[ep]; super().__init__(d,DISP+{3:DISP3,4:DISP4}.get(q.get("quiz"),[])); T=s.T={n:s.t0[v[0]]+s.at(v[0],v[1])+(v[2] if len(v)>2 else 0) for n,v in q["ev"].items()}
         T["q"]=-.6; T["ans"]=s.t0[a]+.02; T["end"]=s.total+9; T["cd"]=s.t0[h]+s.cd; x=s.txt[h]; k=max(x.rfind(". ")+2,0); o=min(s.t0[h]+s.al[h][0][k]+.5,T["cd"]-1.6); T["opt"]=[o+i*.22 for i in range(3)]
         s.SFX+=[(t,"pop") for t in T["opt"]]+[(T["ans"],"ding")]+[(s.t0[k]-.1,"whoosh") for k in (w,z)]
     def frame(s,c,t):
@@ -69,7 +87,7 @@ class QShort(Short):
         L=q["ask"].split("\n"); g=1-sm(t,r-.05,.18); sz=min(fit(x,88,900,980) for x in L)
         if g>0: [text(c,x,CX,300+i*98,sz,YEL if i else FG,g,900) for i,x in enumerate(L)]
         if t>=r: big(c,q["big"],CX,340,146,TEAL,t,r,900,940); text(c,q["sub"],CX,420,54,FG,e(t,r+.35),800)
-        c.save(); c.translate(22,462); c.scale(.82,.82); q.get("quiz")==3 and c.clipRect(skia.Rect.MakeLTRB(-27,-60,1290,752)); q["st"](c,t,T); c.restore()
+        c.save(); c.translate(22,462); c.scale(.82,.82); q.get("quiz",1)>=3 and c.clipRect(skia.Rect.MakeLTRB(-27,-60,1290,752)); q["st"](c,t,T); c.restore()
         gone=1-sm(t,r+1.5,.3)
         if gone>0:   # 选项卡片
             for i,o in enumerate(q["opts"]):

@@ -1,0 +1,18 @@
+[
+ [
+  "hook",
+  "You test twenty smart pills. In truth, they're all just sugar. But every test has a five percent chance of a false alarm. How likely is it that at least one looks like it works?"
+ ],
+ [
+  "answer",
+  "Sixty-four percent."
+ ],
+ [
+  "why",
+  "Twenty tests in a row have to stay quiet. And that only happens thirty-six percent of the time. So most of the time, some pill gets lucky."
+ ],
+ [
+  "end",
+  "That's the one that makes the headlines. And nobody tells you about the other nineteen."
+ ]
+]

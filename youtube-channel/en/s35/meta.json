@@ -1,0 +1,18 @@
+{
+ "title": "20 votes against 30. How many districts can purple win?",
+ "description": "50 voters, 5 districts. Purple has only 20 votes. How many districts can purple win?\n\nAll 8 statistics in one quiz: @q04@\n\nCheck it yourself (Python):\n\npurple, needed = 20, 6\nprint(purple // needed, \"of 5 districts\")\n\nSix votes win a district of ten, so 20 votes are enough for three, but never for four.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #statistics #shorts",
+ "tags": [
+  "math",
+  "statistics",
+  "quiz",
+  "brain teaser",
+  "shorts",
+  "critical thinking",
+  "gerrymandering",
+  "voting",
+  "elections",
+  "districts",
+  "geometry"
+ ],
+ "chapters": {}
+}

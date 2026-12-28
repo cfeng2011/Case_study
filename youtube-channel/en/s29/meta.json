@@ -1,0 +1,18 @@
+{
+ "title": "How many people have more legs than average?",
+ "description": "Do more than half of all people have more legs than average? What was your guess?\n\nAll 8 statistics in one quiz: @q04@\n\nCheck it yourself (Python):\n\nlegs = [2] * 997 + [1] * 2 + [0]\nprint(sum(legs) / len(legs), \"legs on average\")\nprint(legs.count(2), \"of 1000 people have two\")\n\nThe 1,000 people are my own example. It works with any realistic numbers.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #statistics #shorts",
+ "tags": [
+  "math",
+  "statistics",
+  "quiz",
+  "brain teaser",
+  "shorts",
+  "critical thinking",
+  "average",
+  "mean vs median",
+  "average vs median",
+  "billionaire",
+  "legs"
+ ],
+ "chapters": {}
+}
