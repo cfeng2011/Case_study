@@ -1,6 +1,6 @@
 0:00 The rules
 0:17 Guessing
-0:30 The strategy
-0:42 Why it works
-0:54 At most one long loop
-1:06 20,000 simulations
+0:29 The strategy
+0:41 Why it works
+0:52 At most one long loop
+1:04 20,000 simulations

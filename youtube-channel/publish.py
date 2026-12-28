@@ -4,6 +4,7 @@
  publish.py check                            查看授权的是哪个频道
  publish.py upload ep01 [2027-01-09T12:00:00Z]  以私享上传（长视频含封面）；给出时间就同时定时公开（省一次额度）
  publish.py replace ep02 2027-01-09T12:00:00Z   用本地新版换掉还没公开的旧版（公开过或有播放的会拒绝）
+ publish.py plan [额度上限]                   按 en/plan.json 的日期顺序上传、替换；到额度上限就停，再运行会接着来
  publish.py cleanup [小时|all]               删除被取代的私享旧片（en/old_uploads.json，每支 50）；默认只删 36 小时内会自动公开的，all 全删
  publish.py assets ep01 [thumb,list,captions]   补封面、播放列表、字幕，做过的自动跳过
  publish.py schedule ep02 2027-01-09T12:00:00Z  检查通过后定时公开
@@ -93,6 +94,28 @@ def old(i=None,add=None):
     f=D+"/old_uploads.json"; o=json.load(open(f)) if os.path.exists(f) else []
     if i: o=[x for x in o if x!=i]+([i] if add else []); json.dump(o,open(f,"w"),indent=1)
     return o
+def swap(h,ep,at=None,later=False):
+    """用本地新版换掉还没公开的旧版"""
+    i=ids()[ep]; v=mine_private(h,i)
+    if v and v["status"].get("publishAt") and not later: drop(h,i)   # 旧版已定时：必须先删掉，免得两份都公开；删不掉就停在这里（later：确定会在旧版公开前 cleanup 时才用）
+    elif v: old(i,True)                                 # 旧版没定时：先传新的，旧的记入待删，额度够时 cleanup
+    o=ids(); o.pop(ep); json.dump(o,open(D+"/published.json","w"),indent=1); upload(h,ep,at)
+def plan(h,cap):
+    """按 en/plan.json 的日期顺序把该传的都传上去：schedule 是 [名字, 公开时间]，replace 是线上那份已经过时、要在公开前换掉的。额度用到 cap 就停，下次接着来"""
+    f=D+"/plan.json"; p=json.load(open(f)); now=time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime(time.time()+1800)); L=sorted(((at,ep) for ep,at in p["schedule"] if at>now)); I=ids(); V={}
+    K=[I[ep] for _,ep in L if ep in I]
+    for j in range(0,len(K),50): V.update({x["id"]:x["status"] for x in http("GET",API+"youtube/v3/videos?part=status&id="+",".join(K[j:j+50]),None,h)["items"]})
+    for at,ep in L:
+        swp=ep in I and ep in p["replace"]; st=V.get(I.get(ep)); m=f"{D}/{ep}/{ep}.mp4"; q=(50 if swp else 0)+(0 if ep[0]=="s" else 50)
+        if ep in I and not st: print("线上找不到，请查：",ep,I[ep]); continue
+        if ep in I and not swp:
+            if st.get("publishAt","")[:19]!=at[:19]: print("时间不一致：",ep,"线上",st.get("publishAt") or st["privacyStatus"],"计划",at)
+            continue
+        src=[f"{D}/{ep}/audio/{x}" for x in os.listdir(f"{D}/{ep}/audio")]+[f"{D}/{ep}/script.json"]
+        if not os.path.exists(m) or os.path.getmtime(m)<max(map(os.path.getmtime,src)): print("先渲染：python3 en/%s/render.py video"%ep); continue
+        if used()+q>cap: print("额度到上限，下次从这里继续：",ep,at); break
+        swap(h,ep,at) if swp else upload(h,ep,at)
+        if swp: p["replace"].remove(ep); json.dump(p,open(f,"w"),indent=1)
 def report(h,metrics,dims="",flt="",sort="",n=200):
     """分析接口（不占上面的额度）；读不到就返回 None"""
     q=dict(ids="channel=="+CID,startDate="2026-12-27",endDate=time.strftime("%Y-%m-%d",time.gmtime()),metrics=metrics)
@@ -148,10 +171,8 @@ def main(a):
             if ep in ids(): print("已上传过，跳过",ep,ids()[ep]); continue
             upload(h,ep,at)
     elif a[0]=="replace":   # 只换还没公开、没人看过的旧版
-        h=H(); guard(h); ep=a[1]; i=ids()[ep]; v=mine_private(h,i)
-        if v and v["status"].get("publishAt") and "later" not in a: drop(h,i)   # 旧版已定时：必须先删掉，免得两份都公开；删不掉就停在这里（later：确定会在旧版公开前 cleanup 时才用）
-        elif v: old(i,True)                                 # 旧版没定时：先传新的，旧的记入待删，额度够时 cleanup
-        o=ids(); o.pop(ep); json.dump(o,open(D+"/published.json","w"),indent=1); upload(h,ep,a[2] if len(a)>2 else None)
+        h=H(); guard(h); swap(h,a[1],a[2] if len(a)>2 else None,"later" in a)
+    elif a[0]=="plan": h=H(); guard(h); plan(h,int(a[1]) if len(a)>1 else 900)
     elif a[0]=="cleanup":
         h=H(); guard(h)
         lim=float(a[1]) if len(a)>1 and a[1]!="all" else 36; Q=[]

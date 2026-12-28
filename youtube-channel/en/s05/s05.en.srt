@@ -1,43 +1,43 @@
 1
-00:00:00,120 --> 00:00:02,358
+00:00:00,120 --> 00:00:02,254
 Wrap a rope tightly around the whole Earth.
 
 2
-00:00:02,368 --> 00:00:03,877
+00:00:02,264 --> 00:00:03,774
 Now add just one meter.
 
 3
-00:00:03,887 --> 00:00:06,007
+00:00:03,784 --> 00:00:05,951
 If you lift it evenly, how high does it float?
 
 4
-00:00:09,287 --> 00:00:10,713
+00:00:09,000 --> 00:00:10,395
 Sixteen centimeters.
 
 5
-00:00:10,723 --> 00:00:12,863
+00:00:10,405 --> 00:00:12,560
 High enough for a cat, anywhere on the planet.
 
 6
-00:00:13,616 --> 00:00:16,615
+00:00:13,112 --> 00:00:16,106
 The length of a circle is two pi times its radius.
 
 7
-00:00:16,625 --> 00:00:20,344
+00:00:16,116 --> 00:00:19,840
 So one extra meter adds one meter divided by two pi.
 
 8
-00:00:20,354 --> 00:00:21,824
+00:00:19,850 --> 00:00:21,400
 That's sixteen centimeters,
 
 9
-00:00:21,834 --> 00:00:23,554
+00:00:21,410 --> 00:00:23,245
 and the size of the Earth never shows up.
 
 10
-00:00:24,183 --> 00:00:25,722
+00:00:23,776 --> 00:00:25,365
 Try it with a tennis ball.
 
 11
-00:00:25,732 --> 00:00:28,112
+00:00:25,375 --> 00:00:27,786
 Add one meter, and you get exactly the same gap.

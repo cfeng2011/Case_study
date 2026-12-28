@@ -1,0 +1,59 @@
+1
+00:00:00,120 --> 00:00:02,130
+Ten people put their names in a hat,
+
+2
+00:00:02,140 --> 00:00:03,865
+and everyone draws one.
+
+3
+00:00:03,875 --> 00:00:05,670
+There's a sixty-three percent chance that
+
+4
+00:00:05,680 --> 00:00:07,359
+somebody gets their own name.
+
+5
+00:00:07,369 --> 00:00:08,778
+What if a thousand people do it?
+
+6
+00:00:11,831 --> 00:00:13,026
+Nothing changes.
+
+7
+00:00:13,036 --> 00:00:14,495
+It's still sixty-three percent.
+
+8
+00:00:15,031 --> 00:00:16,281
+With a thousand people,
+
+9
+00:00:16,291 --> 00:00:18,061
+each of them is a hundred times less
+
+10
+00:00:18,071 --> 00:00:20,131
+likely to draw their own name.
+
+11
+00:00:20,141 --> 00:00:21,581
+But there are also a hundred times
+
+12
+00:00:21,591 --> 00:00:23,201
+more people who could.
+
+13
+00:00:23,211 --> 00:00:24,264
+The two cancel out.
+
+14
+00:00:24,807 --> 00:00:27,987
+On average, exactly one person gets their own name.
+
+15
+00:00:27,997 --> 00:00:30,138
+At an office party, or in a full stadium.

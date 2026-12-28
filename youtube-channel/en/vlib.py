@@ -48,7 +48,7 @@ class Short(lib.Episode):
             for q in T:
                 if g and (font(76,900).measureText(" ".join(w for _,w in g+[q]))>SAFE or g[-1][1][-1] in ".?!" or (g[-1][1][-1] in ",:" and len(g)>2)): L.append(g); g=[]
                 g.append(q)
-            L.append(g); end=s.t0[k]+s.al[k][1][-1]+.18
+            L.append(g); end=s.t0[k]+s.al[k][1][-1]+(.07 if k==pause else .18)   # 倒数出现前字幕先收掉
             s.caps+=[(g[0][0],L[n+1][0][0] if n+1<len(L) else end,g) for n,g in enumerate(L)]
     def snd(s,k,t,kind): s.SFX.append((s.t0[k]+t,kind))
     def frame(s,c,t):

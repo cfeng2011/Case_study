@@ -163,7 +163,7 @@ def st_hospital(c,t,T):
             y0=60+j*350; h=280; Y=lambda q:y0+h-h*(q-10)/80; panel(c,20,y0-14,1080,h+28,b,18); hi=(j==0 and T["swing"]<t<T["close"]) or (j==1 and T["close"]<t<T["study"])
             if hi: s=v.std(); rr(c,30,Y(50+2*s),860,Y(50-2*s)-Y(50+2*s),10,YEL,.16)
             for i in range(n): q=v[i]>60; c.drawCircle(40+i*2.3,Y(v[i])+J[j,i],7 if q else 4,P(RED if q else col,b*(1 if q else .75)))
-            pp=P(RED,.9*b,4); pp.setPathEffect(skia.DashPathEffect.Make([16,12],0)); c.drawLine(30,Y(62.3),890,Y(62.3),pp); rr(c,752,Y(62.3)-46,136,40,10,"#0B1326",.85*b); text(c,"60% boys",820,Y(62.3)-15,30,RED,b,800); text(c,lab,40,y0+30,40,FG,b,800,"l")
+            pp=P(RED,.9*b,4); pp.setPathEffect(skia.DashPathEffect.Make([16,12],0)); c.drawLine(30,Y(62.3),890,Y(62.3),pp); rr(c,752,Y(62.3)-46,136,40,10,"#0B1326",.85*b); text(c,"60% boys",820,Y(62.3)-15,30,RED,b,800); rr(c,28,y0-8,font(40,800).measureText(lab)+26,48,12,"#0B1326",.9*b); text(c,lab,40,y0+30,40,FG,b,800,"l")
             text(c,str(int((v[:n]>60).sum())),1000,y0+150,120,RED,b,900); text(c,"days",1000,y0+205,46,RED,b,800)
 # ---------- 5 飞机座位 ----------
 def _board():
@@ -261,7 +261,7 @@ def st_monty(c,t,T):
         if not classic:
             q=max(0,min(1,(t-T["trip"]-.25)/.75)); x=630+160*q; d=0 if q<=0 else 78*q*q; g=e(t,T["trip"]-.3)
             host(c,x if t<T["open"]+.5 else x-60*sm(t,T["open"]+.5,.5),580,d if t<T["open"]+.5 else 78+12*sm(t,T["open"]+.5,.4),2.6,a*g)
-            text(c,"oops!",700,110,80,RED,a*win(t,T["trip"]+.7,T["trip"]+2.1),900); g=a*e(t,T["sw"]); arrow(c,300,90,445,90,YEL,g,11,30) if 0 else None; text(c,"switch?",560,640,70,YEL,g*(1-sm(t,T["ans"]-.05,.15)),900); [text(c,"50%",x,y,96*(1+.2*max(0,math.sin((t-T["ans"])*8))*math.exp(-(t-T["ans"])*3)),TEAL,a*e(t,T["ans"]+.05,.2),900) for x,y in((185,728),(560,728))] if t>=T["ans"] else 0
+            text(c,"oops!",700,110,80,RED,a*win(t,T["trip"]+.7,T["trip"]+2.1),900); g=a*e(t,T["sw"]); arrow(c,300,90,445,90,YEL,g,11,30) if 0 else None; text(c,"switch?",560,640,70,YEL,g*(1-sm(t,T["ans"]-.05,.15)),900); [text(c,"50%",x,y,96*(1+.2*max(0,math.sin((t-T["ans"])*8))*math.exp(-(t-T["ans"])*3)),TEAL,a*e(t,T["ans"]+.05,.2),900) for x,y in((185,740),(560,740))] if t>=T["ans"] else 0
         else:
             host(c,715,580,0,2.6,a); k=a*e(t,T["host"]); c.drawCircle(760,310,9,P(FG,k)); c.drawCircle(748,270,14,P(FG,k)); rr(c,610,70,230,160,50,FG,k); car(c,725,190,1.0,RED,k); text(c,"knows",725,112,38,BG,k,800)
             g=a*e(t,T["clue"]); rr(c,150,660,820,66,12,"#33456F",g); rr(c,150,660,820*2/3*sm(t,T["clue"],.8),66,12,TEAL,g); text(c,"switching wins: 2 in 3",150+820/3,709,44,BG,g,900)

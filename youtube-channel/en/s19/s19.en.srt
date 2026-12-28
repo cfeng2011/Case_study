@@ -1,0 +1,63 @@
+1
+00:00:00,120 --> 00:00:01,464
+We keep flipping a coin.
+
+2
+00:00:01,474 --> 00:00:03,604
+You win when heads, heads, heads shows up.
+
+3
+00:00:03,614 --> 00:00:05,834
+I win when tails, heads, heads shows up.
+
+4
+00:00:05,844 --> 00:00:06,984
+Whoever's first.
+
+5
+00:00:06,994 --> 00:00:08,072
+How often do I win?
+
+6
+00:00:11,135 --> 00:00:12,493
+Seven times out of eight.
+
+7
+00:00:13,039 --> 00:00:14,629
+You can only win if the very first
+
+8
+00:00:14,639 --> 00:00:16,514
+three flips are all heads.
+
+9
+00:00:16,524 --> 00:00:18,369
+If they're not, there's a tails right
+
+10
+00:00:18,379 --> 00:00:20,080
+before your first three heads.
+
+11
+00:00:20,090 --> 00:00:21,375
+And look what that does.
+
+12
+00:00:21,385 --> 00:00:22,625
+Tails, heads, heads.
+
+13
+00:00:22,635 --> 00:00:24,127
+I'm done, one flip before you.
+
+14
+00:00:24,663 --> 00:00:26,573
+And whatever three flips you choose,
+
+15
+00:00:26,583 --> 00:00:28,033
+I can find three that win at least
+
+16
+00:00:28,043 --> 00:00:29,298
+two times out of three.

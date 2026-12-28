@@ -1,0 +1,67 @@
+1
+00:00:00,120 --> 00:00:01,144
+Three cards.
+
+2
+00:00:01,154 --> 00:00:02,789
+One is red on both sides,
+
+3
+00:00:02,799 --> 00:00:05,049
+one is blue on both sides, and one is half red,
+
+4
+00:00:05,059 --> 00:00:06,104
+half blue.
+
+5
+00:00:06,114 --> 00:00:08,354
+I put one on the table, and you see red.
+
+6
+00:00:08,364 --> 00:00:10,217
+How often is the other side red, too?
+
+7
+00:00:13,271 --> 00:00:14,581
+Two times out of three.
+
+8
+00:00:14,591 --> 00:00:15,199
+Not half.
+
+9
+00:00:15,727 --> 00:00:17,457
+It feels like half, because only two
+
+10
+00:00:17,467 --> 00:00:18,992
+cards can be lying there.
+
+11
+00:00:19,002 --> 00:00:20,377
+But don't count the cards.
+
+12
+00:00:20,387 --> 00:00:21,726
+Count the red sides.
+
+13
+00:00:21,736 --> 00:00:22,766
+There are three of them,
+
+14
+00:00:22,776 --> 00:00:24,306
+and each one is equally likely to
+
+15
+00:00:24,316 --> 00:00:25,301
+be the side you see.
+
+16
+00:00:25,839 --> 00:00:28,249
+Two of the three belong to the all-red card.
+
+17
+00:00:28,259 --> 00:00:29,750
+A million draws say the same.

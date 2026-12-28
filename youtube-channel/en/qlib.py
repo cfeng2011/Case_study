@@ -58,7 +58,7 @@ class Quiz(lib.Episode):
     icon=staticmethod(lambda c,i,t:None)
     def intro(s,c,t):
         u=t-s.t0["intro"]; L=s.al["intro"][1][-1]; z=1+.05*max(0,min(1,u/L)); c.save(); c.translate(960,540); c.scale(z,z); c.translate(-960,-540)
-        text(c,s.HEAD,960,150,112,FG,1,900); text(c,s.SUB,960,232,58,YEL,e(u,s.at("intro",s.SUBCUE)-.2),800)
+        text(c,s.HEAD,960,150,fit(s.HEAD,112,900,1700),FG,1,900); text(c,s.SUB,960,232,58,YEL,e(u,s.at("intro",s.SUBCUE)-.2),800)
         for i in range(8):
             x,y=300+(i%4)*440,415+(i//4)*310; g=pop(t,-.3 if i==0 else .05+i*.24)
             if g>0: c.save(); c.translate(x,y); c.scale(g,g); rr(c,-190,-130,380,260,26,"#1A2850"); rr(c,-190,-130,380,260,26,"#4A60A0",.9,3); s.icon(c,i,t); text(c,str(i+1),-160,-86,42,YEL,1,900); c.restore()

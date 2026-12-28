@@ -1,0 +1,55 @@
+1
+00:00:00,120 --> 00:00:01,814
+We keep rolling two dice.
+
+2
+00:00:01,824 --> 00:00:03,349
+You're waiting for two sevens.
+
+3
+00:00:03,359 --> 00:00:05,199
+I'm waiting for a six and an eight.
+
+4
+00:00:05,209 --> 00:00:07,699
+And seven is the most common roll there is.
+
+5
+00:00:07,709 --> 00:00:08,597
+Who has the edge?
+
+6
+00:00:11,663 --> 00:00:12,208
+Me.
+
+7
+00:00:12,218 --> 00:00:14,185
+I win about fifty-five percent of the time.
+
+8
+00:00:14,719 --> 00:00:16,830
+A seven is more common than a six,
+
+9
+00:00:16,840 --> 00:00:18,575
+and more common than an eight.
+
+10
+00:00:18,585 --> 00:00:20,935
+But I don't care which of my numbers comes first.
+
+11
+00:00:20,945 --> 00:00:22,175
+So for a good start,
+
+12
+00:00:22,185 --> 00:00:23,995
+I have ten ways to roll the dice,
+
+13
+00:00:24,005 --> 00:00:25,324
+and you only have six.
+
+14
+00:00:25,863 --> 00:00:28,265
+That's a bigger edge than a casino has at roulette.

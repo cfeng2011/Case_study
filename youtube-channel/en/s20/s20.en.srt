@@ -1,0 +1,55 @@
+1
+00:00:00,120 --> 00:00:01,355
+A shuffled deck.
+
+2
+00:00:01,365 --> 00:00:03,655
+I turn over the cards, one by one.
+
+3
+00:00:03,665 --> 00:00:05,574
+At some point, you have to say, now.
+
+4
+00:00:05,584 --> 00:00:07,654
+If the next card is red, you win.
+
+5
+00:00:07,664 --> 00:00:10,046
+With a perfect strategy, how often do you win?
+
+6
+00:00:13,103 --> 00:00:14,058
+Half the time.
+
+7
+00:00:14,068 --> 00:00:15,108
+No matter what you do.
+
+8
+00:00:15,655 --> 00:00:18,225
+When you say now, the next card is exactly as
+
+9
+00:00:18,235 --> 00:00:20,905
+likely to be red as the very last card.
+
+10
+00:00:20,915 --> 00:00:22,965
+So you're really betting on the last card,
+
+11
+00:00:22,975 --> 00:00:24,994
+and that one was fixed before you started.
+
+12
+00:00:25,528 --> 00:00:27,017
+I tried ten strategies,
+
+13
+00:00:27,028 --> 00:00:29,212
+with a hundred thousand decks each.
+
+14
+00:00:29,223 --> 00:00:31,250
+Every one of them came out at fifty percent.

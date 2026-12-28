@@ -1,0 +1,67 @@
+1
+00:00:00,120 --> 00:00:01,650
+Bill Gates says that Warren Buffett
+
+2
+00:00:01,660 --> 00:00:03,330
+once offered him this bet.
+
+3
+00:00:03,340 --> 00:00:04,765
+Four strange dice.
+
+4
+00:00:04,775 --> 00:00:05,710
+You pick one.
+
+5
+00:00:05,720 --> 00:00:06,925
+Then I pick one.
+
+6
+00:00:06,935 --> 00:00:09,230
+We both roll, and the higher number wins.
+
+7
+00:00:09,240 --> 00:00:10,094
+Who has the edge?
+
+8
+00:00:13,151 --> 00:00:14,411
+The one who picks last.
+
+9
+00:00:14,421 --> 00:00:15,473
+Every single time.
+
+10
+00:00:16,015 --> 00:00:17,220
+Red beats blue.
+
+11
+00:00:17,230 --> 00:00:18,475
+Blue beats green.
+
+12
+00:00:18,485 --> 00:00:19,765
+Green beats yellow.
+
+13
+00:00:19,775 --> 00:00:21,265
+And yellow beats red.
+
+14
+00:00:21,275 --> 00:00:22,320
+Whichever one you take,
+
+15
+00:00:22,330 --> 00:00:24,355
+another one beats it two times out of three.
+
+16
+00:00:24,903 --> 00:00:26,558
+So what did Bill Gates do?
+
+17
+00:00:26,568 --> 00:00:28,952
+He looked at the dice, and told Buffett to go first.

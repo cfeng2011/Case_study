@@ -1,0 +1,55 @@
+1
+00:00:00,120 --> 00:00:02,140
+You flip a coin a hundred times.
+
+2
+00:00:02,150 --> 00:00:03,590
+How often do you get the same side
+
+3
+00:00:03,599 --> 00:00:04,826
+six times in a row?
+
+4
+00:00:07,896 --> 00:00:09,736
+About eighty percent of the time.
+
+5
+00:00:09,746 --> 00:00:10,860
+Look, here's one.
+
+6
+00:00:10,870 --> 00:00:11,721
+And here's another.
+
+7
+00:00:12,272 --> 00:00:14,427
+With only six flips, that's rare.
+
+8
+00:00:14,437 --> 00:00:16,186
+One chance in thirty-two.
+
+9
+00:00:16,197 --> 00:00:17,362
+But in a hundred flips,
+
+10
+00:00:17,372 --> 00:00:19,522
+a streak has ninety-five places to start.
+
+11
+00:00:20,056 --> 00:00:22,625
+A math professor used this to catch cheaters.
+
+12
+00:00:22,635 --> 00:00:24,165
+Students who made up their coin flips
+
+13
+00:00:24,175 --> 00:00:25,810
+avoided long streaks.
+
+14
+00:00:25,820 --> 00:00:26,883
+And that gave them away.
