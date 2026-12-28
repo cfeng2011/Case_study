@@ -21,7 +21,7 @@ Mission: let people see where their gut goes wrong, and let them check it themse
 - Stop rule: if average view percentage is still under 35% after 12 long videos with no growth, stop and rethink instead of adding volume.
 
 ### Schedule (UTC)
-`en/plan.json` is the schedule that `publish.py plan` works from; this table is a copy for reading. Video IDs are in `en/published.json`. Already out: ep01 (27 Dec), s01 slow bus (28 Dec, 19:00).
+`en/plan.json` is the schedule that `publish.py plan` works from; this table is a copy for reading. Video IDs are in `en/published.json`. Already out: ep01 (27 Dec), s01 slow bus (28 Dec, 19:00). First number: s01 showed 64 views on the public page 1 h 46 min after release (28 Dec, 20:46).
 
 | Date | Long, 12:00 | Shorts, 14:00 and 20:00 |
 |---|---|---|
@@ -49,7 +49,6 @@ Mission: let people see where their gut goes wrong, and let them check it themse
 - 29 Dec, after 08:00 UTC: `cleanup` (two old q01 copies must be gone before 08:30 and 12:00), then `plan 900`, then `cleanup` again. `plan` swaps every item in the `replace` list for its new-voice version and uploads the rest in date order; run it daily until nothing is left. `assets q01 captions` (400) only when the day's budget allows.
 - When q01 is public: make it the channel trailer and the first video in the playlist, then ep01.
 - Stock ends 15 Jan. Next: quizzes q05 to q07 with 8 Shorts each, so the daily slots stay filled until 27 Jan. Choose the topics from what the first quizzes show.
-- Profile picture: on 28 Dec still YouTube's default green "G". The API cannot change it; the owner was sent `en/brand/avatar.png` with the phone steps. Look once a week, do not nag.
 - Mid or late January, if the quizzes hold viewers: one long "32 questions" video made from q01 to q04.
 
 ## Making a video
