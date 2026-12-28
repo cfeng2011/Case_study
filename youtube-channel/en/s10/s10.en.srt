@@ -1,0 +1,51 @@
+1
+00:00:00,120 --> 00:00:02,486
+A hundred people get a hundred dollars each.
+
+2
+00:00:02,496 --> 00:00:04,366
+Every second, everyone gives one
+
+3
+00:00:04,376 --> 00:00:06,125
+dollar to a random person.
+
+4
+00:00:06,135 --> 00:00:07,435
+Who has the money after a day?
+
+5
+00:00:10,631 --> 00:00:11,425
+Watch.
+
+6
+00:00:11,435 --> 00:00:13,059
+Everyone starts out equal.
+
+7
+00:00:13,069 --> 00:00:14,069
+Then luck takes over.
+
+8
+00:00:14,719 --> 00:00:16,609
+After a day, the richest ten people
+
+9
+00:00:16,619 --> 00:00:18,021
+hold a third of the money.
+
+10
+00:00:18,031 --> 00:00:19,991
+The poorest fifty share about fifteen percent.
+
+11
+00:00:20,727 --> 00:00:22,016
+Nobody was smarter.
+
+12
+00:00:22,026 --> 00:00:23,449
+Nobody worked harder.
+
+13
+00:00:23,459 --> 00:00:24,179
+It was just luck.

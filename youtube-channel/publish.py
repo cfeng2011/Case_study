@@ -142,12 +142,14 @@ def main(a):
         print("分析权限：","有" if "yt-analytics.readonly" in t["scope"] else "没有"); save("token.json",{"refresh_token":t["refresh_token"]}); os.remove(C+"/pending.json"); print("授权成功")
     elif a[0]=="check": c=channel(H()); print(c["id"],c["snippet"]["title"],c["statistics"])
     elif a[0]=="upload":
-        h=H(); guard(h)
-        if a[1] in ids(): sys.exit("已上传过："+ids()[a[1]])
-        upload(h,a[1],a[2] if len(a)>2 else None)
+        h=H(); guard(h); L=a[1:]   # 可以一次传多支：upload s05 时间 s06 时间 …
+        if len(L)==1: L.append(None)
+        for ep,at in zip(L[::2],L[1::2]):
+            if ep in ids(): print("已上传过，跳过",ep,ids()[ep]); continue
+            upload(h,ep,at)
     elif a[0]=="replace":   # 只换还没公开、没人看过的旧版
         h=H(); guard(h); ep=a[1]; i=ids()[ep]; v=mine_private(h,i)
-        if v and v["status"].get("publishAt"): drop(h,i)   # 旧版已定时：必须先删掉，免得两份都公开；删不掉就停在这里
+        if v and v["status"].get("publishAt") and "later" not in a: drop(h,i)   # 旧版已定时：必须先删掉，免得两份都公开；删不掉就停在这里（later：确定会在旧版公开前 cleanup 时才用）
         elif v: old(i,True)                                 # 旧版没定时：先传新的，旧的记入待删，额度够时 cleanup
         o=ids(); o.pop(ep); json.dump(o,open(D+"/published.json","w"),indent=1); upload(h,ep,a[2] if len(a)>2 else None)
     elif a[0]=="cleanup":

@@ -1,0 +1,51 @@
+1
+00:00:00,120 --> 00:00:02,462
+You drive to town at thirty miles an hour.
+
+2
+00:00:02,472 --> 00:00:04,162
+How fast must you drive back,
+
+3
+00:00:04,172 --> 00:00:05,712
+to average sixty for the whole trip?
+
+4
+00:00:08,904 --> 00:00:09,778
+You can't.
+
+5
+00:00:09,788 --> 00:00:10,348
+It's impossible.
+
+6
+00:00:11,240 --> 00:00:13,223
+Say town is thirty miles away.
+
+7
+00:00:13,233 --> 00:00:15,198
+That's sixty miles, there and back.
+
+8
+00:00:15,208 --> 00:00:16,918
+To average sixty, the whole trip
+
+9
+00:00:16,928 --> 00:00:18,378
+has to take one hour.
+
+10
+00:00:18,388 --> 00:00:20,579
+But the way there already took one hour.
+
+11
+00:00:20,589 --> 00:00:21,349
+Nothing is left.
+
+12
+00:00:22,096 --> 00:00:24,145
+Even at a thousand miles an hour,
+
+13
+00:00:24,156 --> 00:00:25,676
+your average would only be fifty-eight.

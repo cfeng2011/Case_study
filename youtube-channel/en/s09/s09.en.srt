@@ -1,0 +1,59 @@
+1
+00:00:00,120 --> 00:00:02,786
+A hundred people board a plane with a hundred seats.
+
+2
+00:00:02,796 --> 00:00:04,825
+The first one takes a random seat.
+
+3
+00:00:04,835 --> 00:00:06,385
+Everyone else takes their own,
+
+4
+00:00:06,395 --> 00:00:08,139
+or a random one if it's gone.
+
+5
+00:00:08,149 --> 00:00:09,499
+What are the odds that the last
+
+6
+00:00:09,509 --> 00:00:10,749
+person gets their own seat?
+
+7
+00:00:14,015 --> 00:00:15,161
+Fifty percent.
+
+8
+00:00:15,171 --> 00:00:16,811
+I ran it a hundred thousand times.
+
+9
+00:00:17,575 --> 00:00:19,205
+When the last person boards,
+
+10
+00:00:19,215 --> 00:00:20,769
+only two seats can be free.
+
+11
+00:00:20,779 --> 00:00:22,707
+Their own, or the first person's.
+
+12
+00:00:22,717 --> 00:00:24,817
+Any other seat would have been taken by its owner.
+
+13
+00:00:25,528 --> 00:00:27,438
+And every random pick was equally
+
+14
+00:00:27,448 --> 00:00:29,102
+likely to take either one.
+
+15
+00:00:29,112 --> 00:00:30,012
+So it's fifty-fifty.

@@ -1,6 +1,6 @@
 """题目画面库：每题一个 st_xxx(c,t,T)，画在 1120×740 的方框里（左上角为原点），横版问答长片和竖版短视频共用。
 t 与 T 里的各个时刻在同一条时间轴上（整段视频的秒数）；T["ans"] 之前是提问，之后是解释。"""
-import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+import sys,os,json; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from enlib import *
 from lib import sm,strike
 BW,BH=1120,740; BLUE,ROPE,GRASS="#5AA9FF","#E0A868","#3C9A5F"; INF=1e9
@@ -172,7 +172,7 @@ def _board():
 _BD=[]; _PS=[]
 SX=lambda i:78+(i//4)*40.2; SY=lambda i:(292,342,424,474)[i%4]
 def st_plane(c,t,T):
-    if not _BD: _BD.append(_board()); r=np.random.default_rng(11); w=np.cumsum(r.random(100000)<.5)/np.arange(1,100001); _PS.append(w[np.unique(np.geomspace(4,100000,240).astype(int))-1])
+    if not _BD: _BD.append(_board()); _PS.append(json.load(open(os.path.dirname(os.path.abspath(__file__))+"/plane_runs.json")))   # 真实模拟的结果，见 plane_sim.py
     S=_BD[0]; sim=win(t,T["sim"]-.1,T["trick"]); f=1-sim; after=t>=T["trick"]-.1
     if f>0:
         poly(c,((400,215),(560,40),(640,40),(560,215)),"#2B3E70",f); poly(c,((400,525),(560,715),(640,715),(560,525)),"#2B3E70",f); rr(c,14,205,1092,325,162,"#D9E1F5",f); rr(c,30,221,1060,293,146,"#22335E",f)
@@ -197,7 +197,7 @@ def st_plane(c,t,T):
             g=win(t,T["any"],T["pick"]); i=57; rr(c,SX(i)-20,SY(i)-22,40,44,10,RED,g,6); text(c,"empty?",30,640,48,RED,g,900,"l"); text(c,"its owner would sit there",30,697,46,RED,g,800,"l")
             text(c,"picked equally often",30,690,52,FG,win(t,T["pick"]+.8,T["so"]),900,"l"); text(c,"50 / 50",60,700,120,YEL,e(t,T["so"]),900,"l")
     if sim>0:
-        L=_PS[0]; n=max(1,int(len(L)*min(1,(t-T["sim"])/3.4))); v=L[n-1]; m=int(np.geomspace(4,100000,240)[min(239,n-1)])
+        L=_PS[0]["own"]; n=max(1,int(len(L)*min(1,(t-T["sim"])/max(1,min(3.4,T["trick"]-T["sim"]-.95))))); v=L[n-1]; m=_PS[0]["flights"][n-1]
         text(c,f"{m:,} flights",560,150,72,FG,sim,900)
         for j,(l,q,col) in enumerate((("their own seat",v,YEL),("first person's seat",1-v,TEAL))): y=270+j*200; text(c,l,60,y,50,FG,sim,800,"l"); rr(c,60,y+24,1000,84,14,"#33456F",.6*sim); rr(c,60,y+24,1000*q,84,14,col,sim); text(c,f"{q*100:.1f}%",60+1000*q-20,y+86,60,BG,sim,900,"r")
 # ---------- 6 传一美元 ----------

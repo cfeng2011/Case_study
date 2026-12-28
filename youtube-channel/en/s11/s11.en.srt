@@ -1,0 +1,67 @@
+1
+00:00:00,120 --> 00:00:01,140
+Three doors.
+
+2
+00:00:01,150 --> 00:00:02,601
+One car, two goats.
+
+3
+00:00:02,611 --> 00:00:03,855
+You pick door one.
+
+4
+00:00:03,865 --> 00:00:06,215
+Then the host trips, crashes into door three,
+
+5
+00:00:06,225 --> 00:00:07,295
+and you see a goat.
+
+6
+00:00:07,305 --> 00:00:08,405
+Do you switch to door two?
+
+7
+00:00:11,639 --> 00:00:12,499
+It makes no difference.
+
+8
+00:00:13,303 --> 00:00:14,594
+In the famous version,
+
+9
+00:00:14,604 --> 00:00:16,233
+the host knows where the car is,
+
+10
+00:00:16,244 --> 00:00:18,142
+and shows you a goat on purpose.
+
+11
+00:00:18,152 --> 00:00:19,622
+That's a clue, so switching wins
+
+12
+00:00:19,632 --> 00:00:21,051
+two times out of three.
+
+13
+00:00:21,061 --> 00:00:22,496
+But this host just fell.
+
+14
+00:00:22,506 --> 00:00:23,366
+It could have been the car.
+
+15
+00:00:24,064 --> 00:00:25,734
+In three hundred thousand games,
+
+16
+00:00:25,744 --> 00:00:27,382
+a third ended right there.
+
+17
+00:00:27,392 --> 00:00:29,232
+In the rest, switching won half the time.

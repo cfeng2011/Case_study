@@ -1,0 +1,51 @@
+1
+00:00:00,120 --> 00:00:02,050
+A hundred kilos of potatoes are
+
+2
+00:00:02,060 --> 00:00:03,743
+ninety-nine percent water.
+
+3
+00:00:03,753 --> 00:00:05,323
+They dry in the sun until they're
+
+4
+00:00:05,333 --> 00:00:06,944
+ninety-eight percent water.
+
+5
+00:00:06,954 --> 00:00:07,714
+What do they weigh now?
+
+6
+00:00:10,991 --> 00:00:12,156
+Fifty kilos.
+
+7
+00:00:12,166 --> 00:00:12,406
+Really.
+
+8
+00:00:13,231 --> 00:00:14,941
+The dry part is one kilo,
+
+9
+00:00:14,951 --> 00:00:16,466
+and the sun can't touch it.
+
+10
+00:00:16,476 --> 00:00:18,910
+At the start, that's one percent of the pile.
+
+11
+00:00:18,920 --> 00:00:20,690
+Now it has to be two percent.
+
+12
+00:00:20,700 --> 00:00:22,580
+And one kilo is two percent of fifty.
+
+13
+00:00:23,391 --> 00:00:25,411
+So one little percent costs you half the pile.
