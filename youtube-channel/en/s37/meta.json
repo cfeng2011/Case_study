@@ -1,0 +1,18 @@
+{
+ "title": "3 balls, 3 tracks. Which one wins?",
+ "description": "A straight line, a curve and a steep drop. The same start, the same finish. Which ball did you pick?\n\nAll 8 races in one quiz: @q05@\n\nCheck it yourself (Python):\n\nfrom math import sin, cos, sqrt, hypot\n\ndef slide(track):\n    time = 0\n    for (x1, y1), (x2, y2) in zip(track, track[1:]):\n        time += 2 * hypot(x2 - x1, y2 - y1) / (sqrt(19.62 * y1) + sqrt(19.62 * y2))\n    return round(time, 2)\n\nsteps = [i / 1000 for i in range(1001)]\nline = [(2.94 * s, s) for s in steps]\ncurve = [(0.6123 * (4.027 * s - sin(4.027 * s)), 0.6123 * (1 - cos(4.027 * s))) for s in steps]\nprint(slide(line), \"seconds on the straight line,\", slide(curve), \"on the curve\")\n\nNo friction, and a track 1 meter high. The curve is called the brachistochrone. Johann Bernoulli posed the problem in 1696. The story about Newton's long night comes from his first biographer, John Conduitt.\n\nAnimation generated with code. Narration is an AI voice.\n\n#physics #math #shorts",
+ "tags": [
+  "physics",
+  "math",
+  "quiz",
+  "brain teaser",
+  "shorts",
+  "race",
+  "brachistochrone",
+  "which ball wins",
+  "fastest path",
+  "cycloid",
+  "isaac newton"
+ ],
+ "chapters": {}
+}

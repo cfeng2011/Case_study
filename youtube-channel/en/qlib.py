@@ -2,7 +2,7 @@
 脚本段落固定为 intro, q1, a1, q2, a2 … end；qN 里用 “A, … B, … C, …” 报选项，aN 以 “It's X.” 开头。"""
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from stages import *; import lib
-RX,RW=1235,625
+RX,RW=1235,625; GRN_="#57C785"
 def pop(t,t0,d=.38):
     u=(t-t0)/d; return 0 if u<=0 else 1 if u>=1 else 1+2.70158*(u-1)**3+1.70158*(u-1)**2
 def wrap(s,sz,w,mx):
@@ -15,12 +15,13 @@ def fit(s,sz,w,mx): m=font(sz,w).measureText(s); return sz if m<=mx else sz*mx/m
 class Quiz(lib.Episode):
     CD=4.4
     def __init__(s,d,Q,brand_out="end"):
-        """Q：每题 dict(st 画面函数, name 短名, ask 右侧问题, opts 三个选项, ans 正确序号, take 结论, take_at 结论出现的念词, ev {事件: (q|a, 念词[, 偏移])})"""
-        s.Q=Q; s.PAUSE={f"q{i+1}":s.CD for i in range(len(Q))}; super().__init__(d); s.SFX=[]
+        """Q：每题 dict(st 画面函数, name 短名, ask 右侧问题, opts 三个选项, ans 正确序号, take 结论, take_at 结论出现的念词, ev {事件: (q|a, 念词[, 偏移])}；比赛题另加 win：第一名从起跑到过线的秒数)"""
+        s.Q=Q; s.PAUSE={f"q{i+1}":s.CD+(q["win"]+.15 if "win" in q else 0) for i,q in enumerate(Q)}; super().__init__(d); s.SFX=[]
         for i,q in enumerate(Q,1):
             k=lambda z:f"{z}{i}"; T={n:s.t0[k(v[0])]+s.at(k(v[0]),v[1])+(v[2] if len(v)>2 else 0) for n,v in q["ev"].items()}; x=s.txt[k("q")]
             T["ans"]=s.t0[k("a")]+.3; T["opt"]=[s.t0[k("q")]+s.al[k("q")][0][x.rindex(o)] for o in(" A, "," B, "," C, ")]; T["cd"]=s.t0[k("q")]+s.al[k("q")][1][-1]+.15; T["q"]=s.t0[k("q")]; T["end"]=s.t0[f"q{i+1}" if i<len(Q) else "end"]; T["take"]=s.t0[k("a")]+s.at(k("a"),q["take_at"]); q["T"]=T
-            s.SFX+=[(T["q"]-.2,"whoosh"),(T["ans"],"ding")]+[(o,"pop") for o in T["opt"]]+[(T["cd"]+j*(s.CD-.35)/4,"tick") for j in range(4)]
+            if "win" in q: T["w"]=q["win"]; T["go"]=T["cd"]+s.CD-.1; T["ans"]=T["go"]+q["win"]; s.SFX+=[(T["go"],"go"),(T["go"],f"roll{q['win']}")]   # 比赛题：倒数完起跑，第一名过线的那一刻揭晓，旁白随后才说答案
+            s.SFX+=[(T["q"]-.2,"whoosh"),(T["ans"],"ding")]+[(o,"pop") for o in T["opt"]]+[(T["cd"]+j*((T["go"]-T["cd"]) if "win" in q else s.CD-.35)/4,"tick") for j in range(4)]
         s.SFX.append((s.t0["end"]-.2,"whoosh"))
     def frame(s,c,t):
         c.clear(skia.Color(0x10,0x18,0x2B)) if s.plain else backdrop(c,t,1920,1080); k=[q for q,_ in s.sc if t>=s.t0[q]-.1 or q==s.sc[0][0]][-1]
@@ -48,8 +49,9 @@ class Quiz(lib.Episode):
             if al<=.01: continue
             z=1+.06*max(0,math.sin((t-r)*9))*math.exp(-(t-r)*3) if hot else 1; c.save(); c.translate(RX+RW/2,y+55); c.scale(g*z,g*z); c.translate(-RX-RW/2,-y-55)
             rr(c,RX,y,RW,110,22,TEAL if hot else "#22335E",al); hot or rr(c,RX,y,RW,110,22,"#5870AD",al,3); c.drawCircle(RX+62,y+55,34,P(BG if hot else YEL,al)); text(c,"ABC"[j],RX+62,y+71,46,TEAL if hot else BG,al,900); text(c,o,RX+118,y+73,fit(o,52,800,RW-140),BG if hot else FG,al,800,"l"); c.restore()
-        u=(t-T["cd"])/(s.CD-.35)
-        if 0<=u<1.05: y=y1+410; w=max(0,1-u); rr(c,RX,y,RW,26,13,"#22335E"); rr(c,RX,y,max(26,RW*w),26,13,YEL if w>.25 else RED); text(c,"Go with your gut",RX+RW/2,y+82,48,YEL,.75+.25*math.sin(t*8),800)
+        u=(t-T["cd"])/((T["go"]-T["cd"]) if "go" in T else s.CD-.35)
+        if 0<=u<(1 if "go" in T else 1.05): y=y1+410; w=max(0,1-u); rr(c,RX,y,RW,26,13,"#22335E"); rr(c,RX,y,max(26,RW*w),26,13,YEL if w>.25 else RED); text(c,"Go with your gut",RX+RW/2,y+82,48,YEL,.75+.25*math.sin(t*8),800)
+        g=win(t,T.get("go",1e9)+.06,T.get("go",1e9)+1.05,.12); g>0 and text(c,"GO!",RX+RW/2,y1+470,130,GRN_,g,900)
         x=f"Said {'ABC'[q['ans']]}? +1 point"; text(c,x,RX+RW/2,y1+445,54,YEL,win(t,r+.3,r+2.2,.25),900); text(c,x,RX+RW/2,y1+205,54,YEL,win(t,r+2.65,T["take"]-.05,.25) if T["take"]>r+4 else 0,900)
         for j,x in enumerate(wrap(q["take"],60,900,RW)): text(c,x,RX,y1+215+j*74,60,YEL,e(t,T["take"]+j*.1),900,"l")
         if lay: c.restore()

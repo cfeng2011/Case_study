@@ -1,0 +1,19 @@
+{
+ "title": "Would you pick the fastest way? This dog did.",
+ "description": "Someone needs help in the water, and you run twice as fast as you swim. Which way is the fastest?\n\nAll 8 races in one quiz: @q05@\n\nCheck it yourself (Python):\n\nfrom math import hypot\n\ndef seconds(x):\n    return hypot(x, 20) / 4 + hypot(90 - x, 38) / 2\n\nbest = min(range(91), key=seconds)\nfor x in (31, 90, best):\n    print(\"into the water after\", x, \"m:\", round(seconds(x), 1), \"seconds\")\n\n20 m of sand, 38 m of water, 90 m along the beach. Running at 4 m/s, swimming at 2 m/s. The dog: Timothy Pennings, \"Do Dogs Know Calculus?\", The College Mathematics Journal, 2003.\n\nAnimation generated with code. Narration is an AI voice.\n\n#physics #math #shorts",
+ "tags": [
+  "physics",
+  "math",
+  "quiz",
+  "brain teaser",
+  "shorts",
+  "race",
+  "lifeguard",
+  "snell's law",
+  "fermat's principle",
+  "dog",
+  "corgi",
+  "calculus"
+ ],
+ "chapters": {}
+}

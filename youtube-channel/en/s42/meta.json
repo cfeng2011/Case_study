@@ -1,0 +1,18 @@
+{
+ "title": "Two balls in one bowl. Which one is first?",
+ "description": "One starts at the rim, the other one close to the bottom. Which one is at the bottom first?\n\nAll 8 races in one quiz: @q05@\n\nCheck it yourself (Python):\n\nfrom math import sin, cos, pi, hypot, sqrt\n\ndef fall(start, steps=20000):\n    time = 0\n    f = [start * (i / steps) ** 2 for i in range(steps + 1)]\n    f = [start - x for x in f]\n    p = [(x + sin(x), cos(x)) for x in f]\n    for (x1, y1), (x2, y2) in zip(p, p[1:]):\n        time += 2 * hypot(x2 - x1, y2 - y1) / (sqrt(2 * max(0, p[0][1] * -1 + y1)) + sqrt(2 * (y2 - p[0][1])))\n    return round(time, 3)\n\nprint(fall(0.95 * pi), fall(0.5 * pi), fall(0.1 * pi))\n\nNo friction. The curve is called the tautochrone. Christiaan Huygens found it in 1659, when he was working on better clocks.\n\nAnimation generated with code. Narration is an AI voice.\n\n#physics #math #shorts",
+ "tags": [
+  "physics",
+  "math",
+  "quiz",
+  "brain teaser",
+  "shorts",
+  "race",
+  "tautochrone",
+  "cycloid",
+  "huygens",
+  "bowl",
+  "pendulum"
+ ],
+ "chapters": {}
+}

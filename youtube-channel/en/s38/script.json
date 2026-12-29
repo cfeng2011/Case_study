@@ -1,0 +1,18 @@
+[
+ [
+  "hook",
+  "One ball just drops. The other one is shot sideways, at the same moment. Which one hits the ground first?"
+ ],
+ [
+  "answer",
+  "Both at the same time."
+ ],
+ [
+  "why",
+  "Moving sideways doesn't change how fast you fall. Stop the race at any moment, and they're at exactly the same height. At least without air."
+ ],
+ [
+  "end",
+  "Now shoot the ball really, really fast. The ground curves away beneath it. So it keeps falling, and never lands. That's a satellite."
+ ]
+]

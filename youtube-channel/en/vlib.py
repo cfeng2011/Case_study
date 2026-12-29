@@ -30,9 +30,9 @@ def lockup(c,t,t0,y=1130,sub="Guess first. Then check."):
     logo(c,235,y-14,.62,a); text(c,"Gut vs Math",335,y-8,78,FG,a,900,"l"); text(c,sub,337,y+50,fit(sub,42,600,560),DIM,a,600,"l")
 class Short(lib.Episode):
     LEAD,GAP,TAIL,CHAP=.12,.2,.75,False
-    def __init__(s,d,disp=(),pause="hook",hold={}):
-        """disp：[(念法, 画面写法)]，例如 ("two hundred","200")；pause：倒数放在哪一段之后；hold：{段: 段后多停几秒}"""
-        s.PAUSE={**hold,**({pause:3*CD+.1} if pause else {})}; super().__init__(d); s.SFX=[]; s.caps=[]
+    def __init__(s,d,disp=(),pause="hook",hold={},extra=0):
+        """disp：[(念法, 画面写法)]，例如 ("two hundred","200")；pause：倒数放在哪一段之后；hold：{段: 段后多停几秒}；extra：倒数之后再留几秒（比赛）"""
+        s.PAUSE={**hold,**({pause:3*CD+.1+extra} if pause else {})}; super().__init__(d); s.SFX=[]; s.caps=[]
         s.cd=s.al[pause][1][-1]+.08 if pause else None      # 倒数开始（段内时间）
         if pause: s.SFX+=[(s.t0[pause]+s.cd+i*CD,"tick") for i in range(3)]
         pats=sorted(disp,key=lambda p:-len(p[0]))

@@ -1,0 +1,18 @@
+[
+ [
+  "hook",
+  "You're late for your flight, and you have to tie your shoe. Do you stop before the moving walkway, or on it? Or doesn't it matter?"
+ ],
+ [
+  "answer",
+  "On the walkway."
+ ],
+ [
+  "why",
+  "You stand still for the same time either way. But on the walkway, you keep moving. In front of it, you go nowhere."
+ ],
+ [
+  "end",
+  "And if you can run for ten seconds? Then run on the normal floor. Rest where you're fast, and run where you're slow."
+ ]
+]

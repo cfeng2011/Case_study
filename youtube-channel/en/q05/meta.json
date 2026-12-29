@@ -1,0 +1,33 @@
+{
+ "title": "Which Ball Wins? 8 Races That Fool Your Gut",
+ "description": "Eight races. All you have to do is pick the winner. Go with your gut, pick A, B or C, and keep score.\n\n@CHAPTERS@\n\nHow many did you get? Tell me in the comments, and which race fooled you.\n\nThe small print, for the curious:\nAll eight races are computed, not drawn by hand. Some are slowed down, some are sped up.\nRace 1: No friction. On a track 1 meter high, the curve takes 1.01 seconds, the steep drop 1.07 and the straight line 1.40. Johann Bernoulli posed the problem in 1696. The story about Newton's long night comes from his first biographer, John Conduitt.\nRace 2: 45 meters high, shot sideways at 30 meters per second, no air. Shown in real time.\nRace 3: This puzzle was made famous by Terence Tao in 2008. My numbers: 12 m of floor, 40 m of walkway, 8 m of floor, walking at 1.4 m/s, a walkway at 0.7 m/s, and 12 seconds for the shoe.\nRace 4: 500 miles each way at 500 mph, with 250 mph of wind.\nRace 5: Rolling without slipping, no air. This works for every solid ball and every thin ring.\nRace 6: No friction. Christiaan Huygens found this curve in 1659 and published it in 1673.\nRace 7: 20 m of sand, 38 m of water, 90 m along the beach. Running at 4 m/s, swimming at 2 m/s. Elvis: Timothy Pennings, \"Do Dogs Know Calculus?\", The College Mathematics Journal, 2003.\nRace 8: Jason Steffen and Jon Hotchkiss, \"Experimental test of airplane boarding methods\", 2012. The boarding you see is my own simulation of their plane, with 12 rows of 6 seats.\n\nCheck it yourself (Python):\n\nfrom math import sin, cos, sqrt, hypot\n\ndef slide(track):\n    time = 0\n    for (x1, y1), (x2, y2) in zip(track, track[1:]):\n        time += 2 * hypot(x2 - x1, y2 - y1) / (sqrt(19.62 * y1) + sqrt(19.62 * y2))\n    return round(time, 2)\n\nsteps = [i / 1000 for i in range(1001)]\nline = [(2.94 * s, s) for s in steps]\ncurve = [(0.6123 * (4.027 * s - sin(4.027 * s)), 0.6123 * (1 - cos(4.027 * s))) for s in steps]\nprint(slide(line), \"seconds on the straight line,\", slide(curve), \"on the curve\")\nprint(12 / 1.4 + 12 + 40 / 2.1 + 8 / 1.4, \"seconds if you stop before the walkway\")\nprint(12 / 1.4 + 12 + (40 - 12 * 0.7) / 2.1 + 8 / 1.4, \"seconds if you stop on it\")\nprint(1000 / 500, \"hours without wind,\", round(500 / 750 + 500 / 250, 2), \"hours with wind\")\nfor x in (31, 90, 69):\n    print(\"into the water after\", x, \"m:\", round(hypot(x, 20) / 4 + hypot(90 - x, 38) / 2, 1), \"seconds\")\n\nAnimation generated with code. Narration is an AI voice.\n\n#physics #math #quiz",
+ "tags": [
+  "which ball wins",
+  "brachistochrone",
+  "physics quiz",
+  "math quiz",
+  "physics",
+  "math",
+  "race",
+  "fastest path",
+  "tautochrone",
+  "airplane boarding",
+  "fermat's principle",
+  "snell's law",
+  "moving walkway",
+  "brain teasers",
+  "fun science",
+  "quiz"
+ ],
+ "chapters": {
+  "intro": "1. Three tracks",
+  "q2": "2. Drop or shoot",
+  "q3": "3. The shoelace",
+  "q4": "4. There and back",
+  "q5": "5. Ball or ring",
+  "q6": "6. High or low",
+  "q7": "7. Lifeguards",
+  "q8": "8. Boarding a plane",
+  "end": "What's your score?"
+ }
+}

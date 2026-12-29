@@ -1,0 +1,18 @@
+[
+ [
+  "hook",
+  "Two planes, seventy-two passengers each. One boards in perfect order, from the back to the front. The other one at random. Which one is faster?"
+ ],
+ [
+  "answer",
+  "Random."
+ ],
+ [
+  "why",
+  "In perfect order, everybody needs the same spot at the same time. One person puts a bag away, and the whole aisle waits. At random, many can do it at once."
+ ],
+ [
+  "end",
+  "A physicist tried it with real people. Perfect order took more than six minutes. Random took less than five. And window seats first was even faster."
+ ]
+]

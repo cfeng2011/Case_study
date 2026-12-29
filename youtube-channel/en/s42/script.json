@@ -1,0 +1,18 @@
+[
+ [
+  "hook",
+  "Two balls in a bowl. One starts at the rim, the other one close to the bottom. Which one is at the bottom first?"
+ ],
+ [
+  "answer",
+  "It's a tie."
+ ],
+ [
+  "why",
+  "The high one has three times as far to go. But it starts where the bowl is steep, so it's three times as fast. And the two cancel out exactly."
+ ],
+ [
+  "end",
+  "It works from any height. They all arrive at the same moment. But only in a bowl with this one special shape."
+ ]
+]

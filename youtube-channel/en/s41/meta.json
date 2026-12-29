@@ -1,0 +1,18 @@
+{
+ "title": "Ball or ring: which one rolls down first?",
+ "description": "The same weight, the same size, the same ramp. Which one did you pick?\n\nAll 8 races in one quiz: @q05@\n\nCheck it yourself (Python):\n\nfrom math import sqrt\nball, ring = 2 / 5, 1\nprint(\"the ring takes\", round(sqrt((1 + ring) / (1 + ball)), 2), \"times as long\")\nprint(\"energy for spinning: ball\", round(100 * ball / (1 + ball)), \"%, ring\", round(100 * ring / (1 + ring)), \"%\")\n\nRolling without slipping, no air. This works for every solid ball and every thin ring.\n\nAnimation generated with code. Narration is an AI voice.\n\n#physics #math #shorts",
+ "tags": [
+  "physics",
+  "math",
+  "quiz",
+  "brain teaser",
+  "shorts",
+  "race",
+  "moment of inertia",
+  "rolling",
+  "ramp",
+  "bowling ball",
+  "experiment"
+ ],
+ "chapters": {}
+}

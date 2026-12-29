@@ -70,6 +70,8 @@ def sfx(f,TOTAL,ev):
     for t0,k in ev:
         if k=="tick": u=np.arange(int(.09*sr))/sr; y=np.sin(2*np.pi*1500*u)*np.exp(-u*60)*.7
         elif k=="ding": u=np.arange(int(.9*sr))/sr; y=sum(np.sin(2*np.pi*h*u)*w for h,w in((880,.5),(1318.5,.35),(1760,.2)))*np.exp(-u*5)
+        elif k=="go": u=np.arange(int(.34*sr))/sr; y=(np.sin(2*np.pi*1046.5*u)+.45*np.sin(2*np.pi*2093*u))*np.exp(-u*7)*.55
+        elif k[:4]=="roll": u=np.arange(int(float(k[4:])*sr))/sr; y=np.convolve(R.normal(size=len(u)),np.ones(70)/70,"same")*1.9*(.3+.7*u/u[-1])*np.minimum(1,u*8)*np.minimum(1,u[::-1]*12)*(1+.35*np.sin(2*np.pi*(5*u+3*u*u)))   # 滚动声，越来越快
         elif k=="pop": u=np.arange(int(.08*sr))/sr; y=np.sin(2*np.pi*(320*u+2600*u*u))*np.exp(-u*35)*.6
         else: u=np.arange(int(.35*sr))/sr; y=np.convolve(R.normal(size=len(u)),np.ones(24)/24,"same")*np.sin(np.pi*u/.35)**2*1.3
         i=int(max(0,t0)*sr); m=min(len(y),len(x)-i); x[i:i+m]+=y[:m]
