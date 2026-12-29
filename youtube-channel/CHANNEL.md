@@ -50,7 +50,7 @@ Mission: let people see where their gut goes wrong, and let them check it themse
 - Daily: `cleanup`, then `plan 900`, then `stats`. Done on 29 Dec: both old q01 copies deleted before they could go public; everything through 3 Jan 20:00 is uploaded with the new voice and processed, the race quiz q05 and its Shorts s37, s44, s38, s39 included. Next in line: q03 (4 Jan), s21, s41, s14, s26, s43, s19, the ep04 swap, s27 and so on.
 - Three private leftovers without a date (old s01, s02, s03 copies, listed in `old_uploads.json`) can go with `cleanup all` (150 units) on a quiet day.
 - No caption files: 400 units each, the words are already in the picture, and YouTube makes its own captions. Decided 29 Dec.
-- When q01 is public: `publish.py channel go` (new About text, keywords and q01 as trailer, all from `en/channel.json`, 50 units). Next day: q01 and ep01 into the playlist (`assets q01 list`, `assets ep01 list`).
+- Done 29 Dec: q01 went public on time; About text, keywords and trailer (q01) set with `publish.py channel go` from `en/channel.json`. Still to do on 30 Dec: q01 and ep01 into the playlist (`assets q01 list`, `assets ep01 list`, 50 units each).
 - Stock ends 15 Jan. Next: quizzes q06 and q07 with 8 Shorts each, so the daily slots stay filled until 27 Jan. Choose format and topics from the race test and the first quizzes.
 - Mid or late January, if the quizzes hold viewers: one long "32 questions" video made from q01 to q04.
 
