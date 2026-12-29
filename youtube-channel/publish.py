@@ -216,8 +216,12 @@ def main(a):
         n["channel"].update(description=w["description"],keywords=w["keywords"],unsubscribedTrailer=i); d=[k for k in n["channel"] if n["channel"][k]!=b["channel"].get(k)]; print("要改的：",d or "没有，已经一致")
         if d and a[1:]==["go"]:   # 其余设置（名称、横幅等）按读到的原样写回：漏掉的会被 YouTube 清空
             if video(h,w["trailer"])["status"]["privacyStatus"]!="public": sys.exit("预告片还没公开，先不改")
-            http("PUT",API+"youtube/v3/channels?part=brandingSettings",json.dumps({"id":CID,"brandingSettings":n}).encode(),{**h,"Content-Type":"application/json"}); r=get()
-            print("已更新；读回来不一样的：",[k for k in n["channel"] if r["channel"].get(k)!=n["channel"][k]] or "没有","| 横幅","还在" if bool(r.get("image"))==bool(b.get("image")) else "不见了，请查")
+            http("PUT",API+"youtube/v3/channels?part=brandingSettings",json.dumps({"id":CID,"brandingSettings":n}).encode(),{**h,"Content-Type":"application/json"})
+            for _ in range(5):   # YouTube 过几十秒才读得到新内容
+                r=get(); bad=[k for k in n["channel"] if r["channel"].get(k)!=n["channel"][k]]
+                if not bad: break
+                time.sleep(10)
+            print("已更新；读回来不一样的：",bad or "没有","| 横幅","还在" if bool(r.get("image"))==bool(b.get("image")) else "不见了，请查")
     else: sys.exit(__doc__)
 if __name__=="__main__":
     if len(sys.argv)<2: sys.exit(__doc__)
