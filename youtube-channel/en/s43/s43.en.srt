@@ -1,0 +1,51 @@
+1
+00:00:00,120 --> 00:00:01,739
+Someone needs help in the water.
+
+2
+00:00:01,749 --> 00:00:03,854
+You run twice as fast as you swim.
+
+3
+00:00:03,864 --> 00:00:05,549
+Which way is the fastest?
+
+4
+00:00:05,559 --> 00:00:07,169
+Straight, the shortest swim,
+
+5
+00:00:07,179 --> 00:00:08,176
+or something in between?
+
+6
+00:00:15,631 --> 00:00:16,716
+Something in between.
+
+7
+00:00:17,247 --> 00:00:19,457
+Going straight means too much swimming.
+
+8
+00:00:19,467 --> 00:00:21,937
+The shortest swim means too much running.
+
+9
+00:00:21,947 --> 00:00:23,497
+The fastest way has a bend,
+
+10
+00:00:23,507 --> 00:00:24,939
+right at the edge of the water.
+
+11
+00:00:25,487 --> 00:00:27,637
+A math professor tested his dog.
+
+12
+00:00:27,647 --> 00:00:30,542
+He threw a ball into a lake, thirty-five times.
+
+13
+00:00:30,552 --> 00:00:32,617
+And Elvis the dog was almost perfect.

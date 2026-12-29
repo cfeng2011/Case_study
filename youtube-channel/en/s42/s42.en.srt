@@ -1,0 +1,47 @@
+1
+00:00:00,120 --> 00:00:01,629
+Two balls in a bowl.
+
+2
+00:00:01,639 --> 00:00:02,749
+One starts at the rim,
+
+3
+00:00:02,759 --> 00:00:04,639
+the other one close to the bottom.
+
+4
+00:00:04,649 --> 00:00:06,140
+Which one is at the bottom first?
+
+5
+00:00:12,191 --> 00:00:12,908
+It's a tie.
+
+6
+00:00:13,447 --> 00:00:16,047
+The high one has three times as far to go.
+
+7
+00:00:16,057 --> 00:00:17,817
+But it starts where the bowl is steep,
+
+8
+00:00:17,827 --> 00:00:19,787
+so it's three times as fast.
+
+9
+00:00:19,797 --> 00:00:21,456
+And the two cancel out exactly.
+
+10
+00:00:22,000 --> 00:00:23,419
+It works from any height.
+
+11
+00:00:23,429 --> 00:00:25,214
+They all arrive at the same moment.
+
+12
+00:00:25,224 --> 00:00:27,517
+But only in a bowl with this one special shape.

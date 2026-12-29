@@ -1,0 +1,47 @@
+1
+00:00:00,120 --> 00:00:02,315
+Two planes fly to a city and back.
+
+2
+00:00:02,325 --> 00:00:03,545
+One has no wind.
+
+3
+00:00:03,555 --> 00:00:05,090
+The other has wind from behind,
+
+4
+00:00:05,100 --> 00:00:06,460
+and then from the front.
+
+5
+00:00:06,470 --> 00:00:07,351
+Who's home first?
+
+6
+00:00:13,716 --> 00:00:14,828
+The one without wind.
+
+7
+00:00:15,379 --> 00:00:17,494
+The wind helps for forty minutes.
+
+8
+00:00:17,504 --> 00:00:19,349
+And then it hurts for two hours.
+
+9
+00:00:19,359 --> 00:00:20,349
+So it's against you for much
+
+10
+00:00:20,359 --> 00:00:21,563
+longer than it's with you.
+
+11
+00:00:22,107 --> 00:00:24,197
+And if the wind is as fast as the plane,
+
+12
+00:00:24,208 --> 00:00:25,317
+you never get home at all.

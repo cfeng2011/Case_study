@@ -1,0 +1,59 @@
+1
+00:00:00,120 --> 00:00:02,890
+Two planes, seventy-two passengers each.
+
+2
+00:00:02,900 --> 00:00:04,530
+One boards in perfect order,
+
+3
+00:00:04,540 --> 00:00:05,849
+from the back to the front.
+
+4
+00:00:05,859 --> 00:00:07,279
+The other one at random.
+
+5
+00:00:07,289 --> 00:00:08,353
+Which one is faster?
+
+6
+00:00:16,123 --> 00:00:16,699
+Random.
+
+7
+00:00:17,235 --> 00:00:19,125
+In perfect order, everybody needs the
+
+8
+00:00:19,135 --> 00:00:21,070
+same spot at the same time.
+
+9
+00:00:21,080 --> 00:00:22,705
+One person puts a bag away,
+
+10
+00:00:22,715 --> 00:00:24,235
+and the whole aisle waits.
+
+11
+00:00:24,245 --> 00:00:26,160
+At random, many can do it at once.
+
+12
+00:00:26,699 --> 00:00:29,039
+A physicist tried it with real people.
+
+13
+00:00:29,049 --> 00:00:31,454
+Perfect order took more than six minutes.
+
+14
+00:00:31,464 --> 00:00:33,194
+Random took less than five.
+
+15
+00:00:33,204 --> 00:00:35,366
+And window seats first was even faster.

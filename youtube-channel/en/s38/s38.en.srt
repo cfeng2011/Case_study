@@ -1,0 +1,47 @@
+1
+00:00:00,120 --> 00:00:01,640
+One ball just drops.
+
+2
+00:00:01,650 --> 00:00:04,140
+The other one is shot sideways, at the same moment.
+
+3
+00:00:04,150 --> 00:00:05,685
+Which one hits the ground first?
+
+4
+00:00:11,766 --> 00:00:12,907
+Both at the same time.
+
+5
+00:00:13,454 --> 00:00:16,373
+Moving sideways doesn't change how fast you fall.
+
+6
+00:00:16,384 --> 00:00:17,843
+Stop the race at any moment,
+
+7
+00:00:17,854 --> 00:00:20,089
+and they're at exactly the same height.
+
+8
+00:00:20,099 --> 00:00:21,098
+At least without air.
+
+9
+00:00:21,646 --> 00:00:24,055
+Now shoot the ball really, really fast.
+
+10
+00:00:24,065 --> 00:00:25,870
+The ground curves away beneath it.
+
+11
+00:00:25,880 --> 00:00:28,010
+So it keeps falling, and never lands.
+
+12
+00:00:28,020 --> 00:00:28,899
+That's a satellite.

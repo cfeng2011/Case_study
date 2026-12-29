@@ -1,0 +1,719 @@
+1
+00:00:00,400 --> 00:00:01,405
+Eight races.
+
+2
+00:00:01,415 --> 00:00:03,249
+All you have to do is pick the winner.
+
+3
+00:00:03,259 --> 00:00:04,415
+It sounds easy.
+
+4
+00:00:04,425 --> 00:00:05,264
+It isn't.
+
+5
+00:00:05,274 --> 00:00:07,904
+Go with your gut, pick an answer, and keep score.
+
+6
+00:00:07,914 --> 00:00:08,307
+Ready?
+
+7
+00:00:09,177 --> 00:00:10,117
+Race one.
+
+8
+00:00:10,127 --> 00:00:11,732
+Three balls, three tracks.
+
+9
+00:00:11,742 --> 00:00:13,777
+The same start, and the same finish.
+
+10
+00:00:13,787 --> 00:00:15,277
+Which ball gets there first?
+
+11
+00:00:15,287 --> 00:00:17,332
+A, the straight line.
+
+12
+00:00:17,342 --> 00:00:18,347
+B, the curve.
+
+13
+00:00:18,357 --> 00:00:18,783
+C, the steep drop.
+
+14
+00:00:27,113 --> 00:00:27,938
+It's B.
+
+15
+00:00:27,948 --> 00:00:28,898
+The curve.
+
+16
+00:00:28,909 --> 00:00:30,913
+And the straight line, the shortest way of all,
+
+17
+00:00:30,923 --> 00:00:32,329
+comes in last.
+
+18
+00:00:32,339 --> 00:00:33,594
+The curve starts steep,
+
+19
+00:00:33,604 --> 00:00:36,130
+so the ball is fast right from the beginning.
+
+20
+00:00:36,140 --> 00:00:39,655
+It even dives below the finish, and climbs back up.
+
+21
+00:00:39,665 --> 00:00:41,155
+In sixteen ninety-six,
+
+22
+00:00:41,165 --> 00:00:43,195
+the best minds in the world were challenged to
+
+23
+00:00:43,205 --> 00:00:45,192
+find the fastest track there is.
+
+24
+00:00:45,202 --> 00:00:46,912
+Isaac Newton got the problem after
+
+25
+00:00:46,922 --> 00:00:48,512
+a long day at work.
+
+26
+00:00:48,522 --> 00:00:50,902
+He didn't go to sleep until he had solved it.
+
+27
+00:00:50,912 --> 00:00:52,592
+The answer is this curve.
+
+28
+00:00:52,602 --> 00:00:54,553
+A point on a rolling wheel draws it.
+
+29
+00:00:55,331 --> 00:00:56,297
+Race two.
+
+30
+00:00:56,306 --> 00:00:58,657
+Two balls, the same height, the same moment.
+
+31
+00:00:58,666 --> 00:00:59,846
+One just drops.
+
+32
+00:00:59,856 --> 00:01:01,611
+The other is shot sideways.
+
+33
+00:01:01,621 --> 00:01:03,382
+Which one hits the ground first?
+
+34
+00:01:03,391 --> 00:01:04,651
+A, the dropped one.
+
+35
+00:01:04,661 --> 00:01:05,906
+B, the shot one.
+
+36
+00:01:05,916 --> 00:01:07,115
+C, both at once.
+
+37
+00:01:15,482 --> 00:01:16,256
+It's C.
+
+38
+00:01:16,267 --> 00:01:17,401
+Both at once.
+
+39
+00:01:17,411 --> 00:01:20,246
+Moving sideways doesn't change how fast you fall.
+
+40
+00:01:20,256 --> 00:01:21,746
+Stop the race at any moment,
+
+41
+00:01:21,756 --> 00:01:24,434
+and both balls are at exactly the same height.
+
+42
+00:01:24,444 --> 00:01:26,339
+If there's no air, that is.
+
+43
+00:01:26,349 --> 00:01:27,614
+Shoot the ball faster,
+
+44
+00:01:27,624 --> 00:01:29,679
+and it just lands farther away.
+
+45
+00:01:29,689 --> 00:01:30,754
+But shoot it fast enough,
+
+46
+00:01:30,764 --> 00:01:32,827
+and the ground curves away beneath it.
+
+47
+00:01:32,837 --> 00:01:35,057
+Then it keeps falling, and never lands.
+
+48
+00:01:35,067 --> 00:01:36,477
+That's what a satellite does.
+
+49
+00:01:37,268 --> 00:01:38,237
+Race three.
+
+50
+00:01:38,247 --> 00:01:39,837
+Two people hurry to their flight,
+
+51
+00:01:39,847 --> 00:01:42,382
+and both have to stop once to tie a shoe.
+
+52
+00:01:42,392 --> 00:01:44,575
+Red stops before the moving walkway.
+
+53
+00:01:44,585 --> 00:01:45,660
+Blue stops on it.
+
+54
+00:01:45,670 --> 00:01:46,980
+Who gets there first?
+
+55
+00:01:46,990 --> 00:01:47,944
+A, red.
+
+56
+00:01:47,954 --> 00:01:48,794
+B, blue.
+
+57
+00:01:48,804 --> 00:01:49,661
+C, it's a tie.
+
+58
+00:01:59,142 --> 00:01:59,961
+It's B.
+
+59
+00:01:59,972 --> 00:02:00,616
+Blue.
+
+60
+00:02:00,627 --> 00:02:03,331
+Both of them stop for exactly the same time.
+
+61
+00:02:03,341 --> 00:02:05,011
+But while blue is standing still,
+
+62
+00:02:05,021 --> 00:02:06,498
+the walkway keeps moving.
+
+63
+00:02:06,508 --> 00:02:09,533
+While red is standing still, nothing happens at all.
+
+64
+00:02:09,543 --> 00:02:12,048
+So if you need a break, take it on the walkway.
+
+65
+00:02:12,058 --> 00:02:14,162
+And if you can run for ten seconds?
+
+66
+00:02:14,172 --> 00:02:15,797
+Then it's the other way around.
+
+67
+00:02:15,807 --> 00:02:17,462
+Run on the normal floor.
+
+68
+00:02:17,471 --> 00:02:18,987
+That saves more time.
+
+69
+00:02:18,997 --> 00:02:21,153
+Rest where you're fast, and run where you're slow.
+
+70
+00:02:21,936 --> 00:02:22,931
+Race four.
+
+71
+00:02:22,941 --> 00:02:25,626
+Two planes fly to a city, and straight back.
+
+72
+00:02:25,636 --> 00:02:27,081
+One has no wind.
+
+73
+00:02:27,091 --> 00:02:29,406
+The other has wind from behind on the way there,
+
+74
+00:02:29,416 --> 00:02:31,211
+and from the front on the way back.
+
+75
+00:02:31,221 --> 00:02:32,336
+Who's home first?
+
+76
+00:02:32,346 --> 00:02:33,576
+A, the one with wind.
+
+77
+00:02:33,586 --> 00:02:34,571
+B, the one without.
+
+78
+00:02:34,581 --> 00:02:35,611
+C, it's a tie.
+
+79
+00:02:44,252 --> 00:02:45,052
+It's B.
+
+80
+00:02:45,062 --> 00:02:46,315
+The one without wind.
+
+81
+00:02:46,325 --> 00:02:48,790
+It feels like the wind should cancel out.
+
+82
+00:02:48,800 --> 00:02:50,010
+But look at the clock.
+
+83
+00:02:50,020 --> 00:02:51,985
+The wind helps for forty minutes.
+
+84
+00:02:51,995 --> 00:02:54,085
+And then it hurts for two hours.
+
+85
+00:02:54,095 --> 00:02:55,965
+It's against you for much longer than it's with
+
+86
+00:02:55,975 --> 00:02:58,493
+you, because the way back is so slow.
+
+87
+00:02:58,503 --> 00:03:00,693
+And if the wind is as fast as the plane,
+
+88
+00:03:00,703 --> 00:03:01,898
+you never get home at all.
+
+89
+00:03:02,678 --> 00:03:03,677
+Race five.
+
+90
+00:03:03,687 --> 00:03:05,677
+A solid ball and a hollow ring.
+
+91
+00:03:05,687 --> 00:03:08,236
+The same weight, the same size, the same ramp.
+
+92
+00:03:08,246 --> 00:03:09,676
+Which one is down first?
+
+93
+00:03:09,686 --> 00:03:10,631
+A, the ring.
+
+94
+00:03:10,641 --> 00:03:11,496
+B, the ball.
+
+95
+00:03:11,506 --> 00:03:12,366
+C, it's a tie.
+
+96
+00:03:20,710 --> 00:03:21,515
+It's B.
+
+97
+00:03:21,525 --> 00:03:22,395
+The ball.
+
+98
+00:03:22,405 --> 00:03:24,869
+The ring has all its weight on the outside.
+
+99
+00:03:24,879 --> 00:03:27,144
+So more of its energy goes into spinning,
+
+100
+00:03:27,154 --> 00:03:28,965
+and less into moving forward.
+
+101
+00:03:28,975 --> 00:03:30,605
+And now it gets strange.
+
+102
+00:03:30,615 --> 00:03:33,410
+Size doesn't matter, and weight doesn't matter.
+
+103
+00:03:33,420 --> 00:03:36,190
+A marble and a bowling ball come down together.
+
+104
+00:03:36,200 --> 00:03:38,373
+And both of them beat every ring in the world.
+
+105
+00:03:39,160 --> 00:03:40,245
+Race six.
+
+106
+00:03:40,255 --> 00:03:41,875
+One bowl, two balls.
+
+107
+00:03:41,885 --> 00:03:43,679
+One starts way up at the rim.
+
+108
+00:03:43,689 --> 00:03:45,734
+The other starts close to the bottom.
+
+109
+00:03:45,744 --> 00:03:47,556
+You let them go at the same moment.
+
+110
+00:03:47,566 --> 00:03:49,226
+Which one is at the bottom first?
+
+111
+00:03:49,236 --> 00:03:51,141
+A, the high one.
+
+112
+00:03:51,151 --> 00:03:51,796
+B, the low one.
+
+113
+00:03:51,806 --> 00:03:52,416
+C, it's a tie.
+
+114
+00:04:00,768 --> 00:04:01,558
+It's C.
+
+115
+00:04:01,568 --> 00:04:02,343
+A tie.
+
+116
+00:04:02,353 --> 00:04:04,452
+The high one has much farther to go.
+
+117
+00:04:04,462 --> 00:04:06,187
+But it starts where the bowl is steep,
+
+118
+00:04:06,197 --> 00:04:07,708
+so it gets much faster.
+
+119
+00:04:07,718 --> 00:04:09,803
+And the two cancel out exactly.
+
+120
+00:04:09,813 --> 00:04:11,318
+It works from any height.
+
+121
+00:04:11,328 --> 00:04:13,208
+They all arrive at the same moment.
+
+122
+00:04:13,218 --> 00:04:15,688
+But only in a bowl with one special shape.
+
+123
+00:04:15,698 --> 00:04:17,133
+And you've seen it before.
+
+124
+00:04:17,143 --> 00:04:19,633
+It's the winning curve from race one.
+
+125
+00:04:19,643 --> 00:04:21,308
+Christiaan Huygens found that out,
+
+126
+00:04:21,318 --> 00:04:23,340
+when he was trying to build the perfect clock.
+
+127
+00:04:24,138 --> 00:04:25,168
+Race seven.
+
+128
+00:04:25,178 --> 00:04:26,888
+Someone needs help in the water.
+
+129
+00:04:26,897 --> 00:04:29,277
+Three lifeguards start from the same spot.
+
+130
+00:04:29,287 --> 00:04:31,635
+They run twice as fast as they swim.
+
+131
+00:04:31,645 --> 00:04:32,875
+Who gets there first?
+
+132
+00:04:32,885 --> 00:04:34,410
+A, the one who goes straight.
+
+133
+00:04:34,420 --> 00:04:36,390
+B, the one with the shortest swim.
+
+134
+00:04:36,400 --> 00:04:37,830
+C, the one in between.
+
+135
+00:04:47,578 --> 00:04:48,353
+It's C.
+
+136
+00:04:48,363 --> 00:04:49,623
+The one in between.
+
+137
+00:04:49,633 --> 00:04:52,003
+Going straight means too much swimming.
+
+138
+00:04:52,013 --> 00:04:54,633
+The shortest swim means too much running.
+
+139
+00:04:54,643 --> 00:04:56,243
+The fastest way has a bend,
+
+140
+00:04:56,253 --> 00:04:57,946
+right at the edge of the water.
+
+141
+00:04:57,956 --> 00:04:59,531
+Light does the same thing.
+
+142
+00:04:59,541 --> 00:05:01,066
+When it goes into water, it bends,
+
+143
+00:05:01,076 --> 00:05:03,201
+and takes the fastest way.
+
+144
+00:05:03,211 --> 00:05:05,307
+And so does a dog named Elvis.
+
+145
+00:05:05,317 --> 00:05:07,687
+A math professor threw a ball into a lake,
+
+146
+00:05:07,697 --> 00:05:09,367
+thirty-five times, and measured
+
+147
+00:05:09,377 --> 00:05:11,157
+where the dog jumped in.
+
+148
+00:05:11,167 --> 00:05:12,815
+Elvis was almost perfect.
+
+149
+00:05:13,611 --> 00:05:15,327
+Race eight, the last one.
+
+150
+00:05:15,337 --> 00:05:18,212
+Two planes, seventy-two passengers each.
+
+151
+00:05:18,222 --> 00:05:19,962
+One boards in perfect order,
+
+152
+00:05:19,972 --> 00:05:21,550
+from the back row to the front.
+
+153
+00:05:21,560 --> 00:05:23,795
+The other lets everybody in at random.
+
+154
+00:05:23,805 --> 00:05:25,378
+Which one is done first?
+
+155
+00:05:25,388 --> 00:05:26,823
+A, perfect order.
+
+156
+00:05:26,833 --> 00:05:27,798
+B, random.
+
+157
+00:05:27,808 --> 00:05:28,672
+C, it's a tie.
+
+158
+00:05:38,719 --> 00:05:39,520
+It's B.
+
+159
+00:05:39,530 --> 00:05:40,505
+Random.
+
+160
+00:05:40,515 --> 00:05:42,349
+In perfect order, everybody needs the
+
+161
+00:05:42,359 --> 00:05:44,339
+same spot at the same time.
+
+162
+00:05:44,349 --> 00:05:46,029
+One person puts a bag away,
+
+163
+00:05:46,039 --> 00:05:47,474
+and the whole aisle waits.
+
+164
+00:05:47,484 --> 00:05:49,714
+At random, people are spread out all over the
+
+165
+00:05:49,724 --> 00:05:52,699
+plane, so many of them can do it at once.
+
+166
+00:05:52,709 --> 00:05:54,214
+A physicist tried it with real
+
+167
+00:05:54,224 --> 00:05:56,002
+people and a fake plane.
+
+168
+00:05:56,012 --> 00:05:58,492
+Perfect order took more than six minutes.
+
+169
+00:05:58,502 --> 00:06:00,307
+Random took less than five.
+
+170
+00:06:00,317 --> 00:06:01,637
+And even faster?
+
+171
+00:06:01,647 --> 00:06:04,074
+Window seats first, then the middle, then the aisle.
+
+172
+00:06:04,873 --> 00:06:06,274
+So, how did you do?
+
+173
+00:06:06,284 --> 00:06:09,008
+Zero to three, please never bet on horses.
+
+174
+00:06:09,018 --> 00:06:10,964
+Four to six, you've got a good eye.
+
+175
+00:06:10,974 --> 00:06:13,242
+Seven or eight, nobody should bet against you.
+
+176
+00:06:13,252 --> 00:06:14,602
+Tell me your score in the comments,
+
+177
+00:06:14,612 --> 00:06:16,077
+and which race fooled you.
+
+178
+00:06:16,087 --> 00:06:17,697
+This is Gut versus Math.
+
+179
+00:06:17,707 --> 00:06:18,702
+Guess first.
+
+180
+00:06:18,712 --> 00:06:19,350
+Then check.

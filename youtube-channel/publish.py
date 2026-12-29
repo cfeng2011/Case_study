@@ -141,14 +141,14 @@ def stats():
         L=list(o.values())
         for j in range(0,len(L),50): V.update({x["id"]:x for x in http("GET",API+"youtube/v3/videos?part=status,statistics&id="+",".join(L[j:j+50]),None,h,soft=True)["items"]})
     except Soft as e: print("YouTube 数据接口暂时不可用（多半是额度用完，08:00 UTC 重置）：",str(e)[:90].replace("\n"," "))
-    kind={r[0]:r[1:] for r in report(h,"views,estimatedMinutesWatched","creatorContentType") or []}; tot=(report(h,"subscribersGained,subscribersLost") or [[0,0]])[0]
-    per={r[0]:r[1:] for r in report(h,"views,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,subscribersGained","video","","-views") or []}
-    hours=sum(v[1] for k,v in kind.items() if k in("videoOnDemand","liveStream"))/60; sv=kind.get("shorts",[0,0])[0]
-    print(f"距离 YPP：订阅 {subs or '?'}（分析口径 {tot[0]-tot[1]:+}）/1,000；长视频观看 {hours:.1f}/4,000 小时（2 月 1 日起 8,000）；短视频播放 {sv:,}/10,000,000；频道总播放 {views or '?'}")
+    kind={r[0]:r[1:] for r in report(h,"views,engagedViews,estimatedMinutesWatched","creatorContentType") or []}; tot=(report(h,"subscribersGained,subscribersLost") or [[0,0]])[0]
+    per={r[0]:r[1:] for r in report(h,"views,engagedViews,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,subscribersGained","video","","-views") or []}
+    hours=sum(v[2] for k,v in kind.items() if k in("videoOnDemand","liveStream"))/60; sa,sv=kind.get("shorts",[0,0])[:2]   # YPP 只算 engaged views（没有马上划走的播放）
+    print(f"距离 YPP：订阅 {subs or '?'}（分析口径 {tot[0]-tot[1]:+}）/1,000；长视频观看 {hours:.1f}/4,000 小时（2 月 1 日起 8,000）；短视频有效播放 {sv:,}/10,000,000（全部播放 {sa:,}，看下去的占 {100*sv/max(1,sa):.0f}%）；频道总播放 {views or '?'}")
     src=report(h,"views,estimatedMinutesWatched","insightTrafficSourceType","","-views") or []; src and print("来源：",", ".join(f"{a} {b}" for a,b,_ in src))
     rows=[[now,"channel","",views,"","",subs,f"{hours:.2f} h"]]
     for ep,i in o.items():
-        x=V.get(i); t=x["statistics"] if x else {}; w=per.get(i); rows.append([now,ep,(x["status"]["privacyStatus"]+(" "+x["status"]["publishAt"] if x["status"].get("publishAt") else "")) if x else "?",t.get("viewCount",""),t.get("likeCount",""),t.get("commentCount",""),w[4] if w else "",f"{w[1]} min, {w[2]} s, {w[3]:.0f}%" if w else ""])
+        x=V.get(i); t=x["statistics"] if x else {}; w=per.get(i); rows.append([now,ep,(x["status"]["privacyStatus"]+(" "+x["status"]["publishAt"] if x["status"].get("publishAt") else "")) if x else "?",t.get("viewCount",""),t.get("likeCount",""),t.get("commentCount",""),w[5] if w else "",f"{w[2]} min, {w[3]} s, {w[4]:.0f}%, engaged {w[1]}/{w[0]}" if w else ""])
     f=os.path.dirname(D)+"/stats.csv"; n=not os.path.exists(f)
     with open(f,"a",newline="") as g: w=csv.writer(g); w.writerows(([["time_utc","item","status","views","likes","comments","subscribers","watch"]] if n else [])+rows)
     for x in rows: print(*x,sep=" | ")

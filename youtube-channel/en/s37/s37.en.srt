@@ -1,0 +1,51 @@
+1
+00:00:00,120 --> 00:00:01,050
+Three balls.
+
+2
+00:00:01,060 --> 00:00:02,950
+The same start, the same finish.
+
+3
+00:00:02,960 --> 00:00:04,325
+Which one gets there first?
+
+4
+00:00:04,335 --> 00:00:06,436
+The straight line, the curve, or the steep drop?
+
+5
+00:00:12,504 --> 00:00:13,125
+The curve.
+
+6
+00:00:13,664 --> 00:00:15,778
+And the straight line comes in last.
+
+7
+00:00:15,788 --> 00:00:17,053
+The curve starts steep,
+
+8
+00:00:17,063 --> 00:00:19,708
+so the ball is fast right from the beginning.
+
+9
+00:00:19,718 --> 00:00:22,313
+It even dives below the finish, and climbs back up.
+
+10
+00:00:22,863 --> 00:00:24,993
+Isaac Newton stayed up until four in the morning
+
+11
+00:00:25,003 --> 00:00:27,103
+to find the fastest curve of all.
+
+12
+00:00:27,113 --> 00:00:28,223
+It's this one.
+
+13
+00:00:28,234 --> 00:00:30,007
+A point on a rolling wheel draws it.

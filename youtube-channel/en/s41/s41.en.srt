@@ -1,0 +1,39 @@
+1
+00:00:00,120 --> 00:00:02,080
+A solid ball and a hollow ring.
+
+2
+00:00:02,090 --> 00:00:03,800
+The same weight, the same size.
+
+3
+00:00:03,810 --> 00:00:05,245
+Which one rolls down first?
+
+4
+00:00:11,303 --> 00:00:11,850
+The ball.
+
+5
+00:00:12,392 --> 00:00:14,812
+The ring has all its weight on the outside.
+
+6
+00:00:14,822 --> 00:00:17,022
+So more of its energy goes into spinning,
+
+7
+00:00:17,032 --> 00:00:18,605
+and less into moving forward.
+
+8
+00:00:19,144 --> 00:00:20,793
+And size doesn't matter.
+
+9
+00:00:20,804 --> 00:00:23,468
+A marble and a bowling ball come down together.
+
+10
+00:00:23,478 --> 00:00:25,518
+And both of them beat every ring in the world.

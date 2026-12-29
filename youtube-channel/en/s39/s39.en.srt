@@ -1,0 +1,43 @@
+1
+00:00:00,120 --> 00:00:01,289
+You're late for your flight,
+
+2
+00:00:01,299 --> 00:00:02,850
+and you have to tie your shoe.
+
+3
+00:00:02,860 --> 00:00:05,370
+Do you stop before the moving walkway, or on it?
+
+4
+00:00:05,380 --> 00:00:06,185
+Or doesn't it matter?
+
+5
+00:00:13,370 --> 00:00:14,226
+On the walkway.
+
+6
+00:00:14,770 --> 00:00:17,319
+You stand still for the same time either way.
+
+7
+00:00:17,330 --> 00:00:19,324
+But on the walkway, you keep moving.
+
+8
+00:00:19,334 --> 00:00:20,701
+In front of it, you go nowhere.
+
+9
+00:00:21,234 --> 00:00:23,234
+And if you can run for ten seconds?
+
+10
+00:00:23,244 --> 00:00:25,099
+Then run on the normal floor.
+
+11
+00:00:25,109 --> 00:00:27,250
+Rest where you're fast, and run where you're slow.

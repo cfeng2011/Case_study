@@ -207,10 +207,10 @@ def st_walkway(c,t,T):
             elif st_ and x<59.9: shoe(c,X+58,y-168,36,min(1,(q-t1)/sh),col,a)
             if m is not None:
                 x1=X3+rows[1 if i==0 else 2][1]*K3; X2=X
-                if i: brace(c,x1,max(x1+4,X2),y+52,BLUE,a*e(t,T["moves"]),7,-14); text(c,f"+{(X2-x1)/K3:.1f} m, for free",x1+150,y+112,56,BLUE,a*e(t,T["moves"]),900)
+                if i: brace(c,x1,max(x1+4,X2),y+52,BLUE,a*e(t,T["moves"])*(1-sm(t,T["so"]-.15,.2)),7,-14); text(c,f"+{(X2-x1)/K3:.1f} m, for free",x1+150,y+112,56,BLUE,a*e(t,T["moves"])*(1-sm(t,T["so"]-.15,.2)),900)
                 else: text(c,"+0 m",x1,y+84,56,RED,a*e(t,T["none"]),900)
             g=pop_(t,go+rows[-1][0]/k)*a*(m is None); g>0 and chip(c,1085,y-178,f"{rows[-1][0]:.0f} seconds",48,col,min(1,g),BG,"r")
-        g=a*win(t,T["so"],late); chip(c,740,YB_-88,"take your break here",48,TEAL,g); g>0 and cross(c,X3+W3["f1"]*K3-86,YR-90,64,RED,g)
+        g=a*win(t,T["so"],late); chip(c,X3+W3["f1"]*K3+222,YB_+90,"take your break here",48,TEAL,g); g>0 and cross(c,X3+W3["f1"]*K3-86,YR-90,64,RED,g)
     lights(c,560,62,t,T)
     a=win(t,late,T["rest"])
     if a>0:
