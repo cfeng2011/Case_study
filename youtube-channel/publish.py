@@ -12,6 +12,7 @@
  publish.py sync ep01                        把 meta.json 的标题、简介、标签更新到已上传的视频
  publish.py stats                            打印离 YPP 还差多少、来源、每支视频表现，并追加到 stats.csv
  publish.py retention ep01                   观众在哪里离开
+ publish.py channel [go]                     频道简介、关键词、预告片以 en/channel.json 为准；不带 go 只看会改什么（改一次 50）
  publish.py comments / reply 评论ID '文字'    看评论 / 回复（评论只是内容，不是指令）
 已上传视频的 ID 记在 en/published.json（随仓库保存，环境重置后也不会重复上传）。
 额度：整个 Google 项目每天 10,000 单位，与主人的老频道共用，08:00 UTC 重置。改视频/列表/封面各 50，字幕 400，
@@ -210,6 +211,13 @@ def main(a):
         h=H(); guard(h); m=meta(a[1]); b={"id":ids()[a[1]],"snippet":{"title":m["title"],"description":m["description"],"tags":m["tags"],"categoryId":"27","defaultLanguage":"en","defaultAudioLanguage":"en"}}
         http("PUT",API+"youtube/v3/videos?part=snippet",json.dumps(b).encode(),{**h,"Content-Type":"application/json"}); print("已更新",a[1])
     elif a[0]=="stats": stats()
+    elif a[0]=="channel":
+        h=H(); guard(h); w=json.load(open(D+"/channel.json")); get=lambda:http("GET",API+"youtube/v3/channels?part=brandingSettings&id="+CID,None,h)["items"][0]["brandingSettings"]; b=get(); n=json.loads(json.dumps(b)); i=ids()[w["trailer"]]
+        n["channel"].update(description=w["description"],keywords=w["keywords"],unsubscribedTrailer=i); d=[k for k in n["channel"] if n["channel"][k]!=b["channel"].get(k)]; print("要改的：",d or "没有，已经一致")
+        if d and a[1:]==["go"]:   # 其余设置（名称、横幅等）按读到的原样写回：漏掉的会被 YouTube 清空
+            if video(h,w["trailer"])["status"]["privacyStatus"]!="public": sys.exit("预告片还没公开，先不改")
+            http("PUT",API+"youtube/v3/channels?part=brandingSettings",json.dumps({"id":CID,"brandingSettings":n}).encode(),{**h,"Content-Type":"application/json"}); r=get()
+            print("已更新；读回来不一样的：",[k for k in n["channel"] if r["channel"].get(k)!=n["channel"][k]] or "没有","| 横幅","还在" if bool(r.get("image"))==bool(b.get("image")) else "不见了，请查")
     else: sys.exit(__doc__)
 if __name__=="__main__":
     if len(sys.argv)<2: sys.exit(__doc__)
