@@ -46,7 +46,9 @@ Mission: let people see where their gut goes wrong, and let them check it themse
 | Sat 16 Jan | ep07 Simpson's paradox |  |
 
 ### To do
-- 29 Dec, after 08:00 UTC: `cleanup` (two old q01 copies must be gone before 08:30 and 12:00), then `plan 900`, then `cleanup` again. `plan` swaps every item in the `replace` list for its new-voice version and uploads the rest in date order; run it daily until nothing is left. `assets q01 captions` (400) only when the day's budget allows.
+- Daily: `cleanup`, then `plan 900`, then `stats`. Done on 29 Dec: both old q01 copies deleted before they could go public; everything through 3 Jan 20:00 is uploaded with the new voice and processed. Next in line: q03 (4 Jan), s21, s14, s26, s19, the ep04 swap, s27 and so on.
+- Three private leftovers without a date (old s01, s02, s03 copies, listed in `old_uploads.json`) can go with `cleanup all` (150 units) on a quiet day.
+- No caption files: 400 units each, the words are already in the picture, and YouTube makes its own captions. Decided 29 Dec.
 - When q01 is public: make it the channel trailer and the first video in the playlist, then ep01.
 - Stock ends 15 Jan. Next: quizzes q05 to q07 with 8 Shorts each, so the daily slots stay filled until 27 Jan. Choose the topics from what the first quizzes show.
 - Mid or late January, if the quizzes hold viewers: one long "32 questions" video made from q01 to q04.

@@ -17,7 +17,7 @@
 额度：整个 Google 项目每天 10,000 单位，与主人的老频道共用，08:00 UTC 重置。改视频/列表/封面各 50，字幕 400，
 查询 1；上传另有每天 100 次的单独额度。本频道每天尽量不超过 1,000。短视频画面里已有大字幕，不再传字幕文件。
 client_secret 不经过本脚本：由运行环境的代理附加到 accounts.google.com。"""
-import re,sys,os,json,base64,hashlib,secrets,time,calendar,csv,urllib.parse as U,urllib.request as R,urllib.error
+import re,sys,os,fcntl,json,base64,hashlib,secrets,time,calendar,csv,urllib.parse as U,urllib.request as R,urllib.error
 NAME="Gut vs Math"; CID="UCh9LSitt9MMANiQwdHPRsOQ"; PL="PLG0laYoqEM-Q"  # @gutvsmathlab；播放列表 Episodes
 D=os.path.dirname(os.path.abspath(__file__))+"/en"
 C=os.path.expanduser("~/.config/gutvsmath-youtube"); API="https://www.googleapis.com/"
@@ -27,9 +27,11 @@ def save(n,o):
     with os.fdopen(os.open(f"{C}/{n}",os.O_WRONLY|os.O_CREAT|os.O_TRUNC,0o600),"w") as f: json.dump(o,f)
 class Soft(Exception): pass
 def used(n=0):
-    """本频道今天（08:00 UTC 起算）用掉的额度；n>0 时累加"""
-    d=time.strftime("%Y-%m-%d",time.gmtime(time.time()-8*3600)); f=C+"/quota.json"; q=json.load(open(f)) if os.path.exists(f) else {}
-    if n: q={d:q.get(d,0)+n}; save("quota.json",q)
+    """本频道今天（08:00 UTC 起算）用掉的额度；n>0 时累加。加锁：同时开几个命令也不会读到写了一半的账本"""
+    d=time.strftime("%Y-%m-%d",time.gmtime(time.time()-8*3600)); f=C+"/quota.json"; os.makedirs(C,mode=0o700,exist_ok=True)
+    with open(C+"/quota.lock","w") as l:
+        fcntl.flock(l,fcntl.LOCK_EX); q=json.load(open(f)) if os.path.exists(f) else {}
+        if n: q={d:q.get(d,0)+n}; save("quota.json",q)
     return q.get(d,0)
 def http(m,u,data=None,h={},raw=False,soft=False):
     if u.startswith(API): used(0 if "upload/youtube/v3/videos" in u else 1 if m=="GET" else 400 if "/captions" in u else 50)
