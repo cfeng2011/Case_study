@@ -1,0 +1,22 @@
+{
+ "title": "240 balls fly off in every direction… one bounce later, this happens #physics",
+ "description": "240 balls start at one point and fly off in every direction. They bounce once. Then where are they?\n\nAll 8 simulations in one quiz: @q06@\n\nCheck it yourself (Python):\n\nfrom math import cos, sin, pi, hypot\n\na, b = 5, 3                      # half the width and height of the ellipse\nf = (a * a - b * b) ** 0.5       # the two dots sit this far from the middle\npaths = []\nfor k in range(240):\n    x, y = a * cos(2 * pi * k / 240), b * sin(2 * pi * k / 240)    # a spot on the wall\n    paths.append(round(hypot(x + f, y) + hypot(x - f, y), 9))      # dot to wall to other dot\nprint(min(paths), max(paths))\n\nThe first machines that broke kidney stones with shock waves used this shape: the spark at one dot, the stone at the other.\n\nAnimation generated with code. Narration is an AI voice.\n\n#satisfying #simulation #physics #shorts",
+ "tags": [
+  "satisfying simulation",
+  "simulation",
+  "satisfying",
+  "guess the answer",
+  "quiz",
+  "brain teaser",
+  "math",
+  "physics",
+  "shorts",
+  "ellipse",
+  "focus",
+  "bouncing balls",
+  "geometry",
+  "lithotripsy",
+  "reflection"
+ ],
+ "chapters": {}
+}

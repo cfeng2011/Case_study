@@ -1,0 +1,23 @@
+{
+ "title": "Can physics unscramble the Mona Lisa? #physics",
+ "description": "4,704 balls bounce for 8 seconds. Then every single one is sent back the way it came. Does she return?\n\nAll 8 simulations in one quiz: @q06@\n\nHow it works: every position is stored as a whole number, so the run can be undone step by step without rounding errors. Going back, all 4,704 balls land exactly where they started. Then I move one ball by 0.0000000002 of a pixel and run it again. On average, the balls end up 294 pixels away from home.\n\nPainting: Leonardo da Vinci, Mona Lisa (public domain).\n\nAnimation generated with code. Narration is an AI voice.\n\n#satisfying #simulation #physics #shorts",
+ "tags": [
+  "satisfying simulation",
+  "simulation",
+  "satisfying",
+  "guess the answer",
+  "quiz",
+  "brain teaser",
+  "math",
+  "physics",
+  "shorts",
+  "mona lisa",
+  "chaos theory",
+  "butterfly effect",
+  "reverse",
+  "time reversal",
+  "ball simulation",
+  "unscramble"
+ ],
+ "chapters": {}
+}

@@ -1,0 +1,22 @@
+{
+ "title": "A shape is hiding in the 2 times table… can you guess it? #math",
+ "description": "Put the numbers 1 to 240 on a circle. Join every number to its double. What shape appears?\n\nAll 8 simulations in one quiz: @q06@\n\nCheck it yourself (Python):\n\nimport matplotlib.pyplot as plt\nfrom math import cos, sin, pi\n\ntimes = 2        # try 3, 4, 5, 34 ...\ndef spot(k):\n    return cos(2 * pi * k / 240), sin(2 * pi * k / 240)\n\nfor k in range(240):\n    (a, b), (c, d) = spot(k), spot(k * times)\n    plt.plot([a, c], [b, d], linewidth=0.5)\nplt.axis(\"equal\")\nplt.show()\n\nWhen a double is bigger than 240, just keep counting around the circle. The heart has a name: it's a cardioid.\n\nAnimation generated with code. Narration is an AI voice.\n\n#satisfying #simulation #math #shorts",
+ "tags": [
+  "satisfying simulation",
+  "simulation",
+  "satisfying",
+  "guess the answer",
+  "quiz",
+  "brain teaser",
+  "math",
+  "physics",
+  "shorts",
+  "times table",
+  "multiplication table",
+  "cardioid",
+  "heart",
+  "math art",
+  "string art"
+ ],
+ "chapters": {}
+}

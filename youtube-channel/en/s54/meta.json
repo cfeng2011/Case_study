@@ -1,0 +1,22 @@
+{
+ "title": "5 cells, 3 rules… how long until they calm down? #gameoflife",
+ "description": "Two or three neighbors: the cell lives on. Exactly three: a new one is born. All the others die. How long does it take to settle down?\n\n8 more simulations in one quiz: @q06@\n\nCheck it yourself (Python):\n\nfrom collections import Counter\n\ncells = {(1, 0), (2, 0), (0, 1), (1, 1), (1, 2)}\nfor step in range(1, 1201):\n    near = Counter((x + i, y + j) for x, y in cells for i in (-1, 0, 1) for j in (-1, 0, 1) if i or j)\n    cells = {c for c, n in near.items() if n == 3 or (n == 2 and c in cells)}\n    if step in (10, 100, 1000, 1103, 1200):\n        print(step, \"steps:\", len(cells), \"cells\")\n\nThis is Conway's Game of Life. The five cells are called the R-pentomino. After 1,103 steps there are 116 cells left, and the number never changes again.\n\nAnimation generated with code. Narration is an AI voice.\n\n#satisfying #simulation #math #shorts",
+ "tags": [
+  "satisfying simulation",
+  "simulation",
+  "satisfying",
+  "guess the answer",
+  "quiz",
+  "brain teaser",
+  "math",
+  "physics",
+  "shorts",
+  "game of life",
+  "conway's game of life",
+  "r-pentomino",
+  "cellular automaton",
+  "john conway",
+  "emergence"
+ ],
+ "chapters": {}
+}

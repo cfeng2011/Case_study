@@ -1,0 +1,22 @@
+{
+ "title": "1 rule, 262,144 grains of sand… and the pile looks like this #math",
+ "description": "Drop sand on one square. Four grains, and it topples: one grain for each neighbor. That's the only rule.\n\nAll 8 simulations in one quiz: @q06@\n\nCheck it yourself (Python):\n\nfrom collections import defaultdict\n\npile, todo, topples = defaultdict(int), [(0, 0)], 0\npile[0, 0] = 4000        # grains on one square\nwhile todo:\n    x, y = todo.pop()\n    n, pile[x, y] = divmod(pile[x, y], 4)\n    if n:\n        topples += n\n        for spot in (x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1):\n            pile[spot] += n\n            todo.append(spot)\nfor y in range(-21, 22):\n    print(\"\".join(\" .o#\"[pile[x, y]] for x in range(-21, 22)))\nprint(topples, \"topples\")\n\nThe pile in the video has 262,144 grains and needed 1,214,086,102 topples. It's called the abelian sandpile. Deepak Dhar proved in 1990 that the order of the topples doesn't change the result.\n\nAnimation generated with code. Narration is an AI voice.\n\n#satisfying #simulation #math #shorts",
+ "tags": [
+  "satisfying simulation",
+  "simulation",
+  "satisfying",
+  "guess the answer",
+  "quiz",
+  "brain teaser",
+  "math",
+  "physics",
+  "shorts",
+  "sandpile",
+  "abelian sandpile",
+  "fractal",
+  "kaleidoscope",
+  "pattern",
+  "sand"
+ ],
+ "chapters": {}
+}

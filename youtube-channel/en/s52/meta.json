@@ -1,0 +1,22 @@
+{
+ "title": "How many dominoes to beat the Eiffel Tower?",
+ "description": "The first domino is 5 centimeters tall. Every next one is one and a half times bigger. How many until one is taller than the Eiffel Tower?\n\nCheck it yourself (Python):\n\nheight, number = 0.05, 1             # meters\nwhile max(height, 330) == 330:       # the Eiffel Tower is 330 meters tall\n    height, number = height * 1.5, number + 1\nprint(\"domino\", number, \"is\", round(height), \"meters tall\")\n\nThe fall is computed for each domino as a solid block, to scale. A domino can knock over one that is one and a half times its size: Lorne Whitehead showed it in 1983 with real ones.\n\nAnimation generated with code. Narration is an AI voice.\n\n#satisfying #simulation #physics #shorts",
+ "tags": [
+  "satisfying simulation",
+  "simulation",
+  "satisfying",
+  "guess the answer",
+  "quiz",
+  "brain teaser",
+  "math",
+  "physics",
+  "shorts",
+  "domino",
+  "domino effect",
+  "chain reaction",
+  "eiffel tower",
+  "exponential growth",
+  "size comparison"
+ ],
+ "chapters": {}
+}

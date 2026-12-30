@@ -1,0 +1,22 @@
+{
+ "title": "60,000 random jumps… and a picture appears. Which one? #math",
+ "description": "Three corners. Pick one at random, jump halfway there, leave a dot. Repeat.\n\n8 more simulations in one quiz: @q06@\n\nCheck it yourself (Python):\n\nimport random\nimport matplotlib.pyplot as plt\n\ncorners = [(0, 0), (1, 0), (0.5, 1)]\nx, y = corners[0]\nxs, ys = [], []\nfor i in range(60000):\n    a, b = random.choice(corners)\n    x, y = (x + a) / 2, (y + b) / 2\n    xs.append(x)\n    ys.append(y)\nplt.scatter(xs, ys, s=0.1)\nplt.show()\n\nIt's called the chaos game, and the picture is the Sierpinski triangle.\n\nAnimation generated with code. Narration is an AI voice.\n\n#satisfying #simulation #math #shorts",
+ "tags": [
+  "satisfying simulation",
+  "simulation",
+  "satisfying",
+  "guess the answer",
+  "quiz",
+  "brain teaser",
+  "math",
+  "physics",
+  "shorts",
+  "chaos game",
+  "sierpinski triangle",
+  "fractal",
+  "random",
+  "math art",
+  "infinite zoom"
+ ],
+ "chapters": {}
+}

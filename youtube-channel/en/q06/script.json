@@ -1,0 +1,154 @@
+[
+[
+"intro",
+"This is the Mona Lisa, made of forty-seven hundred bouncing balls. Can physics put her back together? That's round eight. Eight simulations, and before each one, you guess. One point for every right answer. Let's start with a small one."
+],
+[
+"q1",
+"This ring is full. Ten seconds ago, it held one single ball. Every second, each ball split in two. So when was the ring half full?"
+],
+[
+"a1",
+"After nine seconds. One second before the end, half of it was still empty."
+],
+[
+"w1",
+"And after five seconds? Three percent."
+],
+[
+"x1",
+"That's doubling. It looks like nothing, until it's everything."
+],
+[
+"y1",
+"And if nothing stops it? Ten more seconds, and you have over a million balls. Ten more, and it's a billion."
+],
+[
+"q2",
+"Two hundred forty balls start at one spot, all at the same speed, each in its own direction. They bounce once. Then where are they?"
+],
+[
+"a2",
+"In one point. All of them, at the same instant."
+],
+[
+"w2",
+"The wall is an ellipse. From one dot, to the wall, to the other dot, every path is exactly the same length."
+],
+[
+"x2",
+"Some hospitals use it: a spark at one dot, and the kidney stone at the other."
+],
+[
+"y2",
+"But only from that exact spot. Start a little to the side, and they never all meet."
+],
+[
+"q3",
+"These are times tables. Put two hundred forty numbers on a circle, and join every number to its double: one to two, two to four, three to six. What shape appears?"
+],
+[
+"a3",
+"A heart. Every single line is straight, but together they bend."
+],
+[
+"w3",
+"Now try times three. Times four. Times five. And it never gets boring."
+],
+[
+"x3",
+"And you thought times tables were dull."
+],
+[
+"y3",
+"Light does this too. Put a lamp at the edge of a round cup, and the two times table shows up in your coffee."
+],
+[
+"q4",
+"A wall, a one kilo block, and another one sliding in. Same weight: three clacks. A hundred times heavier: thirty-one. Ten thousand times: three hundred fourteen. So what comes next, at a million?"
+],
+[
+"a4",
+"Three thousand, one hundred and forty-one. Look at the digits: three, one, four, one. That's pi."
+],
+[
+"w4",
+"There's no circle anywhere. Just two blocks, a wall, and perfect bounces. Every hundred times more weight gives you one more digit."
+],
+[
+"y4",
+"So where's the circle? Draw the two speeds as one point. Energy keeps it on a circle, and every clack cuts off an equal slice. Count the clacks, and you count the slices."
+],
+[
+"q5",
+"Two hundred twenty fireflies, each blinking to its own beat. There's just one rule: when you see a flash, blink a tiny bit sooner. What happens?"
+],
+[
+"a5",
+"They all flash as one. No leader, no plan."
+],
+[
+"w5",
+"Each of them only nudges the neighbors it can see. That's enough."
+],
+[
+"x5",
+"Real fireflies do this too, every year, in the Great Smoky Mountains."
+],
+[
+"y5",
+"Did you say waves? If they can only see their closest neighbors, waves roll across the field first. And then, slowly, they still find each other."
+],
+[
+"q6",
+"Drop sand on one square. With four grains, it topples, and each neighbor gets one. Now drop a quarter of a million grains. What does the pile look like?"
+],
+[
+"a6",
+"Like a carpet. One rule, and over a billion topples."
+],
+[
+"w6",
+"And the order doesn't matter. Topple the squares any way you like, and you always end with this exact picture."
+],
+[
+"q7",
+"This looks like one pendulum. It's a thousand of them, each turned a millionth of a degree further than the last. How long do they stay together?"
+],
+[
+"a7",
+"About seven seconds. Then a difference that you could never see decides everything."
+],
+[
+"w7",
+"That's chaos. The rules are exact, the start is almost the same, and the ends have nothing in common."
+],
+[
+"x7",
+"It's also why weather forecasts run out after about two weeks."
+],
+[
+"y7",
+"And if they start a thousand times closer? That buys you less than five more seconds."
+],
+[
+"q8",
+"The Mona Lisa, made of forty-seven hundred bouncing balls. I let them bounce for eight seconds. Now I stop, and send every ball back the way it came. Does she return?"
+],
+[
+"a8",
+"Perfectly. Every single bounce, undone."
+],
+[
+"w8",
+"Now the same again, but I move one ball first. By less than a billionth of a pixel."
+],
+[
+"x8",
+"And that's chaos. The way back exists, but only if everything is exactly right."
+],
+[
+"end",
+"That was the last one. So, how many did you get out of eight? Tell me in the comments, and tell me which one fooled you. The code for most of these is in the description, so you can play with them yourself. See you in the next one."
+]
+]

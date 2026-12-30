@@ -1,0 +1,22 @@
+{
+ "title": "This ant follows 2 rules… after 10,000 steps it does something strange #math",
+ "description": "Dark square: turn right. Yellow square: turn left. Flip the square, step forward. What is the ant doing after 10,000 steps?\n\n8 more simulations in one quiz: @q06@\n\nCheck it yourself (Python):\n\nx = y = 0\ndx, dy = 0, -1\nyellow = set()\nfor step in range(1, 13001):\n    if (x, y) in yellow:\n        yellow.remove((x, y))\n        dx, dy = dy, -dx         # turn left\n    else:\n        yellow.add((x, y))\n        dx, dy = -dy, dx         # turn right\n    x, y = x + dx, y + dy\n    if step % 1000 == 0:\n        print(step, \"steps, now at\", (x, y))\n\nIt's called Langton's ant, after Chris Langton, who came up with it in 1986. It has been proven that the ant never stays in one area forever, but nobody has proven that it always ends up building the road.\n\nAnimation generated with code. Narration is an AI voice.\n\n#satisfying #simulation #math #shorts",
+ "tags": [
+  "satisfying simulation",
+  "simulation",
+  "satisfying",
+  "guess the answer",
+  "quiz",
+  "brain teaser",
+  "math",
+  "physics",
+  "shorts",
+  "langtons ant",
+  "langton's ant",
+  "cellular automaton",
+  "emergence",
+  "unsolved math",
+  "ant"
+ ],
+ "chapters": {}
+}

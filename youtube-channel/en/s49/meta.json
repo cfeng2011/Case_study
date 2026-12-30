@@ -1,0 +1,22 @@
+{
+ "title": "3, 31, 314… guess how many clacks come next #math",
+ "description": "A block slides into a smaller block next to a wall. Count the clacks. Then make it 100 times heavier. And again. And again.\n\nAll 8 simulations in one quiz: @q06@\n\nCheck it yourself (Python):\n\ndef clacks(heavy):\n    small, big, n = 0, -1, 0\n    while True:\n        if max(small, big) != big:      # the blocks meet\n            small, big = ((1 - heavy) * small + 2 * heavy * big) / (1 + heavy), ((heavy - 1) * big + 2 * small) / (1 + heavy)\n        elif min(small, 0) != 0:        # the small one hits the wall\n            small = -small\n        else:\n            return n\n        n += 1\n\nfor heavy in (1, 100, 10000, 1000000):\n    print(heavy, \"kg:\", clacks(heavy), \"clacks\")\n\nNo friction, no lost energy. Most of the 3,141 clacks happen within a tenth of a second, so the video slows them down. The puzzle comes from the mathematician Gregory Galperin (\"Playing pool with pi\", 2003). 3Blue1Brown has a beautiful video on why it works.\n\nAnimation generated with code. Narration is an AI voice.\n\n#satisfying #simulation #math #shorts",
+ "tags": [
+  "satisfying simulation",
+  "simulation",
+  "satisfying",
+  "guess the answer",
+  "quiz",
+  "brain teaser",
+  "math",
+  "physics",
+  "shorts",
+  "pi",
+  "colliding blocks",
+  "collision",
+  "3.14",
+  "physics simulation",
+  "digits of pi"
+ ],
+ "chapters": {}
+}

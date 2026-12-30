@@ -1,0 +1,14 @@
+[
+[
+"q",
+"This ant knows two rules. Dark square: turn right. Yellow square: turn left. Each time, it flips the square and steps forward. After ten thousand steps, what is it doing?"
+],
+[
+"a",
+"It's building a road. Ten thousand steps of mess, and then it walks off in a straight line, forever."
+],
+[
+"w",
+"Every starting pattern anyone has tried ends in this road. And nobody can prove that it always will."
+]
+]
