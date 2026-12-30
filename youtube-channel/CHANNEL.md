@@ -27,7 +27,7 @@ Mission: let people see where their gut goes wrong, and let them check it themse
 ### Sets
 | Rounds | Shorts | Long quiz |
 |---|---|---|
-| Simulations (`rounds.py`) | s45 doubling, s46 times table, s47 ellipse, s48 random jumps, s49 clacks, s50 fireflies, s51 ant with two rules, s53 sandpile, s54 Game of Life, s55 1,000 pendulums, s56 Mona Lisa | q06, 30 Dec: s45, s47, s46, s49, s50, s53, s55, s56 |
+| Simulations (`rounds.py`) | s45 doubling, s46 times table, s47 ellipse, s48 random jumps, s49 clacks, s50 fireflies, s51 ant with two rules, s52 dominoes, s53 sandpile, s54 Game of Life, s55 1,000 pendulums, s56 Mona Lisa | q06, 30 Dec: s45, s47, s46, s49, s50, s53, s55, s56 |
 | Infinity (`endless.py`) | s57 0.999…, s58 hotel, s59 ten in one out, s60 last bounce, s61 snowflake, s62 ant on a rope, s63 soldiers, s64 new order new sum, s65 horn, s66 lamp, s67 line fills a square, s68 leaning books | q07, 1 Jan: s58, s60, s61, s68, s62, s65, s59, s57 |
 
 ### Numbers so far
@@ -37,8 +37,7 @@ Mission: let people see where their gut goes wrong, and let them check it themse
 
 ### To do
 - Daily: `cleanup`, then `plan 1000`, then `stats`, `comments`.
-- q06 and q07 into the playlist (`assets q06 list`, 50 units each).
-- s52 dominoes is not finished: during the question the camera should fly from the first domino (a mug, a person, a house, the Eiffel Tower for scale) to the biggest one, then back to number 1 for the push.
+- **31 Dec: `channel go`** (new About text, keywords, and q06 as trailer; `en/channel.json` is ready). On 2 Jan q07 into the playlist (`assets q07 list`). 50 units each.
 - Next sets: a second infinity quiz from s63, s64, s66, s67 plus four new ones; a third simulation quiz (ideas below).
 - If a Short really takes off, ask the owner to set its "related video" in YouTube Studio. The API cannot.
 - No caption files: 400 units each, the words are already in the picture, and YouTube makes its own captions. Decided 29 Dec.
