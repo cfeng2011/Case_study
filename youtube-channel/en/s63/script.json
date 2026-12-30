@@ -1,0 +1,18 @@
+[
+[
+"q",
+"These soldiers move by jumping over each other, and whoever gets jumped is out. To reach row one, you need two soldiers. For row two, four. Row three, eight. Row four, twenty. How many for row five?"
+],
+[
+"a",
+"It's impossible. Not even infinitely many are enough."
+],
+[
+"w",
+"John Conway gave every square a number, chosen so that no jump can ever raise the total. And row five costs as much as the whole endless army together. You can never use them all."
+],
+[
+"x",
+"Four rows, no problem. One more, never."
+]
+]

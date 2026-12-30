@@ -1,0 +1,166 @@
+[
+[
+"intro",
+"Zero point nine, nine, nine, and it never ends. Is that a tiny bit less than one, or is it exactly one? That's round eight. Eight questions about infinity, and before each one, you guess. One point for every right answer. Let's start with a hotel."
+],
+[
+"q1",
+"This hotel has infinitely many rooms, and every single one is taken. Then one more guest walks in. Is there room?"
+],
+[
+"a1",
+"Yes. Everyone moves over by one, and room one is free."
+],
+[
+"w1",
+"Then a bus pulls up, with infinitely many new guests. Still no problem. Everyone moves to double their room number, and all the odd rooms are empty."
+],
+[
+"x1",
+"Completely full, and there's always room. That's infinity."
+],
+[
+"y1",
+"And if infinitely many buses come, each with infinitely many guests? Count them along the diagonals. Everyone still gets a room."
+],
+[
+"q2",
+"With every bounce, this ball loses a fifth of its speed. Only a fifth, never all of it. So how often does it bounce before it lies still?"
+],
+[
+"a2",
+"Infinitely often. And still, it's over after nine seconds."
+],
+[
+"w2",
+"Every bounce takes a fifth less time than the one before. There's always one more. But add up all those little times, and you get exactly eight seconds."
+],
+[
+"x2",
+"Plus one for the first drop. A real ball cheats, of course. It just stops."
+],
+[
+"q3",
+"Take a triangle the size of your hand. Put a smaller triangle on every side. Then again on every side, and again. After ninety-four rounds, how long is the edge?"
+],
+[
+"a3",
+"Long enough to reach the Sun."
+],
+[
+"w3",
+"Every round makes the edge a third longer. That sounds harmless. But after twenty-six rounds, it's half a kilometer. After sixty-six, it goes around the Earth."
+],
+[
+"x3",
+"And the whole thing still fits in your hand."
+],
+[
+"y3",
+"And the area inside? It never gets past one point six times the first triangle."
+],
+[
+"q4",
+"Stack books at the edge of a table, no glue, each one sticking out as far as it can. How far out can the top book get?"
+],
+[
+"a4",
+"As far as you want. With just four books, the top one is already completely past the edge."
+],
+[
+"w4",
+"The top one sticks out by half a book, the next by a quarter, then a sixth, an eighth. It gets slower and slower, but it never stops."
+],
+[
+"x4",
+"Two books far takes thirty-one. Three books far takes two hundred twenty-seven."
+],
+[
+"y4",
+"And ten books far? That takes two hundred seventy-two million books. The tower would be five thousand kilometers high."
+],
+[
+"q5",
+"An ant walks along a rubber rope, ten centimeters every second. But every second, the rope gets a whole meter longer. Will the ant ever reach the end?"
+],
+[
+"a5",
+"Yes. After six hours and seven minutes. By then, the rope is twenty-two kilometers long."
+],
+[
+"w5",
+"The rope stretches everywhere, so it carries the ant along. And every second, the ant finishes a little more of it. Less and less, but it adds up to one hundred percent."
+],
+[
+"x5",
+"Even at one millimeter a second, it would get there. It would just need a lot more patience."
+],
+[
+"y5",
+"Light does the same. Space keeps stretching, and the light still gets here. That's why we can see galaxies that move away from us faster than light."
+],
+[
+"q6",
+"This horn gets thinner and thinner, and it never ends. How much water fits inside?"
+],
+[
+"a6",
+"Three point one four liters. Yes, that's pi."
+],
+[
+"w6",
+"Now paint the outside. The further you go, the thinner it gets. But the painted area just keeps growing, past any number you can name."
+],
+[
+"x6",
+"So you can fill it, but you can never paint it."
+],
+[
+"y6",
+"But if you fill it with paint, isn't the inside painted? Yes. With a layer that gets thinner and thinner, too. That's the loophole."
+],
+[
+"q7",
+"Ten balls go in, the lowest number comes out. Every round takes half as long as the last one, so after one minute, you've done infinitely many rounds. How many balls are left?"
+],
+[
+"a7",
+"None. It's empty."
+],
+[
+"w7",
+"Pick any ball you like. Number seven? It came out in round seven. Number one million? Round one million. Every ball has its round."
+],
+[
+"x7",
+"And yet, it only ever got fuller. Welcome to infinity."
+],
+[
+"y7",
+"Now change one little thing: take out the last ball that went in, not the lowest one. Same ten in, same one out. And now, infinitely many stay."
+],
+[
+"q8",
+"Zero point nine, nine, nine, and the nines never stop. Is that a tiny bit less than one?"
+],
+[
+"a8",
+"No. It's exactly one. Not almost. Exactly."
+],
+[
+"w8",
+"If there was a gap, you could zoom in on it. But every zoom just finds the next nine. There is no last nine, so there is no gap."
+],
+[
+"x8",
+"Still don't buy it? A third is zero point three three three. Now take it three times."
+],
+[
+"y8",
+"And it's not the only one. Zero point two four, nine, nine, nine, is exactly one quarter. Every price tag has a twin like that."
+],
+[
+"end",
+"That was the last one. So, how many did you get out of eight? Tell me in the comments, and tell me which answer you still don't believe. See you in the next one."
+]
+]

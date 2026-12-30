@@ -1,0 +1,20 @@
+{
+ "title": "Every room is taken… and there's always room for you #infinity",
+ "description": "This hotel has infinitely many rooms, and every single one is taken. Then one more guest walks in.\n\n8 simulations, guess first: @q06@\n\nCheck it yourself (Python):\n\nrooms = range(1, 11)                     # the first ten rooms\nprint([n + 1 for n in rooms])            # one new guest: everyone moves over by one\nprint([2 * n for n in rooms])            # an endless bus: everyone moves to double the number\nprint([2 * n - 1 for n in rooms])        # bus guest n gets room 2n - 1\n\nThe hotel was David Hilbert's idea. It even works if infinitely many buses come, each with infinitely many guests.\n\nAnimation generated with code. Narration is an AI voice.\n\n#infinity #math #paradox #shorts",
+ "tags": [
+  "infinity",
+  "paradox",
+  "math",
+  "math paradox",
+  "brain teaser",
+  "guess the answer",
+  "quiz",
+  "shorts",
+  "hilbert hotel",
+  "hilbert's hotel",
+  "infinite hotel",
+  "infinite hotel paradox",
+  "david hilbert"
+ ],
+ "chapters": {}
+}

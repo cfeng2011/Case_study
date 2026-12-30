@@ -1,0 +1,18 @@
+[
+[
+"q",
+"A line has no width at all. Can one single line fill a whole square, without a single gap?"
+],
+[
+"a",
+"Yes. Every last point of it."
+],
+[
+"w",
+"The trick is from eighteen ninety-one. Take this little path, and replace it with four small copies of itself. Then do that again, and again, forever."
+],
+[
+"x",
+"One line, zero width, and the whole square is full."
+]
+]

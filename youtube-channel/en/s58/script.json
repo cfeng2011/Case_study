@@ -1,0 +1,18 @@
+[
+[
+"q",
+"This hotel has infinitely many rooms, and every single one is taken. Then one more guest walks in. Is there room?"
+],
+[
+"a",
+"Yes. Everyone moves over by one, and room one is free."
+],
+[
+"w",
+"Then a bus pulls up, with infinitely many new guests. Still no problem. Everyone moves to double their room number, and all the odd rooms are empty."
+],
+[
+"x",
+"Completely full, and there's always room. That's infinity."
+]
+]

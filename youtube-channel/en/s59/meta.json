@@ -1,0 +1,20 @@
+{
+ "title": "It gets fuller every round… and ends up empty #infinity",
+ "description": "Ten balls go in, the lowest number comes out. Every round takes half as long as the last one, so after one minute, infinitely many rounds are done. How many balls are left?\n\n8 questions about infinity, guess first: @q07@\n\nCheck it yourself (Python):\n\nfrom collections import deque\n\nvase, ball = deque(), 0\nfor turn in range(1, 1001):\n    for _ in range(10):\n        ball += 1\n        vase.append(ball)\n    out = vase.popleft()                 # the lowest number\n    assert out == turn                   # ball 1 leaves in round 1, ball 2 in round 2 ...\nprint(len(vase), \"balls after 1,000 rounds\")\n\nEvery ball has its own round, so after all the rounds there is no ball left that could still be in there. But take out ball 10, 20, 30 and so on instead, and infinitely many stay. It's called the Ross-Littlewood paradox, and people still argue about it.\n\nAnimation generated with code. Narration is an AI voice.\n\n#infinity #math #paradox #shorts",
+ "tags": [
+  "infinity",
+  "paradox",
+  "math",
+  "math paradox",
+  "brain teaser",
+  "guess the answer",
+  "quiz",
+  "shorts",
+  "ross littlewood paradox",
+  "balls and vase",
+  "supertask",
+  "infinite balls",
+  "vase problem"
+ ],
+ "chapters": {}
+}

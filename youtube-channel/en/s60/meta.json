@@ -1,0 +1,20 @@
+{
+ "title": "It bounces infinitely often… and stops after 9 seconds #infinity",
+ "description": "With every bounce, this ball loses a fifth of its speed. Only a fifth, never all of it. How often does it bounce before it lies still?\n\n8 questions about infinity, guess first: @q07@\n\nCheck it yourself (Python):\n\ntime, speed = 1, 1                       # the first drop takes 1 second\nfor bounce in range(200):\n    speed *= 0.8                         # a fifth of the speed is gone\n    time += 2 * speed                    # up and down again\nprint(round(time, 9), \"seconds\")\n\n1.6 + 1.28 + 1.024 + … adds up to exactly 8 seconds, plus 1 for the first drop. A real ball stops sooner: once the bounces are tiny, it just stays down.\n\nAnimation generated with code. Narration is an AI voice.\n\n#infinity #math #paradox #shorts",
+ "tags": [
+  "infinity",
+  "paradox",
+  "math",
+  "math paradox",
+  "brain teaser",
+  "guess the answer",
+  "quiz",
+  "shorts",
+  "bouncing ball",
+  "geometric series",
+  "zeno paradox",
+  "infinite series",
+  "physics"
+ ],
+ "chapters": {}
+}

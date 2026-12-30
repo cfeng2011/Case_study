@@ -194,10 +194,30 @@ class Domino(Sim):
         return dict(A=A.astype(np.float32),h=h,x=x,t0=t0,T=np.array(T))
     def setup(s): s.dur=float(s.d["T"])+.5; h=s.d["h"]; s.facts=dict(last_m=round(float(h[-1]),1),before_m=round(float(h[-2]),1),seconds=round(float(s.d["T"]),1),starts_last=round(float(s.d["t0"][-1]),1)); s.col=[hsv(.02+.80*i/len(h),.72,1) for i in range(len(h))]
     def now(s,t): return max(1,int(np.searchsorted(s.d["t0"],t,"right")))
-    THINGS=((.10,"cup"),(.30,"cat"),(1.7,"man"),(5.5,"giraffe"),(9,"house"),(93,"liberty"),(330,"eiffel"))
-    def draw(s,c,t,y0=880):
-        h,x,t0=s.d["h"],s.d["x"],s.d["t0"]; n=len(h); lt=np.log(t0+.35); u=np.interp(math.log(max(0,t)+.35),lt,np.arange(n)); H=float(h[0]*1.5**min(n-1,u+.35)); Xc=float(np.interp(u,np.arange(n),x+.3*h)); k=330/H; f=s.fr(t,len(s.d["A"])); X=lambda v:430+(v-Xc)*k; Y=lambda v:y0-v*k
-        c.drawRect(skia.Rect.MakeLTRB(0,y0,1080,1080),P("#141D36")); c.drawLine(0,y0,1080,y0,P("#7F92C8",1,5)); dc=min((q*10**z for z in range(-3,4) for q in(1,2,5)),key=lambda v:abs(math.log(v*k/230))); [ (c.drawLine(X(i*dc),y0+8,X(i*dc),y0+24,P("#5B6C9C",1,4)),text(c,(f"{i*dc:,.0f} m" if dc>=1 else f"{i*dc*100:.0f} cm" if dc>=.01 else f"{i*dc*100:.1f} cm"),X(i*dc),y0+60,28,"#7F92C8",1,500)) for i in range(int((Xc-430/k)/dc),int((Xc+660/k)/dc)+1) if i>=0 ]
+    THINGS=((.10,"mug","mug"),(1.75,"man","person"),(8,"house","house"),(96,"ben","Big Ben"),(330,"eiffel","Eiffel Tower"))      # heights in meters
+    def thing(s,c,q,col):
+        """a silhouette of height 1, standing on (0,0)"""
+        p=P(col); L=lambda w:P(col,1,w); B=P("#0F1830")
+        if q=="mug": rr(c,-.36,-1,.72,1,.1,col); c.drawArc(skia.Rect.MakeXYWH(.14,-.8,.5,.55),-90,180,False,L(.11))
+        elif q=="man": c.drawCircle(0,-.91,.085,p); rr(c,-.13,-.8,.26,.42,.09,col); rr(c,-.12,-.5,.105,.5,.045,col); rr(c,.015,-.5,.105,.5,.045,col); rr(c,-.205,-.79,.065,.4,.03,col); rr(c,.14,-.79,.065,.4,.03,col)
+        elif q=="house":
+            c.drawRect(skia.Rect.MakeLTRB(-.55,-.6,.55,0),p); r=skia.Path(); r.moveTo(-.68,-.57); r.lineTo(0,-1); r.lineTo(.68,-.57); r.close(); c.drawPath(r,p); c.drawRect(skia.Rect.MakeLTRB(-.09,-.34,.09,0),B); [c.drawRect(skia.Rect.MakeXYWH(x,-.42,.18,.17),B) for x in(-.4,.22)]
+        elif q=="ben": c.drawRect(skia.Rect.MakeLTRB(-.075,-.78,.075,0),p); c.drawRect(skia.Rect.MakeLTRB(-.092,-.78,.092,-.58),p); r=skia.Path(); r.moveTo(-.092,-.78); r.lineTo(0,-1); r.lineTo(.092,-.78); r.close(); c.drawPath(r,p); c.drawCircle(0,-.68,.062,P("#F4F1E6")); c.drawLine(0,-.68,0,-.725,P("#0F1830",1,.012)); c.drawLine(0,-.68,.03,-.665,P("#0F1830",1,.012))
+        elif q=="eiffel":
+            w=lambda y:.006+.17*(1-y)**3.1+.012*(1-y); Y=np.linspace(0,.94,60); r=skia.Path(); r.addPoly([skia.Point(-w(y),-y) for y in Y]+[skia.Point(w(y),-y) for y in Y[::-1]],True); a=skia.Path(); a.moveTo(-.1,0); a.quadTo(0,-.235,.1,0); a.close(); r=skia.Op(r,a,skia.kDifference_PathOp); c.drawPath(r,p); c.drawLine(0,-.94,0,-1,L(.008)); [c.drawRect(skia.Rect.MakeLTRB(-w(y)-.014,-y-.017,w(y)+.014,-y),p) for y in(.175,.35,.84)]
+            [c.drawPath(z,P("#0F1830",.8)) for z in s.holes(w)]
+    def holes(s,w):
+        o=[]
+        for a,b in((.375,.55),(.57,.7),(.2,.33)): r=skia.Path(); r.moveTo(-w(a)*.55,-a); r.lineTo(w(a)*.55,-a); r.lineTo(0 if a!=.2 else w(b)*.5,-b); r.lineTo(0 if a!=.2 else -w(b)*.5,-b); r.close(); o.append(r)
+        return o
+    def draw(s,c,t,y0=880,cam=None,names=0):
+        """cam: camera at domino cam (0 = the first) instead of following the fall; names: how visible the names of the things are"""
+        h,x,t0=s.d["h"],s.d["x"],s.d["t0"]; n=len(h); lt=np.log(t0+.35); u=np.interp(math.log(max(0,t)+.35),lt,np.arange(n)) if cam is None else cam; H=float(h[0]*1.5**min(n-1,u+.35)); Xc=float(np.interp(u,np.arange(n),x+.3*h)); q_=max(0,min(1,(u-(n-3.5))/2.5)); q_=q_*q_*(3-2*q_); k=(330+230*q_)/H; X0=430+125*q_; f=s.fr(t,len(s.d["A"])); X=lambda v:X0+(v-Xc)*k; Y=lambda v:y0-v*k
+        c.drawRect(skia.Rect.MakeLTRB(0,y0,1080,1080),P("#141D36")); c.drawLine(0,y0,1080,y0,P("#7F92C8",1,5)); dc=min((q*10**z for z in range(-3,4) for q in(1,2,5)),key=lambda v:abs(math.log(v*k/230))); [ (c.drawLine(X(i*dc),y0+8,X(i*dc),y0+24,P("#5B6C9C",1,4)),text(c,(f"{i*dc:,.0f} m" if dc>=1 else f"{i*dc*100:.0f} cm" if dc>=.01 else f"{i*dc*100:.1f} cm"),X(i*dc),y0+60,28,"#7F92C8",1,500)) for i in range(int((Xc-X0/k)/dc),int((Xc+(1090-X0)/k)/dc)+1) if i>=0 ]
+        for H_,q,nm in s.THINGS:
+            i=int(np.searchsorted(h,H_*1.02)); v=x[i]-(.36*H_ if q!="eiffel" else .47*H_); hh=H_*k
+            if hh<14 or hh>1500 or not -900<X(v)<1700: continue
+            c.save(); c.translate(X(v),y0); c.scale(hh,hh); s.thing(c,q,"#4A62A8"); c.restore(); a=names*max(0,min(1,(hh-70)/60))*max(0,min(1,(760-hh)/120))*max(0,min(1,(X(v)-140)/50)); a>0 and text(c,nm,X(v),y0-hh-22,44,"#B9C6F2",a,800,"c",6)
         for i in range(n):
             w=h[i]*s.k["thick"]*k; hh=h[i]*k
             if hh<1.2 or X(x[i])>1500: continue

@@ -146,8 +146,24 @@ class RDomino(Round):
     SAY=[("q","The first domino is five centimeters tall. Every next one is one and a half times bigger. How many until one is taller than the Eiffel Tower?"),("a","Twenty-three. That last one is three hundred seventy-four meters tall."),("w","And all it took was one little push. That's what growing by half does: small, small, small, enormous.")]
     def prep(s,left): s.sim=s.sim or Domino(); s.hold={"w":.5}
     def knots(s,T): t0=s.sim.d["t0"]; n=len(t0); a=T.go; b=T.ans; g=(b-a)/(n-1); return [(T.q,-.01),(a,-.01)]+[(a+g*(i+.0),float(t0[i])) for i in range(1,n)]+[(T.at("w","And all")+.3,float(t0[-1])+5.2),(T.at("w","enormous",-.1),float(s.sim.d["T"])),(T.end,float(s.sim.d["T"])+.4)]
+    def cam(s,t):
+        """from the first domino out to the Eiffel Tower while the question is asked, back to the first one for the push"""
+        T=s.T; a=T.at("q","Every next"); b=T.at("q","How many",.15); e_=T.at("q","Eiffel",.25); g=T.at("w","enormous",.75)
+        if t>T.ans: return 22*(1-sm(t,g,1.15))
+        return 2.6*sm(t,a,b-a-.1)+19.4*sm(t,b,e_-b)-22*sm(t,T.go-1.15,.95)
+    def draw(s,c,t):
+        T=s.T; a=t<T.go+.05; z=T.at("w","enormous",.7); s.sim.draw(c,s.u(t),cam=s.cam(t) if a or t>z else None,names=1 if a else e(t,T.ans,.5)); h=s.sim.d["h"]
+        if a:
+            q=1-e(t,T.at("q","Every next",-.1),.25); text(c,"5 cm",150,765,84,YEL,q); [c.drawLine(a_,b_,c_,d_,P(YEL,q,7)) for a_,b_,c_,d_ in((290,592,290,878),(270,592,310,592),(270,878,310,878))]
+            for i in range(3): g=pop(t,T.at("q","Every next",.35+.42*i),.3)*(1-sm(t,T.at("q","How many"),.3)); g>0 and text(c,"×1.5",540,330,120*g,YEL,1) if i==0 else None
+            g=pop(t,T.at("q","Eiffel",.3),.35)*(1-sm(t,T.go-1.2,.25)); g>0 and text(c,"?",800,470,330*g,YEL,1,800,"c",10)
+        d=(t-T.go)/.12; z=e(t,T.go-.75,.45)*(1-sm(t,T.go+.18,.25))      # a finger gives the push
+        if z>0: k=287; X0=430-.3*.05*287/.0576; x=-330+z*(X0+330-6)+16*max(0,min(1,d)); rr(c,x-420,592,420,74,37,"#F2B28C"); rr(c,x-46,600,34,30,13,"#FFE0CE")
+        s.over(c,t)
+    def sound(s):
+        T=s.T; o=s.mapped(s.sim.notes()); a=T.at("q","How many",.15); b=T.at("q","Eiffel",.25); return [q for q in o if q[0]>=T.go-.05]+[(a+(b-a)*i/19,"mar",note(2+i),.4,-.5+i/19) for i in range(20)]+[(T.go-1.1+.05*i,"mar",note(20-i),.25,0) for i in range(18)]
     def over(s,c,t):
-        T=s.T; u=s.u(t); n=s.sim.now(u) if t>=T.go else 0; h=s.sim.d["h"]; H=float(h[max(0,n-1)]); lab=f"{H*100:.0f} cm" if H<1 else f"{H:.1f} m" if H<10 else f"{H:,.0f} m"; tag(c,f"#{max(1,n)}",lab+" tall",YEL)
+        T=s.T; u=s.u(t); n=s.sim.now(u) if t>=T.go else 0; h=s.sim.d["h"]; H=float(h[max(0,n-1)]); lab=f"{H*100:.0f} cm" if H<1 else f"{H:.1f} m" if H<10 else f"{H:,.0f} m"; tag(c,f"#{max(1,n)}",lab+" tall",YEL,e(t,T.go,.2)*(1-sm(t,T.at("w","enormous",.7),.25)))
 class RSand(Round):
     name="Sandpile"; ask="1 rule, 262,144 grains.\n*What does the pile look like?*"; opts=("a round heap","a square","a carpet"); ans=2; opt_at="What does"; run=7.; take="1 rule, *1.2 billion* topples"; take_at=("a","One rule"); disp=NUM
     SAY=[("q","Drop sand on one square. With four grains, it topples, and each neighbor gets one. Now drop a quarter of a million grains. What does the pile look like?"),("a","Like a carpet. One rule, and over a billion topples."),("w","And the order doesn't matter. Topple the squares any way you like, and you always end with this exact picture.")]

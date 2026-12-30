@@ -5,6 +5,7 @@
  publish.py upload ep01 [2027-01-09T12:00:00Z]  以私享上传（长视频含封面）；给出时间就同时定时公开（省一次额度）
  publish.py replace ep02 2027-01-09T12:00:00Z   用本地新版换掉还没公开的旧版（公开过或有播放的会拒绝）
  publish.py plan [额度上限]                   按 en/plan.json 的日期顺序上传、替换；到额度上限就停，再运行会接着来
+ publish.py calendar [all]                   按天列出排期和标题（只读本地文件，不联网）；默认从今天起
  publish.py cleanup [小时|all]               删除被取代的私享旧片（en/old_uploads.json，每支 50）；默认只删 36 小时内会自动公开的，all 全删
  publish.py assets ep01 [thumb,list,captions]   补封面、播放列表、字幕，做过的自动跳过
  publish.py schedule ep02 2027-01-09T12:00:00Z  检查通过后定时公开
@@ -184,6 +185,14 @@ def main(a):
     elif a[0]=="replace":   # 只换还没公开、没人看过的旧版
         h=H(); guard(h); swap(h,a[1],a[2] if len(a)>2 else None,"later" in a)
     elif a[0]=="plan": h=H(); guard(h); plan(h,int(a[1]) if len(a)>1 else 900)
+    elif a[0]=="calendar":
+        day="";up=ids()
+        for at,ep in sorted((at,ep) for ep,at in json.load(open(D+"/plan.json"))["schedule"]):
+            if "all" not in a and at[:10]<time.strftime("%Y-%m-%d",time.gmtime()): continue
+            if at[:10]!=day: day=at[:10]; print(time.strftime("%a %-d %b",time.strptime(day,"%Y-%m-%d")))
+            try: t=json.load(open(f"{D}/{ep}/meta.json"))["title"]
+            except OSError: t="（还没有 meta.json）"
+            print(f"  {at[11:16]} {ep:<5}{'' if ep in up else '（未上传）'}{t}")
     elif a[0]=="cleanup":
         h=H(); guard(h)
         lim=float(a[1]) if len(a)>1 and a[1]!="all" else 36; Q=[]

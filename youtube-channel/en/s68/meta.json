@@ -1,0 +1,20 @@
+{
+ "title": "No glue, just books… and no limit how far they lean out #infinity",
+ "description": "Stack books at the edge of a table, no glue, each one sticking out as far as it can. How far out can the top book get?\n\n8 questions about infinity, guess first: @q07@\n\nCheck it yourself (Python):\n\nreach, books, goal = 0, 0, 1\nwhile goal != 4:\n    books += 1\n    reach += 1 / (2 * books)             # 1/2 + 1/4 + 1/6 + 1/8 + ...\n    if max(reach, goal) == reach:\n        print(goal, \"book lengths:\", books, \"books\")\n        goal += 1\n\nThat's with one book per level. If you use some books as counterweights, you get further with fewer.\n\nAnimation generated with code. Narration is an AI voice.\n\n#infinity #math #paradox #shorts",
+ "tags": [
+  "infinity",
+  "paradox",
+  "math",
+  "math paradox",
+  "brain teaser",
+  "guess the answer",
+  "quiz",
+  "shorts",
+  "book stacking problem",
+  "harmonic series",
+  "leaning tower",
+  "physics",
+  "balance"
+ ],
+ "chapters": {}
+}

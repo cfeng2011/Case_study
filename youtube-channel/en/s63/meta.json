@@ -1,0 +1,20 @@
+{
+ "title": "20 soldiers can reach row four… no army can reach row five #math",
+ "description": "Soldiers move by jumping over each other, and whoever gets jumped is out. Two reach row one, four reach row two, eight reach row three, twenty reach row four. How many for row five?\n\n8 questions about infinity, guess first: @q07@\n\nCheck it yourself (Python):\n\ng = (5 ** 0.5 - 1) / 2                   # g + g * g = 1, so no jump can raise the total\narmy = sum(g ** (5 + abs(x) + y) for x in range(-80, 81) for y in range(80))\nprint(round(army, 9))                    # the whole endless army: 1.0, and the goal costs 1\n\nJohn Conway's proof: a square that is n steps from the goal is worth g to the power of n. With any finite number of jumps, some soldiers are still standing somewhere, so there is never enough for the goal.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #math #paradox #shorts",
+ "tags": [
+  "infinity",
+  "paradox",
+  "math",
+  "math paradox",
+  "brain teaser",
+  "guess the answer",
+  "quiz",
+  "shorts",
+  "conway's soldiers",
+  "john conway",
+  "checkers",
+  "golden ratio",
+  "peg solitaire"
+ ],
+ "chapters": {}
+}

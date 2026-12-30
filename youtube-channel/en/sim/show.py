@@ -11,9 +11,10 @@ def rich(c,s,x,y,sz,a=1,al="c",col=FG):
     parts=[(p,i%2) for i,p in enumerate(s.split("*")) if p]; w=sum(tw(p,sz) for p,_ in parts); X=x-(w/2 if al=="c" else 0)
     for p,h in parts: text(c,p,X,y,sz,YEL if h else col,a,800,"l"); X+=tw(p,sz)
 def plain(s): return s.replace("*","")
+HUSH=[0]      # 1 while small previews are drawn: no counters in the corner
 def tag(c,big,small=None,col=FG,a=1):
     """counter in the top left corner of the scene, on a dark plate so that it stays readable"""
-    if a<=0: return
+    if a<=0 or HUSH[0]: return
     w=max(tw(big,78),tw(small,40,600) if small else 0)+58; rr(c,20,26,w,150 if small else 100,26,"#070B16",.78*a); text(c,big,48,102,78,col,a,800,"l"); small and text(c,small,49,152,40,DIM if col==FG else col,a,600,"l")
 def wrap(s,sz,mx):
     L=[""]; on=False
@@ -160,10 +161,12 @@ class Show(lib.Episode):
         w,h=int(s.W*s.Z),int(s.H*s.Z); p=subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","bgra","-s",f"{w}x{h}","-r","60","-i","-","-c:v","libx264","-preset","veryfast","-crf","17" if s.v else "18","-threads","1","-pix_fmt","yuv420p","-colorspace","bt709","-color_primaries","bt709","-color_trc","bt709","-vf","scale=out_color_matrix=bt709",f"{out}/c{i:03}.mp4"],stdin=subprocess.PIPE); f=surf(w,h); c=f.getCanvas(); c.scale(s.Z,s.Z)
         for n in range(a,b): s.frame(c,n/60); p.stdin.write(f.makeImageSnapshot().tobytes())
         p.stdin.close(); assert p.wait()==0
-    def video(s):
+    def video(s,only=""):
+        """only: seconds like 314,326 – renders just the pieces that hold these moments again and keeps the others"""
         from multiprocessing import get_context
         out=os.environ.get("WORK","/tmp/claude-0/s/791909806012/scratchpad/work")+"/"+s.name; os.makedirs(out,exist_ok=True); n=int(s.total*60); K=12 if s.v else 64; b=[n*i//K for i in range(K+1)]; global _S; _S=s
-        with get_context("fork").Pool(4) as p: p.starmap(_go,[(i,b[i],b[i+1],out) for i in range(K)],chunksize=1)
+        J=[i for i in range(K) if not only or any(b[i]<=float(q)*60<b[i+1] for q in only.split(","))]
+        with get_context("fork").Pool(4) as p: p.starmap(_go,[(i,b[i],b[i+1],out) for i in J],chunksize=1)
         open(out+"/l.txt","w").write("".join(f"file c{i:03}.mp4\n" for i in range(K))); s.track(out); f=f"{s.d}/{s.name}.mp4"
         subprocess.check_call(["ffmpeg","-v","error","-y","-f","concat","-i",out+"/l.txt","-i",out+"/a.wav","-filter_complex","[1:a]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[o]","-map","0:v","-map","[o]","-c:v","copy","-c:a","aac","-b:a","256k","-t",str(s.total),"-movflags","+faststart",f])
         if s.CHAP: m=json.load(open(s.d+"/meta.json"))["chapters"]; z=lambda k:0 if k==s.sc[0][0] else int(s.t0[k]); open(s.d+"/chapters.txt","w").write("\n".join(f"{z(k)//60}:{z(k)%60:02} {x}" for k,x in m.items())+"\n")
@@ -174,7 +177,7 @@ class Show(lib.Episode):
         g.makeImageSnapshot().save(out,skia.kPNG)
     def cli(s,thumb=None):
         m=sys.argv[1]
-        if m=="video": s.video()
+        if m=="video": s.video(*sys.argv[2:3])
         elif m=="strip": s.strip(sys.argv[2],[float(x) for x in sys.argv[3].split(",")],int(sys.argv[4]) if len(sys.argv)>4 else 6)
         elif m=="sheet": n=int(sys.argv[3]) if len(sys.argv)>3 else 24; s.strip(sys.argv[2],[s.total*(i+.5)/n for i in range(n)],int(sys.argv[4]) if len(sys.argv)>4 else 8)
         elif m=="times": print(round(s.total,2)); [print(f"{k:<6}{s.t0[k]:7.2f}–{s.t0[k]+s.al[k][1][-1]:6.2f}  {x[:80]}") for k,x in s.sc]; [print(r.name or type(r).__name__,"cd",round(r.T.cd,2),"go",round(r.T.go,2),"ans",round(r.T.ans,2),"run",round(r.run,2)) for r in s.R]
@@ -186,7 +189,7 @@ class Quiz(Show):
     def __init__(s,d,rounds,quality=None): super().__init__(d,rounds,vertical=False,quality=quality); s.w0=s.t0["intro"]+s.at("intro",s.FROM)-.35; s.first=s.R[0].T.q-.12; s.SCENES=[]
     def tile(s,c,i,t,x,y,z,a=1,lab=None):
         """one round, small, playing by itself"""
-        r=s.R[i]; c.save(); c.translate(x,y); c.clipRRect(skia.RRect.MakeRectXY(skia.Rect.MakeWH(z,z),22,22),True); a<1 and c.saveLayerAlpha(None,int(255*a)); c.drawRect(skia.Rect.MakeWH(z,z),P("#0D1428")); c.save(); c.scale(z/1080,z/1080); s.WALL[i](r,c,t); c.restore(); a<1 and c.restore(); c.restore(); rr(c,x,y,z,z,22,"#5870AD",a,3); c.drawCircle(x+38,y+38,27,P(YEL,a)); text(c,str(i+1),x+38,y+51,36,BG,a)
+        r=s.R[i]; c.save(); c.translate(x,y); c.clipRRect(skia.RRect.MakeRectXY(skia.Rect.MakeWH(z,z),22,22),True); a<1 and c.saveLayerAlpha(None,int(255*a)); c.drawRect(skia.Rect.MakeWH(z,z),P("#0D1428")); c.save(); c.scale(z/1080,z/1080); HUSH[0]=1; s.WALL[i](r,c,t); HUSH[0]=0; c.restore(); a<1 and c.restore(); c.restore(); rr(c,x,y,z,z,22,"#5870AD",a,3); c.drawCircle(x+38,y+38,27,P(YEL,a)); text(c,str(i+1),x+38,y+51,36,BG,a)
         if lab: rr(c,x+3,y+z-62,z-6,59,20,"#070B16",.86*a); text(c,lab,x+z/2,y+z-22,fit(lab,34,800,z-30),TEAL,a)
     def wall(s,c,t,t0,lab=False,h=1080):
         z=(1920-5*30)/4; y0=(h-2*z-30)/2-30

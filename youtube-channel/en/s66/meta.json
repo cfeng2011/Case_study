@@ -1,0 +1,20 @@
+{
+ "title": "This lamp is either on or off… and math can't say which #paradox",
+ "description": "This lamp is on for one minute, off for half a minute, on for a quarter, off for an eighth, and so on. After exactly two minutes, is it on or off?\n\n8 questions about infinity, guess first: @q07@\n\nCheck it yourself (Python):\n\nlamp, t, step = \"on\", 0, 1\nfor switch in range(1, 21):\n    t += step\n    step /= 2\n    lamp = \"off\" if lamp == \"on\" else \"on\"\n    print(f\"{t:.6f} minutes: {lamp}\")    # as close to 2 as you like, but never there\n\nThis puzzle is called Thomson's lamp. The rule describes every moment before two minutes, but not the one at two minutes.\n\nAnimation generated with code. Narration is an AI voice.\n\n#paradox #math #paradox #shorts",
+ "tags": [
+  "infinity",
+  "paradox",
+  "math",
+  "math paradox",
+  "brain teaser",
+  "guess the answer",
+  "quiz",
+  "shorts",
+  "thomson's lamp",
+  "supertask",
+  "zeno paradox",
+  "philosophy",
+  "logic puzzle"
+ ],
+ "chapters": {}
+}

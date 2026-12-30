@@ -1,3 +1,32 @@
+# What gets new English channels off the ground (30 Dec 2026)
+From the official YouTube search and statistics: videos since June 2026 from channels that are new and under 20,000 subscribers. Which videos the search returns is partly chance, so this is good for comparing topics, not for predicting views.
+
+| Shorts about | Middle video | Average without the best two | Reached 10,000 |
+|---|---|---|---|
+| math puzzles (mostly 6 to 20 s arithmetic) | 17,868 | 19,959 | 74% |
+| satisfying simulations | 1,492 | 6,458 | |
+| paradoxes | 1,314 | 1,479 | |
+| geometry puzzles | 1,202 | 3,112 | |
+| brain teasers | 1,198 | 4,037 | |
+| physics simulations in Python | 1,194 | 2,426 | |
+| **probability** | **129** | **311** | **0%** |
+
+| Long videos about | Middle video | Average without the best two | Reached 10,000 |
+|---|---|---|---|
+| satisfying physics simulations | 756 | 8,886 | 18% |
+| marble races | 340 | 3,511 | |
+| "test your IQ" | 125 | 8,730 | |
+| trivia quiz | 88 | 181 | |
+| math quiz | 81 | 353 | |
+
+- Two months after their start, the middle math-puzzle channel has 615 subscribers, the middle channel with long simulations 162, the middle probability channel 20.
+- The channel most like this one (narrated math Shorts of about a minute, started late October) got 1,100 to 1,900 views on each of its first ten Shorts. Its first hit came on day 4 (0.999… is exactly 1), its biggest on day 10 (the horn you can fill but not paint, over 2 million). Since then it publishes 4 to 6 a day, has 9,650 subscribers and gains about 0.6 subscribers per 1,000 views. Its best videos are mostly about infinity, with titles that contradict themselves.
+- Probability Shorts and math quizzes, most of what this channel had made until 29 Dec, are at the bottom of the two lists.
+
+**Decided:** simulations and infinity questions from now on, more Shorts a day, many different ideas instead of one series. Not copied: claims like "only 1% can solve this" and IQ tests that measure nothing. Topics are common property, but every script, picture and program here is made from scratch.
+
+---
+
 # 市场调研（2026-12-25）
 ## 查到的
 | 发现 | 依据 | 可信度 |

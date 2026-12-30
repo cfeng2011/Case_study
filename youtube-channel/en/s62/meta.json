@@ -1,0 +1,20 @@
+{
+ "title": "The rope grows 10× as fast as the ant walks… and the ant still arrives #infinity",
+ "description": "An ant walks along a rubber rope, 10 cm every second. But every second, the rope gets a whole meter longer. Will it ever reach the end?\n\n8 questions about infinity, guess first: @q07@\n\nCheck it yourself (Python):\n\nfrom math import log, exp\n\ndef done(t):                             # share of the rope the ant has walked after t seconds\n    return 0.1 * log(1 + t)              # rope: 1 meter at the start, 1 meter longer every second\n\nt = exp(10) - 1\nprint(done(t), \"after\", t / 3600, \"hours, rope:\", (1 + t) / 1000, \"km\")\n\nThe rope stretches evenly and all the time, so it carries the ant along.\n\nAnimation generated with code. Narration is an AI voice.\n\n#infinity #math #paradox #shorts",
+ "tags": [
+  "infinity",
+  "paradox",
+  "math",
+  "math paradox",
+  "brain teaser",
+  "guess the answer",
+  "quiz",
+  "shorts",
+  "ant on a rubber rope",
+  "harmonic series",
+  "puzzle",
+  "rubber rope",
+  "math riddle"
+ ],
+ "chapters": {}
+}
