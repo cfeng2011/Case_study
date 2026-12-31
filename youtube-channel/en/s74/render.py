@@ -2,11 +2,12 @@
 import sys,os; D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D+"/../b3")
 from real import *
 class S74(Real):
+    CUT=(("two","off"),)
     BEATS=dict(eight=("q","Eight matches"),swim=("q","And it's"),can=("q","Can you"),just=("q","by moving"),m1=("a","This one"),m2=("a","And this"),m3=("a","Now the last"),five=("w","Five matches"),now=("w","But now"),two=("w","Could you"),no=("w","No."),off=("x","And off"),bye=("x","Bye bye"))
     HOLD={"a":.75,"w":.05,"x":1.1}; DISP=[("moving just three matches","moving just 3 matches"),("Eight matches make","8 matches make"),("Five matches never","5 matches never"),("with only two?","with only 2?")]
     def draw(s,c,t):
         s.shade(c,0,430,.62); s.shade(c,1920,1330,.50); A=s.an
-        a=e(t,s.can,.25)*(1-sm(t,s.m1-.05,.2)); s.title(c,["Turn the fish around:","move just *3 matches!*"],200,98,a,1+.05*pop(t,s.just,.3)); s.timer(c,t,372)
+        a=e(t,-1,.25)*(1-sm(t,s.m1-.05,.2)); s.title(c,["Turn the fish around:","move just *3 matches!*"],200,98,a,1+.05*pop(t,s.just,.3)); s.timer(c,t,372)
         for i,T0 in enumerate((s.m1,s.m2,s.m3)):
             x,y=A(f"b{i}"); s.tagp(c,str(i+1),x+(-62,62,-70)[i],y+(-20,34,20)[i],62,YEL,pop(t,T0+(.85,.85,1.1)[i],.3)*(1-sm(t,s.five+.2,.2)))
         g=pop(t,s.now+.1,.35)*(1-sm(t,s.two-.1,.2)); s.title(c,["*Turned around!*"],250,124,min(1,g),max(.01,g))

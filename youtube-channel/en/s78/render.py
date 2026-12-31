@@ -2,6 +2,7 @@
 import sys,os; D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D+"/../b3")
 from real import *
 class S78(Real):
+    CUT=(("two","end"),)
     BEATS=dict(seven=("q","Seven nights"),chain=("q","All you have"),links=("q","seven links"),pay=("q","and you pay"),cutq=("q","But you may"),which=("q","Which one"),third=("a","The third"),now=("a","Now you have"),two2=("a","two links"),four=("a","and four"),n1=("a","Night one"),n2=("a","Night two"),back=("a","and take the"),n3=("w","Night three"),n4=("w","Night four"),back4=("w","and take the"),every=("w","One, two"),upto=("w","up to seven"),two=("x","With two"),stay=("x","you could"))
     HOLD={"a":.25,"w":1.0,"x":1.5}; DISP=[("Seven nights","7 nights"),("seven links","7 links"),("cut just one link","cut just 1 link"),("have one link","have 1 link"),("two links","2 links"),("and four","and 4"),("Night one","Night 1"),("Night two","Night 2"),("Night three","Night 3"),("Night four","Night 4"),("give the four","give the 4"),("One, two, and four","1, 2, and 4"),("up to seven","up to 7"),("two cuts","2 cuts"),("twenty-three nights","23 nights")]
     def nights(s): return [s.n1+.95,s.n2+.95,s.n3+.95,s.n4+.95,s.every+.72,s.every+1.60,s.every+2.60]
@@ -14,6 +15,7 @@ class S78(Real):
                 g=pop(t,s.seven+.05+.09*i,.3); on=t>=N[i]; k=1+.45*math.exp(-6*(t-N[i])) if on else 1.; g>0 and s.moon(c,512+(i-3)*100,516,27,on,min(1.,g)*k*max(.01,a0))
         for i in range(7):
             a=pop(t,s.links+.02+.10*i,.3)*(1-sm(t,s.third-.1,.2)); x,y=A(f"k{i}"); s.tagp(c,str(i+1),x,y-68,46,"#FFFFFF",a)
+        a=1-sm(t,s.cutq-.1,.2); s.title(c,["7 nights, 7 links, *1 cut*"],196,96,a)
         a=e(t,s.cutq,.25)*(1-sm(t,s.third-.1,.2)); s.title(c,["Which link do you *cut*?"],196,100,a); s.timer(c,t,372)
         g=pop(t,s.third+.42,.35)*(1-sm(t,s.now-.1,.2)); s.title(c,["Link *number 3!*"],196,118,min(1,g),max(.01,g))
         for k,x_,q in(("B","1",s.now+.75),("A","2",s.two2+.1),("C","4",s.four+.1)):

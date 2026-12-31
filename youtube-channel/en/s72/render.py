@@ -2,11 +2,12 @@
 import sys,os; D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D+"/../b3")
 from real import *
 class S72(Real):
+    CUT=(("cuts","end"),)
     BEATS=dict(guests=("q","Eight guests"),can=("q","Can you"),eq=("q","eight equal"),three=("q","just three"),one=("a","One."),two=("a","Two."),four=("a","four pieces"),trick=("a","And now"),side=("a","from the side"),eight=("a","Eight equal"),wait=("w","But wait"),half=("w","Only half"),fair=("w","So, the"),line=("w","Line the"),once=("w","And cut once"),cuts=("x","Three cuts"),b2=("x","Two,"),b4=("x","four,"),b8=("x","eight."),every=("x","Every cut"))
     HOLD={"a":.30,"w":.85,"x":1.4}; DISP=[("eight equal pieces, with","8 equal pieces, with"),("just three straight cuts","just 3 straight cuts"),("four pieces.","4 pieces."),("Three cuts, eight happy","3 cuts, 8 happy")]
     def draw(s,c,t):
         s.shade(c,0,430,.62); s.shade(c,1920,1330,.50); A=s.an
-        a=e(t,s.can,.25)*(1-sm(t,s.one-.15,.2)); s.title(c,["8 equal pieces with just","*3 straight cuts?*"],200,96,a,1+.05*pop(t,s.three,.3)); s.timer(c,t,372)
+        a=e(t,-1,.25)*(1-sm(t,s.one-.15,.2)); s.title(c,["8 equal pieces with just","*3 straight cuts?*"],200,96,a,1+.05*pop(t,s.three,.3)); s.timer(c,t,372)
         for ti,en,q in((s.one+.35,s.two+.25,"2 pieces"),(s.two+.35,s.side+.75,"4 pieces"),(s.side+.85,s.wait-.1,"8 pieces!")): g=pop(t,ti,.3)*(1-sm(t,en,.15)); s.title(c,[f"*{q}*"],250,130,min(1,g),max(.01,g))
         a=e(t,s.wait,.25)*(1-sm(t,s.fair-.1,.2)); s.title(c,["Only half got","*cherries!*"],205,112,a)
         a=e(t,s.fair,.25)*(1-sm(t,s.cuts-.35,.2)); s.title(c,["*The fair way*"],250,120,a)

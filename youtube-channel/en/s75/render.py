@@ -2,11 +2,12 @@
 import sys,os; D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D+"/../b3")
 from real import *
 class S75(Real):
+    CUT=(("why","pieces"),)
     BEATS=dict(four=("q","Four straight"),most=("q","What's the most"),opts=("q","Six, eight"),o2=("q","eight, or"),o3=("q","eleven?"),usual=("a","Eight is"),watch=("a","But watch"),c1=("a","One cut"),c2=("a","Two cuts"),n2=("a","two pieces"),n4=("a","four."),c3=("a","The third"),sev=("a","seven!"),c4=("a","And the fourth"),elev=("a","Eleven!"),why=("w","Why?"),x3=("w","crosses three"),run4=("w","runs through"),split=("w","And it splits"),pieces=("x","Eleven pieces"),three=("x","But three"))
     HOLD={"a":.55,"w":.10,"x":1.6}; DISP=[("Four straight cuts","4 straight cuts"),("Six, eight, or eleven?","6, 8, or 11?"),("One cut, two pieces.","1 cut, 2 pieces."),("Two cuts, four.","2 cuts, 4."),("seven!","7!"),("Eleven!","11!"),("crosses three lines","crosses 3 lines"),("through four pieces","through 4 pieces"),("Eleven pieces for eleven friends","11 pieces for 11 friends")]
     def draw(s,c,t):
         s.shade(c,0,430,.62); s.shade(c,1920,1330,.50); A=s.an
-        a=e(t,s.most,.25)*(1-sm(t,s.usual-.05,.2)); s.title(c,["Most pieces with","*4 straight cuts?*"],185,104,a)
+        a=e(t,-1,.25)*(1-sm(t,s.usual-.05,.2)); s.title(c,["Most pieces with","*4 straight cuts?*"],185,104,a)
         for i,(q,ti) in enumerate((("6",s.opts),("8",s.o2),("11",s.o3))): s.tagp(c,q,540+(i-1)*250,430,96,("#FF9BC0","#FFFFFF","#6FE3D3")[i],pop(t,ti,.3)*(1-sm(t,s.usual-.05,.2)))
         s.timer(c,t,545)
         for ti,en,q in((s.usual+.35,s.watch+.05,"Usual way: *8*"),(s.n2,s.c2,"*2 pieces*"),(s.n4,s.c3+.2,"*4 pieces*"),(s.sev,s.c4+.2,"*7 pieces!*"),(s.elev,s.why-.05,"*11 pieces!*")): g=pop(t,ti,.3)*(1-sm(t,en,.15)); s.title(c,[q],250,(124 if ti!=s.elev else 150),min(1,g),max(.01,g))

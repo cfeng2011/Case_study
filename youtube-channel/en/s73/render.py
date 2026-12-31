@@ -2,11 +2,12 @@
 import sys,os; D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D+"/../b3")
 from real import *
 class S73(Real):
+    CUT=(("twice","stuck"),)
     BEATS=dict(six=("q","Six"),four=("q","Four equal"),can=("q","Can you"),flat=("a","Flat on"),nine=("a","nine"),nobody=("a","But nobody"),bottom=("a","Three on"),up=("a","And three"),n1=("a","One,"),n2=("a","two,"),n3=("a","three,"),n4=("a","four!"),twice=("w","Now every"),side=("w","it's the side"),sixm=("w","Six matches"),twelve=("w","twelve sides"),enough=("w","Exactly"),stuck=("x","Stuck on"),godim=("x","Go up"))
     HOLD={"a":.35,"w":.1,"x":1.5}; DISP=[("Six matches. Four equal","6 matches. 4 equal"),("Six matches, twelve sides","6 matches, 12 sides"),("you'd need nine","you'd need 9"),("enough for four","enough for 4")]
     def draw(s,c,t):
         s.shade(c,0,430,.62); s.shade(c,1920,1330,.50); A=s.an
-        a=e(t,s.four,.25)*(1-sm(t,s.flat-.05,.2)); s.title(c,["*4 equal triangles*","from 6 matches?"],200,104,a,1+.05*pop(t,s.four+.2,.3)); s.timer(c,t,372)
+        a=e(t,-1,.25)*(1-sm(t,s.flat-.05,.2)); s.title(c,["*4 equal triangles*","from 6 matches?"],200,104,a,1+.05*pop(t,s.four+.2,.3)); s.timer(c,t,372)
         g=pop(t,s.nine-.02,.3)*(1-sm(t,s.nobody,.2)); s.title(c,["Flat: *9 matches*"],250,116,min(1,g),max(.01,g))
         g=e(t,s.nobody+.1,.25)*(1-sm(t,s.n1-.1,.2)); s.title(c,["Leave the table!"],250,112,g)
         for i in range(4): x,y=A(f"f{i}"); s.tagp(c,str(i+1),x,y+(26 if i==0 else 0),66,("#FFC93C","#FF9BC0","#6FE3D3","#9CC4FF")[i],pop(t,(s.n1,s.n2,s.n3,s.n4)[i],.3)*(1-sm(t,s.twice-.05,.2)))

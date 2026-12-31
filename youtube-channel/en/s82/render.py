@@ -2,13 +2,14 @@
 import sys,os; D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D+"/../b3")
 from real import *
 class S82(Real):
+    CUT=(("w1","so"),)
     BEATS=dict(this=("q","This glass"),half=("q","to half"),many=("q","How many"),two=("a","Two?"),mc=("a","Not even"),c1=("a","One."),c2=("a","Two."),c3=("a","Three."),c4=("a","Four."),c5=("a","Five."),c6=("a","Six."),c7=("a","Seven."),c8=("a","Eight!"),w1=("w","Halfway up"),bhigh=("w","half as high"),bwide=("w","half as wide"),bdeep=("w","and half as deep"),mult=("w","And half of"),eighth=("w","is one eighth"),so=("x","So even"),eighty=("x","at eighty"),missing=("x","half of your"))
     HOLD={"a":1.0,"w":.45,"x":1.9}; DISP=[("Two? Let's","2? Let's"),("One. Two.","1. 2."),("Three.","3."),("Four.","4."),("Five.","5."),("Six.","6."),("Seven.","7."),("Eight!","8!"),("one eighth","1/8"),("eighty percent","80%")]
     def draw(s,c,t):
         s.shade(c,0,430,.62); s.shade(c,1920,1330,.50); A=s.an; Cc=[getattr(s,f"c{i}") for i in range(1,9)]
         x,y=A("Ah"); a=pop(t,s.half+.15,.3)*(1-sm(t,s.two-.1,.2)); s.tagp(c,"½ height",x+40,y+150,60,"#FFFFFF",a)
         x,y=A("B"); a=pop(t,s.many+.9,.3)*(1-sm(t,s.two-.1,.2)); s.tagp(c,"?",x,y-40,96,YEL,a)
-        a=e(t,s.many,.25)*(1-sm(t,s.two-.1,.2)); s.title(c,["How many","fill *1 glass?*"],190,112,a); s.timer(c,t,372)
+        a=e(t,-1,.25)*(1-sm(t,s.two-.1,.2)); s.title(c,["How many","fill *1 glass?*"],190,112,a); s.timer(c,t,372)
         n=sum(t>=q for q in Cc)
         if n and t<s.w1: q=Cc[n-1]; z=1+.35*math.exp(-9*(t-q)); a=1-sm(t,s.w1-.2,.2); s.title(c,[f"*{n}*" if n<8 else "*8 glasses!*"],255 if n<8 else 230,190 if n<8 else 150,a,z)
         x,y=A("lv"); lab=["","50%","63%","72%","79%","85%","91%","96%","full!"][min(8,sum(t>=q+.34 for q in Cc))]; lab and s.tagp(c,lab,min(x+95,985),y,50,"#FFFFFF",(1-sm(t,s.w1-.2,.2)))

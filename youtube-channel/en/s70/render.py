@@ -2,11 +2,12 @@
 import sys,os; D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D+"/../b3")
 from real import *
 class S70(Real):
+    CUT=(("b33","share"),)
     BEATS=dict(two=("q","Two square"),bed=("q","one big square"),cover=("q","Can you"),cuts=("q","two straight"),side=("a","Put them"),width=("a","Take the"),mark=("a","mark it"),c1=("a","Now cut"),cor1=("a","this corner"),c2=("a","And from"),cor2=("a","that corner"),sw1=("a","Swing"),sw2=("a","And this one"),one=("w","One big"),b33=("w","Three by three"),b44=("w","four by four"),b55=("w","five by five"),any=("x","And it works"),pyth=("x","That's Pyth"),share=("x","Now they"))
     HOLD={"a":.35,"w":.1,"x":1.7}; DISP=[("two straight cuts","2 straight cuts"),("three by three","3 × 3"),("four by four","4 × 4"),("five by five","5 × 5")]
     def draw(s,c,t):
         s.shade(c,0,430,.62); s.shade(c,1920,1330,.50); A=s.an
-        a=e(t,s.cover,.25)*(1-sm(t,s.side-.05,.2)); s.title(c,["Cover the bed with","just *2 straight cuts?*"],205,98,a,1+.03*pop(t,s.cuts,.3),950); s.timer(c,t,372)
+        a=e(t,-1,.25)*(1-sm(t,s.side-.05,.2)); s.title(c,["Cover the bed with","just *2 straight cuts?*"],205,98,a,1+.03*pop(t,s.cuts,.3),950); s.timer(c,t,372)
         x,y=A("bar"); s.tagp(c,"3",x,y+74,72,YEL,pop(t,s.width+.2,.3)*(1-sm(t,s.cor1-.1,.2)))
         for k,(ti,p,en,dx,dy) in enumerate(((s.cor1,"c1",s.cor2-.5,130,-105),(s.cor2,"c2",s.sw1-.2,-120,-105))): x,y=A(p); s.tagp(c,f"cut {k+1}",x+dx,y+dy,70,YEL,pop(t,ti+.25,.3)*(1-sm(t,en,.2)))
         a=pop(t,s.one+.35,.35)*(1-sm(t,s.b33-.1,.2)); s.title(c,["*One big square!*"],250,124,min(1,a),max(.01,a))

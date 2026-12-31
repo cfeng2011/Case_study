@@ -1,0 +1,22 @@
+[
+[
+"q",
+"Puzzle twelve. The impossible one. This time, the table is round. Can you cut it into pieces, and build a perfect square?"
+],
+[
+"a",
+"Let's try! Cut it like a pizza, and put the slices side by side. One up, one down. Almost a rectangle, and from there, a square would be easy. But look at the edge. It's bumpy!"
+],
+[
+"w",
+"So, take more slices. Sixteen. Thirty-two. The bumps get smaller, but they never go away. And they can't! Whenever you cut a curve, one piece gets a round edge, and the other piece gets the matching hollow. But the round edge of the table has no partner. In nineteen sixty-three, mathematicians proved it: with a saw, or with scissors, it's impossible."
+],
+[
+"x",
+"But Alfred Tarski had asked a stranger question. What if the pieces can be anything? So wild, that no saw could ever cut them? For sixty-five years, nobody knew. Then, in nineteen ninety, Miklosh Latskovich proved it. It works! You only have to slide the pieces. You don't even have to turn them."
+],
+[
+"y",
+"How many pieces? About a one, with fifty zeros. That's as many as there are atoms in the whole Earth! So, circle to square? Impossible with a saw. Possible with math."
+]
+]

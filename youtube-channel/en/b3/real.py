@@ -6,24 +6,63 @@ EN=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path[:0]=[EN
 import enlib,lib; from show import *
 FPS=30; WD=os.environ.get("WORK","/tmp/claude-0/s/791909806012/scratchpad/work"); BLP=os.environ.get("BL","/tmp/claude-0/s/791909806012/scratchpad/bl/bin/python")
 class Real(Show):
-    BEATS={}; HOLD={}; THINK=2.1; DISP=(); PW=810; SPP=4; JOBS=1; CAPY=1510; ASK=""; ASK_Y=250; NIGHT=None
+    BEATS={}; HOLD={}; THINK=2.1; DISP=(); PW=810; SPP=4; JOBS=1; CAPY=1510; ASK=""; ASK_Y=250; NIGHT=None; PH=0; ENV={}; LG=(.10,.20); CUT=(); FOLLOW="A new puzzle *every day*"      # CUT: ((beat where something goes out, beat where it goes on or "end"),…)
     def __init__(s,d):
-        s.v=True; s.R=[types.SimpleNamespace(disp=list(s.DISP))]; s.W,s.H=1080,1920; s.Z=4/3; lib.W,lib.H,lib.FPS=1080,1920,FPS; s.CHAP=False; s.LEAD,s.GAP=.10,.20; s.PAUSE={"q":s.THINK+.15,**s.HOLD}; lib.Episode.__init__(s,d); s.SFX=[]; s.UI=[]
+        s.v=True; s.scene=d+"/scene.py"; s.R=[types.SimpleNamespace(disp=list(s.DISP))]; s.W,s.H=1080,1920; s.Z=4/3; lib.W,lib.H,lib.FPS=1080,1920,FPS; s.CHAP=False; s.LEAD,s.GAP=s.LG; s.PAUSE={"q":s.THINK+.15,**s.HOLD}; lib.Episode.__init__(s,d); s.SFX=[]; s.UI=[]
         s.b={k:s.t0[v[0]]+s.at(v[0],v[1])+(v[2] if len(v)>2 else 0) for k,v in s.BEATS.items()}; s.b["cd"]=s.t0["q"]+s.al["q"][1][-1]+.08; s.b["go"]=s.b["cd"]+s.THINK; s.b["total"]=s.total; s.chunks(); s.R=[]; s.out=f"{WD}/{s.name}"; s.pl=s.out+"/plates"; s._im={}
+        s.holes=[(s.b[a]-.06,s.total if b=="end" else s.b[b]-.13) for a,b in s.CUT]; s.F=[f for f in range(int(s.total*FPS)) if not any(a<=f/FPS<b for a,b in s.holes)]      # the pictures that stay
         s.UI+=[(s.b["cd"]+j*s.THINK/3,"tick") for j in range(3)]
     def __getattr__(s,k):
         b=s.__dict__.get("b",{}); 
         if k in b: return b[k]
         raise AttributeError(k)
     def sounds(s): return []
+    def track(s,out):
+        """the whole sound, then the cut stretches taken out, with 60 ms of overlap at every joint"""
+        ev=super().track(out)
+        if s.holes:
+            x=np.frombuffer(subprocess.check_output(["ffmpeg","-v","error","-i",out+"/a.wav","-f","f32le","-ac","2","-ar",str(SR),"-"]),np.float32).reshape(-1,2); L=int(.06*SR); u=np.linspace(0,1,L,dtype=np.float32)[:,None]; q=SR//FPS; R=[]; F=s.F
+            for f in F:
+                if R and R[-1][1]==f: R[-1][1]=f+1
+                else: R.append([f,f+1])
+            Y=[]
+            for i,(a,b) in enumerate(R):
+                y=x[a*q:b*q].copy()
+                if i: j=R[i-1][1]*q; y[:L]=y[:L]*u+x[j:j+L]*(1-u)
+                Y.append(y)
+            y=np.concatenate(Y); y[-L:]*=1-u; wav(out+"/a.wav",y)
+        return ev
+    def said(s):
+        """the words that are still heard"""
+        return " ".join(m[0] for k,x in s.sc for m in re.finditer(r"\S+",x) if not any(a<=s.t0[k]+s.al[k][0][m.start()]<b for a,b in s.holes))
+    def letter(s,t):
+        """time for the lettering: nothing fades or flashes at a joint"""
+        for a,b in s.holes:
+            if b>=s.total: t=min(t,a-.45)
+            elif a-.2<=t<a: t=a-.2
+            elif b<=t<b+.32: t=b+.32
+        return t
+    def follow(s,c,t):
+        left=(len(s.F)-(int(t*FPS+1e-6)-sum(1 for f in range(int(s.total*FPS)) if f<=t*FPS and any(a<=f/FPS<b for a,b in s.holes))))/FPS; g=pop(2.3-left,0,.3) if left<2.3 else 0
+        if g<=0 or not s.FOLLOW: return
+        A=[(p,j%2) for j,p in enumerate(s.FOLLOW.split("*")) if p]; f=50; w=sum(tw(p,f) for p,_ in A); c.save(); c.translate(540,s.CAPY-128); c.scale(g,g); rr(c,-w/2-34,-44,w+68,84,42,"#0B142B",.82); X=-w/2
+        for p,h in A: text(c,p,X,17,f,YEL if h else "#FFFFFF",1,800,"l"); X+=tw(p,f)
+        c.restore()
     def extra_sound(s): return s.sounds()
     # ---- pictures from Blender
     def beats(s): os.makedirs(s.out,exist_ok=True); json.dump(s.b,open(s.out+"/beats.json","w"),indent=0); return s.out+"/beats.json"
     def blender(s,out,a,b,st=1,w=None,spp=None,jobs=1,keep=False):
-        E=dict(os.environ,BEATS=s.beats(),BT=str(max(1,4//jobs)),OMP_NUM_THREADS=str(max(1,4//jobs)),**({"KEEP":"1"} if keep else {})); P_=[]; n=-(-(b-a)//st); os.makedirs(out,exist_ok=True)
+        G=[i for i in range(int(s.total*FPS)) if i not in set(s.F)]; E=dict(os.environ,**s.ENV,SKIP=",".join(f"{i}" for i in G),BEATS=s.beats(),BT=str(max(1,4//jobs)),OMP_NUM_THREADS=str(max(1,4//jobs)),**({"KEEP":"1"} if keep else {})); P_=[]; n=-(-(b-a)//st); os.makedirs(out,exist_ok=True)
         for j in range(jobs):      # each job takes a stretch of its own
-            u,v=a+st*(n*j//jobs),a+st*(n*(j+1)//jobs); P_.append(subprocess.Popen([BLP,s.d+"/scene.py",out,str(u),str(min(v,b)),str(st),str(w or s.PW),str(spp or s.SPP)],env=E,stdout=open(f"{out}/log{j}.txt","w"),stderr=subprocess.STDOUT))
+            u,v=a+st*(n*j//jobs),a+st*(n*(j+1)//jobs); P_.append(subprocess.Popen([BLP,s.scene,out,str(u),str(min(v,b)),str(st),str(w or s.PW),str(spp or s.SPP),str(s.high(w or s.PW))],env=E,stdout=open(f"{out}/log{j}.txt","w"),stderr=subprocess.STDOUT))
         ok=[p.wait() for p in P_]; L=[open(f"{out}/log{j}.txt").read() for j in range(jobs)]; print([l.strip().split("\n")[-1][-90:] for l in L]); assert not any(ok) and all("DONE" in l for l in L),L[0][-1500:]
+    def plates(s,jobs=1,keep=False):
+        """all pictures: every 4th from Blender, calm moments in between computed (between.py), everything else from Blender"""
+        n=int(s.total*FPS); cv=os.environ.get("CV") or os.path.dirname(os.path.dirname(os.path.dirname(BLP)))+"/cvv/bin/python"
+        if keep and not os.environ.get("FULL") and os.path.exists(cv):
+            for st,m in((4,"two"),(2,"odd")): s.blender(s.pl,0,n,st,jobs=jobs,keep=True); print(subprocess.check_output([cv,os.path.dirname(os.path.abspath(__file__))+"/between.py",s.pl,m],text=True).strip(),flush=True)
+        s.blender(s.pl,0,n,1,jobs=jobs,keep=keep)
+    def high(s,w): return round(w*s.PH/s.PW) if s.PH else w*16//9
     def plate(s,t):
         f=min(int(t*FPS+1e-6),int(s.total*FPS)-1)
         if f not in s._im:
@@ -57,16 +96,16 @@ class Real(Show):
         u=(t-s.cd)/s.THINK
         if 0<=u<1: rr(c,540-w/2-6,y-6,w+12,30,15,"#05080F",.7); rr(c,540-w/2,y,w,18,9,"#33467F"); rr(c,540-w/2,y,max(18,w*(1-u)),18,9,YEL if u<.7 else RED)
     def frame(s,c,t):
-        im,s._A=s.plate(t); c.drawImageRect(im,skia.Rect.MakeWH(1080,1920),skia.SamplingOptions(skia.CubicResampler.Mitchell())); s.draw(c,t); s.captions(c,t,540,s.CAPY,s.CS)
+        im,s._A=s.plate(t); c.drawImageRect(im,skia.Rect.MakeWH(s.W,s.H),skia.SamplingOptions(skia.CubicResampler.Mitchell())); s.draw(c,s.letter(t)); s.captions(c,t,540,s.CAPY,s.CS); s.follow(c,t)
     def draw(s,c,t): pass
     # ---- film
     def chunk(s,i,a,b,out):
         w,h=int(s.W*s.Z),int(s.H*s.Z); p=subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","bgra","-s",f"{w}x{h}","-r",str(FPS),"-i","-","-c:v","libx264","-preset","fast","-crf","16","-threads","1","-pix_fmt","yuv420p","-colorspace","bt709","-color_primaries","bt709","-color_trc","bt709","-vf","scale=out_color_matrix=bt709",f"{out}/c{i:03}.mp4"],stdin=subprocess.PIPE); f=surf(w,h); c=f.getCanvas(); c.scale(s.Z,s.Z)
-        for n in range(a,b): s.frame(c,n/FPS); p.stdin.write(f.makeImageSnapshot().tobytes())
+        for n in range(a,b): s.frame(c,s.F[n]/FPS); p.stdin.write(f.makeImageSnapshot().tobytes())
         p.stdin.close(); assert p.wait()==0
     def video(s,only=""):
         from multiprocessing import get_context
-        import show; n=int(s.total*FPS); miss=[f for f in range(n) if not os.path.exists(f"{s.pl}/p{f:05}.jpg")]; assert not miss,(len(miss),"pictures missing, first",miss[0]); K=12; b=[n*i//K for i in range(K+1)]; show._S=s
+        import show; n=len(s.F); miss=[f for f in s.F if not os.path.exists(f"{s.pl}/p{f:05}.jpg")]; s.holes and open(s.d+"/said.txt","w").write(s.said()); assert not miss,(len(miss),"pictures missing, first",miss[0]); K=12; b=[n*i//K for i in range(K+1)]; show._S=s
         with get_context("fork").Pool(4) as p: p.starmap(show._go,[(i,b[i],b[i+1],s.out) for i in range(K)],chunksize=1)
         open(s.out+"/l.txt","w").write("".join(f"file c{i:03}.mp4\n" for i in range(K))); s.track(s.out); f=f"{s.d}/{s.name}.mp4"
         subprocess.check_call(["ffmpeg","-v","error","-y","-f","concat","-i",s.out+"/l.txt","-i",s.out+"/a.wav","-filter_complex","[1:a]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[o]","-map","0:v","-map","[o]","-c:v","copy","-c:a","aac","-b:a","256k","-t",str(n/FPS),"-movflags","+faststart",f]); print(f,round(n/FPS,1))
@@ -76,8 +115,8 @@ class Real(Show):
         elif m=="frames":      # frames T1,T2,… [WIDTH]: single test pictures
             T=[float(x) for x in A[0].split(",")]; w=int(A[1]) if len(A)>1 else 540; os.makedirs(s.pl+"_t",exist_ok=True); [os.remove(s.pl+"_t/"+x) for x in os.listdir(s.pl+"_t")]
             for t in T: pass
-            F=sorted({int(t*FPS) for t in T}); E=dict(os.environ,BEATS=s.beats()); code=f"import sys,runpy; sys.argv=['x','{s.pl}_t','0','0','1','{w}','{s.SPP}']; import os; os.environ['FRAMES']='{','.join(map(str,F))}'; runpy.run_path('{s.d}/scene.py',run_name='__main__')"; r=subprocess.run([BLP,"-c",code],env=E,capture_output=True,text=True); print((r.stdout+r.stderr)[-700:] if "DONE" not in r.stdout else r.stdout.strip().split("\n")[-1]); s.pl+="_t"; s.strip(f"{s.out}/test.png",[f/FPS+.001 for f in F],int(A[2]) if len(A)>2 else 5,int(A[3]) if len(A)>3 else 400); print(f"{s.out}/test.png")
-        elif m=="plates": z=time.time(); s.blender(s.pl,0,int(s.total*FPS),1,jobs=int(A[0]) if A else s.JOBS,keep="keep" in A); print(round(time.time()-z),"s for",int(s.total*FPS),"pictures")
+            F=sorted({int(t*FPS) for t in T}); E=dict(os.environ,**s.ENV,BEATS=s.beats()); code=f"import sys,runpy; sys.argv=['x','{s.pl}_t','0','0','1','{w}','{s.SPP}','{s.high(w)}']; import os; os.environ['FRAMES']='{','.join(map(str,F))}'; runpy.run_path('{s.scene}',run_name='__main__')"; r=subprocess.run([BLP,"-c",code],env=E,capture_output=True,text=True); print((r.stdout+r.stderr)[-700:] if "DONE" not in r.stdout else r.stdout.strip().split("\n")[-1]); s.pl+="_t"; s.strip(f"{s.out}/test.png",[f/FPS+.001 for f in F],int(A[2]) if len(A)>2 else 5,int(A[3]) if len(A)>3 else 400); print(f"{s.out}/test.png")
+        elif m=="plates": z=time.time(); s.plates(int(A[0]) if A else s.JOBS,"keep" in A); print(round(time.time()-z),"s for",int(s.total*FPS),"pictures")
         elif m=="video": s.video()
         elif m=="audio": os.makedirs(s.out,exist_ok=True); s.track(s.out); print(s.out+"/a.wav")
         elif m=="strip": s.strip(A[0],[float(x) for x in A[1].split(",")],int(A[2]) if len(A)>2 else 6,int(A[3]) if len(A)>3 else 360)

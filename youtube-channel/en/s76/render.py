@@ -2,11 +2,12 @@
 import sys,os; D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D+"/../b3")
 from real import *
 class S76(Real):
+    CUT=(("halfway","end"),)
     BEATS=dict(can=("q","Can you"),linked=("q","linked like"),just=("q","With just"),yes=("a","Yes!"),push=("a","Push the"),around=("a","and go around"),keep=("a","But keep"),one=("a","one full turn"),trip=("a","for one trip"),pull=("a","Now pull"),two=("w","Two halves"),same=("w","exactly the"),neither=("w","And neither"),hold=("w","They hold"),links=("w","like links"),halfway=("x","And if you"),stays=("x","Then the"),twice=("x","It just goes"))
     HOLD={"a":.95,"w":.15,"x":1.6}; DISP=[("With just one cut","With just 1 cut")]
     def draw(s,c,t):
         s.shade(c,0,430,.62); s.shade(c,1920,1330,.50); A=s.an
-        a=e(t,s.linked-.2,.25)*(1-sm(t,s.push-.1,.2)); s.title(c,["2 linked rings with","just *1 cut?*"],200,104,a,1+.05*pop(t,s.just,.3)); s.timer(c,t,372)
+        a=e(t,-1,.25)*(1-sm(t,s.push-.1,.2)); s.title(c,["2 linked rings with","just *1 cut?*"],200,104,a,1+.05*pop(t,s.just,.3)); s.timer(c,t,372)
         g=e(t,s.keep,.25)*(1-sm(t,s.pull-.1,.2)); s.title(c,["1 trip around =","*1 full turn* of the blade"],200,88,g)
         g=pop(t,s.pull+1.05,.35)*(1-sm(t,s.neither-.1,.2)); s.title(c,["*2 linked rings!*"],250,124,min(1,g),max(.01,g))
         g=e(t,s.neither,.25)*(1-sm(t,s.halfway-.1,.2)); s.title(c,["They can't let go!"],250,112,g)

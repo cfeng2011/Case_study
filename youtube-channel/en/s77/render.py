@@ -2,11 +2,13 @@
 import sys,os; D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D+"/../b3")
 from real import *
 class S77(Real):
+    CUT=(("forever","end"),)
     BEATS=dict(cut=("q","Cut this"),swap=("q","swap two"),free=("q","and you get"),same=("q","But the bar"),where=("q","So where"),edge=("a","Watch the"),shorter=("a","The new bar"),quarter=("a","Only a quarter"),across=("w","But that's"),fourq=("w","And four"),yours=("w","Your free"),forever=("x","So, free"),no=("x","No."),after=("x","After twenty"),gone=("x","the bar is"))
     HOLD={"a":.05,"w":.10,"x":1.6}; DISP=[("one square for free","1 square for free"),("swap two pieces","swap 2 pieces"),("all four columns","all 4 columns"),("four quarters make","4 quarters make"),("exactly one square","exactly 1 square"),("twenty-four free squares","24 free squares")]
     def draw(s,c,t):
         s.shade(c,0,430,.62); s.shade(c,1920,1330,.50); A=s.an
         x,y=A("free"); s.tagp(c,"free!",x+150,y-60,64,YEL,pop(t,s.free+.85,.3)*(1-sm(t,s.where-.15,.2)))
+        a=1-sm(t,s.where-.15,.2); s.title(c,["Free chocolate","*forever?*"],200,112,a)
         a=e(t,s.where,.25)*(1-sm(t,s.edge-.05,.2)); s.title(c,["Where does the","*free square* come from?"],200,96,a); s.timer(c,t,372)
         x,y=A("gap"); s.tagp(c,"¼",x,y,74,YEL,pop(t,s.quarter+.1,.3)*(1-sm(t,s.fourq-.05,.2)))
         for i in range(1,4): x,y=A(f"g{i}"); s.tagp(c,"¼",x,y,74,YEL,pop(t,s.across+.2+.16*i,.3)*(1-sm(t,s.fourq-.05,.2)))

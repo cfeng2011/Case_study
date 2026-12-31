@@ -4,6 +4,7 @@ A scene file defines build() and pose(t); run(pose) renders the frames FROM:TO:S
 import bpy,bmesh,math,json,os,sys,time,numpy as np
 from mathutils import Vector,Matrix,Euler
 from bpy_extras.object_utils import world_to_camera_view
+WIDE=float(os.environ.get("WIDE","1")); WIDEY=float(os.environ.get("WIDEY","0")); WIDEX=float(os.environ.get("WIDEX","0"))      # 16:9 pictures: the upright picture in the middle, this much wider, and moved up
 HERE=os.path.dirname(os.path.abspath(__file__)); TEX=HERE+"/tex/"; _m={}; ANCH={}
 def lin(h,a=1.):
     f=lambda v:v/12.92 if v<=.04045 else ((v+.055)/1.055)**2.4
@@ -68,7 +69,7 @@ def camera(at,to,wide):
     """wide: how many units fit across the picture at the distance of the target"""
     s=bpy.context.scene
     if s.camera is None: d=bpy.data.cameras.new("c"); d.sensor_fit="HORIZONTAL"; d.sensor_width=36; s.camera=put(bpy.data.objects.new("c",d))
-    o=s.camera; aim(o,at,to); o.data.lens=36*(Vector(to)-Vector(at)).length/wide
+    o=s.camera; aim(o,at,to); o.data.lens=36*(Vector(to)-Vector(at)).length/(wide*WIDE); o.data.shift_x=WIDEX; o.data.shift_y=WIDEY
 def show(o,on): o.hide_render=not on
 def sm(t,a,d): u=max(0.,min(1.,(t-a)/d)); return u*u*(3-2*u)
 def lerp(a,b,u): return a+(b-a)*u
@@ -76,8 +77,9 @@ def anchor(name,p): ANCH[name]=p
 def run(pose):
     """pose(t) moves everything to where it is at second t"""
     a=sys.argv; out=a[1]; os.makedirs(out,exist_ok=True); F0,F1=int(a[2]),int(a[3]); st=int(a[4]) if len(a)>4 else 1; W=int(a[5]) if len(a)>5 else 810; spp=int(a[6]) if len(a)>6 else 8; H=int(a[7]) if len(a)>7 else W*16//9
-    s=bpy.context.scene; r=s.render; r.resolution_x,r.resolution_y=W,H; s.cycles.samples=spp; r.threads_mode="FIXED"; r.threads=int(os.environ.get("BT","4")); G={}; z=time.time(); n=0
+    s=bpy.context.scene; r=s.render; r.resolution_x,r.resolution_y=W,H; s.cycles.samples=spp; r.threads_mode="FIXED"; r.threads=int(os.environ.get("BT","4")); G={}; z=time.time(); n=0; SK={int(x) for x in os.environ.get("SKIP","").split(",") if x}
     for f in ([int(x) for x in os.environ["FRAMES"].split(",")] if "FRAMES" in os.environ else range(F0,F1,st)):
+        if f in SK: continue
         p=f"{out}/p{f:05}.jpg"; ANCH.clear(); pose(f/30); bpy.context.view_layer.update(); q={k:world_to_camera_view(s,s.camera,Vector(v)) for k,v in ANCH.items()}; json.dump({k:[round(v.x*1080,1),round((1-v.y)*1080*H/W,1)] for k,v in q.items()},open(f"{out}/p{f:05}.json","w"))
         if os.path.exists(p) and os.environ.get("KEEP"): continue
         r.filepath=p; bpy.ops.render.render(write_still=True); n+=1

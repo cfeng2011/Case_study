@@ -2,11 +2,12 @@
 import sys,os; D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D+"/../b3")
 from real import *
 class S71(Real):
+    CUT=(("wood","dinner"),)
     BEATS=dict(friends=("q","Three friends"),fourth=("q","But a fourth"),turn=("q","Can you turn"),square=("q","a square"),three=("q","with just"),yes=("a","Yes"),long=("a","One long"),short=("a","Two short"),short2=("a","square onto"),hinges=("a","three hinges"),swing=("a","And swing"),wood=("w","Same wood"),four=("w","four pieces"),nothing=("w","nothing left"),only=("w","Could it"),pieces3=("w","only three"),years=("w","over a hundred"),proof=("x","The proof"),y2024=("x","twenty"),no=("x","no",.02),dinner=("x","Dinner"))
     HOLD={"a":1.05,"w":.05,"x":1.9}; DISP=[("just three cuts","just 3 cuts"),("three hinges","3 hinges"),("four pieces","4 pieces"),("only three pieces","only 3 pieces"),("over a hundred years","over 100 years"),("twenty twenty-four","2024")]
     def draw(s,c,t):
         s.shade(c,0,430,.62); s.shade(c,1920,1330,.50); A=s.an
-        a=e(t,s.turn,.25)*(1-sm(t,s.long-.35,.25)); s.title(c,["Turn it into a square","with just *3 cuts?*"],200,98,a,1+.05*pop(t,s.three,.3)); s.timer(c,t,372)
+        a=e(t,-1,.25)*(1-sm(t,s.long-.35,.25)); s.title(c,["Turn it into a square","with just *3 cuts?*"],200,98,a,1+.05*pop(t,s.three,.3)); s.timer(c,t,372)
         for k,(ti,p,q,en,dx,dy) in enumerate(((s.long,"E","J",s.short-.25,-120,-85),(s.short,"D","L",s.hinges-.1,-60,-78),(s.short2,"K","M",s.hinges-.1,95,70))): (x0,y0),(x1,y1)=A(p),A(q); s.tagp(c,f"cut {k+1}",(x0+x1)/2+dx,(y0+y1)/2+dy,62,YEL,pop(t,ti+.28,.3)*(1-sm(t,en,.2)))
         a=pop(t,s.swing+1.95,.35)*(1-sm(t,s.only-.15,.2)); s.title(c,["*A square!*"],250,136,min(1,a),max(.01,a))
         a=e(t,s.only,.3)*(1-sm(t,s.dinner-.1,.25)); s.title(c,["Only *3 pieces?*"],215,112,a); s.title(c,["*Impossible.* Proved in 2024."],345,70,pop(t,s.no-.05,.3)*(1-sm(t,s.dinner-.1,.25)))

@@ -2,11 +2,12 @@
 import sys,os; D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D+"/../b3")
 from real import *
 class S85(Real):
+    CUT=(("folds","more"),)
     BEATS=dict(can=("q","Can you cut"),star=("q","star"),just=("q","with just"),fold=("a","Fold it first"),half=("a","In half"),o1=("a","over"),o2=("a","over",.48),o3=("a","over",.98),o4=("a","over",1.46),now=("a","Now make"),cutt=("a","one straight cut"),unf=("w","And unfold"),perf=("w","A perfect"),folds=("w","The folds"),ten=("w","all ten"),line=("w","on one"),more=("x","And it's not"),fac=("x","Folding and"),anys=("x","any shape"),stra=("x","straight sides"))
     THINK=2.3; HOLD={"a":1.15,"w":.75,"x":1.5}; DISP=[("just one straight cut?","just 1 straight cut?"),("make one straight cut","make 1 straight cut"),("all ten edges","all 10 edges"),("on one single line","on 1 single line"),("Folding and one cut","Folding and 1 cut")]
     def draw(s,c,t):
         s.shade(c,0,430,.62); s.shade(c,1920,1330,.50); A=s.an
-        a=e(t,s.star,.25)*(1-sm(t,s.half-.1,.2)); s.title(c,["A perfect star with","*1 straight cut?*"],190,106,a,1+.05*pop(t,s.just,.3)); s.timer(c,t,372)
+        a=e(t,-1,.25)*(1-sm(t,s.half-.1,.2)); s.title(c,["A perfect star with","*1 straight cut?*"],190,106,a,1+.05*pop(t,s.just,.3)); s.timer(c,t,372)
         a=e(t,s.half,.2)*(1-sm(t,s.now-.05,.15)); n=1+sum(t>q for q in(s.o1,s.o2,s.o3,s.o4)); s.title(c,[f"Fold *{n}*"],215,140,a,1+.10*max(pop(t,q,.25)*(1-sm(t,q+.1,.2)) for q in(s.half,s.o1,s.o2,s.o3,s.o4)))
         g=pop(t,s.cutt,.3)*(1-sm(t,s.unf-.1,.15)); s.title(c,["*1 cut!*"],215,150,min(1,g),max(.01,g))
         g=pop(t,s.perf,.35)*(1-sm(t,s.folds-.1,.2)); s.title(c,["*A perfect star!*"],215,122,min(1,g),max(.01,g))

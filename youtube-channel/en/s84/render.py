@@ -2,11 +2,12 @@
 import sys,os; D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D+"/../b3")
 from real import *
 class S84(Real):
+    CUT=(("works","end"),)
     BEATS=dict(can=("q","Can you cut"),seven=("q","for seven"),frost=("q","and the same amount"),dont=("a","Don't measure"),meas=("a","Measure the edge"),walk_=("a","Walk once"),split=("a","and split"),cutt=("a","Now cut"),some=("w","Some pieces"),dont2=("w","and some"),equal=("w","But they"),height=("w","Same height"),same=("w","same length"),so=("w","So, same"),works=("x","It works"),five=("x","five"),nine=("x","nine"),tw=("x","twenty-three"),just=("x","Just split"))
     HOLD={"a":1.35,"w":.35,"x":1.5}; DISP=[("fairly for seven people","fairly for 7 people"),("into seven equal parts","into 7 equal parts"),("for five, nine, or twenty-three people","for 5, 9, or 23 people")]
     def draw(s,c,t):
         s.shade(c,0,430,.62); s.shade(c,1920,1330,.50); A=s.an
-        a=e(t,s.seven-.1,.25)*(1-sm(t,s.dont-.1,.2)); s.title(c,["Square cake,","*7 equal pieces?*"],190,112,a); s.timer(c,t,372)
+        a=e(t,-1,.25)*(1-sm(t,s.dont-.1,.2)); s.title(c,["Square cake,","*7 equal pieces?*"],190,112,a); s.timer(c,t,372)
         a=e(t,s.dont+.05,.2)*(1-sm(t,s.meas-.1,.15)); s.title(c,["Equal angles? *No!*"],200,108,a)
         a=e(t,s.meas+.1,.25)*(1-sm(t,s.some-.1,.2)); s.title(c,["Measure *the edge!*"],200,108,a)
         w0,w1=s.walk_+.05,s.split+.75

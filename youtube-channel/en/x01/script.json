@@ -1,0 +1,214 @@
+[
+[
+"p00q",
+"One cut turns this bagel into two linked rings. One cut turns this paper into a perfect star. And the last puzzle was open for sixty-five years!"
+],
+[
+"p00a",
+"Twelve cutting puzzles, from easy to impossible. How many can you solve? Let's go!"
+],
+[
+"p01q",
+"Puzzle one. Eight guests, one cake. Can you cut eight equal pieces, with just three straight cuts?"
+],
+[
+"p01a",
+"One. Two. That's four pieces. And now the trick: cut it from the side! Eight equal pieces."
+],
+[
+"p01w",
+"But wait. Only half of them got cherries! So, here is the fair way. Line the four pieces up. And cut once, through all of them."
+],
+[
+"p01x",
+"Three cuts, eight happy guests. Two, four, eight. Every cut doubled the pieces! With ten cuts, you would get more than a thousand."
+],
+[
+"p02q",
+"Puzzle two. Four straight cuts. What's the most pieces you can get out of one pizza? Six, eight, or eleven?"
+],
+[
+"p02a",
+"Eight is the usual way. But watch this. One cut, two pieces. Two cuts, four. The third one misses the middle: seven! And the fourth crosses all the others. Eleven!"
+],
+[
+"p02w",
+"Why? The fourth cut crosses three lines, so it runs through four pieces. And it splits every one of them."
+],
+[
+"p02x",
+"Eleven pieces for eleven friends. But three of them get no crust! And with five cuts, you could even feed sixteen."
+],
+[
+"p03q",
+"Puzzle three. This blanket is too long, too narrow, and it has a hole in the middle. Can you fix all three, with just two snips?"
+],
+[
+"p03a",
+"Yes! Snip from the edge to the hole. Then from the hole to the other edge. Now slide this piece up four, and over two."
+],
+[
+"p03w",
+"No hole. And it fits perfectly. How? It was six by twelve, minus the hole: sixty-four patches. And sixty-four is eight times eight."
+],
+[
+"p03x",
+"It always had the right size. Just the wrong shape. Good night!"
+],
+[
+"p04q",
+"Puzzle four. Seven nights in a hotel. All you have is a gold chain with seven links, and you pay one link every night. But you may cut just one link! Which one?"
+],
+[
+"p04a",
+"The third! Now you have one link, two links, and four. Night one, pay the single. Night two, give the pair, and take the single back."
+],
+[
+"p04w",
+"Night three, add the single. Night four, give the four, and take the rest back. One, two, and four make every number up to seven."
+],
+[
+"p04x",
+"With two cuts, you could even stay for twenty-three nights!"
+],
+[
+"p05q",
+"Puzzle five. Can you cut a square cake fairly for seven people? Everybody wants the same amount of cake, and the same amount of frosting!"
+],
+[
+"p05a",
+"Don't measure angles. Measure the edge! Walk once around the cake, and split the edge into seven equal parts. Now cut from every mark to the middle."
+],
+[
+"p05w",
+"Some pieces have a corner, and some don't. But they are all equal! Same height, same length of edge. So, same amount of cake."
+],
+[
+"p05x",
+"It works for five, nine, or twenty-three people too. Just split the edge!"
+],
+[
+"p06q",
+"Puzzle six. It's raining in! The hole in the roof is a square, but the only board you have is a cross. Can you fix it, with just two straight cuts?"
+],
+[
+"p06a",
+"Cut from here to here. And once more, right across. Four pieces. Now push the corners together."
+],
+[
+"p06w",
+"A perfect square! Both cuts are equally long, and exactly that length is the side of the square."
+],
+[
+"p06x",
+"Five little squares went in, one big square came out. And everybody stays dry!"
+],
+[
+"p07q",
+"Puzzle seven. Two square blankets, one big square bed. Can you cover the whole bed, with just two straight cuts?"
+],
+[
+"p07a",
+"Put them side by side. Take the small one's width, and mark it here. Now cut from the mark to this corner. And from the mark to that corner. Swing this triangle over. And this one, too."
+],
+[
+"p07w",
+"One big square! Three by three, plus four by four, makes exactly five by five."
+],
+[
+"p07x",
+"And it works with any two squares. That's Pythagoras. Now they just have to share."
+],
+[
+"p08q",
+"Puzzle eight. Can you cut a perfect star out of a square of paper, with just one straight cut?"
+],
+[
+"p08a",
+"Fold it first! In half. Then fold it over, and over, and over, and over again. Now make one straight cut."
+],
+[
+"p08w",
+"And unfold! A perfect star. The folds put all ten edges of the star on top of each other, on one single line."
+],
+[
+"p08x",
+"And it's not just stars. Folding and one cut can make any shape with straight sides!"
+],
+[
+"p09q",
+"Puzzle nine. A cube of cheese has six square sides. Can you cut it just once, so that the cut is a perfect hexagon?"
+],
+[
+"p09a",
+"Stand it on one corner. Now aim for the middle, and cut straight through. A perfect hexagon!"
+],
+[
+"p09w",
+"Why six? The knife goes through all six sides of the cube, and leaves one edge on each. And all six are equally long."
+],
+[
+"p09x",
+"A cube is full of squares. But there's a hexagon hiding inside!"
+],
+[
+"p10q",
+"Puzzle ten. Three friends, one triangle table. But a fourth friend is coming! Can you turn it into a square, with just three cuts?"
+],
+[
+"p10a",
+"Yes! One long cut. Two short ones, square onto it. Now add three hinges. And swing it around!"
+],
+[
+"p10w",
+"Same wood, four pieces, nothing left over. Could it work with only three pieces? That took mathematicians over a hundred years."
+],
+[
+"p10x",
+"The proof came in twenty twenty-four: no. Dinner is served!"
+],
+[
+"p11q",
+"Puzzle eleven. Can you cut a bagel into two rings that are linked like a chain? With just one cut?"
+],
+[
+"p11a",
+"Yes! Push the knife through, and go around once. But keep turning the blade: one full turn, for one trip around. Now pull."
+],
+[
+"p11w",
+"Two halves, exactly the same size. And neither of them can leave! They hold on to each other, like links in a chain."
+],
+[
+"p11x",
+"And if you turn the blade only halfway? Then the bagel stays in one piece. It just goes around twice!"
+],
+[
+"p12q",
+"Puzzle twelve. The impossible one. This time, the table is round. Can you cut it into pieces, and build a perfect square?"
+],
+[
+"p12a",
+"Let's try! Cut it like a pizza, and put the slices side by side. One up, one down. Almost a rectangle, and from there, a square would be easy. But look at the edge. It's bumpy!"
+],
+[
+"p12w",
+"So, take more slices. Sixteen. Thirty-two. The bumps get smaller, but they never go away. And they can't! Whenever you cut a curve, one piece gets a round edge, and the other piece gets the matching hollow. But the round edge of the table has no partner. In nineteen sixty-three, mathematicians proved it: with a saw, or with scissors, it's impossible."
+],
+[
+"p12x",
+"But Alfred Tarski had asked a stranger question. What if the pieces can be anything? So wild, that no saw could ever cut them? For sixty-five years, nobody knew. Then, in nineteen ninety, Miklosh Latskovich proved it. It works! You only have to slide the pieces. You don't even have to turn them."
+],
+[
+"p12y",
+"How many pieces? About a one, with fifty zeros. That's as many as there are atoms in the whole Earth! So, circle to square? Impossible with a saw. Possible with math."
+],
+[
+"p13q",
+"Twelve puzzles, and not a single crumb left over. How many did you solve? Write it in the comments!"
+],
+[
+"p13a",
+"And if you try one of them at home, start with the bagel."
+]
+]

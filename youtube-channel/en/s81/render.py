@@ -2,12 +2,12 @@
 import sys,os; D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D+"/../b3")
 from real import *
 class S81(Real):
+    CUT=(("hundred","end"),)
     BEATS=dict(full=("q","This box"),eight=("q","Eight rows"),five=("q","with five"),fit=("q","Can you fit"),yes=("a","Yes"),take=("a","Take one"),shift=("a","and shift"),push=("a","Now push"),sink=("w","The rows"),sudd=("w","And suddenly"),four=("w","the four"),extra=("w","and the extra"),n41=("x","Forty-one"),hundred=("x","And in a"),fm=("x","five more"))
     CAPY=1600; HOLD={"a":.45,"w":.75,"x":1.7}; DISP=[("Eight rows","8 rows"),("with five cans each","with 5 cans each"),("fit one more can","fit 1 more can"),("Take one can","Take 1 can"),("for one more row","for 1 more row"),("the four cans","the 4 cans"),("Forty-one cans","41 cans"),("for one hundred","for 100"),("for five more","for 5 more")]
     def draw(s,c,t):
         s.shade(c,0,430,.62); s.shade(c,1920,1330,.50); A=s.an; N=(5,4)*4+(5,)
-        a=e(t,s.eight,.2)*(1-sm(t,s.fit-.1,.2)); s.title(c,["8 × 5 = *40 cans*"],200,112,a)
-        a=e(t,s.fit,.25)*(1-sm(t,s.yes-.05,.2)); s.title(c,["Can you fit","*1 more can?*"],190,112,a); s.timer(c,t,372)
+        a=e(t,-1,.25)*(1-sm(t,s.yes-.05,.2)); s.title(c,["Can you fit","*1 more can?*"],190,112,a); s.timer(c,t,372)
         for r in range(8): x,y=A(f"r{r}"); s.tagp(c,str(N[r]),x,y,46,"#FFFFFF" if N[r]==5 else YEL,pop(t,s.sink+.10+.10*r,.25))
         x,y=A("r8"); s.tagp(c,"5",x,y,46,"#FFFFFF",pop(t,s.extra+.85,.25))
         g=pop(t,s.sudd+.35,.3)*(1-sm(t,s.n41-.1,.2)); s.title(c,["Space for","a *9th row!*"],190,112,min(1,g),max(.01,g))

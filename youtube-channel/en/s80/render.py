@@ -3,13 +3,14 @@ import sys,os; D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D
 from real import *
 import numpy as np
 class S80(Real):
+    CUT=(("both","little"),)
     BEATS=dict(raining=("q","It's raining"),hole=("q","The hole"),only=("q","but the only"),board=("q","is a cross"),fix=("q","Can you fix"),cut1=("a","Cut from"),cut2=("a","right across"),four=("a","Four pieces"),push=("a","Now push"),perfect=("w","A perfect"),both=("w","Both cuts"),exact=("w","and exactly"),little=("x","Five little"),big=("x","one big"),dry=("x","And everybody"))
     HOLD={"a":.75,"w":.35,"x":1.75}; DISP=[("two straight cuts","2 straight cuts"),("Four pieces","4 pieces"),("Five little squares","5 little squares"),("one big square","1 big square")]
     def draw(s,c,t):
         s.shade(c,0,430,.62); s.shade(c,1920,1330,.50); A=s.an
         x,y=A("hole"); s.tagp(c,"square",x,y,62,"#FFFFFF",pop(t,s.hole+.45,.3)*(1-sm(t,s.fix-.05,.2)))
         x,y=A("cross"); s.tagp(c,"cross",x,y,62,"#FFFFFF",pop(t,s.board+.2,.3)*(1-sm(t,s.fix-.05,.2)))
-        a=e(t,s.fix,.25)*(1-sm(t,s.cut1-.1,.2)); s.title(c,["Can you fix it with","just *2 cuts?*"],190,100,a); s.timer(c,t,372)
+        a=e(t,-1,.25)*(1-sm(t,s.cut1-.1,.2)); s.title(c,["Can you fix it with","just *2 cuts?*"],190,100,a); s.timer(c,t,372)
         for k,ti in((1,s.cut1+.2),(2,s.cut2+.25)): g=pop(t,ti,.25)*(1-sm(t,ti+.80,.15)); s.title(c,[f"cut *{k}*"],200,118,min(1,g),max(.01,g))
         g=pop(t,s.four+.1,.3)*(1-sm(t,s.push+.1,.2)); s.title(c,["*4* pieces"],200,118,min(1,g),max(.01,g))
         g=pop(t,s.perfect+.05,.35)*(1-sm(t,s.both-.05,.2)); s.title(c,["A perfect","*square!*"],190,124,min(1,g),max(.01,g))
