@@ -1,0 +1,20 @@
+{
+ "title": "Can you turn a cross into a square with just 2 cuts? #math #puzzle",
+ "description": "Rain comes in through a square hole in the roof, and the only board you have is a cross. Two straight cuts fix it.\n\nCheck it yourself (Python):\n\nfrom math import hypot, sqrt, isclose\narea = 5                               # a cross of five unit squares\nside = sqrt(area)                      # side of a square of the same size\ncut = 2 * hypot(1, 0.5)                # each cut runs through the middle, 1 across and 1/2 up on both sides\nprint(\"cut:\", round(cut, 4), \" side:\", round(side, 4), \" equal:\", isclose(cut, side))\n\nThe two cuts cross in the middle at a right angle and make four identical pieces. Turn each one half around, and push the corners together.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #puzzle #geometry #shorts",
+ "tags": [
+  "math",
+  "math puzzle",
+  "puzzle",
+  "brain teaser",
+  "guess the answer",
+  "geometry",
+  "riddle",
+  "3d animation",
+  "shorts",
+  "cross to square",
+  "dissection puzzle",
+  "geometry puzzle",
+  "rain"
+ ],
+ "chapters": {}
+}

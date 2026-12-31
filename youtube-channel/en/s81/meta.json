@@ -1,0 +1,19 @@
+{
+ "title": "This box is full. Can you fit 1 more can? #math #puzzle",
+ "description": "Forty cans in straight rows fill the box completely. Staggered rows sink into each other, and can number 41 fits.\n\nCheck it yourself (Python):\n\nfrom math import sqrt\nfor wide, deep in ((5, 8), (10, 10)):\n    rows = int((deep - 1) / (sqrt(3) / 2)) + 1      # staggered rows that fit\n    cans = sum(wide - row % 2 for row in range(rows))\n    print(wide * deep, \"cans in straight rows,\", cans, \"in staggered rows\")\n\nIn a small box the trick doesn't pay off: every second row loses a can, so the box has to be long enough for a whole extra row.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #puzzle #geometry #shorts",
+ "tags": [
+  "math",
+  "math puzzle",
+  "puzzle",
+  "brain teaser",
+  "guess the answer",
+  "geometry",
+  "riddle",
+  "3d animation",
+  "shorts",
+  "packing puzzle",
+  "circle packing",
+  "cans in a box"
+ ],
+ "chapters": {}
+}

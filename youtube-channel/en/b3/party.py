@@ -89,6 +89,9 @@ def halve(o,planes,name="part",cap=None,uvs=.5):
                 if g.normal.dot(n)<0: g.normal_flip()
                 for l in g.loops: l[L].uv=(l.vert.co.dot(u)*uvs,l.vert.co.dot(w)*uvs)
     bm.to_mesh(d); bm.free(); return put(bpy.data.objects.new(name,d))
+def dimple(o,holes,name="holed",m=None):
+    """round holes [(centre, radius)…] taken out of a closed solid"""
+    bm=bmesh.new(); [bmesh.ops.create_uvsphere(bm,u_segments=28,v_segments=16,radius=r,matrix=Matrix.Translation(c)) for c,r in holes]; d=bpy.data.meshes.new("tool"); bm.to_mesh(d); bm.free(); d.materials.append(m or o.data.materials[0]); d.polygons.foreach_set("use_smooth",np.full(len(d.polygons),True)); T=put(bpy.data.objects.new("tool",d)); k=o.modifiers.new("b","BOOLEAN"); k.operation="DIFFERENCE"; k.object=T; k.solver="EXACT"; g=bpy.context.evaluated_depsgraph_get(); e=bpy.data.meshes.new_from_object(o.evaluated_get(g)); bpy.data.objects.remove(T); bpy.data.objects.remove(o); e.polygons.foreach_set("use_smooth",np.array([not(max(abs(q) for q in p.normal)>.9999) for p in e.polygons])); return put(bpy.data.objects.new(name,e))
 class Match:
     """a wooden match of length L; pose(tail,head) puts it between two points"""
     def __init__(s,L=3.0,w=.17,stick="#F1D6A6",head="#D8342B",name="m"):

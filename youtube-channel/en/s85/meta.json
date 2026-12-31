@@ -1,0 +1,20 @@
+{
+ "title": "Can you cut a perfect star with just 1 straight cut? #math #puzzle",
+ "description": "Fold the paper five times, make one straight cut, unfold. All ten edges of the star lie on one line, so one cut makes them all.\n\nCheck it yourself (Python):\n\nfrom math import sqrt\ntip, inner = 1, (3 - sqrt(5)) / 2                     # how far the corners are from the middle\ncorners = [(tip if k % 2 == 0 else inner, 36 * k) for k in range(10)]\ndef fold(angle):                                      # five folds: everything lands in one wedge of 36 degrees\n    a = angle % 72\n    return min(a, 72 - a)\nfolded = [(r, fold(a)) for r, a in corners]\nedges = {tuple(sorted((folded[k], folded[(k + 1) % 10]))) for k in range(10)}\nprint(\"10 edges, different lines after folding:\", len(edges))\n\nAny drawing made of straight lines can be cut out this way. That's the fold-and-cut theorem from the late 1990s. More about it: erikdemaine.org/foldcut\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #puzzle #origami #shorts",
+ "tags": [
+  "math",
+  "math puzzle",
+  "puzzle",
+  "brain teaser",
+  "guess the answer",
+  "geometry",
+  "riddle",
+  "3d animation",
+  "shorts",
+  "fold and cut",
+  "one cut star",
+  "paper star",
+  "origami"
+ ],
+ "chapters": {}
+}

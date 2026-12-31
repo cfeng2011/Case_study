@@ -67,5 +67,24 @@ def pizza(n,Q=1600,seed=7,pep=((0,0),)):
 def bagel(n,W=2048,H=1024,seed=11):
     """crust of a bagel: x runs around the ring, y around the tube (0 = outside, 1/4 = top, 1/2 = hole side, 3/4 = bottom)"""
     y=(np.arange(H)/H)[:,None]; q=(.5+.5*np.cos((y-.25)*2*np.pi)); q=np.clip(q+.35*(noise(W,H,6,seed)-.5)+.16*(noise(W,H,24,seed+1,3)-.5),0,1)[...,None]; L=[np.array([int(c[i:i+2],16) for i in(1,3,5)],float) for c in("#E9C48C","#D79A4F","#B06421")]; a=np.where(q<.55,L[0]*(1-q/.55)+L[1]*(q/.55),L[1]*(1-(q-.55)/.45)+L[2]*((q-.55)/.45)); arr(a[::-1],n)
+def cheese(n,base="#FFB820",dark="#D27A08",light="#FFDC74",seed=21,Q=1024,m=13,big=62):
+    """cheese: smooth yellow with round holes, shaded so that they look deep; repeats at the edges"""
+    r=np.random.default_rng(seed); s=skia.Surface(Q,Q); c=s.getCanvas(); c.clear(C(base)); O=[]
+    for _ in range(4000):
+        if len(O)>=m: break
+        x,y,q=r.random()*Q,r.random()*Q,14+big*r.random()**2
+        if any(math.hypot((x-u+Q/2)%Q-Q/2,(y-v+Q/2)%Q-Q/2)<q+w+26 for u,v,w in O): continue
+        O.append((x,y,q))
+        for dx in(-Q,0,Q):
+            for dy in(-Q,0,Q):
+                X,Y=x+dx,y+dy; c.drawCircle(X+q*.05,Y+q*.07,q*1.05,P(light)); p=skia.Paint(AntiAlias=True); p.setShader(skia.GradientShader.MakeRadial(skia.Point(X+q*.28,Y+q*.34),q*1.35,[C(base),C(dark)],[.10,1.])); c.drawCircle(X,Y,q,p)
+    x=np.array(s.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType))[...,:3].astype(float); arr(x*(.95+.09*noise(Q,Q,5,seed)[...,None]),n)
+def shingles(n,cols=("#B5523B","#A8452F","#C2604A","#9C3E2B"),line="#5E2016",Q=1024,k=6,seed=31):
+    """roof tiles in rows, rounded at the lower end"""
+    r=np.random.default_rng(seed); s=skia.Surface(Q,Q); c=s.getCanvas(); c.clear(C(line)); q=Q/k
+    for j in range(k,-2,-1):
+        for i in range(-1,k+1):
+            x=(i+(.5 if j%2 else 0))*q; y=j*q; h=cols[int(np.random.default_rng(seed+(i%k)*7+(j%k)*131).random()*len(cols))]; c.save(); b=skia.Path(); b.addRoundRect(skia.Rect.MakeXYWH(x+4,y-q*.6,q-8,q*1.62),q*.36,q*.36); g=skia.Paint(AntiAlias=True); g.setShader(skia.GradientShader.MakeLinear([skia.Point(0,y),skia.Point(0,y+q*1.02)],[C(line),C(h),C(h)],[0.,.30,1.])); c.drawPath(b,P(line,1.,10)); c.drawPath(b,g); c.restore()
+    x=np.array(s.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType))[...,:3].astype(float); arr(x*(.88+.22*noise(Q,Q,7,seed)[...,None]),n)
 if __name__=="__main__":
-    os.makedirs(D,exist_ok=True); fabrics(); wood("floor","#6E4526","#A9713F",5); wood("oak","#B98A54","#E2BC85",9); wood("walnut","#4A2C1A","#7B4C2C",12); paper("wall","#24407A","#3E63AE"); tiles("tiles","#3C7C93","#5BA0B0","#DCEBEA"); paper("wall2","#7C3246","#9C4D60",seed=2); crumb("sponge","#F6DC9C","#DDB464",3); crumb("bread","#F3DFB4","#D9BA84",5,m=1300,big=12); bagel("bagel"); pizza("pizza",pep=[(.0,.52),(.48,.30),(.55,-.22),(.18,-.55),(-.32,-.50),(-.60,-.08),(-.42,.40),(.10,.06),(-.14,-.14)]); print(sorted(os.listdir(D)))
+    os.makedirs(D,exist_ok=True); fabrics(); wood("floor","#6E4526","#A9713F",5); wood("oak","#B98A54","#E2BC85",9); wood("walnut","#4A2C1A","#7B4C2C",12); paper("wall","#24407A","#3E63AE"); tiles("tiles","#3C7C93","#5BA0B0","#DCEBEA"); paper("wall2","#7C3246","#9C4D60",seed=2); crumb("sponge","#F6DC9C","#DDB464",3); crumb("bread","#F3DFB4","#D9BA84",5,m=1300,big=12); bagel("bagel"); cheese("cheese"); cheese("cheese2","#FFD057","#E0962A","#FFEBA8",seed=5,m=16,big=44); shingles("shingle"); pizza("pizza",pep=[(.0,.52),(.48,.30),(.55,-.22),(.18,-.55),(-.32,-.50),(-.60,-.08),(-.42,.40),(.10,.06),(-.14,-.14)]); print(sorted(os.listdir(D)))

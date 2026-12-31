@@ -13,7 +13,7 @@ class S76(Real):
         g=e(t,s.halfway+.1,.25)*(1-sm(t,s.twice-.05,.2)); s.title(c,["Only *half a turn*","of the blade?"],200,104,g)
         g=pop(t,s.twice,.35); s.title(c,["*1 piece,*","around twice"],200,116,min(1,g),max(.01,g))
         v=(t-s.stays-.9)/max(1.,s.total-.35-s.stays-.9)
-        if 0<v<1: x,y=A("bead"); s.tagp(c,"lap 1" if v<.5 else "lap 2",min(max(x,110),970),y-78,54,YEL,min(1,v*20,(1-v)*20))
+        if 0<v<1: x,y=A("bead"); s.tagp(c,"lap 1" if v<.5 else "lap 2",min(max(x,110),970),min(y-78,1395),54,YEL,min(1,v*20,(1-v)*20))
     def sounds(s):
         K0=s.around-.10; KD=max(2.,s.pull-K0-.45); n=16
         o=[(s.linked+.1*i,"bell",note(8+2*i),.26,-.2+.2*i) for i in range(3)]+[(s.push+.05,"clack",1400.,.5,0),(s.push+.12,"wood",180.,.5,0)]+[(K0+KD*(i+.5)/n,"clack",1250. if i%2 else 1500.,.36,.6*math.sin(math.tau*i/n)) for i in range(n)]+[(K0+KD*i/8,"mar",note(3+i),.28,.6*math.sin(math.tau*i/8)) for i in range(8)]

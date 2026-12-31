@@ -152,10 +152,15 @@ class Show(lib.Episode):
         x=x+mix(s.total,ui)*.8; R=np.random.default_rng(1); u=np.arange(int(.45*SR))/SR; wh=(np.convolve(R.normal(size=len(u)),np.ones(30)/30,"same")*np.sin(np.pi*u/.45)**2*.42).astype(np.float32)
         for a,k in s.UI:
             if k=="whoosh": i=int(max(0,a)*SR); m=min(len(wh),n-i); m>0 and x.__setitem__(slice(i,i+m),x[i:i+m]+wh[:m,None])
+        b=s.bed(n)
+        if b is not None: x[:n]+=b*(.35+.65*duck[:,None]).astype(np.float32)
         if s.PAD:
             lib.music(out+"/m.wav",s.total); m=np.frombuffer(subprocess.check_output(["ffmpeg","-v","error","-i",out+"/m.wav","-f","f32le","-ac","1","-ar",str(SR),"-"]),np.float32)[:n]; x[:len(m)]+=m[:,None]*s.PAD
         y=v[:,None]+x[:n]; y=y/max(1,np.abs(y).max()/.95); wav(out+"/a.wav",y); return ev
     SIMVOL,PAD=.62,.045
+    def bed(s,n):
+        """background noise (n,2), like rain"""
+        return None
     def extra_sound(s): return []
     def chunk(s,i,a,b,out):
         w,h=int(s.W*s.Z),int(s.H*s.Z); p=subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","bgra","-s",f"{w}x{h}","-r","60","-i","-","-c:v","libx264","-preset","veryfast","-crf","17" if s.v else "18","-threads","1","-pix_fmt","yuv420p","-colorspace","bt709","-color_primaries","bt709","-color_trc","bt709","-vf","scale=out_color_matrix=bt709",f"{out}/c{i:03}.mp4"],stdin=subprocess.PIPE); f=surf(w,h); c=f.getCanvas(); c.scale(s.Z,s.Z)

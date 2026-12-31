@@ -1,0 +1,19 @@
+{
+ "title": "How many half-filled glasses make 1 full glass? #math #puzzle",
+ "description": "Filled to half the height: that looks like half a drink. In a cone it's far less.\n\nCheck it yourself (Python):\n\nhalf = 0.5 ** 3                       # half as high, half as wide, half as deep\nprint(\"filled to half the height:\", half, \"of a full glass\")\nprint(\"glasses you need:\", 1 / half)\nprint(\"filled to 80 percent:\", round(0.8 ** 3 * 100, 1), \"percent of the drink\")\n\nIt works for every cone, no matter how wide it is.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #puzzle #volume #shorts",
+ "tags": [
+  "math",
+  "math puzzle",
+  "puzzle",
+  "brain teaser",
+  "guess the answer",
+  "geometry",
+  "riddle",
+  "3d animation",
+  "shorts",
+  "cone volume",
+  "martini glass",
+  "volume puzzle"
+ ],
+ "chapters": {}
+}

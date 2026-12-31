@@ -1,0 +1,19 @@
+{
+ "title": "Can you cut a square cake fairly for 7 people? #cake #math #puzzle",
+ "description": "Same amount of cake and same amount of frosting for everybody. Forget the angles and measure the edge.\n\nCheck it yourself (Python):\n\npeople, n = 7, 2800                   # 2800 small steps around the cake\ndef rim(i):\n    k, u = divmod(i % n, n // 4)\n    u = u * 4 / n\n    return [(u, 0), (1, u), (1 - u, 1), (0, 1 - u)][k]\ndef thin(i):                          # thin triangle, its tip in the middle of the cake\n    (x, y), (u, v) = rim(i), rim(i + 1)\n    return abs((x - .5) * (v - .5) - (u - .5) * (y - .5)) / 2\nfor p in range(people):\n    a = 154 + p * n // people\n    print(\"piece\", p + 1, \"area\", round(sum(thin(i) for i in range(a, a + n // people)), 6))\n\nEvery piece is made of triangles whose height is half the side of the cake. Same edge, same area, and the same strip of frosting on the side.\n\nAnimation generated with code. Narration is an AI voice.\n\n#cake #math #puzzle #shorts",
+ "tags": [
+  "math",
+  "math puzzle",
+  "puzzle",
+  "brain teaser",
+  "guess the answer",
+  "geometry",
+  "riddle",
+  "3d animation",
+  "shorts",
+  "fair cake cutting",
+  "square cake",
+  "cake puzzle"
+ ],
+ "chapters": {}
+}

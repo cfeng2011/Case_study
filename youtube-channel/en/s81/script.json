@@ -1,0 +1,18 @@
+[
+[
+"q",
+"This box is full. Eight rows, with five cans each. Can you fit one more can into the same box?"
+],
+[
+"a",
+"Yes! Take one can out of every second row, and shift those rows by half a can. Now push everything together."
+],
+[
+"w",
+"The rows sink into each other's gaps. And suddenly, there's space for one more row: the four cans from before, and the extra one!"
+],
+[
+"x",
+"Forty-one cans, same box! And in a box for one hundred, this trick makes space for five more."
+]
+]
