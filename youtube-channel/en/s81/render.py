@@ -2,7 +2,7 @@
 import sys,os; D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D+"/../b3")
 from real import *
 class S81(Real):
-    CUT=(("hundred","end"),)
+    CUT=(("hundred","end"),); FY=-1165
     BEATS=dict(full=("q","This box"),eight=("q","Eight rows"),five=("q","with five"),fit=("q","Can you fit"),yes=("a","Yes"),take=("a","Take one"),shift=("a","and shift"),push=("a","Now push"),sink=("w","The rows"),sudd=("w","And suddenly"),four=("w","the four"),extra=("w","and the extra"),n41=("x","Forty-one"),hundred=("x","And in a"),fm=("x","five more"))
     CAPY=1600; HOLD={"a":.45,"w":.75,"x":1.7}; DISP=[("Eight rows","8 rows"),("with five cans each","with 5 cans each"),("fit one more can","fit 1 more can"),("Take one can","Take 1 can"),("for one more row","for 1 more row"),("the four cans","the 4 cans"),("Forty-one cans","41 cans"),("for one hundred","for 100"),("for five more","for 5 more")]
     def draw(s,c,t):

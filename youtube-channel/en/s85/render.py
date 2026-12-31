@@ -2,7 +2,7 @@
 import sys,os; D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D+"/../b3")
 from real import *
 class S85(Real):
-    CUT=(("folds","more"),)
+    CUT=(("folds","more"),); FY=0
     BEATS=dict(can=("q","Can you cut"),star=("q","star"),just=("q","with just"),fold=("a","Fold it first"),half=("a","In half"),o1=("a","over"),o2=("a","over",.48),o3=("a","over",.98),o4=("a","over",1.46),now=("a","Now make"),cutt=("a","one straight cut"),unf=("w","And unfold"),perf=("w","A perfect"),folds=("w","The folds"),ten=("w","all ten"),line=("w","on one"),more=("x","And it's not"),fac=("x","Folding and"),anys=("x","any shape"),stra=("x","straight sides"))
     THINK=2.3; HOLD={"a":1.15,"w":.75,"x":1.5}; DISP=[("just one straight cut?","just 1 straight cut?"),("make one straight cut","make 1 straight cut"),("all ten edges","all 10 edges"),("on one single line","on 1 single line"),("Folding and one cut","Folding and 1 cut")]
     def draw(s,c,t):

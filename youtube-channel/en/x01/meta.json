@@ -1,0 +1,23 @@
+{
+ "title": "12 Cutting Puzzles, From Easy to IMPOSSIBLE",
+ "description": "One straight cut turns a square of paper into a perfect star. One cut turns a bagel into two linked rings. And the last puzzle stayed open for 65 years. Four seconds to think, then the answer. How many of the 12 can you solve?\n\n0:00 Can you solve all 12?\n0:16 1. Cake for eight\n0:51 2. One pizza, four cuts\n1:30 3. The blanket with a hole\n2:04 4. Seven nights, one gold chain\n2:41 5. The square cake\n3:18 6. The hole in the roof\n3:52 7. Two blankets, one bed\n4:28 8. A star with one cut\n5:01 9. The cube of cheese\n5:33 10. The triangle table\n6:08 11. The bagel\n6:44 12. The round table\n8:01 How many did you solve?\n\nHow many did you get? Tell me in the comments, and tell me which one fooled you. If you try one at home, start with the bagel.\n\nThe small print, for the curious:\n1: The third cut goes through all four pieces at once, so every cut doubles the number. Ten cuts would make 1,024.\n2: The most pieces with n straight cuts: n × (n + 1) / 2 + 1. With 5 cuts it's 16.\n3: 6 × 12 patches minus a hole of 8 are 64, and 64 = 8 × 8.\n4: Open link 3 and you have 1, 2 and 4. Every number up to 7 is a sum of those. Two cuts are enough for 23 links.\n5: Every piece is made of triangles that reach from the edge to the middle, and they are all equally high.\n6: The cross has 5 little squares, so the big square has a side of √5, and that's exactly how long both cuts are.\n7: One of the oldest proofs of the Pythagorean theorem. It works with any two squares.\n8: Any shape with straight sides can be made with folding and one straight cut. Erik Demaine, Martin Demaine and Anna Lubiw proved it: https://erikdemaine.org/foldcut/\n9: The cut has to go through the middle of the cube, at right angles to the line from corner to corner.\n10: Henry Dudeney's puzzle, more than 100 years old. That three pieces can't do it was proved in 2024: https://arxiv.org/abs/2412.03865\n11: George Hart's bagel: https://georgehart.com/bagel/bagel.html\n12: Alfred Tarski's question from 1925. Dubins, Hirsch and Karush showed in 1963 that it can't work with scissors. Miklós Laczkovich proved in 1990 that it does work with pieces that no scissors could cut. His estimate: about 10^50 pieces, moved without turning a single one. The dust in the video is only a picture. Nobody can draw the real pieces.\n\nCheck it yourself (Python):\n\n# 2: most pieces with n cuts\nfor n in range(1, 11):\n    print(n, \"cuts:\", n * (n + 1) // 2 + 1, \"pieces\")\n\n# 4: which nights can you pay with 1, 2 and 4?\nfrom itertools import combinations\nlinks = [1, 2, 4]\nprint(sorted(sum(c) for k in (1, 2, 3) for c in combinations(links, k)))\n\n# 12: how big is the square?\nfrom math import pi, sqrt\nprint(\"radius 1 meter, side:\", round(sqrt(pi), 4), \"meters\")\n\nAnimation generated with code. Narration is an AI voice.\n\n#puzzle #math #brainteaser",
+ "tags": [
+  "puzzle",
+  "puzzles",
+  "cutting puzzles",
+  "math puzzles",
+  "brain teaser",
+  "brain teasers",
+  "riddles",
+  "can you solve",
+  "geometry puzzles",
+  "linked bagel",
+  "fold and cut",
+  "star with one cut",
+  "pizza cutting puzzle",
+  "squaring the circle",
+  "dissection puzzle",
+  "dudeney",
+  "math"
+ ]
+}

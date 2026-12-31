@@ -14,7 +14,7 @@ def board(w,l,m=None,h=.36,legs=True,z=-3.4,r=.16):
 class Friend:
     """a ball with eyes and a mouth; look: where the pupils go (-1..1, right and up on the screen); mood 1 happy .. -1 sad"""
     def __init__(s,name,x=0,y=0,z=.1,r=1.,hat="cap",lean=.30):
-        s.n=name; s.r=r; s.p=np.array([x,y,z],float); k=r/1.18; s.k=k; s.skin=mat("skin"+name,SKIN[name],.42,spec=.35,coat=.2,emit=.06); s.h=ball("head",(x,y,z),r,s.skin); s.eyes=[]
+        s.n=name; s.r=r; s.p=np.array([x,y,z],float); s.at=s.p.copy(); k=r/1.18; s.k=k; s.skin=mat("skin"+name,SKIN[name],.42,spec=.35,coat=.2,emit=.06); s.h=ball("head",(x,y,z),r,s.skin); s.eyes=[]
         for d in(-.42,.42):
             V,F=tube([(d*k+.27*k*math.cos(a),0,-.17*k*math.sin(a)) for a in np.linspace(0,math.pi,12)],.045*k,8); s.eyes.append((ball("eye",(0,0,0),.29*k,mat("eyew","#FFFFFF",.25,coat=.5)),ball("pup",(0,0,0),.165*k,mat("pupil","#0B1020",.2,coat=.6)),mesh("lid",V,F,mat("pupil")),d))
         s.m=mesh("mouth",*tube(s._mouth(1.),.05*k,8),mat("mouth","#5A1626",.4))
@@ -116,3 +116,26 @@ def pizza(R=2.6,n=96):
     t=1+(m-1)*n; F+=[(t+i,t+(i+1)%n,len(V)-1) for i in range(n)]; MI+=[1]*n; UV=[]
     for f,mi in zip(F,MI): UV+=[(.5+V[i][0]/R/2/.868*.91,.5+V[i][1]/R/2/.868*.91) if mi else (math.atan2(V[i][1],V[i][0])*1.2,V[i][2]*2) for i in f]
     return mesh("pizza",V,F,[mat("crust","#D9954A",.6,"bread",(1.,1.),spec=.3),mat("pizza",rough=.38,tex="pizza",spec=.5,coat=.15)],UV,MI)
+
+class Scales:
+    """kitchen balance: two dishes on a beam along x; pose(th) tilts it (right side down for th above 0) and returns where the dishes are"""
+    def __init__(s,at=(0,-2.4),L=2.4,rp=1.85,z=.95,dish="#FFFFFF",dial=True):
+        br=mat("brass","#D9A441",.28,metal=.9,spec=.6); wd=mat("wal",rough=.4,tex="walnut",rep=(.5,1.),coat=.4); s.L,s.z,s.at=L,z,np.array(at,float); x,y=at
+        ft=lathe("foot",[(0,0),(1.02,0),(1.05,.05),(1.0,.14),(.40,.20),(.20,.30),(.15,.45),(.13,z)],wd,56); ft.location=(x,y,0); b=box("beam",(0,0,0),(2*L,.20,.17),br,.06,4); k=ball("knob",(0,0,0),.21,br,32); j=[ball("kn",(d*L,0,.02),.15,br,24) for d in(-1,1)]; s.beam=group("beamg",[b,k,*j]); s.pan=[]
+        for d in(-1,1):
+            c=lathe("dish",[(0,.34),(rp*.80,.34),(rp*.93,.40),(rp,.52),(rp*1.025,.52),(rp*.95,.36),(rp*.82,.29),(.30,.29),(.09,.22),(.08,0),(0,0)],mat("dish"+dish,dish,.22,spec=.6,coat=.5),72); r=ring("drim",rp*1.01,.03,br,72); r.location.z=.525; s.pan.append(group("pang",[c,r]))
+        s.dial=None
+        if dial:
+            f=lathe("face",[(0,0),(.60,0),(.60,.07),(0,.07)],mat("dface","#FFFDF5",.5,emit=.12),48); r=ring("dr",.61,.055,br,48); r.location.z=.05; tk=[]
+            for i in range(-3,4): a=math.pi/2-i*.32; tk.append(mesh("tk",*tube([(.40*math.cos(a),.40*math.sin(a),.085),(.53*math.cos(a),.53*math.sin(a),.085)],.022 if i else .034,6),mat("tkm" if i else "tk0","#20304F" if i else "#2FBF5B",.5,emit=0 if i else .5)))
+            n=mesh("nd",*tube([(0,-.14,.11),(0,.44,.11)],[.045,.018],8),mat("needle","#E5302F",.35,emit=.3)); h=ball("nh",(0,0,.11),.07,br,18); s.needle=group("ndg",[n]); s.dial=group("dialg",[f,r,h,*tk,s.needle]); s.dial.rotation_euler=(math.pi/2+RX,0,0); s.dial.location=(x,y-.02,z+.72); st=mesh("dst",*tube([(x,y,z),(x,y,z+.45)],.07,10),br)
+        s.root=group("scaleg",[ft,s.beam,*s.pan]+([s.dial,st] if dial else [])); s.all=[o for o in s.root.children_recursive if o.type=="MESH"]
+    def pose(s,th,p=0.,on=True,dy=0.):
+        """th: tilt in radians, p: the whole thing higher by p, dy: moved back by dy"""
+        x,y=s.at; s.root.location=(0,dy,p); s.beam.location=(x,y,s.z); s.beam.rotation_euler=(0,th,0); o=[]; [show(q,on) for q in s.all]
+        for d,g in zip((-1,1),s.pan): q=(x+d*s.L*math.cos(th),y,s.z-d*s.L*math.sin(th)+.05); g.location=q; o.append((q[0],q[1]+dy,q[2]+.345+p))
+        if s.dial: s.needle.rotation_euler=(0,0,-th*3.2)
+        return o
+def step(t,t0,w=7.5,d=3.2):
+    """how a scale answers to a weight put on at t0: 0 before, swings, settles at 1"""
+    u=t-t0; return 0. if u<=0 else 1-math.exp(-d*u)*(math.cos(w*u)+d/w*math.sin(w*u))

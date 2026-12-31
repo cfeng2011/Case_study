@@ -63,11 +63,12 @@ def _tone(kind,f,n):
     if kind=="mar": return (np.sin(2*np.pi*f*u)*np.exp(-u*9)+.32*np.sin(2*np.pi*3.93*f*u)*np.exp(-u*26)+.10*np.sin(2*np.pi*9.2*f*u)*np.exp(-u*60))*np.minimum(1,u*1500)      # marimba
     if kind=="bell": return (np.sin(2*np.pi*f*u)*np.exp(-u*3.2)+.4*np.sin(2*np.pi*2.76*f*u)*np.exp(-u*6)+.2*np.sin(2*np.pi*5.4*f*u)*np.exp(-u*11))*np.minimum(1,u*900)
     if kind=="clack": return (np.sin(2*np.pi*f*u)*np.exp(-u*70)+.6*np.sin(2*np.pi*2.4*f*u)*np.exp(-u*110)+.35*np.random.default_rng(3).normal(size=n)*np.exp(-u*260))
+    if kind=="wood": return (np.sin(2*np.pi*f*u)*np.exp(-u*26)+.55*np.sin(2*np.pi*2.71*f*u)*np.exp(-u*48)+.28*np.sin(2*np.pi*5.15*f*u)*np.exp(-u*85)+.22*np.random.default_rng(5).normal(size=n)*np.exp(-u*320))*np.minimum(1,u*2500)      # a knock on wood
     if kind=="thud": return np.sin(2*np.pi*(f*u-f*.35*u*u))*np.exp(-u*11)*np.minimum(1,u*600)
     if kind=="tick": return np.sin(2*np.pi*f*u)*np.exp(-u*55)
     if kind=="soft": return np.sin(2*np.pi*f*u)*np.exp(-u*5)*np.minimum(1,u*60)
     raise KeyError(kind)
-LEN=dict(mar=.55,bell=1.6,clack=.09,thud=.4,tick=.09,soft=1.); _tc={}
+LEN=dict(mar=.55,bell=1.6,clack=.09,thud=.4,wood=.28,tick=.09,soft=1.); _tc={}
 def mix(total,ev,cap=.5,rate=400):
     """ev: (time, kind, frequency, loudness 0..1, pan -1..1). Stereo array. At most `rate` notes a second: the rest is dropped evenly, loudest first."""
     n=int(total*SR); x=np.zeros((n+2*SR,2),np.float32); B={}

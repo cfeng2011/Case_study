@@ -6,7 +6,7 @@ EN=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path[:0]=[EN
 import enlib,lib; from show import *
 FPS=30; WD=os.environ.get("WORK","/tmp/claude-0/s/791909806012/scratchpad/work"); BLP=os.environ.get("BL","/tmp/claude-0/s/791909806012/scratchpad/bl/bin/python")
 class Real(Show):
-    BEATS={}; HOLD={}; THINK=2.1; DISP=(); PW=810; SPP=4; JOBS=1; CAPY=1510; ASK=""; ASK_Y=250; NIGHT=None; PH=0; ENV={}; LG=(.10,.20); CUT=(); FOLLOW="A new puzzle *every day*"      # CUT: ((beat where something goes out, beat where it goes on or "end"),…)
+    BEATS={}; HOLD={}; THINK=2.1; DISP=(); PW=810; SPP=4; JOBS=1; CAPY=1510; ASK=""; ASK_Y=250; NIGHT=None; PH=0; ENV={}; LG=(.10,.20); CUT=(); FOLLOW="A new puzzle *every day*"; FY=-128      # CUT: ((beat where something goes out, beat where it goes on or "end"),…)
     def __init__(s,d):
         s.v=True; s.scene=d+"/scene.py"; s.R=[types.SimpleNamespace(disp=list(s.DISP))]; s.W,s.H=1080,1920; s.Z=4/3; lib.W,lib.H,lib.FPS=1080,1920,FPS; s.CHAP=False; s.LEAD,s.GAP=s.LG; s.PAUSE={"q":s.THINK+.15,**s.HOLD}; lib.Episode.__init__(s,d); s.SFX=[]; s.UI=[]
         s.b={k:s.t0[v[0]]+s.at(v[0],v[1])+(v[2] if len(v)>2 else 0) for k,v in s.BEATS.items()}; s.b["cd"]=s.t0["q"]+s.al["q"][1][-1]+.08; s.b["go"]=s.b["cd"]+s.THINK; s.b["total"]=s.total; s.chunks(); s.R=[]; s.out=f"{WD}/{s.name}"; s.pl=s.out+"/plates"; s._im={}
@@ -45,7 +45,7 @@ class Real(Show):
     def follow(s,c,t):
         left=(len(s.F)-(int(t*FPS+1e-6)-sum(1 for f in range(int(s.total*FPS)) if f<=t*FPS and any(a<=f/FPS<b for a,b in s.holes))))/FPS; g=pop(2.3-left,0,.3) if left<2.3 else 0
         if g<=0 or not s.FOLLOW: return
-        A=[(p,j%2) for j,p in enumerate(s.FOLLOW.split("*")) if p]; f=50; w=sum(tw(p,f) for p,_ in A); c.save(); c.translate(540,s.CAPY-128); c.scale(g,g); rr(c,-w/2-34,-44,w+68,84,42,"#0B142B",.82); X=-w/2
+        A=[(p,j%2) for j,p in enumerate(s.FOLLOW.split("*")) if p]; f=50; w=sum(tw(p,f) for p,_ in A); c.save(); c.translate(540,s.CAPY+s.FY); c.scale(g,g); rr(c,-w/2-34,-44,w+68,84,42,"#0B142B",.82); X=-w/2
         for p,h in A: text(c,p,X,17,f,YEL if h else "#FFFFFF",1,800,"l"); X+=tw(p,f)
         c.restore()
     def extra_sound(s): return s.sounds()
