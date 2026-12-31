@@ -1,0 +1,19 @@
+{
+ "title": "Can you cut 8 equal pieces with just 3 cuts? #cake #math #puzzle",
+ "description": "Eight guests, one cake, three straight cuts. The first solution is equal but not fair: only half of the pieces get cherries. So here's a better one.\n\nCheck it yourself (Python):\n\npieces = 1\nfor cut in (1, 2, 3):\n    pieces = pieces * 2\n    print(\"after cut\", cut, \"there are\", pieces, \"pieces\")\n\nThree straight cuts through a cake that stays in place give at most 8 pieces, too. By moving the pieces first, every cut can hit all of them.\n\nAnimation generated with code. Narration is an AI voice.\n\n#cake #math #puzzle #shorts",
+ "tags": [
+  "math",
+  "math puzzle",
+  "puzzle",
+  "brain teaser",
+  "guess the answer",
+  "geometry",
+  "riddle",
+  "3d animation",
+  "shorts",
+  "cake puzzle",
+  "cut the cake",
+  "3 cuts 8 pieces"
+ ],
+ "chapters": {}
+}

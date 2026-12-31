@@ -1,23 +1,24 @@
 {
- "title": "Is 0.999… Really 1? 8 Infinity Questions, Guess First",
- "description": "0.999…, and the nines never stop. Is that a tiny bit less than 1, or is it exactly 1? That's round 8. Before it come seven more questions about infinity, and you guess before every answer. One point for each one you get right.\n\n@CHAPTERS@\n\nHow many did you get? Tell me in the comments, and tell me which answer you still don't believe.\n\nThe small print, for the curious:\n1: The hotel was David Hilbert's idea. Every guest on every bus gets a room, because you can count them all, one diagonal after the other.\n2: The first drop takes 1 second. After that, 1.6 + 1.28 + 1.024 + … adds up to exactly 8. A real ball stops sooner.\n3: The Koch snowflake. The first triangle has sides of 10 cm. You couldn't build it, of course: after 19 rounds, the new triangles would be smaller than an atom.\n4: One book per level. With counterweights you get further with fewer books. The tower is 272,400,600 books of 2 cm.\n5: The rope stretches evenly and all the time. Light really can reach us from galaxies that were always moving away faster than light, but not from everywhere: the expansion speeds up, and some light leaving today will never arrive.\n6: Gabriel's horn, studied by Evangelista Torricelli in the 17th century. Its radius is 1 divided by the distance (1 = 10 cm), starting at 1.\n7: The Ross-Littlewood paradox. Every round takes half as long as the one before, so infinitely many fit into one minute. Which balls are left depends on which ones you take out, and people still argue about it.\n8: The difference between 0.999… and 1 would have to be smaller than every positive number, so there is none.\n\nCheck it yourself (Python):\n\n# 2: the last bounce\ntime, speed = 1, 1                       # the first drop takes 1 second\nfor bounce in range(200):\n    speed *= 0.8                         # a fifth of the speed is gone\n    time += 2 * speed                    # up and down again\nprint(round(time, 9), \"seconds\")\n\n# 4: the leaning stack\nreach, books, goal = 0, 0, 1\nwhile goal != 4:\n    books += 1\n    reach += 1 / (2 * books)             # 1/2 + 1/4 + 1/6 + 1/8 + ...\n    if max(reach, goal) == reach:\n        print(goal, \"book lengths:\", books, \"books\")\n        goal += 1\n\n# 5: the ant\nfrom math import log, exp\n\ndef done(t):                             # share of the rope the ant has walked after t seconds\n    return 0.1 * log(1 + t)              # rope: 1 meter at the start, 1 meter longer every second\n\nt = exp(10) - 1\nprint(done(t), \"after\", t / 3600, \"hours, rope:\", (1 + t) / 1000, \"km\")\n\n# 7: ten in, one out\nfrom collections import deque\n\nvase, ball = deque(), 0\nfor turn in range(1, 1001):\n    for _ in range(10):\n        ball += 1\n        vase.append(ball)\n    out = vase.popleft()                 # the lowest number\n    assert out == turn                   # ball 1 leaves in round 1, ball 2 in round 2 ...\nprint(len(vase), \"balls after 1,000 rounds\")\n\nEvery picture here is computed. Animation generated with code. Narration is an AI voice.\n\n#infinity #math #quiz",
+ "title": "12 Infinity Paradoxes. The Last One Has No Answer",
+ "description": "0.999…, and the nines never stop. Is that a tiny bit less than 1, or is it exactly 1? That's question 8 of 12, and they get stranger every time. You guess before every answer. One point for each one you get right.\n\n@CHAPTERS@\n\nHow many did you get out of 12? Tell me in the comments, and tell me which answer you still don't believe.\n\nThe small print, for the curious:\n1: David Hilbert's idea. Every guest on every bus gets a room, because you can count them all, one diagonal after the other.\n2: The first drop takes 1 second. After that, 1.6 + 1.28 + 1.024 + … adds up to exactly 8. A real ball stops sooner.\n3: The Koch snowflake, starting with sides of 10 cm. After 19 rounds, the new triangles would be smaller than an atom.\n4: One book per level. With counterweights you get further with fewer books.\n5: Light really can reach us from galaxies that were always moving away faster than light, but not from everywhere: the expansion speeds up, and some light leaving today will never arrive.\n6: Gabriel's horn. Its radius is 1 divided by the distance (1 = 10 cm), starting at 1.\n7: The Hilbert curve (1891). No single round fills the square, but the curve you get in the limit hits every point.\n8: The gap between 0.999… and 1 would have to be smaller than every positive number, so there is none.\n9: Riemann's rearrangement theorem. It needs a sum in which the plus numbers alone are endless, and the minus numbers, too.\n10: The Ross-Littlewood paradox. Every round takes half as long as the one before. People still argue about it.\n11: Conway's soldiers. The answer is for any finite number of jumps. Simon Tatham and Gareth Taylor found the way with infinitely many.\n12: Thomson's lamp (1954). The rule covers every moment before two minutes, but not the one at two minutes.\n\nCheck it yourself (Python):\n\n# 2: the last bounce\ntime, speed = 1, 1                       # the first drop takes 1 second\nfor bounce in range(200):\n    speed *= 0.8                         # a fifth of the speed is gone\n    time += 2 * speed                    # up and down again\nprint(round(time, 9), \"seconds\")\n\n# 5: the ant\nfrom math import log, exp\n\ndef done(t):                             # share of the rope the ant has walked after t seconds\n    return 0.1 * log(1 + t)              # rope: 1 meter at the start, 1 meter longer every second\n\nt = exp(10) - 1\nprint(done(t), \"after\", t / 3600, \"hours, rope:\", (1 + t) / 1000, \"km\")\n\n# 9: shuffle the sum\ndef add(plus, minus):                   # 1 + 1/3 + … and 1/2 + 1/4 + …, taken in turn\n    total, p, m = 0, 1, 2\n    for _ in range(100000):\n        for _ in range(plus): total += 1 / p; p += 2\n        for _ in range(minus): total -= 1 / m; m += 2\n    return round(total, 3)\nprint(add(1, 1), add(1, 2), add(4, 1))   # 0.693 0.347 1.386\n\n# 11: row five\ng = (5 ** 0.5 - 1) / 2                   # g + g * g = 1, so no jump can raise the total\narmy = sum(g ** (5 + abs(x) + y) for x in range(-80, 81) for y in range(80))\nprint(round(army, 9))                    # the whole endless army: 1.0, and the goal costs 1\n\nEvery picture here is computed. Animation generated with code. Narration is an AI voice.\n\n#infinity #math #paradox",
  "tags": [
   "infinity",
   "infinity paradox",
-  "0.999",
+  "infinity paradoxes",
+  "paradox",
+  "math paradox",
   "0.999 equals 1",
   "math quiz",
-  "math paradox",
-  "paradox",
   "brain teaser",
   "hilbert hotel",
   "gabriel's horn",
+  "thomson's lamp",
+  "hilbert curve",
+  "riemann rearrangement",
+  "ross littlewood paradox",
   "koch snowflake",
   "ant on a rubber rope",
-  "ross littlewood paradox",
-  "book stacking problem",
-  "quiz",
-  "guess the answer"
+  "conway soldiers"
  ],
  "chapters": {
   "intro": "Is it 1 or not?",
@@ -27,8 +28,12 @@
   "q4": "4. The leaning stack",
   "q5": "5. The rubber rope",
   "q6": "6. The endless horn",
-  "q7": "7. Ten in, one out",
+  "q7": "7. The endless line",
   "q8": "8. 0.999…",
+  "q9": "9. Shuffle the sum",
+  "q10": "10. Ten in, one out",
+  "q11": "11. Row five",
+  "q12": "12. The last switch",
   "end": "What's your score?"
  }
 }

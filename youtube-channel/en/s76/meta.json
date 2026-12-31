@@ -1,0 +1,20 @@
+{
+ "title": "Can you cut a bagel into 2 linked rings with just 1 cut? #math #bagel",
+ "description": "Push the knife through, go around once, and turn the blade one full turn on the way. The two halves come apart, but they can't leave each other.\n\nCheck it yourself (Python):\n\nfor turns in (0.5, 1, 1.5, 2):       # turns of the blade on one trip around\n    comes_back = (2 * turns) % 2 == 0      # does the upper half meet itself again?\n    print(turns, \"turns:\", \"two linked rings\" if comes_back else \"one piece, around twice\")\n\nGeorge Hart made this cut famous as the mathematically correct breakfast. Pick a bagel with a big hole, and mind your fingers.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #bagel #topology #shorts",
+ "tags": [
+  "math",
+  "math puzzle",
+  "puzzle",
+  "brain teaser",
+  "guess the answer",
+  "geometry",
+  "riddle",
+  "3d animation",
+  "shorts",
+  "bagel",
+  "linked rings",
+  "mobius strip",
+  "topology"
+ ],
+ "chapters": {}
+}

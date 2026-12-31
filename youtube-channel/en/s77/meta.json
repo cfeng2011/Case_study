@@ -1,0 +1,19 @@
+{
+ "title": "Free chocolate forever? Find the trick! #chocolate #math #puzzle",
+ "description": "Cut the bar, swap two pieces, and one square is left over. The bar still looks the same. Or does it?\n\nCheck it yourself (Python):\n\nfrom fractions import Fraction\nrows = Fraction(6)                    # the bar has 6 rows of 4 squares\nfor free in range(1, 25):\n    rows -= Fraction(1, 4)            # one free square costs a quarter of a row\nprint(free, \"free squares, rows left:\", rows)\n\nThe cut runs from one groove to the next, so every column loses a quarter of a square. Four quarters are your free piece.\n\nAnimation generated with code. Narration is an AI voice.\n\n#chocolate #math #puzzle #shorts",
+ "tags": [
+  "math",
+  "math puzzle",
+  "puzzle",
+  "brain teaser",
+  "guess the answer",
+  "geometry",
+  "riddle",
+  "3d animation",
+  "shorts",
+  "infinite chocolate",
+  "chocolate bar trick",
+  "optical illusion"
+ ],
+ "chapters": {}
+}

@@ -1,0 +1,19 @@
+{
+ "title": "Can you fix this blanket with just 2 snips? #math #puzzle",
+ "description": "Too long, too narrow, and a hole in the middle: 6 × 12 patches with a 2 × 4 hole. After two snips it's a perfect 8 × 8 square.\n\nCheck it yourself (Python):\n\nrows = lambda a, b, c, d: {(x, y) for x in range(a, b) for y in range(c, d)}\ntop = rows(0, 6, 0, 4) | rows(4, 6, 4, 8)\nlow = rows(0, 6, 8, 12) | rows(0, 2, 4, 8)\nmoved = {(x - 2, y - 4) for x, y in low}      # two over, four up\nprint(len(top), \"+\", len(low), \"=\", 8 * 8)\nprint(\"perfect fit:\", top | moved == rows(-2, 6, 0, 8))\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #puzzle #geometry #shorts",
+ "tags": [
+  "math",
+  "math puzzle",
+  "puzzle",
+  "brain teaser",
+  "guess the answer",
+  "geometry",
+  "riddle",
+  "3d animation",
+  "shorts",
+  "blanket puzzle",
+  "cut and rearrange",
+  "dissection puzzle"
+ ],
+ "chapters": {}
+}

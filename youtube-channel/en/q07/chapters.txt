@@ -1,10 +1,14 @@
 0:00 Is it 1 or not?
-0:15 1. The full hotel
-0:54 2. The last bounce
-1:28 3. The snowflake
-2:09 4. The leaning stack
-2:52 5. The rubber rope
-3:41 6. The endless horn
-4:19 7. Ten in, one out
-5:03 8. 0.999…
-5:42 What's your score?
+0:18 1. The full hotel
+0:57 2. The last bounce
+1:31 3. The snowflake
+2:13 4. The leaning stack
+2:56 5. The rubber rope
+3:44 6. The endless horn
+4:23 7. The endless line
+4:59 8. 0.999…
+5:39 9. Shuffle the sum
+6:22 10. Ten in, one out
+7:06 11. Row five
+7:53 12. The last switch
+8:37 What's your score?

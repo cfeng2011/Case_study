@@ -1,0 +1,19 @@
+{
+ "title": "Can you turn a triangle table into a square with just 3 cuts? #math #puzzle",
+ "description": "Three friends, one triangle table, and a fourth friend is coming. Henry Dudeney published this puzzle in 1902. His four pieces even stay together on hinges.\n\nCheck it yourself (Python):\n\nside = 2                              # the triangle has three equal sides\narea = side * side * 3 ** 0.5 / 4\nprint(\"area of the table:\", round(area, 4))\nprint(\"side of the square:\", round(area ** 0.5, 4))\n\nCould three pieces be enough? No: Erik Demaine, Tonan Kamata and Ryuhei Uehara proved it in December 2024, for pieces that aren't flipped over (arXiv 2412.03865).\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #puzzle #geometry #shorts",
+ "tags": [
+  "math",
+  "math puzzle",
+  "puzzle",
+  "brain teaser",
+  "guess the answer",
+  "geometry",
+  "riddle",
+  "3d animation",
+  "shorts",
+  "dudeney",
+  "haberdasher puzzle",
+  "hinged dissection"
+ ],
+ "chapters": {}
+}

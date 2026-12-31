@@ -2,3 +2,5 @@
 __pycache__/
 # 英文成片不进仓库：用 render.py + audio 可以重做，发布后 YouTube 上有
 en/**/*.mp4
+# 3D-Bilder: Stoffe und Hölzer entstehen mit en/b3/tex.py
+en/b3/tex/*.png

@@ -1,0 +1,19 @@
+{
+ "title": "Can you turn 2 blankets into 1 big square with just 2 cuts? #math #puzzle",
+ "description": "Put the two squares side by side, mark the width of the small one, cut twice and swing the triangles around. It works with any two squares, and it's one of the oldest proofs of the Pythagorean theorem.\n\nCheck it yourself (Python):\n\nfor a in range(1, 13):            # blankets that work out in whole patches\n    for b in range(a, 13):\n        c = round((a * a + b * b) ** 0.5)\n        if a * a + b * b == c * c:\n            print(a, \"x\", a, \"and\", b, \"x\", b, \"make\", c, \"x\", c)\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #pythagoras #puzzle #shorts",
+ "tags": [
+  "math",
+  "math puzzle",
+  "puzzle",
+  "brain teaser",
+  "guess the answer",
+  "geometry",
+  "riddle",
+  "3d animation",
+  "shorts",
+  "pythagorean theorem",
+  "pythagoras proof",
+  "dissection puzzle"
+ ],
+ "chapters": {}
+}

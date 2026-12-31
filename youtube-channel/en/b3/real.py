@@ -1,0 +1,84 @@
+"""3D Shorts: Blender draws the pictures (scene.py, 30 a second), this file adds voice, sounds, lettering and captions.
+A Short is a class with BEATS (name: section, phrase, offset), draw(c,t) for its lettering and sounds(). Commands: beats | frames FROM TO STEP (tests) | plates | video | strip | times
+Environment: WORK (big files), BL (python with bpy)"""
+import sys,os,json,subprocess,math,time,types
+EN=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path[:0]=[EN,EN+"/sim"]
+import enlib,lib; from show import *
+FPS=30; WD=os.environ.get("WORK","/tmp/claude-0/s/791909806012/scratchpad/work"); BLP=os.environ.get("BL","/tmp/claude-0/s/791909806012/scratchpad/bl/bin/python")
+class Real(Show):
+    BEATS={}; HOLD={}; THINK=2.1; DISP=(); PW=810; SPP=4; JOBS=1; CAPY=1510; ASK=""; ASK_Y=250; NIGHT=None
+    def __init__(s,d):
+        s.v=True; s.R=[types.SimpleNamespace(disp=list(s.DISP))]; s.W,s.H=1080,1920; s.Z=4/3; lib.W,lib.H,lib.FPS=1080,1920,FPS; s.CHAP=False; s.LEAD,s.GAP=.10,.20; s.PAUSE={"q":s.THINK+.15,**s.HOLD}; lib.Episode.__init__(s,d); s.SFX=[]; s.UI=[]
+        s.b={k:s.t0[v[0]]+s.at(v[0],v[1])+(v[2] if len(v)>2 else 0) for k,v in s.BEATS.items()}; s.b["cd"]=s.t0["q"]+s.al["q"][1][-1]+.08; s.b["go"]=s.b["cd"]+s.THINK; s.b["total"]=s.total; s.chunks(); s.R=[]; s.out=f"{WD}/{s.name}"; s.pl=s.out+"/plates"; s._im={}
+        s.UI+=[(s.b["cd"]+j*s.THINK/3,"tick") for j in range(3)]
+    def __getattr__(s,k):
+        b=s.__dict__.get("b",{}); 
+        if k in b: return b[k]
+        raise AttributeError(k)
+    def sounds(s): return []
+    def extra_sound(s): return s.sounds()
+    # ---- pictures from Blender
+    def beats(s): os.makedirs(s.out,exist_ok=True); json.dump(s.b,open(s.out+"/beats.json","w"),indent=0); return s.out+"/beats.json"
+    def blender(s,out,a,b,st=1,w=None,spp=None,jobs=1,keep=False):
+        E=dict(os.environ,BEATS=s.beats(),BT=str(max(1,4//jobs)),OMP_NUM_THREADS=str(max(1,4//jobs)),**({"KEEP":"1"} if keep else {})); P_=[]; n=-(-(b-a)//st); os.makedirs(out,exist_ok=True)
+        for j in range(jobs):      # each job takes a stretch of its own
+            u,v=a+st*(n*j//jobs),a+st*(n*(j+1)//jobs); P_.append(subprocess.Popen([BLP,s.d+"/scene.py",out,str(u),str(min(v,b)),str(st),str(w or s.PW),str(spp or s.SPP)],env=E,stdout=open(f"{out}/log{j}.txt","w"),stderr=subprocess.STDOUT))
+        ok=[p.wait() for p in P_]; L=[open(f"{out}/log{j}.txt").read() for j in range(jobs)]; print([l.strip().split("\n")[-1][-90:] for l in L]); assert not any(ok) and all("DONE" in l for l in L),L[0][-1500:]
+    def plate(s,t):
+        f=min(int(t*FPS+1e-6),int(s.total*FPS)-1)
+        if f not in s._im:
+            p=f"{s.pl}/p{f:05}"
+            if not os.path.exists(p+".jpg"): f0=max((int(x[1:6]) for x in os.listdir(s.pl) if x.endswith(".jpg") and int(x[1:6])<=f),default=None); p=f"{s.pl}/p{f0:05}"      # tests: the nearest picture before
+            if len(s._im)>4: s._im.clear()
+            s._im[f]=(skia.Image.MakeFromEncoded(skia.Data.MakeWithCopy(open(p+".jpg","rb").read())),json.load(open(p+".json")))
+        return s._im[f]
+    def an(s,k): return s._A[k]
+    # ---- lettering
+    def shade(s,c,y0,y1,a=.55):
+        p=skia.Paint(); p.setShader(skia.GradientShader.MakeLinear([(0,y0),(0,y1)],[C4("#050A18",a),C4("#050A18",0)])); c.drawRect(skia.Rect.MakeLTRB(0,min(y0,y1),1080,max(y0,y1)),p)
+    def title(s,c,L,y=250,sz=92,a=1.,z=1.,mx=990,gap=1.12):
+        """big lines at the top; *words* in yellow"""
+        if a<=0: return
+        c.save(); c.translate(540,y); c.scale(z,z); c.translate(-540,-y)
+        for i,q in enumerate(L):
+            f=fit(plain(q),sz,800,mx); parts=[(p,j%2) for j,p in enumerate(q.split("*")) if p]; X=540-sum(tw(p,f) for p,_ in parts)/2
+            for p,h in parts: text(c,p,X,y+i*sz*gap,f,YEL if h else "#FFFFFF",a,800,"l",out=11); X+=tw(p,f)
+        c.restore()
+    def tagp(s,c,s_,x,y,sz,col,g,fg=BG):
+        """a label like a sticker, popping up around x,y"""
+        if g<=0: return
+        w=tw(s_,sz)+sz*.9; c.save(); c.translate(x,y); c.scale(g,g); c.rotate(-3); rr(c,-w/2+5,-sz*.72+8,w,sz*1.44,sz*.42,"#000000",.35); rr(c,-w/2,-sz*.72,w,sz*1.44,sz*.42,col); text(c,s_,0,sz*.35,sz,fg); c.restore()
+    def arrow(s,c,x0,y0,x1,y1,col=YEL,a=1.,w=17):
+        if a<=0: return
+        k=math.hypot(x1-x0,y1-y0) or 1; ux,uy=(x1-x0)/k,(y1-y0)/k; h=w*2.5
+        for cc,ww,aa in(("#05080F",w+15,.8*a),(col,w,a)):
+            p=skia.Path(); p.moveTo(x0,y0); p.lineTo(x1-ux*3,y1-uy*3); p.moveTo(x1-ux*h-uy*h*.8,y1-uy*h+ux*h*.8); p.lineTo(x1,y1); p.lineTo(x1-ux*h+uy*h*.8,y1-uy*h-ux*h*.8); c.drawPath(p,P(cc,aa,ww))
+    def timer(s,c,t,y,w=560):
+        u=(t-s.cd)/s.THINK
+        if 0<=u<1: rr(c,540-w/2-6,y-6,w+12,30,15,"#05080F",.7); rr(c,540-w/2,y,w,18,9,"#33467F"); rr(c,540-w/2,y,max(18,w*(1-u)),18,9,YEL if u<.7 else RED)
+    def frame(s,c,t):
+        im,s._A=s.plate(t); c.drawImageRect(im,skia.Rect.MakeWH(1080,1920),skia.SamplingOptions(skia.CubicResampler.Mitchell())); s.draw(c,t); s.captions(c,t,540,s.CAPY,s.CS)
+    def draw(s,c,t): pass
+    # ---- film
+    def chunk(s,i,a,b,out):
+        w,h=int(s.W*s.Z),int(s.H*s.Z); p=subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","bgra","-s",f"{w}x{h}","-r",str(FPS),"-i","-","-c:v","libx264","-preset","fast","-crf","16","-threads","1","-pix_fmt","yuv420p","-colorspace","bt709","-color_primaries","bt709","-color_trc","bt709","-vf","scale=out_color_matrix=bt709",f"{out}/c{i:03}.mp4"],stdin=subprocess.PIPE); f=surf(w,h); c=f.getCanvas(); c.scale(s.Z,s.Z)
+        for n in range(a,b): s.frame(c,n/FPS); p.stdin.write(f.makeImageSnapshot().tobytes())
+        p.stdin.close(); assert p.wait()==0
+    def video(s,only=""):
+        from multiprocessing import get_context
+        import show; n=int(s.total*FPS); miss=[f for f in range(n) if not os.path.exists(f"{s.pl}/p{f:05}.jpg")]; assert not miss,(len(miss),"pictures missing, first",miss[0]); K=12; b=[n*i//K for i in range(K+1)]; show._S=s
+        with get_context("fork").Pool(4) as p: p.starmap(show._go,[(i,b[i],b[i+1],s.out) for i in range(K)],chunksize=1)
+        open(s.out+"/l.txt","w").write("".join(f"file c{i:03}.mp4\n" for i in range(K))); s.track(s.out); f=f"{s.d}/{s.name}.mp4"
+        subprocess.check_call(["ffmpeg","-v","error","-y","-f","concat","-i",s.out+"/l.txt","-i",s.out+"/a.wav","-filter_complex","[1:a]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[o]","-map","0:v","-map","[o]","-c:v","copy","-c:a","aac","-b:a","256k","-t",str(n/FPS),"-movflags","+faststart",f]); print(f,round(n/FPS,1))
+    def cli(s):
+        m=sys.argv[1]; A=sys.argv[2:]
+        if m=="beats": print(s.beats()); print({k:round(v,2) for k,v in s.b.items()})
+        elif m=="frames":      # frames T1,T2,… [WIDTH]: single test pictures
+            T=[float(x) for x in A[0].split(",")]; w=int(A[1]) if len(A)>1 else 540; os.makedirs(s.pl+"_t",exist_ok=True); [os.remove(s.pl+"_t/"+x) for x in os.listdir(s.pl+"_t")]
+            for t in T: pass
+            F=sorted({int(t*FPS) for t in T}); E=dict(os.environ,BEATS=s.beats()); code=f"import sys,runpy; sys.argv=['x','{s.pl}_t','0','0','1','{w}','{s.SPP}']; import os; os.environ['FRAMES']='{','.join(map(str,F))}'; runpy.run_path('{s.d}/scene.py',run_name='__main__')"; r=subprocess.run([BLP,"-c",code],env=E,capture_output=True,text=True); print((r.stdout+r.stderr)[-700:] if "DONE" not in r.stdout else r.stdout.strip().split("\n")[-1]); s.pl+="_t"; s.strip(f"{s.out}/test.png",[f/FPS+.001 for f in F],int(A[2]) if len(A)>2 else 5,int(A[3]) if len(A)>3 else 400); print(f"{s.out}/test.png")
+        elif m=="plates": z=time.time(); s.blender(s.pl,0,int(s.total*FPS),1,jobs=int(A[0]) if A else s.JOBS,keep="keep" in A); print(round(time.time()-z),"s for",int(s.total*FPS),"pictures")
+        elif m=="video": s.video()
+        elif m=="audio": os.makedirs(s.out,exist_ok=True); s.track(s.out); print(s.out+"/a.wav")
+        elif m=="strip": s.strip(A[0],[float(x) for x in A[1].split(",")],int(A[2]) if len(A)>2 else 6,int(A[3]) if len(A)>3 else 360)
+        elif m=="times": print(round(s.total,2)); [print(f"{k:<6}{s.t0[k]:7.2f}–{s.t0[k]+s.al[k][1][-1]:6.2f}  {x[:90]}") for k,x in s.sc]

@@ -1,0 +1,115 @@
+"""The dining room of the 3D puzzles: floor, wall, table, friends with eyes and mouths, plates, knife, saw, cake sectors, cut solids. Table top at z=0, the camera looks from the south."""
+from b3 import *
+RX=-.62      # how far faces are turned up to the camera
+SKIN=dict(yellow="#FFD338",pink="#FF7FA8",green="#7ED957",orange="#FF9A3D",purple="#9B6BFF",red="#F2545B",mint="#4FD1B5",white="#F4EEE2",blue="#6FA8FF",sand="#D9B27C",grey="#B9C2D0"); CAPS=dict(yellow="#2B6FD0",pink="#6A3FA8",green="#E8483F",orange="#1E8E7E",purple="#F6A733",red="#F4EEE2",mint="#D9437E",white="#E8483F",blue="#F6A733",sand="#1E8E7E",grey="#6A3FA8")
+def room(bg="#5A6E9C",amb=.80,expo=.42,z=-3.4,wall=9.,col="#FFFFFF",wtex="wall2",frames=True):
+    S=reset(bg,amb,expo=expo); f=mesh("floor",[(-24,-20,z),(24,-20,z),(24,wall,z),(-24,wall,z)],[(0,1,2,3)],mat("floor",col,.45,"tiles",(1,1),spec=.35),[(-24/7,-20/7),(24/7,-20/7),(24/7,wall/7),(-24/7,wall/7)]); box("wall",(0,wall+.2,z+7),(48,.4,14),mat("wall","#FFFFFF",.9,wtex,(1.1,1.1),spec=.1),0,uvs=.14); box("skirt",(0,wall-.05,z+.55),(48,.3,1.1),mat("white","#F4EEE2",.5),.05)
+    if frames:
+        for i,(x,k,c) in enumerate(((-4.6,3,"#FFD338"),(0.,48,"#4FD1B5"),(4.6,4,"#FF7FA8"))):
+            box("pf",(x,wall-.10,z+4.3),(2.7,.16,2.7),mat("wal",rough=.4,tex="walnut",rep=(.5,1.),coat=.4),.07); box("pp",(x,wall-.17,z+4.3),(2.25,.08,2.25),mat("paper","#FBF4E4",.8),.01); q=[(x+.78*math.cos(math.pi/2+math.pi/k*(k==4)+j*math.tau/k),wall-.23,z+4.3-.12*(k==3)+.78*math.sin(math.pi/2+math.pi/k*(k==4)+j*math.tau/k)) for j in range(k)]; mesh("ps",q,[tuple(range(k))],mat("pic"+c,c,.6),smooth=False)
+    return S
+def lights(k=1900,f=520,key=(-8,-9,17),kc="#FFF0DA",fc="#BFD6FF",size=6): return area("key",key,(0,0,-.5),size,k,kc),area("fill",(10,-9,13),(0,1,0),9,f,fc)
+def board(w,l,m=None,h=.36,legs=True,z=-3.4,r=.16):
+    m=m or mat("oak",rough=.42,tex="oak",rep=(.45,1.),spec=.4,coat=.2); box("top",(0,0,-h/2),(w,l,h),m,r,5,uvs=.16); legs and [box("leg",(a*(w/2-.5),b*(l/2-.5),(z-h)/2),(.5,.5,-z-h),mat("oakd","#B98A54",.5),.08) for a in(-1,1) for b in(-1,1)]
+class Friend:
+    """a ball with eyes and a mouth; look: where the pupils go (-1..1, right and up on the screen); mood 1 happy .. -1 sad"""
+    def __init__(s,name,x=0,y=0,z=.1,r=1.,hat="cap",lean=.30):
+        s.n=name; s.r=r; s.p=np.array([x,y,z],float); k=r/1.18; s.k=k; s.skin=mat("skin"+name,SKIN[name],.42,spec=.35,coat=.2,emit=.06); s.h=ball("head",(x,y,z),r,s.skin); s.eyes=[]
+        for d in(-.42,.42):
+            V,F=tube([(d*k+.27*k*math.cos(a),0,-.17*k*math.sin(a)) for a in np.linspace(0,math.pi,12)],.045*k,8); s.eyes.append((ball("eye",(0,0,0),.29*k,mat("eyew","#FFFFFF",.25,coat=.5)),ball("pup",(0,0,0),.165*k,mat("pupil","#0B1020",.2,coat=.6)),mesh("lid",V,F,mat("pupil")),d))
+        s.m=mesh("mouth",*tube(s._mouth(1.),.05*k,8),mat("mouth","#5A1626",.4))
+        if hat:
+            br=ring("brim",1.1,.17,mat("wool","#FFFFFF",1.,sheen=.4)); br.location.z=.46; c=mat("cap"+CAPS[name],CAPS[name],.9,sheen=.3); g=group("capg",[lathe("cone",[(1.12,.42),(1.05,.66),(.86,1.0),(.62,1.35),(.38,1.72),(.16,2.1),(.02,2.28)],c),br,ball("pom",(0,0,2.36),.27,mat("wool"))]); g.parent=s.h; g.rotation_euler=(-.50,lean,0); g.scale=(k,k,k)
+    def _mouth(s,mood):
+        o=[]
+        for u in np.linspace(-1,1,15): a,e=u*.34,-.36-.15*mood*(1-u*u)+.05*mood; o.append((1.02*s.r*math.sin(a)*math.cos(e),-1.02*s.r*math.cos(a)*math.cos(e),1.02*s.r*math.sin(e)))
+        return o
+    def pose(s,t,at=None,look=(0,-.6),mood=1.,up=0.,blinks=(),closed=0.,turn=0.,on=True):
+        x,y,z=s.p if at is None else (*at,s.p[2]) if len(at)==2 else at; cl=max(closed,1. if any(abs(t-b)<.07 for b in blinks) else 0.); k=s.k; sq=1-.10*max(0,min(1,-up*4)) if up<0 else 1; s.h.location=(x,y,z+max(up,0)+.025*math.sin(t*1.9+s.p[0]*2+s.p[1])); s.h.rotation_euler=(-.10,0,turn); H=Vector(s.h.location); T=Matrix.Rotation(turn,3,"Z"); R=T@Matrix.Rotation(RX,3,"X"); show(s.h,on); [show(c,on) for g in s.h.children for c in g.children]
+        for ew,pu,ld,d in s.eyes:
+            v=(R@Vector((d,-1.02,.18))).normalized(); f=H+v*1.10*k; ew.location=f; pu.location=f+(v*.17+Vector((look[0]*.09,0,look[1]*.05+.02)))*k; [setattr(o,"scale",(1,1,max(.02,1-cl))) for o in(ew,pu)]; show(ew,on and cl<.6); show(pu,on and cl<.6); show(ld,on and cl>=.6); ld.location=H+R@Vector((d*.12,-1.12,.22))*k; ld.rotation_euler=(RX,0,turn)
+        move(s.m,tube(s._mouth(mood),.05*k,8)[0]); s.m.location=H; s.m.rotation_euler=(RX+.10,0,turn); show(s.m,on); s.at=np.array(H); return H
+    def see(s,p,far=6.):
+        """look direction for a point on the table"""
+        d=np.asarray(p,float)-s.at; q=np.array([d[0],d[1]*.8+d[2]*.6]); n=np.linalg.norm(q)+1e-6; q=q/n*min(1,n/far*2.2); return (float(q[0]),float(q[1]))
+def hop(t,t0,d=.42,h=.7):
+    u=(t-t0)/d; return 4*h*u*(1-u) if 0<u<1 else 0.
+def plate(r=1.15,rim="#E8483F",name="plate"):
+    g=group(name,[lathe("pl",[(0,.03),(.62*r,.03),(.74*r,.07),(1.*r,.17),(1.02*r,.15),(.72*r,.0),(0,0)],mat("china","#FFFFFF",.18,spec=.6,coat=.5)),]); q=ring("rim",.93*r,.022,mat("rim"+rim,rim,.3)); q.location.z=.152; q.parent=g; return g
+def slab(name,prof,th,m,bev=.02,axis="y"):
+    """flat outline (x,z) given a thickness along y"""
+    n=len(prof); V=[(x,-th/2,z) for x,z in prof]+[(x,th/2,z) for x,z in prof]; F=[tuple(range(n)),tuple(range(2*n-1,n-1,-1))]+[(i,i+n,(i+1)%n+n,(i+1)%n) for i in range(n)]; return mesh(name,V,F,m,smooth=False)
+class Knife:
+    """blade along +x (length L), edge at z=0 looking down"""
+    def __init__(s,L=4.6,h=.62):
+        st=mat("blade","#E6ECF4",.30,metal=.75,spec=.6); b=slab("blade",[(0,0),(L*.80,0),(L*.93,h*.22),(L,h*.62),(L*.99,h*.70),(0,h)],.035,st); hd=box("grip",(-1.0,0,h*.55),(2.0,.26,h*.72),mat("wal",rough=.4,tex="walnut",rep=(.5,1.),coat=.4),.12,5); rv=[ball("rivet",(-.45-.55*i,-.13,h*.55),.06,mat("brass","#D9A441",.3,metal=.9),16) for i in range(3)]; bo=box("bolster",(-.02,0,h*.5),(.16,.20,h*.95),st,.04); s.g=group("knife",[b,hd,bo]+rv); s.L=L
+    def pose(s,at,rot=(0,0,0),on=True): s.g.location=at; s.g.rotation_euler=rot; [show(o,on) for o in s.g.children]
+class Saw:
+    """hand saw, teeth down at z=0, tip at +x"""
+    def __init__(s,L=4.4):
+        n=44; T=[(L*i/n,(.0 if i%2 else .09)) for i in range(n+1)]; st=mat("blade","#E6ECF4",.30,metal=.75,spec=.6); b=slab("sblade",T+[(L,.45),(0,1.25)],.035,st); w=mat("wal",rough=.4,tex="walnut",rep=(.5,1.),coat=.4); V,F=tube([(-.05,0,.15),(-.25,0,.06),(-.62,0,.12),(-1.0,0,.30),(-1.08,0,.62),(-.90,0,1.05),(-.62,0,1.28),(-.30,0,1.24),(-.05,0,1.10)],.15,12); h=mesh("shandle",V,F,w); V,F=tube([(-.05,0,.12),(-.12,0,.6),(-.05,0,1.14)],.14,10); h2=mesh("sh2",V,F,w); s.g=group("saw",[b,h,h2]); s.L=L
+    def pose(s,at,rot=(0,0,0),on=True): s.g.location=at; s.g.rotation_euler=rot; [show(o,on) for o in s.g.children]
+def prism(name,poly,z0,z1,m,side=None,uvs=.16,bev=.035):
+    """flat polygon with thickness, edges slightly rounded, wood grain from the polygon's own coordinates"""
+    n=len(poly); bm=bmesh.new(); lo=[bm.verts.new((x,y,z0)) for x,y in poly]; hi=[bm.verts.new((x,y,z1)) for x,y in poly]; bm.faces.new(hi); bm.faces.new(lo[::-1]); [bm.faces.new((lo[i],lo[(i+1)%n],hi[(i+1)%n],hi[i])) for i in range(n)]; bmesh.ops.recalc_face_normals(bm,faces=bm.faces[:])
+    if bev: bmesh.ops.bevel(bm,geom=[e for e in bm.edges if abs(e.verts[0].co.z-e.verts[1].co.z)<1e-6],offset=bev,segments=2,profile=.5,affect="EDGES")
+    d=bpy.data.meshes.new(name); bm.to_mesh(d); bm.free(); d.materials.append(m); side and d.materials.append(side); cuv(d,uvs)
+    if side: d.polygons.foreach_set("material_index",np.array([0 if p.normal.z>.5 else 1 for p in d.polygons],np.int32))
+    return put(bpy.data.objects.new(name,d))
+def sectors(name,parts,a0,a1,uvs=.5,step=math.radians(3.75)):
+    """solid pieces of a round body: parts = [(closed outline [(r,z)…], material)…] turned from angle a0 to a1, with flat ends"""
+    n=max(1,round((a1-a0)/step)); A=np.linspace(a0,a1,n+1); V=[];F=[];UV=[];MI=[];M=[]
+    for prof,m in parts:
+        if m not in M: M.append(m)
+        k=len(prof); o=len(V); V+=[(r*math.cos(a),r*math.sin(a),z) for a in A for r,z in prof]; mi=M.index(m)
+        for i in range(n):
+            for j in range(k):
+                q=(j+1)%k
+                if prof[j][0]<1e-6 and prof[q][0]<1e-6: continue
+                f=[o+i*k+j,o+(i+1)*k+j,o+(i+1)*k+q,o+i*k+q]; co=[(A[i],prof[j]),(A[i+1],prof[j]),(A[i+1],prof[q]),(A[i],prof[q])]
+                if prof[j][0]<1e-6: f.pop(1); co.pop(1)
+                elif prof[q][0]<1e-6: f.pop(2); co.pop(2)
+                F.append(f); flat=abs(prof[j][1]-prof[q][1])<1e-6; UV+=[((r*math.cos(a)*uvs,r*math.sin(a)*uvs) if flat else (a*2*uvs,z*uvs)) for a,(r,z) in co]; MI.append(mi)
+        F+=[[o+j for j in range(k)],[o+n*k+j for j in range(k)][::-1]]; UV+=[(r*uvs,z*uvs) for r,z in prof]+[(-r*uvs,z*uvs) for r,z in prof[::-1]]; MI+=[mi,mi]
+    ob=mesh(name,V,F,M,UV,MI,smooth=False); return ob
+def halve(o,planes,name="part",cap=None,uvs=.5):
+    """the part of a closed solid on the inner side of planes [(point,outer normal)…], cut faces filled with material index cap (added when missing)"""
+    bm=bmesh.new(); bm.from_mesh(o.data); L=bm.loops.layers.uv.verify(); d=bpy.data.meshes.new(name); [d.materials.append(m) for m in o.data.materials]; mi=0
+    if cap is not None:
+        if cap.name not in [m.name for m in d.materials]: d.materials.append(cap)
+        mi=[m.name for m in d.materials].index(cap.name)
+    for p,n in planes:
+        n=Vector(n).normalized(); r=bmesh.ops.bisect_plane(bm,geom=bm.verts[:]+bm.edges[:]+bm.faces[:],dist=1e-6,plane_co=p,plane_no=n,clear_outer=True,clear_inner=False); e=[g for g in r["geom_cut"] if isinstance(g,bmesh.types.BMEdge)]
+        if not e: continue
+        f=bmesh.ops.triangle_fill(bm,use_beauty=True,use_dissolve=False,edges=e)["geom"]; u=n.orthogonal().normalized(); w=n.cross(u); 
+        if abs(n.z)<.9: w=Vector((0,0,1)); u=w.cross(n).normalized()
+        for g in f:
+            if isinstance(g,bmesh.types.BMFace):
+                g.material_index=mi; g.smooth=False
+                if g.normal.dot(n)<0: g.normal_flip()
+                for l in g.loops: l[L].uv=(l.vert.co.dot(u)*uvs,l.vert.co.dot(w)*uvs)
+    bm.to_mesh(d); bm.free(); return put(bpy.data.objects.new(name,d))
+class Match:
+    """a wooden match of length L; pose(tail,head) puts it between two points"""
+    def __init__(s,L=3.0,w=.17,stick="#F1D6A6",head="#D8342B",name="m"):
+        s.L=L; a=box("stick",(-.05,0,0),(L-.34,w,w),mat("mst"+stick,stick,.75,spec=.2),.025,2,.5); b=ball("mh",(L/2-.20,0,0),.155,mat("mhd"+head,head,.55,spec=.3),24,(1.35,1,1)); s.g=group(name,[a,b])
+    def pose(s,p0,p1,on=True):
+        p0,p1=Vector(p0),Vector(p1); d=p1-p0; s.g.location=(p0+p1)/2; s.g.rotation_mode="QUATERNION"; s.g.rotation_quaternion=d.to_track_quat("X","Z") if d.length>1e-6 else (1,0,0,0); [show(o,on) for o in s.g.children]
+def glass(name,V,col,a=.42):
+    """a coloured translucent pane"""
+    return mesh(name,V,[tuple(range(len(V)))],mat("glass"+col,col,.25,alpha=a,emit=.35,spec=.5),smooth=False)
+def mix3(p,q,u): return tuple(np.asarray(p,float)*(1-u)+np.asarray(q,float)*u)
+class Wheel:
+    """pizza cutter: the disc touches z=0 at the location, rolling along +x; the handle points up and back"""
+    def __init__(s,r=.62):
+        st=mat("blade","#E6ECF4",.30,metal=.75,spec=.6); d=lathe("disc",[(0,-.02),(r*.86,-.02),(r,0),(r*.86,.02),(0,.02)],st,56); d.rotation_euler=(math.pi/2,0,0); d.location=(0,0,r); s.d=d; hb=lathe("hub",[(0,-.07),(.12,-.07),(.12,.07),(0,.07)],mat("brass","#D9A441",.3,metal=.9),24); hb.rotation_euler=(math.pi/2,0,0); hb.location=(0,0,r); u=np.array([-.80,0,.62]); u/=np.linalg.norm(u); q=np.array([0,0,r]); V,F=tube([q+u*.05,q+u*1.0],[.055,.075],12); a=mesh("arm",V,F,st); V,F=tube([q+u*w for w in(.95,1.05,1.5,2.0,2.45,2.55)],[.10,.17,.20,.17,.19,.08],16); h=mesh("grip",V,F,mat("handle","#E8483F",.35,coat=.4)); s.g=group("wheel",[d,hb,a,h]); s.r=r
+    def pose(s,at,ang,roll=0.,tilt=0.,on=True): s.g.location=at; s.g.rotation_euler=(tilt,0,ang); s.d.rotation_euler=(math.pi/2,-roll/s.r,0); [show(o,on) for o in s.g.children]
+def pizza(R=2.6,n=96):
+    """whole pizza as one closed solid: crust and a cheese top with the painted texture"""
+    P_=[(0,.02),(R*.90,.02),(R*.985,.08),(R,.20),(R*.985,.33),(R*.94,.40),(R*.90,.37),(R*.865,.27)]; V=[(0,0,.02)]; a=np.arange(n)/n*math.tau
+    for k,(r,z) in enumerate(P_[1:]): V+=[(r*(1+.006*math.sin(7*q)+.004*math.sin(13*q+1))*math.cos(q),r*(1+.006*math.sin(7*q)+.004*math.sin(13*q+1))*math.sin(q),z+(.018*math.sin(9*q+2)+.012*math.sin(17*q) if k in(3,4) else 0)) for q in a]
+    m=len(P_)-1; V.append((0,0,.27)); F=[(0,1+(i+1)%n,1+i) for i in range(n)]; MI=[0]*n
+    for k in range(m-1): F+=[(1+k*n+i,1+k*n+(i+1)%n,1+(k+1)*n+(i+1)%n,1+(k+1)*n+i) for i in range(n)]; MI+=[0]*n
+    t=1+(m-1)*n; F+=[(t+i,t+(i+1)%n,len(V)-1) for i in range(n)]; MI+=[1]*n; UV=[]
+    for f,mi in zip(F,MI): UV+=[(.5+V[i][0]/R/2/.868*.91,.5+V[i][1]/R/2/.868*.91) if mi else (math.atan2(V[i][1],V[i][0])*1.2,V[i][2]*2) for i in f]
+    return mesh("pizza",V,F,[mat("crust","#D9954A",.6,"bread",(1.,1.),spec=.3),mat("pizza",rough=.38,tex="pizza",spec=.5,coat=.15)],UV,MI)

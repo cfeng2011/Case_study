@@ -1,7 +1,7 @@
 [
 [
 "intro",
-"Zero point nine, nine, nine, and it never ends. Is that a tiny bit less than one, or is it exactly one? That's round eight. Eight questions about infinity, and before each one, you guess. One point for every right answer. Let's start with a hotel."
+"Zero point nine, nine, nine, and it never ends. Is that a tiny bit less than one, or is it exactly one? That's question eight. Twelve questions about infinity, each one stranger than the last, and the final one has no answer at all. Guess before each one, and count your points. Let's start with a hotel."
 ],
 [
 "q1",
@@ -121,23 +121,23 @@
 ],
 [
 "q7",
-"Ten balls go in, the lowest number comes out. Every round takes half as long as the last one, so after one minute, you've done infinitely many rounds. How many balls are left?"
+"A line has no width at all. Can one single line fill a whole square, without a single gap?"
 ],
 [
 "a7",
-"None. It's empty."
+"Yes. Every last point of it."
 ],
 [
 "w7",
-"Pick any ball you like. Number seven? It came out in round seven. Number one million? Round one million. Every ball has its round."
+"The trick is from eighteen ninety-one. Take this little path, and replace it with four small copies of itself. Then do that again, and again, forever."
 ],
 [
 "x7",
-"And yet, it only ever got fuller. Welcome to infinity."
+"One line, zero width, and the whole square is full."
 ],
 [
 "y7",
-"Now change one little thing: take out the last ball that went in, not the lowest one. Same ten in, same one out. And now, infinitely many stay."
+"It works in three dimensions, too. One line, no width, and it fills the whole cube."
 ],
 [
 "q8",
@@ -160,7 +160,87 @@
 "And it's not the only one. Zero point two four, nine, nine, nine, is exactly one quarter. Every price tag has a twin like that."
 ],
 [
+"q9",
+"One, minus a half, plus a third, minus a fourth, and so on, forever. It adds up to zero point six nine. Now take the very same numbers in another order. What do you get?"
+],
+[
+"a9",
+"Anything you want."
+],
+[
+"w9",
+"Say you want two. Add plus numbers until you're over two. Then take one minus, then plus again. Every number gets its turn, and you land exactly on two."
+],
+[
+"x9",
+"You'd rather have a hundred? Same numbers. Just shuffle them differently."
+],
+[
+"y9",
+"Or take one plus, then two minus, one plus, two minus. Same numbers again, and you get exactly half."
+],
+[
+"q10",
+"Ten balls go in, the lowest number comes out. Every round takes half as long as the last one, so after one minute, you've done infinitely many rounds. How many balls are left?"
+],
+[
+"a10",
+"None. It's empty."
+],
+[
+"w10",
+"Pick any ball you like. Number seven? It came out in round seven. Number one million? Round one million. Every ball has its round."
+],
+[
+"x10",
+"And yet, it only ever got fuller. Welcome to infinity."
+],
+[
+"y10",
+"Now change one little thing: take out the last ball that went in, not the lowest one. Same ten in, same one out. And now, infinitely many stay."
+],
+[
+"q11",
+"These soldiers move by jumping over each other, and whoever gets jumped is out. To reach row one, you need two soldiers. For row two, four. Row three, eight. Row four, twenty. How many for row five?"
+],
+[
+"a11",
+"It's impossible. Not even infinitely many are enough."
+],
+[
+"w11",
+"John Conway gave every square a number, chosen so that no jump can ever raise the total. And row five costs as much as the whole endless army together. You can never use them all."
+],
+[
+"x11",
+"Four rows, no problem. One more, never."
+],
+[
+"y11",
+"There's one loophole, though: infinitely many jumps. Then one single soldier makes it to row five. And the whole endless army is gone."
+],
+[
+"q12",
+"This lamp is on for one minute. Then off for half a minute. On for a quarter, off for an eighth, and so on. After exactly two minutes, is it on or off?"
+],
+[
+"a12",
+"There's no answer."
+],
+[
+"w12",
+"Whenever it went on, it went off again. Whenever it went off, it went on again. There is no last switch, so nothing decides how it ends."
+],
+[
+"x12",
+"The rule covers every moment before two minutes. Just not that one."
+],
+[
+"y12",
+"And the strangest part? If it was on, nothing would be wrong. If it was off, nothing would be wrong, either. The question has a clear yes or no, and still no answer."
+],
+[
 "end",
-"That was the last one. So, how many did you get out of eight? Tell me in the comments, and tell me which answer you still don't believe. See you in the next one."
+"That was the last one. So, how many did you get out of twelve? Tell me in the comments, and tell me which answer you still don't believe. See you in the next one."
 ]
 ]

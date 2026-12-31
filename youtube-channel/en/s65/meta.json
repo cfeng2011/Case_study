@@ -1,6 +1,6 @@
 {
  "title": "This horn never ends… and 3.14 liters fill it #infinity",
- "description": "This horn gets thinner and thinner, and it never ends. How much water fits inside?\n\n8 questions about infinity, guess first: @q07@\n\nCheck it yourself (Python):\n\nfrom math import pi, log\n\n# x runs from 1 to infinity (1 = 10 cm), and the horn has a radius of 1/x\nfor x in (10, 1000, 10**6, 10**100):\n    print(\"water:\", pi * (1 - 1 / x), \"liters   paint: more than\", 2 * pi * log(x))\n\nThe water adds up to pi. The paint just keeps growing. It's called Gabriel's horn, and it goes back to Evangelista Torricelli.\n\nAnimation generated with code. Narration is an AI voice.\n\n#infinity #math #paradox #shorts",
+ "description": "This horn gets thinner and thinner, and it never ends. How much water fits inside?\n\n12 questions about infinity, guess first: @q07@\n\nCheck it yourself (Python):\n\nfrom math import pi, log\n\n# x runs from 1 to infinity (1 = 10 cm), and the horn has a radius of 1/x\nfor x in (10, 1000, 10**6, 10**100):\n    print(\"water:\", pi * (1 - 1 / x), \"liters   paint: more than\", 2 * pi * log(x))\n\nThe water adds up to pi. The paint just keeps growing. It's called Gabriel's horn, and it goes back to Evangelista Torricelli.\n\nAnimation generated with code. Narration is an AI voice.\n\n#infinity #math #paradox #shorts",
  "tags": [
   "infinity",
   "paradox",

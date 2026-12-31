@@ -1,0 +1,19 @@
+{
+ "title": "Can you save the fish by moving just 3 matches? #puzzle #math",
+ "description": "Eight matches make a fish, and it swims straight toward the hook. Move three of them and it swims the other way.\n\nCheck it yourself (Python):\n\ndef turn(line):                 # the fish in the mirror\n    return {tuple(sorted((-x, y) for x, y in m)) for m in line}\nfish = {((0,0),(1,1)), ((0,0),(1,-1)), ((1,1),(2,0)), ((1,-1),(2,0)),\n        ((2,0),(3,1)), ((2,0),(3,-1)), ((1,1),(2,2)), ((1,-1),(2,-2))}\nbest = min(len(fish - {tuple((x + a, y + b) for x, y in m) for m in turn(fish)})\n           for a in range(-9, 10) for b in range(-9, 10))\nprint(\"fewest matches to move:\", best)\n\nAnimation generated with code. Narration is an AI voice.\n\n#puzzle #math #matchstick #shorts",
+ "tags": [
+  "math",
+  "math puzzle",
+  "puzzle",
+  "brain teaser",
+  "guess the answer",
+  "geometry",
+  "riddle",
+  "3d animation",
+  "shorts",
+  "matchstick puzzle",
+  "fish puzzle",
+  "move 3 matches"
+ ],
+ "chapters": {}
+}

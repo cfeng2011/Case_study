@@ -187,13 +187,16 @@ class Quiz(Show):
     """the long video: intro with a teaser scene and a wall of all rounds, the rounds, outro. HEAD: question shown beside the teaser; WALL: simulation time shown in the wall for each round."""
     HEAD=("",""); TEASE=7; WALL=(); FROM="simulations"
     def __init__(s,d,rounds,quality=None): super().__init__(d,rounds,vertical=False,quality=quality); s.w0=s.t0["intro"]+s.at("intro",s.FROM)-.35; s.first=s.R[0].T.q-.12; s.SCENES=[]
-    def tile(s,c,i,t,x,y,z,a=1,lab=None):
-        """one round, small, playing by itself"""
-        r=s.R[i]; c.save(); c.translate(x,y); c.clipRRect(skia.RRect.MakeRectXY(skia.Rect.MakeWH(z,z),22,22),True); a<1 and c.saveLayerAlpha(None,int(255*a)); c.drawRect(skia.Rect.MakeWH(z,z),P("#0D1428")); c.save(); c.scale(z/1080,z/1080); HUSH[0]=1; s.WALL[i](r,c,t); HUSH[0]=0; c.restore(); a<1 and c.restore(); c.restore(); rr(c,x,y,z,z,22,"#5870AD",a,3); c.drawCircle(x+38,y+38,27,P(YEL,a)); text(c,str(i+1),x+38,y+51,36,BG,a)
-        if lab: rr(c,x+3,y+z-62,z-6,59,20,"#070B16",.86*a); text(c,lab,x+z/2,y+z-22,fit(lab,34,800,z-30),TEAL,a)
+    def tile(s,c,i,t,x,y,z,a=1,lab=None,w=0):
+        """one round, small, playing by itself (w: wider than high)"""
+        w=w or z; r=s.R[i]; c.save(); c.translate(x,y); c.clipRRect(skia.RRect.MakeRectXY(skia.Rect.MakeWH(w,z),22,22),True); a<1 and c.saveLayerAlpha(None,int(255*a)); c.drawRect(skia.Rect.MakeWH(w,z),P("#0D1428")); c.save(); c.translate((w-z)/2,0); c.scale(z/1080,z/1080); HUSH[0]=1; s.WALL[i](r,c,t); HUSH[0]=0; c.restore(); a<1 and c.restore(); c.restore(); rr(c,x,y,w,z,22,"#5870AD",a,3); c.drawCircle(x+38,y+38,27,P(YEL,a)); text(c,str(i+1),x+38,y+51,36,BG,a)
+        if lab: rr(c,x+3,y+z-62,w-6,59,20,"#070B16",.86*a); text(c,lab,x+w/2,y+z-22,fit(lab,34,800,w-30),TEAL,a)
     def wall(s,c,t,t0,lab=False,h=1080):
-        z=(1920-5*30)/4; y0=(h-2*z-30)/2-30
-        for i in range(8): g=pop(t,t0+.07*i,.4); x,y=30+i%4*(z+30),y0+i//4*(z+30); g>0 and (c.save(),c.translate(x+z/2,y+z/2),c.scale(g,g),c.translate(-x-z/2,-y-z/2),s.tile(c,i,t-t0,x,y,z,1,s.R[i].opts[s.R[i].ans] if lab else None),c.restore())
+        for i in range(len(s.R)): g=pop(t,t0+.07*i,.4); x,y,w,z=s.cell(i,h); g>0 and (c.save(),c.translate(x+w/2,y+z/2),c.scale(g,g),c.translate(-x-w/2,-y-z/2),s.tile(c,i,t-t0,x,y,z,1,s.R[i].opts[s.R[i].ans] if lab else None,w),c.restore())
+    def cell(s,i,h=1080):
+        """x, y, width, height of tile i: 2 rows of 4 squares, or 3 rows of 4 wide tiles for 12 rounds"""
+        if len(s.R)>8: z,w=308,452; return 23+i%4*(w+22),16+i//4*(z+18),w,z
+        z=(1920-5*30)/4; return 30+i%4*(z+30),(h-2*z-30)/2-30+i//4*(z+30),z,z
     def intro(s,c,t):
         a=1-sm(t,s.first-.25,.25); a<1 and c.saveLayerAlpha(None,int(255*a))
         if t<s.w0: s.tease(c,t); s.captions(c,t,1500,1030,42)

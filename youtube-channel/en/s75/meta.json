@@ -1,0 +1,19 @@
+{
+ "title": "What's the most pieces of pizza with just 4 cuts? #pizza #math #puzzle",
+ "description": "Four straight cuts, one pizza. Eight pieces is the usual way, but you can do better. Fair it is not.\n\nCheck it yourself (Python):\n\npieces = 1\nfor cut in range(1, 7):\n    pieces = pieces + cut      # it crosses all older cuts: one more piece each time\n    print(cut, \"cuts:\", pieces, \"pieces\")\n\nThe rule: a new cut that crosses n older ones runs through n + 1 pieces and splits each of them. Never cut through a point where two cuts already meet.\n\nAnimation generated with code. Narration is an AI voice.\n\n#pizza #math #puzzle #shorts",
+ "tags": [
+  "math",
+  "math puzzle",
+  "puzzle",
+  "brain teaser",
+  "guess the answer",
+  "geometry",
+  "riddle",
+  "3d animation",
+  "shorts",
+  "pizza puzzle",
+  "lazy caterer",
+  "4 cuts 11 pieces"
+ ],
+ "chapters": {}
+}
