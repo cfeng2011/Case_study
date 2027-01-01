@@ -18,7 +18,7 @@ SEQ=[
 ("r3","M",.25,"Here's how it works. This is the real height of the whole Earth. More than two billion points. We let the sea rise, and we count. As soon as half of your land is underwater, you're out."),
 ("r4","M",.15,"And no, walls don't help."),
 ("ST","picks"),
-("r5","G",.25,"Easy! I'm taking Nepal. It has Mount Everest!"),
+("r5","G",.25,"That's easy. I'm taking Nepal! It's got Mount Everest!"),
 ("r6","M",.15,"I'm taking Bhutan. On many lists, it's the highest country in the world."),
 ("r7","B",.25,"Tajikistan."),
 ("r8","G",.15,"What? Why?"),

@@ -25,7 +25,6 @@ class SceneA(Show10):
         strip(c,t,W("o2","only",-.05),AT["o3"]-.1,"CANADA: ONLY 1",690,70,64); strip(c,t,W("o3","only",-.05),AT["o4"]-.1,"USA: ONLY 1 LEFT",690,70,64)
         u=t-AT["o4"]+.25
         if u>0: y=1075+420*(1-ease(u/.28)); s.duo(c,t,250.,1e4,y,430.,False,dict(shock=1.,mood=-1.,brow=1.,look=(.9,.5),arms=1.)); s.says(c,t,380.,640.,54,16)
-        t<.5 and c.drawRect(skia.Rect.MakeWH(1920,1080),P("#02030C",1-t/.5))
     def do_find(s,c,t,a,b,al_):
         q=W("o6","One hundred",-.25)
         if t<q:

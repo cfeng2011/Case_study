@@ -20,11 +20,12 @@ class Sea(Globe):
     def near(s,M,R):
         """the fine map under the middle of the picture"""
         lo,la=lola(M[2]); q=[p for p in s.P if p[1][0]<lo<p[1][1] and p[1][2]<la<p[1][3]]; return max(q,key=lambda p:p[1][4]) if q and R>1500 else None
-    def paint(s,c,cx,cy,R,M,g=None,level=0.,sea=1.,rim=.75,glow=1.,lum=1.,clip=None,a=1.,t=0.,**_):
+    def paint(s,c,cx,cy,R,M,g=None,level=0.,sea=1.,rim=.75,glow=1.,lum=1.,clip=None,a=1.,t=0.,box=None,drain=0.,**_):
         m=c.getTotalMatrix(); k=math.hypot(m.getScaleX(),m.getSkewY()); X=m.getScaleX()*cx+m.getTranslateX(); Y=m.getScaleY()*cy+m.getTranslateY(); r=R*k; b=c.getDeviceClipBounds(); x0,y0,x1,y1=max(b.left(),int(X-r-2)),max(b.top(),int(Y-r-2)),min(b.right(),int(X+r+3)),min(b.bottom(),int(Y+r+3))
         if clip: x0,y0,x1,y1=max(x0,int(clip[0]*k)),max(y0,int(clip[1]*k)),min(x1,int(clip[2]*k)),min(y1,int(clip[3]*k))
+        if box: sx,sy,tx,ty=m.getScaleX(),m.getScaleY(),m.getTranslateX(),m.getTranslateY(); x0,y0,x1,y1=max(x0,int(box[0]*sx+tx)),max(y0,int(box[1]*sy+ty)),min(x1,int(box[2]*sx+tx)+1),min(y1,int(box[3]*sy+ty)+1)
         if x1<=x0 or y1<=y0: return
-        g=g or Ground(); w,h=x1-x0,y1-y0; o=np.zeros((h,w,4),np.uint8); V=ctypes.c_void_p; pt=s.near(M,R*k); S_=(Set_*2)(s.base[0],pt[2][0] if pt else s.base[0]); par=np.array([X-x0,Y-y0,r,*s.light,sea,rim,lum,level,k,t,min(1.,max(0.,(R*k-1500)/900)) if pt else 0.],np.float32); MM=np.ascontiguousarray(M,np.float32).ravel(); p=lambda q: V(q.ctypes.data); st=np.ascontiguousarray(g.st,np.float32)
+        g=g or Ground(); w,h=x1-x0,y1-y0; o=np.zeros((h,w,4),np.uint8); V=ctypes.c_void_p; pt=s.near(M,R*k); S_=(Set_*2)(s.base[0],pt[2][0] if pt else s.base[0]); par=np.array([X-x0,Y-y0,r,*s.light,sea,rim,lum,level,k,drain,min(1.,max(0.,(R*k-1500)/900)) if pt else 0.],np.float32); MM=np.ascontiguousarray(M,np.float32).ravel(); p=lambda q: V(q.ctypes.data); st=np.ascontiguousarray(g.st,np.float32)
         s.L.sea(p(o),w,h,w*4,p(par),p(MM),S_,2 if pt else 1,p(st))
         if glow>0: c.drawCircle(cx,cy,R*1.16,skia.Paint(AntiAlias=True,Shader=skia.GradientShader.MakeRadial((cx,cy),R*1.16,[skia.Color4f(.35,.65,1.,.0),skia.Color4f(.35,.65,1.,.62*glow*a),skia.Color4f(.30,.50,1.,.20*glow*a),skia.Color4f(.30,.45,1.,0.)],[.84,.865,.92,1.])))
         im=skia.Image.frombytes(o.tobytes(),(w,h),skia.kBGRA_8888_ColorType); c.save(); c.resetMatrix(); c.drawImage(im,x0,y0,skia.SamplingOptions(),skia.Paint(Alphaf=a)); c.restore()

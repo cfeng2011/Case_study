@@ -7,7 +7,8 @@
 typedef const uint8_t* U8; typedef const uint16_t* U16; typedef const int16_t* I16;
 // one set of maps at n sizes: color, number of the country, level at which a point gets wet (1/8 m), height (m). The window a0…a1, b0…b1 is a part of the world map (0…1 from west to east, 0…1 from north to south)
 struct Set{ U8 rgb[6],id[6]; U16 f[6]; I16 h[6]; int w[6],ht[6]; int n,wrap; float a0,a1,b0,b1; };
-struct Acc{ float c[3],s[4],land,vis,F,H,g; };
+struct Acc{ float c[3],s[4],land,vis,F,H,g,sx,sy,gh; };
+static const float EX[6]={9,10.5f,12.5f,15,18,20};
 static inline float cub(const float w[4],const float v[4]){ return w[0]*v[0]+w[1]*v[1]+w[2]*v[2]+w[3]*v[3]; }
 static inline void sample(const Set&S,float lo,float la,float px,float cl,const float*st,float wt,Acc&A){      // px: how much of the world (0…1) one point of the screen covers north-south
  const float fx=S.w[0]/(S.a1-S.a0),fy=S.ht[0]/(S.b1-S.b0); float foot=px*fy*2.f/std::sqrt(std::max(.25f,cl))*.5f; float lv=foot<=1?0:std::log2(foot); if(lv>S.n-1.001f) lv=S.n-1.001f; const int l=(int)lv; float fl=lv-l; fl=fl<.02f?0:fl>.98f?1:fl; const float U=(lo-S.a0)*fx,V=(la-S.b0)*fy; float gg=0;
@@ -18,14 +19,14 @@ static inline void sample(const Set&S,float lo,float la,float px,float cl,const 
   float F,Hh,gx,gy; const float tx=foot/(1<<q);
   if(q==0&&foot<.75f){ // magnified: smooth curves instead of corners
    const float a2=a*a,a3=a2*a,b2=b*b,b3=b2*b; const float wa[4]={(1-3*a+3*a2-a3)/6,(4-6*a2+3*a3)/6,(1+3*a+3*a2-3*a3)/6,a3/6},wb[4]={(1-3*b+3*b2-b3)/6,(4-6*b2+3*b3)/6,(1+3*b+3*b2-3*b3)/6,b3/6}; const float da[4]={-(1-a)*(1-a)/2,(3*a2-4*a)/2,(1+2*a-3*a2)/2,a2/2},db[4]={-(1-b)*(1-b)/2,(3*b2-4*b)/2,(1+2*b-3*b2)/2,b2/2};
-   F=Hh=gx=gy=0; for(int j=0;j<4;j++){ const int y=Y(iv-1+j); const U16 fr=S.f[q]+(size_t)y*w; const I16 hr=S.h[q]+(size_t)y*w; float vf[4],vh[4]; for(int i=0;i<4;i++){ const int x=X(iu-1+i); vf[i]=fr[x]; vh[i]=hr[x]; } const float rf=cub(wa,vf); F+=wb[j]*rf; Hh+=wb[j]*cub(wa,vh); gx+=wb[j]*cub(da,vf); gy+=db[j]*rf; } }
-  else{ const U16 f0=S.f[q]+(size_t)v0*w,f1=S.f[q]+(size_t)v1*w; const I16 h0=S.h[q]+(size_t)v0*w,h1=S.h[q]+(size_t)v1*w; const float f00=f0[u0],f10=f0[u1],f01=f1[u0],f11=f1[u1]; F=f00*w00+f10*w10+f01*w01+f11*w11; Hh=h0[u0]*w00+h0[u1]*w10+h1[u0]*w01+h1[u1]*w11; gx=(f10-f00)*(1-b)+(f11-f01)*b; gy=(f01-f00)*(1-a)+(f11-f10)*a; }
+   F=Hh=gx=gy=0; float hx=0,hy=0; for(int j=0;j<4;j++){ const int y=Y(iv-1+j); const U16 fr=S.f[q]+(size_t)y*w; const I16 hr=S.h[q]+(size_t)y*w; float vf[4],vh[4]; for(int i=0;i<4;i++){ const int x=X(iu-1+i); vf[i]=fr[x]; vh[i]=hr[x]; } const float rf=cub(wa,vf); F+=wb[j]*rf; Hh+=wb[j]*cub(wa,vh); gx+=wb[j]*cub(da,vf); gy+=db[j]*rf; hx+=wb[j]*cub(da,vh); hy+=db[j]*cub(wa,vh); } const float mp=(S.b1-S.b0)*20015100.f/h; A.sx+=wk*EX[q]*hx/(mp*std::sqrt(std::max(.03f,cl))); A.sy+=wk*EX[q]*hy/mp; A.gh+=wk*std::sqrt(hx*hx+hy*hy)*tx; }
+  else{ const U16 f0=S.f[q]+(size_t)v0*w,f1=S.f[q]+(size_t)v1*w; const I16 h0=S.h[q]+(size_t)v0*w,h1=S.h[q]+(size_t)v1*w; const float f00=f0[u0],f10=f0[u1],f01=f1[u0],f11=f1[u1]; F=f00*w00+f10*w10+f01*w01+f11*w11; Hh=h0[u0]*w00+h0[u1]*w10+h1[u0]*w01+h1[u1]*w11; gx=(f10-f00)*(1-b)+(f11-f01)*b; gy=(f01-f00)*(1-a)+(f11-f10)*a; const float hx=(h0[u1]-h0[u0])*(1-b)+(h1[u1]-h1[u0])*b,hy=(h1[u0]-h0[u0])*(1-a)+(h1[u1]-h0[u1])*a,mp=(S.b1-S.b0)*20015100.f/h; A.sx+=wk*EX[q]*hx/(mp*std::sqrt(std::max(.03f,cl))); A.sy+=wk*EX[q]*hy/mp; A.gh+=wk*std::sqrt(hx*hx+hy*hy)*tx; }
   A.F+=wk*F*.125f; A.H+=wk*Hh; gg+=wk*std::sqrt(gx*gx+gy*gy)*.125f*tx; }
  A.g+=gg; }
 // st: 256 x 5: red, green, blue (0…255), how much of it covers the ground, how visible the ground is
 // par: cx, cy, R, light x y z, brightness of the sea, rim, darkness, level of the sea (m), points of the screen per unit, time, how much of the fine maps counts
 extern "C" void sea(uint8_t* out,int W,int H,int stride,const float* par,const float* M,const Set* sets,int ns,const float* st){
- const float cx=par[0],cy=par[1],R=par[2],lx=par[3],ly=par[4],lz=par[5],bri=par[6],rim=par[7],lum=par[8],lev=par[9],ps=par[10],fine=par[12]; const float P2=.15915494f,iR=1/R,hz=lz+1,hl=1/std::sqrt(lx*lx+ly*ly+hz*hz); const int y0=std::max(0,(int)std::floor(cy-R-1)),y1=std::min(H,(int)std::ceil(cy+R+1)); const float D=26.f+.055f*lev;
+ const float cx=par[0],cy=par[1],R=par[2],lx=par[3],ly=par[4],lz=par[5],bri=par[6],rim=par[7],lum=par[8],lev=par[9],ps=par[10],dr=par[11],fine=par[12]; static const float DK[7]={12000,7500,5500,3800,2000,250,-1},DC[7][3]={{54,44,70},{84,66,84},{120,94,92},{150,118,98},{184,148,110},{218,190,142},{232,212,168}}; const float P2=.15915494f,iR=1/R,hz=lz+1,hl=1/std::sqrt(lx*lx+ly*ly+hz*hz); const int y0=std::max(0,(int)std::floor(cy-R-1)),y1=std::min(H,(int)std::ceil(cy+R+1)); const float D=26.f+.055f*lev;
  std::vector<float> X(W),Z(W),A(W),LO(W),LA(W),CL(W);
  for(int y=y0;y<y1;y++){
   const float ny=(cy-(y+.5f))*iR; const float q=(1+1.2f*iR)*(1+1.2f*iR)-ny*ny; if(q<=0) continue; const float s=std::sqrt(q)*R; const int x0=std::max(0,(int)std::floor(cx-s)),x1=std::min(W,(int)std::ceil(cx+s)+1); const int m=x1-x0; if(m<=0) continue;
@@ -39,6 +40,8 @@ extern "C" void sea(uint8_t* out,int W,int H,int stride,const float* par,const f
    float c[3]; for(int z=0;z<3;z++) c[z]=a.c[z]; if(a.land<1) for(int z=0;z<3;z++) c[z]*=a.land+(1-a.land)*bri;
    c[0]=c[0]*(1-a.s[3])+a.s[0]; c[1]=c[1]*(1-a.s[3])+a.s[1]; c[2]=c[2]*(1-a.s[3])+a.s[2];
    float wet=1-a.land;
+   if(dr<-.5f&&a.land<1){ const float e=(a.H-dr)/std::max(a.gh,1e-3f); const float ww=std::min(1.f,std::max(0.f,e+.5f))*(1-a.land); // the sea has been drunk: its ground
+    if(ww>0){ const float d=std::min(11999.f,std::max(0.f,-a.H)); int k=0; while(k<5&&d<DK[k+1]) k++; const float f=(DK[k]-d)/(DK[k]-DK[k+1]); const float di=(.5f*a.sx+.5f*a.sy+.707f)/std::sqrt(1+a.sx*a.sx+a.sy*a.sy); float sh=std::min(1.42f,std::max(.30f,.34f+.94f*di)); const float q2=e/ps,fo=q2<1.7f?.85f:0.f; for(int z=0;z<3;z++){ const float v=(DC[k][z]*(1-f)+DC[k+1][z]*f)*sh; c[z]=c[z]*(1-ww)+(v*(1-fo)+240.f*fo)*ww; } wet-=ww; if(wet<0) wet=0; } }
    if(a.land>.001f&&lev>.01f){ const float e=(lev-a.F)/std::max(a.g,1e-4f); float ww=std::min(1.f,std::max(0.f,e+.5f));
     if(ww>0){ const float d=std::max(0.f,lev-a.H),t1=std::exp(-d/(.55f*D)),t2=std::exp(-d/(2.4f*D)); float b[3]={13.f+30.f*t2+34.f*t1,50.f+78.f*t2+66.f*t1,118.f+72.f*t2+24.f*t1}; const float g=.62f*t1; for(int z=0;z<3;z++) b[z]=b[z]*(1-g)+c[z]*(z==0?.55f:.86f)*g;
      const float q2=e/ps,sh2=std::exp(-d/(6.f+.022f*lev)); float fo=q2<1.7f?.92f:q2<9.f?.34f*(9.f-q2)/7.3f:0.f; if(q2<1.7f&&q2>1.1f) fo=.34f+(.92f-.34f)*(1.7f-q2)/.6f; const float fc[3]={214.f,246.f,255.f}; fo*=sh2; for(int z=0;z<3;z++) b[z]=b[z]*(1-fo)+fc[z]*fo;

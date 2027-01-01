@@ -52,6 +52,7 @@ def eye(c,x,y,r,look,lid=0.,blink=0.,a=1.,big=1.):
     c.restore()
 def bob(c,x,y,R,t,look=(0,0),say=0.,gulp=0.,smile=1.,brow=0.,lid=.10,big=1.,tools=0.,al=1.,blink=None,hot=1.,glow=1.):
     """look −1…1 (y up); say 0…1 speech; gulp 0…1.3 mouth wide open; brow + = greedy, − = worried; tools 0…1 fork and knife"""
+    if R<1: return   # still too small to be seen
     if al<=0: return
     M=R/7.6; w=2*HW*M; h=w*MH_/MW_; z=abs(c.getTotalMatrix().getScaleX()); c.save(); c.translate(x,y); k=1+.012*math.sin(t*2.3); c.scale(k,k); al<1 and c.saveLayerAlpha(skia.Rect.MakeLTRB(-w*.7,-h*.9,w*.7,h*.9),int(255*al))
     im=_ring(t,w*z*.95,hot); rc=skia.Rect.MakeXYWH(-w/2,-h/2,w,h)
