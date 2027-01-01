@@ -14,9 +14,9 @@ Only the original line (gut against maths and physics). **One Short a day at 14:
 
 ## Before they go public
 - **s103 before 4 January, s104 before 12 January: `sync`** (the descriptions on YouTube show \n instead of a new line; repaired here on 1 January)
-- s65 (5 Jan), s68 (9 Jan), s62 (13 Jan), s57 (18 Jan), s61 (24 Jan): title as a question for the gut, then `publish.py sync NAME` (new link to q07, 50 units each)
+- New titles are written (questions); on YouTube by `publish.py sync NAME` (50 each), which also repairs the link to q07: s65 before 5 Jan, s68 before 9 Jan, s62 before 13 Jan, s52 before 16 Jan, s57 before 18 Jan, s61 before 24 Jan
 - ep04: `sync` before 11 January (chapters merged); ep03 and ep07 only if they ever get a date
-- `comment.txt` (one question to the viewers) for q03, ep04, q04, ep06, ep05, x01
+- First comments (`comment.txt`) are ready for all long films up to 27 January
 - x01 (12 cutting puzzles) has to be rendered, checked and uploaded before 19 January 17:00
 
 ## First comment + playlist, twelve minutes after the film goes public (reminders are set)
