@@ -1,0 +1,20 @@
+{
+ "title": "Top, middle, or bottom: who gets down the slide first? #physics #puzzle #race",
+ "description": "Three identical slides, three different starting heights, and nobody gets a push. Who wins: the one with the steep start, or the one who is almost there already?\n\nCheck it yourself (Python):\n\nfrom math import cos, pi, sin, sqrt\ndef time_down(start, steps=100000):      # slide on a cycloid, 0 = top, 1 = bottom\n    t, p0 = 0.0, start * pi\n    d = (pi - p0) / steps\n    for i in range(steps):\n        p = p0 + (i + 0.5) * d\n        drop = cos(p0) - cos(p)          # height lost so far\n        t += sqrt(2 - 2 * cos(p)) * d / sqrt(2 * 9.81 * drop)\n    return t\nfor start in (0, 0.4, 0.7):\n    print(\"start at\", start, \"takes\", round(time_down(start), 2), \"seconds\")\n\nWithout friction, for a slide 2 meters high. The curve is a cycloid, the path of a point on a rolling wheel. Christiaan Huygens found this in 1659 and used it to build a better pendulum clock.\n\nAnimation generated with code. Narration is an AI voice.\n\n#physics #puzzle #race #shorts",
+ "tags": [
+  "math",
+  "math puzzle",
+  "puzzle",
+  "brain teaser",
+  "guess the answer",
+  "geometry",
+  "riddle",
+  "3d animation",
+  "shorts",
+  "tautochrone",
+  "same time slide",
+  "cycloid",
+  "physics puzzle"
+ ],
+ "chapters": {}
+}

@@ -470,7 +470,7 @@ def time_down(start, steps=100000):      # slide on a cycloid, 0 = top, 1 = bott
         t += sqrt(2 - 2 * cos(p)) * d / sqrt(2 * 9.81 * drop)
     return t
 for start in (0, 0.4, 0.7):
-    print("start at", start, "->", round(time_down(start), 2), "seconds")
+    print("start at", start, "takes", round(time_down(start), 2), "seconds")
 ""","Without friction, for a slide 2 meters high. The curve is a cycloid, the path of a point on a rolling wheel. Christiaan Huygens found this in 1659 and used it to build a better pendulum clock.",["tautochrone","same time slide","cycloid","physics puzzle"],"#physics #puzzle #race #shorts"),
 }
 if __name__=="__main__":
