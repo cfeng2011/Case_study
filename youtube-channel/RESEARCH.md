@@ -1,3 +1,30 @@
+# US states, missing pieces, and everybody on Earth (1 Jan 2027, 17:00 UTC)
+Official search, channels under 20,000 subscribers, longer than 3 minutes, published since 1 Oct 2026.
+
+| Query | Middle views | Over 5,000 views |
+|---|---|---|
+| **if your state has this, elimination, 50 states** | **9,668** | **63%** |
+| world map battle royale | 5,435 | 50% |
+| half of every country disappears each round | 4,872 | 49% |
+| 50 states comparison, what if | 3,946 | 49% |
+| missing from the map | 2,303 | 45% |
+| one country is fake | 1,933 | 45% |
+| guess your country, trick questions | 668 | 38% |
+| it doubles every few seconds | 48 | |
+
+- US states, elimination: [One US State Is FAKE. Can You Find It?](https://www.youtube.com/watch?v=gneA5wK5_K8) 224,391 views and 899 comments, [If a US State Is Bigger Than Your Country, It's Deleted](https://www.youtube.com/watch?v=E8HO5mbOqHU) 146,289, [If Your State's Tallest Building Is Too Short](https://www.youtube.com/watch?v=ue9EeUDdwkw) 138,648 (1,750 subscribers), [If a Line Touches Your State](https://www.youtube.com/watch?v=Cb7eESEJZug) 91,252 (531 subscribers), [50 States, 10 Rules](https://www.youtube.com/watch?v=-jvmjUwEJkI) 52,149.
+- US states, other ideas: [If the US Power Grid Failed](https://www.youtube.com/watch?v=dF2jbfYirlU) 1,918,724 (4,430 subscribers), [States Use Their NAMES to Survive a Tornado](https://www.youtube.com/watch?v=sFa81kATu1E) 425,512, [We Found Every US State's Twin. Except One.](https://www.youtube.com/watch?v=YdrE0IPX8yk) 324,898 (687 subscribers), [Every US State at Its REAL AGE](https://www.youtube.com/watch?v=asMj0aYX9Qw) 101,754 (658 subscribers).
+- Battles: [I Made All 197 Countries Fight Until 1 Was Left](https://www.youtube.com/watch?v=h3CVJ82uXps) 735,161, [Every Country Goes to War](https://www.youtube.com/watch?v=ULPsPmP1C10) 214,654, [What If Every City Became Its Own Country?](https://www.youtube.com/watch?v=dhM2LEzO4M0) 112,797 (371 subscribers).
+- Find the fake: [One of These 10 Flags Is FAKE](https://www.youtube.com/watch?v=MTCsND9qk34) 179,372, [Find the FAKE Country in Africa](https://www.youtube.com/watch?v=WIWjHB2mHKM) 67,937 with 411 comments. Many comments per view: everybody writes an answer.
+- Missing pieces: [McDonald's Has NEVER Opened in These Countries](https://www.youtube.com/watch?v=kdk0SOZ32gI) 688,775, [One of These 179 Flags Stole the Golden Star](https://www.youtube.com/watch?v=rEgsdi_PstM) 273,887, [Every Country Has a Missing Piece](https://www.youtube.com/watch?v=eiAbmSyAIRU) 142,880 (552 subscribers), [Every Country Sized By Its MONEY](https://www.youtube.com/watch?v=_f8c3Ii5vOg) 142,792, [the REAL AGE of countries](https://www.youtube.com/watch?v=oe3t7fikj-E) 129,913.
+- Guessing games: a few very big ones, [Name a COUNTRY from A to Z](https://www.youtube.com/watch?v=LI1MsK235ik) 1.14 million, [COUNTRY WITHOUT VOWELS](https://www.youtube.com/watch?v=MPPl8P5TMVM) 837,414, but the middle is low.
+- Everybody on Earth: [What If Every Human on Earth Fought in a Tournament?](https://www.youtube.com/watch?v=MYxGe-Ln220) 311,871 views, 1,223 comments, 781 subscribers.
+- Doubling is a lottery: [a marble's weight doubled until it is a black hole](https://www.youtube.com/watch?v=mY4B3kqK3Rk) 418,336, [a penny doubled every 6 seconds](https://www.youtube.com/watch?v=B61mZnx8I0E) 397,843, [a dot](https://www.youtube.com/watch?v=ZfcBmS_8eUc) about 300,800, [humanity](https://www.youtube.com/watch?v=mbMUbWbJGQo) 158,206, [the population never stops growing](https://www.youtube.com/watch?v=16J_eBOjBKA) 4.28 million, but the middle is 48 views.
+
+**Decided:** x16 is a coin that everybody on Earth guesses at once (8.2 billion, one is left after 33 rounds). x17 is the 50 US states as cookies on a plate, nine rules, and a winner that is saved by a corner it lost in 1868. Next: "one of these is fake, can you find it?", because of the many comments, then the doubling dinner.
+
+---
+
 # What is on your flag, and marble races (1 Jan 2027, 14:00 UTC)
 Official search, channels under 20,000 subscribers, longer than 3 minutes, published since 1 Oct 2026.
 
