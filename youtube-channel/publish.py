@@ -87,6 +87,7 @@ def upload(h,ep,at=None):
     b={"snippet":{"title":m["title"],"description":m["description"],"tags":m["tags"],"categoryId":"27","defaultLanguage":"en","defaultAudioLanguage":"en"},"status":{"privacyStatus":"private","selfDeclaredMadeForKids":False,"containsSyntheticMedia":False,**({"publishAt":at} if at else {})}}
     r=http("POST",API+"upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",json.dumps(b).encode(),{**h,"Content-Type":"application/json; charset=UTF-8","X-Upload-Content-Type":"video/mp4"},True)
     i=http("PUT",r.headers["Location"],f,{**h,"Content-Type":"video/mp4"})["id"]; remember(ep,i); print("已私享上传",ep,"https://youtu.be/"+i,"定时 "+at if at else "",flush=True)
+    mark(ep,at)
     if not ep.startswith("s"): assets(h,ep,["thumb"])
 def mine_private(h,i):
     """只认本频道自己的、私享的、零播放的视频；其他一律拒绝（防止误删）。已不存在则返回 None"""
