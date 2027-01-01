@@ -25,7 +25,7 @@ SEQ=[
 ("a5","M",.20,"Maine has only one neighbor: New Hampshire. But one is enough."),("WAIT",.5),
 # ------------------------------------------------------------------ 2
 ("scene","two"),("ST","r2"),
-("b1","B",.45,"Rule two! If you have more cows than people!"),
+("b1","B",.45,"Rule number two! If you have more cows than people!"),
 ("ST","cows"),
 ("b2","G",.25,"Texas! Twelve million cows!"),
 ("b3","M",.20,"But almost thirty-two million people. Texas is safe."),
@@ -141,6 +141,7 @@ SEQ=[
 ("n1","M",.35,"How long did your state survive? Tell us in the comments!"),
 ("n2","B",.25,"I'm still hungry. What should I eat next?"),("WAIT",1.4)]
 LINE={e[0]:e for e in SEQ if len(e)==4}
+def lines_(): return [(e[0],e[3]) for e in SEQ if len(e)==4]
 def lines(v=None): return [e for e in SEQ if len(e)==4 and (v is None or e[1]==v)]
 def rec(k,ext="mp3"):
     f=f"{D}/audio/{k}"; return f"{f}.{ext}" if os.path.exists(f+".json") and os.path.exists(f+".mp3") else f"{WD}/x17/fake/{k}.{ext}"

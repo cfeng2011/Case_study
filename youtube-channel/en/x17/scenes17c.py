@@ -182,15 +182,16 @@ class SceneC(SceneB):
             w,h=dim(q); s.sprite(c,q,x-120,y+6,min(130/w,150/h)*k); labf(c,NM17[q].upper(),x,y+118,fit(NM17[q].upper(),42,900,380),"#FFFFFF",k)
             for j,r in enumerate(HITS[q]): z=pop(t,W("m1","four",-.05)+.05*j+.04*i,.2,.35); z>0 and badge(c,RU.ORDER.index(r)+1,x+22+92*(j%2),y-46+92*(j//2),41*z,1.,t)
     def do_table(s,c,t,a,b):
-        s.stage(c,t,ghosts=False,only=[],count=False,mk_=dict(point=1.)); s.board(c)
+        """the whole picture is the table: pause and look"""
+        s.table(c,t,s.cam(t),only=[],ghosts=False,tags=False); u=ease((t-a+.10)/.25); X0,X1=44-20*u,1460+436*u; rr(c,X0+4,146,X1-X0,922,70,"#02040F",.35); rr(c,X0,138,X1-X0,922,70,"#FFFFFF"); c.drawRoundRect(skia.Rect.MakeLTRB(X0+12,150,X1-12,1048),58,58,P("#E8414F",1,4)); c.drawRoundRect(skia.Rect.MakeLTRB(X0+20,158,X1-20,1040),52,52,P(CREAM))
         for i,q in enumerate(ALL):
-            x,y=62+279*(i//10),222+78.5*(i%10); k=pop(t,a+.05+.012*i,.2,.2)
+            x,y=58+365*(i//10),207+87.4*(i%10); k=pop(t,a+.10+.012*i,.2,.2)
             if k<=0: continue
-            n=WHEN[q]; w,h=dim(q); win=q=="UT"; f=fit(NM17[q],27,900,150); rr(c,x-4,y-34,272,68,20,"#FFF1C4" if win else "#FFFFFF",.95); s.sprite(c,q,x+32,y,min(50/w,50/h)*k); text(c,NM17[q],x+64,y+f*.36,f,INK,1,900,"l")
-            if win: crown(c,x+240,y+15,44*k)
-            elif n==10: text(c,"2nd",x+240,y+9,24,"#C98A12",k,900)
-            else: badge(c,n,x+240,y,24*k,1.,0.)
-        labf(c,"WHEN WAS YOUR STATE EATEN?",752,76,70,GOLD,pop(t,a+.05,.22,.25))
+            n=WHEN[q]; w,h=dim(q); win=q=="UT"; rr(c,x-8,y-39,352,78,24,"#FFE28A" if win else "#FFFFFF",.95); s.sprite(c,q,x+38,y,min(62/w,60/h)*k); text(c,NM17[q],x+77,y+11.5,fit(NM17[q],33,900,192),INK,1,900,"l")
+            if win: crown(c,x+309,y+18,54*k)
+            elif n==10: text(c,"2nd",x+309,y+11,30,"#C98A12",k,900)
+            else: badge(c,n,x+309,y,30*k,1.,0.)
+        labf(c,"WHEN WAS YOUR STATE EATEN?",700,72,76,GOLD,pop(t,a+.05,.22,.25)); k=pop(t,a+.5,.2,.3); k>0 and labf(c,"PAUSE!",1500,74,56,"#FFFFFF",k); bob(c,1776,70+4*math.sin(t*1.7),33,t,look=(-.9,.5),say=lips(t,"B"),brow=.3,lid=.1)
     def do_bye(s,c,t,a,b):
         v=s.cam(t); m=AT["n2"]-.1; s.stage(c,t,only=["UT"],hide=("UT",),tags=False,count=False,bk=dict(brow=.9,look=(-.8,-.2),lid=.05),gk_=dict(arms=.8) if t<m else {}); X,Y,z=see(v,*ctr("UT")); s.sprite(c,"UT",X,Y-8*abs(math.sin(t*4)),z); crown(c,X-4,Y-8*abs(math.sin(t*4))-80,92,1.,-5)
         labf(c,"HOW LONG DID",930,292,88,"#FFFFFF",pop(t,AT["n1"]-.05,.22,.25)); labf(c,"YOUR STATE SURVIVE?",930,398,88,"#FFFFFF",pop(t,W("n1","your",-.05),.22,.25)); k=pop(t,W("n1","comments",-.3),.25,.3)

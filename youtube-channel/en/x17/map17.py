@@ -178,7 +178,7 @@ class Map17(Fab):
         x,y,R=s.bobat(t); b=lips(t,"B"); g=s.gulp(t); kw=dict(look=(-.8,-.4) if x>1200 else (0,-.45),say=max(b,s.chew(t)),gulp=g if b<.05 else 0.,brow=.5 if g>.1 else .25,lid=.10); kw.update(k); bob(c,x,y+5*math.sin(t*1.7),R,t,**kw)
     def crew(s,c,t,gk_={},mk_={},only="",h=238.,y=1062.,gx=1588.,mx=1802.,keys=(),bub=True):
         """Gut and Math at the lower right; what Gut and Bob say stands in a bubble"""
-        G,M=lips(t,"G"),lips(t,"M"); gk=dict(say=G,mood=1.,look=(-.8,.4),arms=.55*(G>.25)); gk.update(gk_); only!="M" and gut(c,gx,y,h*(1+.03*(G>.05)),t,**gk); mk=dict(say=M,mood=.8,look=(-.7,.4),point=.8*(M>.2 and t%4.2<2.4)); mk.update(mk_); only!="G" and mth(c,mx,y,h*(1+.03*(M>.05)),t,**mk); bub and s.sayf(c,t,"G",1700,gx+8,y-h-16,34,17,keys,x0=1500,x1=1908)
+        G,M=lips(t,"G"),lips(t,"M"); gk=dict(say=G,mood=1.,look=(-.8,.4),arms=.55*(G>.25)); gk.update(gk_); only!="M" and gut(c,gx,y,h*(1+.03*(G>.05)),t,**gk); mk=dict(say=M,mood=.8,look=(-.7,.4),point=.8*(M>.2 and t%4.2<2.4)); mk.update(mk_); only!="G" and mth(c,mx,y,h*(1+.03*(M>.05)),t,**mk); q=talking(t,"G",.02,.30); bub and s.sayf(c,t,"G",1700 if q and len(dict(words.lines_())[q])>12 else gx+30,gx+8,y-h-16,34,17,keys,x0=1500,x1=1908)
     def count(s,c,t,x=1690.,y=532.,k=1.):
         """how many states are left"""
         n=LEFT17(t); L=[t-a for a in ARR.values() if 0<=t-a<.25]; e=1+.16*(1-min(L)/.25) if L else 1.; c.save(); c.translate(x,y); c.scale(k,k); rr(c,-176,-50,352,112,30,"#070D2C",.86); rr(c,-176,-50,352,112,30,"#FFFFFF",.35,2.5); text(c,"STATES",-22,-2,33,"#C9D4FF",1,900,"r"); text(c,"LEFT",-22,36,33,"#C9D4FF",1,900,"r"); c.save(); c.translate(70,8); c.scale(e,e); text(c,str(n),0,34,98,GOLD if L else "#FFFFFF",1,900); c.restore(); c.restore()

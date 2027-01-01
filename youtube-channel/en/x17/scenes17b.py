@@ -89,13 +89,25 @@ class SceneB(SceneA):
                 if k>0: x0,y0=pole(p); x1,y1=pole(q); c.drawLine(x0,y0,x1,y1,P("#1A1030",.6,7)); c.drawLine(x0,y0,x1,y1,P("#FFFFFF",1,4)); [(c.drawCircle(X,Y,10*k,P("#FFFFFF")),c.drawCircle(X,Y,7.4*k,P(K4[G17[w]["col"]]))) for w,X,Y in((p,x0,y0),(q,x1,y1))]
         s.stage(c,t,over=ov); k=pop(t,AT["d1"]-.05,.24,.25)*min(1.,max(0.,(m-t)/.12)); k>0 and labf(c,"QUIZ TIME!",752,76,84,GOLD,k); k=pop(t,W("d1","two neighbors",-.05),.2,.25)*min(1.,max(0.,(m-t)/.12)); k>0 and labf(c,"NEIGHBORS NEVER HAVE THE SAME COLOR",752,1000,56,"#FFFFFF",k)
         if t>=m: s.quiz4(c,t,m,b)
+    def pieces(s):
+        """when Bob eats which piece of the map that nobody has ever seen"""
+        if "pcs" not in s.lay: p=s.doo[2]; o=np.argsort(-p[:,0]+np.random.default_rng(3).uniform(-260,260,len(p))); q=np.empty(len(p)); q[o]=np.arange(len(p)); s.lay["pcs"]=AT["d3"]+.50+2.55*q/len(p)
+        return s.lay["pcs"]
+    def gulp(s,t):
+        g=super().gulp(t); a,b=AT["d3"]+.45,AT["d3"]+3.5; return max(g,1.05*ease((t-a)/.25)*(1-ease((t-b)/.12))*(.82+.18*abs(math.sin(t*15)))) if a<t<b+.12 else g
     def do_four(s,c,t,a,b):
-        m=W("d2","And that",-.10); s.stage(c,t,bk=dict(look=(-.9,-.2),brow=.9) if t>=AT["d3"]-.1 else {})
+        m=W("d2","And that",-.10); s.stage(c,t,bk=dict(look=(-.9,.2),brow=.9) if t>=AT["d3"]-.1 else {},gk_=dict(shock=.8) if t>=AT["d3"]+.8 else {})
         if t<m: s.quiz4(c,t,a-60,b+9); return
         s.board(c,min(1.,(t-m)/.15)); Z,col,p=s.doo; c.save(); c.translate(107,296); g=t-m-.10
+        fl=[]
         for i,z in enumerate(Z):
-            d=math.hypot(p[i][0]-645,p[i][1]-280)/640; k=ease((g-1.25*d)/.20); c.drawPath(z,P("#D9D2C2")); k>0 and c.drawPath(z,P(mixk("#D9D2C2",K4[col[i]],k))); c.drawPath(z,P(CREAM,1,7))
-        c.restore(); k=pop(t,m+.1,.22,.25); y=W("d2","It took",-.05); labf(c,"4 COLORS ARE ENOUGH FOR EVERY FLAT MAP" if t<y else "ASKED IN 1852, PROVED IN 1976",752,238,58 if t<y else 64,"#FFFFFF" if t<y else GOLD,k if t<y else pop(t,y,.22,.25)); text(c,"(if every country is in one piece)",752,896,30,"#5A5244",min(1.,(t-m)/.3),800); k=pop(t,W("d2","one hundred",-.05),.25,.35); k>0 and labf(c,"124 YEARS!",752,580,170,"#FFFFFF",k)
+            d=math.hypot(p[i][0]-645,p[i][1]-280)/640; k=ease((g-1.25*d)/.20); u=(t-s.pieces()[i])/.50
+            if u>0: u<1 and fl.append((u,i,z)); continue
+            c.drawPath(z,P("#D9D2C2")); k>0 and c.drawPath(z,P(mixk("#D9D2C2",K4[col[i]],k))); c.drawPath(z,P(CREAM,1,7))
+        c.restore(); mx,my=s.mouth(t)
+        for u,i,z in fl: e=u**1.5; x0,y0=107+p[i][0],296+p[i][1]; X,Y=x0+(mx-x0)*e,y0+(my-y0)*e-70*math.sin(u*PI); c.save(); c.translate(X,Y); c.rotate((i%7-3)*40*u); c.scale(1-.72*u,1-.72*u); c.translate(-p[i][0],-p[i][1]); c.drawPath(z,P(K4[col[i]])); c.drawPath(z,P("#FFFFFF",.9,4)); c.restore()
+        if t>=AT["d3"]: s.head(c,t,0,1e9); return
+        k=pop(t,m+.1,.22,.25); y=W("d2","It took",-.05); labf(c,"4 COLORS ARE ENOUGH FOR EVERY FLAT MAP" if t<y else "ASKED IN 1852, PROVED IN 1976",752,238,58 if t<y else 64,"#FFFFFF" if t<y else GOLD,k if t<y else pop(t,y,.22,.25)); text(c,"(if every country is in one piece)",752,896,30,"#5A5244",min(1.,(t-m)/.3),800); k=pop(t,W("d2","one hundred",-.05),.25,.35); k>0 and labf(c,"124 YEARS!",752,580,170,"#FFFFFF",k)
     # --- rule 4: chocolate in the Mississippi --------------------------------------------------------------------------------------
     def do_r4(s,c,t,a,b): s.call(c,t,a,b,4)
     def rivp(s,t):
@@ -145,7 +157,7 @@ class SceneB(SceneA):
             if u<=0: continue
             H=h*u; w=36 if not(q=="FL" and t<f6) else 90; X=x if not(q=="FL" and t<f6) else 560; col=K4[G17[q]["col"]] if not(old and now) else "#CFC6B2"; z=skia.Path().moveTo(X-w,GY).cubicTo(X-w*.55,GY-H*.2,X-w*.35,GY-H,X,GY-H).cubicTo(X+w*.35,GY-H,X+w*.55,GY-H*.2,X+w,GY).close(); c.drawPath(z,P(col)); c.drawPath(z,P("#1A1030",.35,2.5))
             if q=="FL" and t<f6: c.drawLine(X,GY-H,X+4,GY-H-44,P("#8A5A2A",1,8)); [c.drawPath(skia.Path().moveTo(X+4,GY-H-44).quadTo(X+4+34*math.cos(w_),GY-H-70+20*math.sin(w_),X+4+52*math.cos(w_),GY-H-40+26*math.sin(w_)),P("#2FA65A",1,9)) for w_ in(0.,.9,2.2,3.14,-.9,-2.2)]
-        c.restore(); k=pop(t,W("f2","Burj",-.05),.2,.25); k>0 and (labf(c,"BURJ KHALIFA",560,GY-700 if False else 236,52,"#FFFFFF",k)); k=pop(t,W("f2","two thousand",-.05),.2,.3); k>0 and labf(c,"2,717 FT",1290,262,68,"#FF8FA0",k)
+        c.restore(); k=pop(t,W("f2","Burj",-.05),.2,.25); k>0 and (labf(c,"BURJ KHALIFA",420,244,52,"#FFFFFF",k)); k=pop(t,W("f2","two thousand",-.05),.2,.3); k>0 and labf(c,"2,717 FT",1290,262,68,"#FF8FA0",k)
         if t>=AT["f4"] and t<f6: labf(c,"FLORIDA'S HIGHEST HILL",920,GY-170,50,"#FFFFFF",pop(t,AT["f4"]-.02,.2,.3)); k=pop(t,W("f4","three",-.05),.2,.35); k>0 and labf(c,"345 FT",880,GY-88,86,GOLD,k)
         for i,q in enumerate(L):
             t0=f6+.07*i; k=pop(t,t0+.1,.2,.3); live=WHEN[q]==5; now=t>=W("f6","Five",-.05)
