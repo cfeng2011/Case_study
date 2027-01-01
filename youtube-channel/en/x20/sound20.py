@@ -85,7 +85,7 @@ class Sound:
         ta=W("d2","Brunei",-.05); tu=W("d2","Everybody",-.05); acc(ta,W("d3","real",-.05)); fx(tu,slide_(330.,990.,.42),.06,-.3); fx(tu+1.1,slide_(990.,330.,.42),.07,.1); ts=W("d4","Trinidad",.25); tr=W("d4","go down",-.25); rev(3,ts,tr,tr+.62); fx(ts+.45,slide_(330.,880.,.45),.06); fx(tr,flip_(.58),.32); fx(tr+.65,slide_(880.,330.,.45),.06); buzz(W("d5","the real one",-.05),.30)
         # 4 the stars
         ta=W("e2","Forty-eight",-.05); popw(ta-.02,-5,.3); [(add(t,"mar",note(t,69+3*i),.36,-.1),popw(t,3*i,.34)) for i,t in enumerate((ta,W("e2","forty-nine",-.05),W("e2","fifty",-.05)))]; bells(W("e2","real",-.05),(76,81,84),.28,.06)
-        ts=W("e3","Honduras",.05); tc=W("e3","Six",-.05); t6=AT["e5"]-.05; tg=AT["e6"]+.55; rev(4,ts,tg+.2,tg+1.02); [(add(tc+.11*i,"mar",note(tc,69+2*i),.34,(i%3-1)*.3),popw(tc+.11*i,2*i,.28,(i%3-1)*.3)) for i in range(6)]
+        ts=W("e3","Honduras",.05); tc=W("e3","Six",-.05); t6=AT["e5"]-.05; tg=AT["e6"]+.80; rev(4,ts,tg+.2,tg+1.02); [(add(tc+.11*i,"mar",note(tc,69+2*i),.34,(i%3-1)*.3),popw(tc+.11*i,2*i,.28,(i%3-1)*.3)) for i in range(6)]
         for i,w in enumerate(("Guatemala","El Salvador","Honduras","Nicaragua","Costa Rica")): t=W("e4",w,-.08); popw(t,i*2,.32,i/2-1); fx(t+.03,slide_(420.+60*i,1000.+120*i,.32,0.),.035,i/2-1); add(t+.35,"bell",note(t,74+2*i),.24,i/4-.5)
         fx(t6+.05,boing_(.5),.10,.1); buzz(t6+.35,.3); fx(tg-.60,whoosh_(.4,300.,900.,7),.12,.5); fx(tg,slide_(1300.,420.,.42,0.),.08,.3); fx(tg+.42,gulp_(1.),.50,.5); fx(tg+.42,nom_(230.),.3,.5); fx(tg+1.25,burp_(72.,.50),.22,.5)
         # the list
@@ -164,7 +164,7 @@ class Sound:
             z=math.floor(a*2)/2.; H,_=NP.brass(b-z,.50,int(z/2)%4); B+=[(z+t,i,ar,g*v,p) for t,i,ar,g,p in H if z+t>=a-.02]
         y=NP.render(s.total,[(E,M),(B,[(0.,1.)])])[:n]; q=np.array([(y[i:i+4800]**2).mean() for i in range(0,n,4800)]); r=math.sqrt(float(np.sort(q[q>1e-7])[len(q[q>1e-7])//3:].mean())); X[:len(y)]+=y*(.052/r)
         e=st("bye")[1]; F=[(0.,"bass",(38,1.3),.14,0.),(0.,"vib",(74,1.4),.07,.2),(0.,"vib",(77,1.4),.05,.3),(0.,"vib",(81,1.4),.05,.1),(0.,"piano",(62,.8),.05,-.2),(0.,"piano",(69,.8),.05,.2),(0.,"ride",(1,),.03,.3),(0.,"k",(),.06,0.)]; a=e-1.25; y=NP.render(1.3,[(F,[(0.,1.)])]); i=int(a*SR_); m=min(len(y),n-i); X[i:i+m]+=y[:m]*.5; f=int(.25*SR_); X[-f:]*=np.linspace(1,0,f,dtype=np.float32)[:,None]
-        rg=np.random.default_rng(1); air=np.stack([np.tile(bpf(rg.normal(size=12*SR_),90,480),n//(12*SR_)+1)[:n] for _ in(0,1)],1); u=np.arange(n)/SR_; air=(air*(.0052+.0016*np.sin(math.tau*.07*u))[:,None]*np.minimum(1,np.minimum(u/.3,(s.total-u)/.4)).clip(0)[:,None]).astype(np.float32)      # a big empty building at night: never complete silence
+        rg=np.random.default_rng(1); air=np.stack([np.tile(bpf(rg.normal(size=12*SR_),90,480),n//(12*SR_)+1)[:n] for _ in(0,1)],1); u=np.arange(n)/SR_; air=(air*(.0110+.0034*np.sin(math.tau*.07*u))[:,None]*np.minimum(1,np.minimum(u/.3,(s.total-u)/.4)).clip(0)[:,None]).astype(np.float32)      # a big empty building at night: never complete silence
         return np.tanh(X*2.2)/2.2+air+s.noises(n)
     def extra_sound(s): return s.sounds()
 def jumpy_(): u=tt_(.24); f=260*3.0**(u/.24); p=np.cumsum(f)/SR_; return ((np.where(p%1<.25,1,-1)*.25+np.sin(math.tau*p)*.45)*env(u,.24,.005,.06)).astype(np.float32)

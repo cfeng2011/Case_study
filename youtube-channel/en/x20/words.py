@@ -42,7 +42,7 @@ SEQ=[
 ("e3","M",.45,"It's Honduras! Six stars. The real flag has only five."),
 ("e4","M",.20,"Five stars for five countries that were once one: Guatemala, El Salvador, Honduras, Nicaragua and Costa Rica."),
 ("e5","G",.20,"Then who is number six?"),
-("e6","B",.25,"Me."),("WAIT",1.3),
+("e6","B",.25,"That's me."),("WAIT",1.5),
 # ------------------------------------------------------------------ the list
 ("scene","list"),("ST","list"),
 ("f1","G",.40,"Four fakes! Mexico, Argentina, Trinidad and Tobago, Honduras. What do they have in common?"),
@@ -88,7 +88,7 @@ SEQ=[
 ("scene","solve"),("ST","board"),
 ("m1","G",.40,"All nine fakes! So, who did it? Fakes, talk to me!"),
 ("m2","B",.40,"Don't ask them. Read them."),
-("ST","read"),("WAIT",4.3),
+("ST","read"),("WAIT",5.1),
 ("m3","G",.10,"Math did it?!"),
 ("ST","guilty"),
 ("m4","M",.55,"Finally! I thought nobody would ever check."),

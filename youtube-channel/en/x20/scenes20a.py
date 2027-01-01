@@ -136,7 +136,7 @@ class Scene20A(Hall):
             for i,(q,t0) in enumerate(L): big(c,q,x,y,120,t,t0,L[i+1][1] if i<2 else t0+.75,GOLD)
         s.entry(c,t,a,4,lambda c,t: s.clockroom(c,t,4,[(("us",),ta,tb,"")],[(ta-.4,tb+.6,"us")],gk=dict(arms=.9*(ta<t<Z_("e2"))),extra=ex),"e1")
     def do_fix4(s,c,t,a,b):
-        ts=W("e3","Honduras",.05); tc=W("e3","Six",-.05); tm=W("e4","Five",-.1); t6=AT["e5"]-.05; tb_=AT["e6"]-.15; tg=AT["e6"]+.55; C5=[("gt","Guatemala"),("sv","El Salvador"),("hn","Honduras"),("ni","Nicaragua"),("cr","Costa Rica")]
+        ts=W("e3","Honduras",.05); tc=W("e3","Six",-.05); tm=W("e4","Five",-.1); t6=AT["e5"]-.05; tb_=AT["e6"]-.15; tg=AT["e6"]+.80; C5=[("gt","Guatemala"),("sv","El Salvador"),("hn","Honduras"),("ni","Nicaragua"),("cr","Costa Rica")]
         gone=1. if t>=tg else 0.; u=sm(t,tg+.55,.5); shake=ease((t-t6)/.5)*(t<tg); S5=[(-10,-3.2),(0,-3.2),(10,-3.2),(-10,2.8),(10,2.8)]; xs=(960-660,960-330,960,960+330,960+660)
         def af(c,X,Y,w,h):
             k=w/72.; S6=[(-10,-3.2),(0,-3.2),(10,-3.2),(-10,2.8),(0,2.8),(10,2.8)]

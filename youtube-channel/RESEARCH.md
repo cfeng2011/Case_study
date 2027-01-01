@@ -1,3 +1,24 @@
+# Find the fake: one of these flags is wrong (1 Jan 2027, 19:15 UTC)
+Official search, channels with fewer than 20,000 subscribers; middle = half of the videos got more views than this.
+
+| Question to the search | Middle | Over 5,000 views |
+|---|---|---|
+| **find the fake country** | **1,908** | **43 %** |
+| one of these flags is fake | 467 | 36 % |
+| if this company is richer than your country | 160 | 28 % |
+| find the wrong flag quiz | 180 | 15 % |
+| Shorts: every sub adds one | 1,313 | 26 % |
+| Shorts: 1 subscriber = 1 marble, day … | 1,124 | 15 % |
+| Shorts: every subscriber is a ball | 1,154 | 4 % |
+
+- Single hits are large for channels of this size, and they collect many comments (people write their answer): [10 Countries Lost Their Flags… One of Them Is LYING](https://www.youtube.com/watch?v=U9PNaDm2G4Y) 225,615 views and 583 comments, [One of These 10 Flags Is FAKE](https://www.youtube.com/watch?v=MTCsND9qk34) 180,776 in 8 days, [44 European Countries… ONE Is an Impostor](https://www.youtube.com/watch?v=kqlsgGcfgRI) 168,612 (649 comments), [TWO of Every Country Showed Up](https://www.youtube.com/watch?v=A1ZUNu3LHgY) 168,198, [179 Flags on a Lie Detector](https://www.youtube.com/watch?v=0BEVuXZob2U) 139,185, [What If Every Country Was Its REAL AGE?](https://www.youtube.com/watch?v=oe3t7fikj-E) 130,431, [What If You X-RAYED Every Flag?](https://www.youtube.com/watch?v=2m1rEehHgtM) 127,267, [Find the FAKE Country in Africa](https://www.youtube.com/watch?v=WIWjHB2mHKM) 68,284, [Find the FAKE Flag Before the Octopus Inks Yours](https://www.youtube.com/watch?v=coyRiKjl9DY) 50,922.
+- The hits are 8 to 17 minutes long and have a story (somebody lies, somebody is an impostor), not only a list of questions.
+- "Every subscriber becomes a ball" is not worth a series: many copies, few hits.
+
+**Decided:** x20 is a detective story in a flag museum. Nine rooms, one fake in each, and the fakes say who did it: their first letters spell the name, and the music of every room comes from the country whose flag is wrong. Nobody has to know anything to play, and there is something to write in the comments (points from 0 to 9, and a tenth flag that has been hanging in the hall the whole time).
+
+---
+
 # If this is bigger than your country: size elimination (1 Jan 2027, 18:00 UTC)
 Official search, videos longer than 3 minutes from channels with fewer than 20,000 subscribers; middle = half of the videos got more views than this.
 
