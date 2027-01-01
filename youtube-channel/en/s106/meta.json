@@ -1,6 +1,6 @@
 {
  "title": "2 paper clips, 1 dollar bill: what happens when you pull? #magic #physics #puzzle",
- "description": "Fold a bill like an S, put on two paper clips, and pull both ends. The clips jump off the bill, and they are linked.\n\nCheck it yourself (Python):\n\n# what lies behind what, from the front to the back\nlayers = [\"red wire\", \"paper\", \"yellow wire\", \"paper\", \"red wire\", \"paper\", \"yellow wire\"]\nwires = [x for x in layers if x != \"paper\"]      # the bill is pulled out\nprint(\", \".join(wires))\nprint(\"they take turns, so they are linked\" if wires[:2] == wires[2:] else \"they come apart\")\n\nTry it: fold the bill in three parts, like an S. One clip holds the front two layers, the other clip holds the back two, both at the top edge. Pull slowly at first, then with a little jerk.\\n\\nIt works with any strip of paper. (The money in this video is play money.)\n\nAnimation generated with code. Narration is an AI voice.\n\n#magic #physics #puzzle #shorts",
+ "description": "Fold a bill like an S, put on two paper clips, and pull both ends. The clips jump off the bill, and they are linked.\n\nCheck it yourself (Python):\n\n# what lies behind what, from the front to the back\nlayers = [\"red wire\", \"paper\", \"yellow wire\", \"paper\", \"red wire\", \"paper\", \"yellow wire\"]\nwires = [x for x in layers if x != \"paper\"]      # the bill is pulled out\nprint(\", \".join(wires))\nprint(\"they take turns, so they are linked\" if wires[:2] == wires[2:] else \"they come apart\")\n\nTry it: fold the bill in three parts, like an S. One clip holds the front two layers, the other clip holds the back two, both at the top edge. Pull slowly at first, then with a little jerk.\\n\\nIt works with any strip of paper. (The money in this video is play money.)\n\nAnimation generated with code. Narration is an AI voice.\n\n#magic #physics #satisfying #3danimation #shorts",
  "tags": [
   "math",
   "math puzzle",
@@ -13,7 +13,10 @@
   "shorts",
   "paper clip trick",
   "dollar bill trick",
-  "science trick"
+  "science trick",
+  "3d animation",
+  "satisfying",
+  "physics simulation"
  ],
  "chapters": {}
 }

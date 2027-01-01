@@ -1,6 +1,6 @@
 {
  "title": "Can you cut a cube into a perfect hexagon with just 1 cut? #math #cheese",
- "description": "A cube has six square sides. One straight cut turns it into a perfect hexagon. Where?\n\nCheck it yourself (Python):\n\nfrom math import dist\n# the cut goes through the middles of six edges of a cube with side 2\np = [(1, 0, -1), (1, -1, 0), (0, -1, 1), (-1, 0, 1), (-1, 1, 0), (0, 1, -1)]\nprint(\"all on one flat cut:\", all(sum(q) == 0 for q in p))\nprint(\"sides:\", [round(dist(p[i], p[(i + 1) % 6]), 3) for i in range(6)])\nprint(\"corner to middle:\", {round(dist(q, (0, 0, 0)), 3) for q in p})\n\nEvery cube hides four of these hexagons, one for each pair of opposite corners. Try it with cheese, tofu or modeling clay.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #cheese #geometry #shorts",
+ "description": "A cube has six square sides. One straight cut turns it into a perfect hexagon. Where?\n\nCheck it yourself (Python):\n\nfrom math import dist\n# the cut goes through the middles of six edges of a cube with side 2\np = [(1, 0, -1), (1, -1, 0), (0, -1, 1), (-1, 0, 1), (-1, 1, 0), (0, 1, -1)]\nprint(\"all on one flat cut:\", all(sum(q) == 0 for q in p))\nprint(\"sides:\", [round(dist(p[i], p[(i + 1) % 6]), 3) for i in range(6)])\nprint(\"corner to middle:\", {round(dist(q, (0, 0, 0)), 3) for q in p})\n\nEvery cube hides four of these hexagons, one for each pair of opposite corners. Try it with cheese, tofu or modeling clay.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #cheese #satisfying #3danimation #shorts",
  "tags": [
   "math",
   "math puzzle",
@@ -14,7 +14,10 @@
   "hexagon",
   "cube cross section",
   "geometry puzzle",
-  "cheese"
+  "cheese",
+  "3d animation",
+  "satisfying",
+  "physics simulation"
  ],
  "chapters": {}
 }

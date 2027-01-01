@@ -1,6 +1,6 @@
 {
  "title": "Anchor overboard: does the water level go up or down? #physics #puzzle",
- "description": "A little boat with an iron anchor floats in a tank. The captain throws the anchor into the water. Does the level go up, down, or stay the same? Take a guess before the splash.\n\nCheck it yourself (Python):\n\niron = 7.87             # how many times as heavy as water\nanchor = 1.0            # size of the anchor in liters\non_board = iron * anchor      # a floating boat pushes away the weight it carries\non_the_ground = anchor        # a sunken anchor only pushes away its own size\nprint(\"water pushed away:\", on_board, \"liters, then only\", on_the_ground)\n\nTry it: let a small bowl full of coins float in a bigger bowl of water and mark the level. Then put the coins into the water instead.\\n\\nThe rope hangs loose, so it doesn't carry any of the weight. All heights in the animation are calculated from the volumes.\n\nAnimation generated with code. Narration is an AI voice.\n\n#physics #puzzle #science #shorts",
+ "description": "A little boat with an iron anchor floats in a tank. The captain throws the anchor into the water. Does the level go up, down, or stay the same? Take a guess before the splash.\n\nCheck it yourself (Python):\n\niron = 7.87             # how many times as heavy as water\nanchor = 1.0            # size of the anchor in liters\non_board = iron * anchor      # a floating boat pushes away the weight it carries\non_the_ground = anchor        # a sunken anchor only pushes away its own size\nprint(\"water pushed away:\", on_board, \"liters, then only\", on_the_ground)\n\nTry it: let a small bowl full of coins float in a bigger bowl of water and mark the level. Then put the coins into the water instead.\\n\\nThe rope hangs loose, so it doesn't carry any of the weight. All heights in the animation are calculated from the volumes.\n\nAnimation generated with code. Narration is an AI voice.\n\n#physics #puzzle #satisfying #3danimation #shorts",
  "tags": [
   "math",
   "math puzzle",
@@ -14,7 +14,10 @@
   "boat and anchor puzzle",
   "archimedes principle",
   "buoyancy",
-  "water level"
+  "water level",
+  "3d animation",
+  "satisfying",
+  "physics simulation"
  ],
  "chapters": {}
 }

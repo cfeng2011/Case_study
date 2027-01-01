@@ -1,6 +1,6 @@
 {
  "title": "3 full, 3 empty: make them alternate, but touch only 1 glass! #puzzle #riddle #math",
- "description": "Full, full, full, empty, empty, empty. Now make it full, empty, full, empty, full, empty. You may pick up just one glass. Once you see it, you can't unsee it.\n\nCheck it yourself (Python):\n\nglasses = [1, 1, 1, 0, 0, 0]\ngoal = [1, 0, 1, 0, 1, 0]\nfor a in range(6):                      # pour glass a into glass b\n    for b in range(6):\n        g = glasses[:]\n        if a != b and g[a] and not g[b]:\n            g[a], g[b] = 0, 1\n            if g == goal: print(\"pour\", a + 1, \"into\", b + 1)\n\nThere's exactly one way, and it works with 5 full and 5 empty glasses, too: then you have to touch two.\n\nAnimation generated with code. Narration is an AI voice.\n\n#puzzle #riddle #math #shorts",
+ "description": "Full, full, full, empty, empty, empty. Now make it full, empty, full, empty, full, empty. You may pick up just one glass. Once you see it, you can't unsee it.\n\nCheck it yourself (Python):\n\nglasses = [1, 1, 1, 0, 0, 0]\ngoal = [1, 0, 1, 0, 1, 0]\nfor a in range(6):                      # pour glass a into glass b\n    for b in range(6):\n        g = glasses[:]\n        if a != b and g[a] and not g[b]:\n            g[a], g[b] = 0, 1\n            if g == goal: print(\"pour\", a + 1, \"into\", b + 1)\n\nThere's exactly one way, and it works with 5 full and 5 empty glasses, too: then you have to touch two.\n\nAnimation generated with code. Narration is an AI voice.\n\n#puzzle #riddle #satisfying #3danimation #shorts",
  "tags": [
   "math",
   "math puzzle",
@@ -13,7 +13,10 @@
   "shorts",
   "glass puzzle",
   "bar trick",
-  "riddle"
+  "riddle",
+  "3d animation",
+  "satisfying",
+  "physics simulation"
  ],
  "chapters": {}
 }

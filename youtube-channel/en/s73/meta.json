@@ -1,6 +1,6 @@
 {
  "title": "Can you make 4 triangles with just 6 matches? #math #puzzle",
- "description": "Four equal triangles, six matches, and nothing gets broken. Flat on the table you'd need nine. So don't stay on the table!\n\nCheck it yourself (Python):\n\nfrom itertools import combinations\ncorners = \"ABCD\"                                  # a pyramid with four corners\nmatches = list(combinations(corners, 2))\ntriangles = list(combinations(corners, 3))\nprint(len(matches), \"matches,\", len(triangles), \"triangles\")\nfor m in matches:\n    print(m, \"is a side of\", sum(set(m).issubset(t) for t in triangles), \"triangles\")\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #puzzle #matchstick #shorts",
+ "description": "Four equal triangles, six matches, and nothing gets broken. Flat on the table you'd need nine. So don't stay on the table!\n\nCheck it yourself (Python):\n\nfrom itertools import combinations\ncorners = \"ABCD\"                                  # a pyramid with four corners\nmatches = list(combinations(corners, 2))\ntriangles = list(combinations(corners, 3))\nprint(len(matches), \"matches,\", len(triangles), \"triangles\")\nfor m in matches:\n    print(m, \"is a side of\", sum(set(m).issubset(t) for t in triangles), \"triangles\")\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #puzzle #satisfying #3danimation #shorts",
  "tags": [
   "math",
   "math puzzle",
@@ -13,7 +13,10 @@
   "shorts",
   "matchstick puzzle",
   "6 matches 4 triangles",
-  "tetrahedron"
+  "tetrahedron",
+  "3d animation",
+  "satisfying",
+  "physics simulation"
  ],
  "chapters": {}
 }

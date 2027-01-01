@@ -1,6 +1,6 @@
 {
  "title": "Can you touch all 9 pegs with just 4 straight lines? #puzzle #math",
- "description": "The famous nine dots puzzle, with pegs and a string. The trick: nobody said that you have to stay inside the square.\n\nCheck it yourself (Python):\n\npegs = {(x, y) for x in range(3) for y in range(3)}\npath = [(0, 0), (0, 3), (3, 0), (0, 0), (2, 2)]       # two corners outside the square\ndef on(p, a, b):\n    (x, y), (r, s), (u, v) = p, a, b\n    straight = (u - r) * (y - s) == (v - s) * (x - r)\n    return straight and x in range(min(r, u), max(r, u) + 1) and y in range(min(s, v), max(s, v) + 1)\ntouched = {p for p in pegs for a, b in zip(path, path[1:]) if on(p, a, b)}\nprint(len(touched), \"of 9 pegs with\", len(path) - 1, \"lines\")\n\nThe version with three lines only works because pegs are thick: every line passes the middle of a peg a little to the left or to the right.\n\nAnimation generated with code. Narration is an AI voice.\n\n#puzzle #math #ninedots #shorts",
+ "description": "The famous nine dots puzzle, with pegs and a string. The trick: nobody said that you have to stay inside the square.\n\nCheck it yourself (Python):\n\npegs = {(x, y) for x in range(3) for y in range(3)}\npath = [(0, 0), (0, 3), (3, 0), (0, 0), (2, 2)]       # two corners outside the square\ndef on(p, a, b):\n    (x, y), (r, s), (u, v) = p, a, b\n    straight = (u - r) * (y - s) == (v - s) * (x - r)\n    return straight and x in range(min(r, u), max(r, u) + 1) and y in range(min(s, v), max(s, v) + 1)\ntouched = {p for p in pegs for a, b in zip(path, path[1:]) if on(p, a, b)}\nprint(len(touched), \"of 9 pegs with\", len(path) - 1, \"lines\")\n\nThe version with three lines only works because pegs are thick: every line passes the middle of a peg a little to the left or to the right.\n\nAnimation generated with code. Narration is an AI voice.\n\n#puzzle #math #satisfying #3danimation #shorts",
  "tags": [
   "math",
   "math puzzle",
@@ -13,7 +13,10 @@
   "shorts",
   "nine dots puzzle",
   "9 dots 4 lines",
-  "think outside the box"
+  "think outside the box",
+  "3d animation",
+  "satisfying",
+  "physics simulation"
  ],
  "chapters": {}
 }

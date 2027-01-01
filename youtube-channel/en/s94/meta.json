@@ -1,6 +1,6 @@
 {
  "title": "Cut a paper roll at an angle and unroll it: what shape is the edge? #math",
- "description": "A straight cut through a roll of wrapping paper, and a curved edge on the table. It's the same curve as a pure sound. Try it: roll up a sheet of paper tightly and cut it at an angle.\n\nCheck it yourself (Python):\n\nfrom math import sin, pi\nradius, tilt = 2, 0.6                        # the roll, and how slanted the cut is\nfor i in range(25):\n    way = i / 24 * 2 * 2 * pi * radius       # two turns, unrolled\n    height = radius * tilt * sin(way / radius)\n    print(\" \" * round(20 + 14 * height) + \"o\")\n\nThe curve is called a sine wave.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #sinewave #puzzle #shorts",
+ "description": "A straight cut through a roll of wrapping paper, and a curved edge on the table. It's the same curve as a pure sound. Try it: roll up a sheet of paper tightly and cut it at an angle.\n\nCheck it yourself (Python):\n\nfrom math import sin, pi\nradius, tilt = 2, 0.6                        # the roll, and how slanted the cut is\nfor i in range(25):\n    way = i / 24 * 2 * 2 * pi * radius       # two turns, unrolled\n    height = radius * tilt * sin(way / radius)\n    print(\" \" * round(20 + 14 * height) + \"o\")\n\nThe curve is called a sine wave.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #sinewave #satisfying #3danimation #shorts",
  "tags": [
   "math",
   "math puzzle",
@@ -13,7 +13,10 @@
   "shorts",
   "sine wave",
   "wrapping paper",
-  "paper trick"
+  "paper trick",
+  "3d animation",
+  "satisfying",
+  "physics simulation"
  ],
  "chapters": {}
 }

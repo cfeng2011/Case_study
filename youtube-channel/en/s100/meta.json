@@ -1,6 +1,6 @@
 {
  "title": "Step back from a mirror: do you see more of yourself? #math #physics #mirror",
- "description": "No, not even a bit. Whatever you can't see from here, you can't see from far away. If you don't believe it, go and try it.\n\nCheck it yourself (Python):\n\neye, top, feet = 160, 175, 0            # cm above the floor\nfor steps_away in (1, 2, 5, 50):\n    image = 2 * steps_away              # your image stands as far behind the mirror as you in front\n    share = steps_away / image          # the mirror cuts every line of sight here\n    low = eye + (feet - eye) * share\n    high = eye + (top - eye) * share\n    print(steps_away, \"steps: mirror from\", low, \"to\", high, \"cm, so\", high - low, \"cm tall\")\n\nIt works for a flat mirror on a straight wall. To see all of yourself, the mirror has to be half as tall as you, and its lower edge has to hang at half the height of your eyes. The mirror in the video is a real one: the computer followed the rays of light.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #physics #mirror #shorts",
+ "description": "No, not even a bit. Whatever you can't see from here, you can't see from far away. If you don't believe it, go and try it.\n\nCheck it yourself (Python):\n\neye, top, feet = 160, 175, 0            # cm above the floor\nfor steps_away in (1, 2, 5, 50):\n    image = 2 * steps_away              # your image stands as far behind the mirror as you in front\n    share = steps_away / image          # the mirror cuts every line of sight here\n    low = eye + (feet - eye) * share\n    high = eye + (top - eye) * share\n    print(steps_away, \"steps: mirror from\", low, \"to\", high, \"cm, so\", high - low, \"cm tall\")\n\nIt works for a flat mirror on a straight wall. To see all of yourself, the mirror has to be half as tall as you, and its lower edge has to hang at half the height of your eyes. The mirror in the video is a real one: the computer followed the rays of light.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #physics #satisfying #3danimation #shorts",
  "tags": [
   "math",
   "math puzzle",
@@ -13,7 +13,10 @@
   "shorts",
   "mirror",
   "mirror height",
-  "do you see more"
+  "do you see more",
+  "3d animation",
+  "satisfying",
+  "physics simulation"
  ],
  "chapters": {}
 }

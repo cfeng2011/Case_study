@@ -503,6 +503,15 @@ for per_side in (1, 4, 16, 100):
     gold = balls * 4 / 3 * pi * radius ** 3
     print(f"{balls:,} balls: {gold / box ** 3:.1%} of the box is gold")
 ""","This is for balls stacked in straight rows, each one in its own cube. Shifted layers, like oranges at the market, can hold up to 74 percent, if the balls are small compared with the box.",["sphere packing","gold balls","volume puzzle","which has more"],"#math #satisfying #3danimation #shorts"),
+"s120":("10 friends on swings: will they EVER line up again? 🎶 #satisfying #3danimation #physics",
+"They all start together, and two seconds later it is chaos. Or is it? Every friend plays one note each time it comes back. Wait for the last one.",
+"""from math import pi
+T, g = 20, 9.81                          # all together again after 20 seconds
+for swings in range(16, 26):             # one more swing for each friend
+    period = T / swings
+    string = g * (period / (2 * pi)) ** 2
+    print(swings, "swings:", round(100 * string, 1), "cm of string")
+""","This is called a pendulum wave. Try it at home: ten nuts on threads of these lengths, let go together. (The formula is for small swings. The friends swing 34 degrees wide, so the animation uses the exact motion.)",["pendulum wave","satisfying loop","pendulum","oddly satisfying"],"#satisfying #3danimation #physics #shorts"),
 }
 SENT={"s69","s70","s76","s77","s81","s85","s87","s88","s89","s104"}      # uploaded before the market check of 1 Jan: unchanged
 def tags(k,h):

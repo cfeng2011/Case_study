@@ -1,0 +1,23 @@
+{
+ "title": "10 friends on swings: will they EVER line up again? 🎶 #satisfying #3danimation #physics",
+ "description": "They all start together, and two seconds later it is chaos. Or is it? Every friend plays one note each time it comes back. Wait for the last one.\n\nCheck it yourself (Python):\n\nfrom math import pi\nT, g = 20, 9.81                          # all together again after 20 seconds\nfor swings in range(16, 26):             # one more swing for each friend\n    period = T / swings\n    string = g * (period / (2 * pi)) ** 2\n    print(swings, \"swings:\", round(100 * string, 1), \"cm of string\")\n\nThis is called a pendulum wave. Try it at home: ten nuts on threads of these lengths, let go together. (The formula is for small swings. The friends swing 34 degrees wide, so the animation uses the exact motion.)\n\nAnimation generated with code. Narration is an AI voice.\n\n#satisfying #3danimation #shorts",
+ "tags": [
+  "math",
+  "math puzzle",
+  "puzzle",
+  "brain teaser",
+  "guess the answer",
+  "geometry",
+  "riddle",
+  "3d animation",
+  "shorts",
+  "pendulum wave",
+  "satisfying loop",
+  "pendulum",
+  "oddly satisfying",
+  "3d animation",
+  "satisfying",
+  "physics simulation"
+ ],
+ "chapters": {}
+}

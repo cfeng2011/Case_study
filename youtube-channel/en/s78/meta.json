@@ -1,6 +1,6 @@
 {
  "title": "7 nights, 7 gold links. Can you pay with just 1 cut? #math #puzzle",
- "description": "You pay one link of gold every night, but you may cut only one link of the chain. Which one?\n\nCheck it yourself (Python):\n\nfrom itertools import combinations\npieces = [1, 2, 4]                     # cut the third link open\nnights = {sum(c) for r in range(1, 4) for c in combinations(pieces, r)}\nprint(sorted(nights))                  # every night can be paid\n\npieces = [3, 1, 6, 1, 12]              # 23 links, two of them cut\nnights = {sum(c) for r in range(1, 6) for c in combinations(pieces, r)}\nprint(sorted(nights) == list(range(1, 24)))\n\n1, 2, 4: the same trick your computer uses to write every number with zeros and ones.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #puzzle #riddle #shorts",
+ "description": "You pay one link of gold every night, but you may cut only one link of the chain. Which one?\n\nCheck it yourself (Python):\n\nfrom itertools import combinations\npieces = [1, 2, 4]                     # cut the third link open\nnights = {sum(c) for r in range(1, 4) for c in combinations(pieces, r)}\nprint(sorted(nights))                  # every night can be paid\n\npieces = [3, 1, 6, 1, 12]              # 23 links, two of them cut\nnights = {sum(c) for r in range(1, 6) for c in combinations(pieces, r)}\nprint(sorted(nights) == list(range(1, 24)))\n\n1, 2, 4: the same trick your computer uses to write every number with zeros and ones.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #puzzle #satisfying #3danimation #shorts",
  "tags": [
   "math",
   "math puzzle",
@@ -13,7 +13,10 @@
   "shorts",
   "gold chain puzzle",
   "binary numbers",
-  "hotel riddle"
+  "hotel riddle",
+  "3d animation",
+  "satisfying",
+  "physics simulation"
  ],
  "chapters": {}
 }
