@@ -1,10 +1,10 @@
 """x21, what every round shows: the box, the counter on the left, the new countries on the right, the ten boxes at the lower edge, Gut and Math with their bets"""
-from boxes21 import *
+from deco21 import *
 import world21 as WO
 VOICE={"italy":"I","texas":"T","greenland":"N","africa":"A","moon":"O","pacific":"P"}
 def fimg(c,code,x,y,h,w=1e9,a=1.,frame=2.,rot=0.):
     """the flag as a picture with a white edge, middle at x,y"""
-    im=BO.flag(TL.ALT.get(code,code)); hh=h; ww=hh*im.width()/im.height()
+    im=BO.flag(code); hh=h; ww=hh*im.width()/im.height()
     if ww>w: ww=w; hh=ww*im.height()/im.width()
     c.save(); c.translate(x,y); rot and c.rotate(rot); r=skia.Rect.MakeLTRB(-ww/2,-hh/2,ww/2,hh/2); p=skia.Paint(Alphaf=a,AntiAlias=True)
     if code=="np": c.drawImageRect(im,r,LN,p)
@@ -25,7 +25,6 @@ def REJ_():
 def LIFT_():
     w=W; return dict(italy=[(("va","mc","tv"),[w("b5",q) for q in("Vatican","Monaco","Tuvalu")],Z_("b5")+.35),(("jm",),[w("b9","Jamaica")],Z_("b9")-.25)],texas=[(("kw","si","sv"),[w("c6",q) for q in("Kuwait","Slovenia","El Salvador")],Z_("c6")+.15)],greenland=[(("ch","bt"),[w("d5",q) for q in("Switzerland","Bhutan")],w("d5","They know")+.1)],
      russia=[(("gb",),[w("f5","United")],w("f5","Italy")-.1)],africa=[(("jp","de","it"),[w("g5",q) for q in("Japan","Germany","Italy")],w("g5","But fifty"))],moon=[(("fr","es","th"),[w("h8",q) for q in("France","Spain","Thailand")],Z_("h8")-.45)],atlantic=[(("eg","ng","pk"),[w("i4",q) for q in("Egypt","Nigeria","Pakistan")],w("i4","Only eighteen"))],mars=[(("in","mx"),[w("j5",q) for q in("India","Mexico")],w("j5","But the five"))],pacific=[(("us",),[w("k4","The USA")],w("k4","Canada")-.1)])
-KM2=dict(italy="252,000 km² · 97,000 sq mi",texas="",greenland="",russia="",africa="",moon="",atlantic="",mars="",pacific="")
 class Stage(Kit):
     def setup(s):
         super().setup(); s._B={}; s._N={}; s._S={}; s.BET=BETS_(); s.REJ=REJ_(); s.LIFT=LIFT_()
@@ -117,8 +116,15 @@ class Stage(Kit):
         i=RO21.index(n); q=lambda k: B21["aus" if k=="race" else k]; u=(t-a)/.35; i and u<1 and sky21(c,t,q(RO21[i-1])[3],stars=RO21[i-1] in ON); sky21(c,t,q(n)[3],stars=n in ON,a=1. if not i else min(1.,max(0.,u)))
     def round_(s,c,t,n,a,b,name_t=None,sub="",cols=1,lx=None,ttl="FIRST TIME IN",eye={},face_=True,extra=None,still=False):
         B=s.box(n); x=CL[n].phys(t); tf=CL[n].film(B.full); i=RO21.index(n)+1; s.back(c,t,n,a-9 if still else a); k=B.count(x); dy=s.move(t,a-9 if still else a,b); c.save(); c.translate(0,dy)
-        def ground(g): face_ and B.eyes(g,t,x,say=lips(t,VOICE[n]) if n in VOICE else 0.,**eye)
+        def ground(g):
+            fx,fy,r=B.kind[5]; X,Y=B.bb.left()+fx*B.bb.width(),B.bb.top()+fy*B.bb.height(); B.skin in("sea",) and bubbles21(g,t,B,x)
+            if n=="mars": robot21(g,X,Y+150,330.,t,say=lips(t,"R"),wave=1.*(AT["j2"]-.2<t<Z_("j2"))); return
+            face_ and B.eyes(g,t,x,say=lips(t,VOICE[n]) if n in VOICE else 0.,**eye); n=="texas" and hat21(g,X,Y-.72*r+4*math.sin(t*2.1),2.25*r,-7+3*math.sin(t*1.3))
         B.draw(c,x,ground=ground); extra and extra(c,t,B,x); c.restore()
+        if n=='mars': fx,fy,_=B.kind[5]; s.bubb(c,t,'R',B.bb.left()+fx*B.bb.width()+120,B.bb.top()+fy*B.bb.height()-170+dy,38,18,1)
+        if n=='greenland': snow21(c,t); snowballs(c,t,AT['d4']-.05,B)
+        if n=='atlantic': wave21(c,t,AT['i3']-.12,1.45)
+        if n=='pacific': wave21(c,t,AT['k3']-.12,1.55,col=('#9DD0FF','#1D5BD8'))
         if VOICE.get(n): fx,fy,r=B.kind[5]; s.bubb(c,t,VOICE[n],B.bb.left()+fx*B.bb.width()+r*.45,B.bb.top()+fy*B.bb.height()-r*.55+dy,38,18,1)
         s.reject(c,t,n,B); s.lift(c,t,n,B,x); s.head_(c,t,B21[n][0],name_t or a+.12,b,f"{B.N} COUNTRIES!",tf,sub); lx=lx or (1566.,1902.); s.newlist(c,t,n,B,x,lx[0],lx[1],cols=cols,ttl=ttl); bump=math.exp(-9*max(0.,x-B.T[k-1])) if 0<k and x<B.full else 0.; s.card(c,t,i,k,B.code[k-1] if k else None,bump,195-k if t>tf+.3 else None); s.ladder(c,t,n,k); s.who2(c,t,n,tf); confetti(c,t,tf+.1,1.,i,110); return B,x
     def do_italy(s,c,t,a,b): s.round_(c,t,"italy",a,b,W("b1","Italy",-.06),cols=2,lx=(1380.,1900.))

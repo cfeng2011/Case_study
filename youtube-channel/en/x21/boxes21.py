@@ -42,7 +42,7 @@ class Box:
     """one box and everything that falls into it. at = middle on the picture, mx = largest width and height"""
     def __init__(s,name,at=BXC,mx=BXM):
         s.n=name; e=PO[words.BOX[name]]; z=np.load(f"{WD21}/pour/{words.BOX[name]}.npz",allow_pickle=True); s.code=[str(c) for c in z["code"]]; s.T=np.array(z["drop"],float); s.A=z["A"]; s.P0=np.array(z["P0"],float); s.full,s.open,s.end=(float(z[k]) for k in("full","open","end")); s.shk=[float(x) for x in z["shakes"]]; s.by=int(z["byarea"]); s.N=len(s.code); s.at=at
-        import pour; r=pour.wall(e); s.k0=e["k"]; lo,hi=r.min(0),r.max(0); q=min(mx[0]/(hi[0]-lo[0]),mx[1]/(hi[1]-lo[1])); s.q=q; m=(lo+hi)/2; s.off=(at[0]-float(m[0])*q,at[1]-float(m[1])*q); s.ring=r*q+np.array(s.off); s.path=skia.Path(); s.path.addPoly([skia.Point(float(a),float(b)) for a,b in s.ring],True); s.bb=s.path.getBounds(); s._im=None; s._art=None; s.kind=B21[name]
+        import pour; r=pour.wall(e); s.k0=e["k"]; lo,hi=r.min(0),r.max(0); q=min(mx[0]/(hi[0]-lo[0]),mx[1]/(hi[1]-lo[1])); s.q=q; m=(lo+hi)/2; s.off=(at[0]-float(m[0])*q,at[1]-float(m[1])*q); s.ring=r*q+np.array(s.off); s.path=skia.Path(); s.path.addPoly([skia.Point(float(a),float(b)) for a,b in s.ring],True); s.bb=s.path.getBounds(); s._im=None; s._art=None; s.kind=B21[name]; s.skin=s.kind[2]
     @property
     def art(s):
         if s._art is None: s._art=[TL.Art(c,s.k0*s.q) for c in s.code]

@@ -91,8 +91,7 @@ class SceneB(Stage):
         t1=W("d1","Africa",-.1); t2=W("d2","Your",-.1); tg=W("d2","Flat",-.05); t3=W("d2","Africa",-.1); mx,my,u,X0,Y0,k,_=s.merc_(c,t,a,"greenland","",W("d2","blow",-.1),t3+.05,(21.,3.),"","",0); ax,ay=X0+k*math.radians(19-L0),Y0-k*.06
         u<.5 and shout(c,"GREENLAND",mx,my+6,64,t,a+.1,b+1,"#FFFFFF"); u>.96 and (arrow(c,mx+250,my+150,mx+44,my+22,"#FFFFFF",6.,1.),shout(c,"GREENLAND",mx+300,my+190,60,t,t3,b+1,"#FFFFFF")); t<t3 and shout(c,"AFRICA",ax,ay+(70 if u>.6 else 0),92,t,t1,b+1,"#FFFFFF"); shout(c,"ROUND 3: GREENLAND",1330,70,76,t,a+.05,t2,GOLD,w=1100); shout(c,"THE SAME SIZE?",1330,150,60,t,t1+.2,t2,"#FFFFFF",w=900)
         shout(c,"THIS MAP LIES!",1330,80,104,t,t2+.1,t3,"#FF5A66",-3,1050); 
-        if t>=t3-.02:
-            n=14; A=s.places(("gl14",),lambda: [(r,) for r in shift(W21()["ll"]["greenland"],(-41.,74.),(20.,2.))]); shout(c,"AFRICA IS 14 x BIGGER!",1330,80,92,t,t3,b+1,GOLD,0,1060)
+        shout(c,"AFRICA IS 14 x BIGGER!",1330,80,92,t,t3,b+1,GOLD,0,1060)
         s.pair(c,t,gk=dict(shock=.6*(t>t3),mood=1. if t<t2 else -.4))
     def do_who(s,c,t,a,b):
         t1=AT["g2"]-.05; t2=W("g3","Africa",-.05); tr=W("g3","On many",-.05); tb=W("g3","But",-.05); mx,my,u,X0,Y0,k,_=s.merc_(c,t,a,"ru","",tb-.05,tb+1.25,(21.,4.),"","",0); ax,ay=X0+k*math.radians(19-L0),Y0-k*.06; on=t>=t1
@@ -172,7 +171,7 @@ class SceneB(Stage):
     def do_wait(s,c,t,a,b):
         tw=W("l1","There",-.1); tq=W("l1","And",-.1); tg=W("l2","ten",-.1); tx=W("l3","Watch",-.1); c.drawRect(skia.Rect.MakeWH(1920,1080),P("#070B22")); c.drawCircle(960,560,1100,skia.Paint(AntiAlias=True,Shader=rad(960,560,900,(("#24337F",1,0),("#121B4C",1,.55),("#070B22",1,1)))))
         shout(c,"WAIT...",960,120,150,t,a+.1,tw); shout(c,"ONE MORE BOX!",960,110,130,t,tw,tq,GOLD); shout(c,"IT'S SMALLER THAN THE PACIFIC",960,110,104,t,tq,tx); shout(c,"WATCH...",960,120,150,t,tx,b+1,GOLD)
-        k=.043; v=out_((t-tq)/.4) if t>tq else 0.; u=pop(t,tw,.3); p=s.places(("sil1w","pacific"),lambda: s.sil("pacific",14500*k*1.02,13200*k*1.02)); bb=p.computeTightBounds(); ar=LA.land("pacific")["km2"]; side=math.sqrt(148.9e6)*k*ar**.5*0+math.sqrt(148.9/ (ar/1e6))*math.sqrt(s.parea(p)); x1=960-430*v; x2=960+430*v
+        k=.043; v=out_((t-tq)/.4) if t>tq else 0.; u=pop(t,tw,.3); p=s.places(("sil1w","pacific"),lambda: s.sil("pacific",14500*k*1.02,13200*k*1.02)); bb=p.computeTightBounds(); ar=LA.land("pacific")["km2"]; side=math.sqrt(148.9e6)*k*ar**.5*0+math.sqrt(148.9/ (ar/1e6))*math.sqrt(s.parea(p)); x1=960-100*v; x2=960+480*v
         if v>0: c.save(); c.translate(x2,600); c.scale(v,v); c.drawPath(p,skia.Paint(AntiAlias=True,Shader=lg(0,-300,0,300,"#7FD0FF","#2472C8").refShader() if 0 else skia.GradientShader.MakeLinear([(0,-300),(0,300)],[skia.Color(*hx(q)) for q in("#7FD0FF","#2472C8")]))); c.drawPath(p,P("#FFFFFF",1,6)); text(c,"THE PACIFIC",0,-4,54,"#FFFFFF",1,900,out=12); text(c,"191",0,92,96,GOLD,1,900,out=16); c.restore()
         if u>0: sh_=4*math.sin(t*38)*(.5+.5*math.sin(t*3))*(t>tx); c.save(); c.translate(x1+sh_,600); c.scale(u,u); r=skia.Rect.MakeLTRB(-side/2,-side/2,side/2,side/2); c.drawRoundRect(r,44,44,skia.Paint(AntiAlias=True,Shader=skia.GradientShader.MakeLinear([(0,-side/2),(0,side/2)],[skia.Color(*hx(q)) for q in("#3B2C8F","#150D45")]))); c.drawRoundRect(r,44,44,P(GOLD,1,9)); text(c,"?",0,140,400,GOLD,1,900,out=30); c.restore()
         s.pair(c,t,gk=dict(shock=.6*(t>tx),mood=.6)); g=pop(t,tg,.24); g>0 and s.chipbet(c,"10",150,742 if talking(t,"G") is None else 742,g,"#E8632A") if talking(t,"G",.02,.30) is None else None
@@ -212,15 +211,15 @@ class SceneB(Stage):
     def cam(s,c,x,y,z): c.translate(960,540); c.scale(z,z); c.translate(-x,-y)
     def do_fly_home(s,c,t,a,b):
         u=ease((t-a)/.5); s.seabase(c); n,last,PL=s.world(c,t); k=n; z=1+.10*(math.exp(-9*(t-last[1])) if last else 0); v=min(1.,(t-a)/.3)
-        rr(c,24,22,330,196,30,"#0A1030",.82*v); rr(c,24,22,330,196,30,GOLD,.9*v,4.); c.save(); c.translate(189,104); c.scale(z,z); text(c,str(k),0,50,146,GOLD,v,900,out=6); c.restore(); text(c,"COUNTRIES",189,198,34,"#FFFFFF",v,900)
+        rr(c,24,22,330,196,30,"#0A1030",.82*v); rr(c,24,22,330,196,30,GOLD,.9*v,4.); c.save(); c.translate(189,104); c.scale(z,z); text(c,str(k),0,50,146,GOLD,v,900,out=6); c.restore(); text(c,"COUNTRIES" if k!=1 else "COUNTRY",189,198,34,"#FFFFFF",v,900)
         if last and last[0] in("ru","ca","cn","br","us"): q,T=last; w=pop(t,T,.2)*(1-sm(t,T+.72,.15)) if q!="us" else pop(t,T,.2)*(1-sm(t,T+.9,.15)); w>0 and (c.save(),c.translate(960,1020),c.scale(w,w),text(c,nice(q).upper()+" FITS!",0,20,96,GOLD,1,900,out=18),c.restore())
         for q,T in PL[-2:]:
             if t>=T: X=s.pieces()[q]; d=t-T; x,y=s.HX+X.at[0],s.HY+X.at[1]; ringmark(c,x,y,46 if q=="mx" else 22,t,GOLD,min(1.,d/.2),6.); text(c,nice(q).upper(),x+(-60 if q=="mx" else 40),y+(84 if q=="mx" else 44),44,"#FFFFFF",min(1.,d/.2),900,"r" if q=="mx" else "l",out=10)
         if t>PL[-1][1]: shout(c,"ALL 195!",960,540,250,t,PL[-1][1]+.25,b+2,GOLD,-3); 
         confetti(c,t,PL[-1][1]+.2,1.,9,150)
     def do_earth(s,c,t,a,b):
-        tp=AT["l7"]-.25; t6=AT["l6"]-.1; e=ease((t-tp)/.7); c.save(); zx=1+1.75*e; X=960+(1080-960)*e; Y=540+(930-540)*e; s.cam(c,X,Y,zx); m0=s.m0; s.seabase(c); s.world(c,t)
-        px,py=1085.,922.; g=pop(t,tp+.25,.3); g>0 and peng(c,px,py,74*g,t,say=lips(t,"Q")); c.restore(); qx,qy=960+(px+18-X)*zx,540+(py-66-Y)*zx; e>.5 and s.bubb(c,t,"Q",qx+30,qy-20,54,18,1)
+        tp=AT["l7"]-.25; t6=AT["l6"]-.1; e=ease((t-tp)/.7); c.save(); zx=1+1.75*e; X=960+(1080-960)*e; Y=540+(884-540)*e; s.cam(c,X,Y,zx); m0=s.m0; s.seabase(c); s.world(c,t)
+        px,py=1085.,957.; g=pop(t,tp+.25,.3); g>0 and peng(c,px,py,74*g,t,say=lips(t,"Q")); c.restore(); qx,qy=960+(px+18-X)*zx,540+(py-66-Y)*zx; e>.5 and s.bubb(c,t,"Q",qx+30,qy-20,54,18,1)
         confetti(c,t,s.plan_home()[-1][1]+.2,1.,9,150)
         if e<.3: shout(c,"THE LAND ON EARTH",960,54,92,t,a+.15,W("l5","because",-.05),GOLD); shout(c,"195 OF 195",960,1030,84,t,a+.3,W("l5","because",-.05),"#FFFFFF"); shout(c,"EVERY PIECE IS WHERE IT BELONGS",960,54,80,t,W("l5","because",-.05),t6); shout(c,"THE PUZZLE IS FINISHED!",960,54,96,t,t6,tp,GOLD)
         e<.5 and s.duo(c,t,120.,330.,1072.,216.,cards=False,gk_=dict(cheer=.7*(t<AT["l5"]),look=(.5,.5))); e<.5 and s.bubb(c,t,"G",140.,812.,40,19,1)
