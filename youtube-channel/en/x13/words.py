@@ -177,7 +177,7 @@ SEQ=[
 ("i6","M",.25,"That's chaos. It's the same reason why nobody can tell you the weather a month from now."),("WAIT",.5),
 # ------------------------------------------------------------------ luck
 ("scene","luck"),("ST","quizl"),
-("j1","M",.45,"So let's be fair. One hundred ninety-five countries, one hundred ninety-five races. How many countries never win? A: none. B: about twenty. Or C: more than seventy?"),
+("j1","M",.45,"So let's be fair. One hundred ninety-five countries, one hundred ninety-five races. How many countries never win? A: none. B: about twenty. Or C: more than sixty?"),
 ("ASK",3.4),
 ("ST","first195"),
 ("j2","M",.30,f"C! {F_['zero']} countries don't win a single race."),
@@ -189,7 +189,7 @@ SEQ=[
 ("k2","M",.30,"And look at the picture: it's the bell from level one!"),
 ("k3","M",.25,f"The champion is {F_['champ']}, with {F_['champw']} wins."),
 ("k4","G",.20,f"I knew it! {F_['champ']} is the best!"),
-("k5","M",.20,f"Is it? After the first half, the champion was {F_['half']}. And in the second half, {F_['half']} came in number {F_['halfn']}. That's how you know it was only luck."),
+("k5","M",.20,f"Is it? After the first half, {F_['half']} was just as good. And in the second half, {F_['half']} came in number {F_['halfn']}. That's how you know it was only luck."),
 ("k6","B",.25,"And me?"),
 ("k7","M",.15,f"You win when nobody gets out. That's {F_['bob']} times."),
 ("ST","table"),

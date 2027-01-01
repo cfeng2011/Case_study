@@ -1,0 +1,1367 @@
+{
+"ru": {
+"twin": "si",
+"way": "front",
+"dots": 13759,
+"pct": 95.55,
+"round": 1
+},
+"ca": {
+"twin": "lb",
+"way": "side3",
+"dots": 12199,
+"pct": 84.72,
+"round": 0
+},
+"us": {
+"twin": "ws",
+"way": "side",
+"dots": 8277,
+"pct": 57.48,
+"round": 0
+},
+"cn": {
+"twin": "ma",
+"way": "front",
+"dots": 13533,
+"pct": 93.98,
+"round": 0
+},
+"br": {
+"twin": "sa",
+"way": "front",
+"dots": 9888,
+"pct": 68.67,
+"round": 0
+},
+"au": {
+"twin": "nz",
+"way": "front",
+"dots": 13738,
+"pct": 95.4,
+"round": 1
+},
+"in": {
+"twin": "ie",
+"way": "side3",
+"dots": 14044,
+"pct": 97.53,
+"round": 4
+},
+"ar": {
+"twin": "ni",
+"way": "upside",
+"dots": 14016,
+"pct": 97.33,
+"round": 1
+},
+"kz": {
+"twin": "so",
+"way": "front",
+"dots": 12236,
+"pct": 84.97,
+"round": 0
+},
+"dz": {
+"twin": "pk",
+"way": "back",
+"dots": 9972,
+"pct": 69.25,
+"round": 0
+},
+"cd": {
+"twin": "so",
+"way": "side",
+"dots": 9574,
+"pct": 66.49,
+"round": 0
+},
+"sa": {
+"twin": "tm",
+"way": "side2",
+"dots": 10833,
+"pct": 75.23,
+"round": 0
+},
+"mx": {
+"twin": "it",
+"way": "front",
+"dots": 13906,
+"pct": 96.57,
+"round": 1
+},
+"id": {
+"twin": "mc",
+"way": "front",
+"dots": 14400,
+"pct": 100.0,
+"round": 1
+},
+"sd": {
+"twin": "ye",
+"way": "front",
+"dots": 10811,
+"pct": 75.08,
+"round": 0
+},
+"ly": {
+"twin": "kw",
+"way": "upback",
+"dots": 9022,
+"pct": 62.65,
+"round": 0
+},
+"ir": {
+"twin": "it",
+"way": "side",
+"dots": 13507,
+"pct": 93.8,
+"round": 0
+},
+"mn": {
+"twin": "ve",
+"way": "side",
+"dots": 10808,
+"pct": 75.06,
+"round": 0
+},
+"pe": {
+"twin": "at",
+"way": "side",
+"dots": 14400,
+"pct": 100.0,
+"round": 4
+},
+"td": {
+"twin": "ro",
+"way": "front",
+"dots": 14400,
+"pct": 100.0,
+"round": 1
+},
+"ne": {
+"twin": "ie",
+"way": "side3",
+"dots": 13714,
+"pct": 95.24,
+"round": 4
+},
+"ao": {
+"twin": "be",
+"way": "side3",
+"dots": 9741,
+"pct": 67.65,
+"round": 0
+},
+"ml": {
+"twin": "gn",
+"way": "back",
+"dots": 14400,
+"pct": 100.0,
+"round": 1
+},
+"za": {
+"twin": "py",
+"way": "front",
+"dots": 6574,
+"pct": 45.65,
+"round": 0
+},
+"co": {
+"twin": "ec",
+"way": "front",
+"dots": 13489,
+"pct": 93.67,
+"round": 0
+},
+"et": {
+"twin": "ml",
+"way": "side",
+"dots": 11124,
+"pct": 77.25,
+"round": 0
+},
+"bo": {
+"twin": "ml",
+"way": "side3",
+"dots": 14002,
+"pct": 97.24,
+"round": 1
+},
+"mr": {
+"twin": "mv",
+"way": "front",
+"dots": 9285,
+"pct": 64.48,
+"round": 0
+},
+"eg": {
+"twin": "ye",
+"way": "front",
+"dots": 14079,
+"pct": 97.77,
+"round": 1
+},
+"tz": {
+"twin": "kn",
+"way": "front",
+"dots": 9259,
+"pct": 64.3,
+"round": 0
+},
+"ng": {
+"twin": "sa",
+"way": "front",
+"dots": 9823,
+"pct": 68.22,
+"round": 0
+},
+"ve": {
+"twin": "mn",
+"way": "side",
+"dots": 10808,
+"pct": 75.06,
+"round": 0
+},
+"na": {
+"twin": "sb",
+"way": "front",
+"dots": 8288,
+"pct": 57.56,
+"round": 0
+},
+"mz": {
+"twin": "ua",
+"way": "front",
+"dots": 7745,
+"pct": 53.78,
+"round": 0
+},
+"pk": {
+"twin": "dz",
+"way": "back",
+"dots": 9972,
+"pct": 69.25,
+"round": 0
+},
+"tr": {
+"twin": "cn",
+"way": "side",
+"dots": 13030,
+"pct": 90.49,
+"round": 0
+},
+"cl": {
+"twin": "id",
+"way": "upside",
+"dots": 11900,
+"pct": 82.64,
+"round": 0
+},
+"zm": {
+"twin": "tm",
+"way": "back",
+"dots": 9888,
+"pct": 68.67,
+"round": 0
+},
+"mm": {
+"twin": "lt",
+"way": "front",
+"dots": 12846,
+"pct": 89.21,
+"round": 0
+},
+"af": {
+"twin": "mw",
+"way": "side",
+"dots": 13056,
+"pct": 90.67,
+"round": 0
+},
+"so": {
+"twin": "fm",
+"way": "side",
+"dots": 13225,
+"pct": 91.84,
+"round": 0
+},
+"cf": {
+"twin": "km",
+"way": "upback",
+"dots": 6614,
+"pct": 45.93,
+"round": 0
+},
+"ss": {
+"twin": "ke",
+"way": "front",
+"dots": 9047,
+"pct": 62.83,
+"round": 0
+},
+"ua": {
+"twin": "co",
+"way": "upside",
+"dots": 10800,
+"pct": 75.0,
+"round": 0
+},
+"mg": {
+"twin": "om",
+"way": "side",
+"dots": 9763,
+"pct": 67.8,
+"round": 0
+},
+"bw": {
+"twin": "so",
+"way": "side",
+"dots": 10874,
+"pct": 75.51,
+"round": 0
+},
+"ke": {
+"twin": "af",
+"way": "side",
+"dots": 11961,
+"pct": 83.06,
+"round": 0
+},
+"fr": {
+"twin": "nl",
+"way": "side2",
+"dots": 14400,
+"pct": 100.0,
+"round": 4
+},
+"ye": {
+"twin": "eg",
+"way": "front",
+"dots": 14079,
+"pct": 97.77,
+"round": 1
+},
+"th": {
+"twin": "ru",
+"way": "front",
+"dots": 9600,
+"pct": 66.67,
+"round": 0
+},
+"es": {
+"twin": "kg",
+"way": "side",
+"dots": 8435,
+"pct": 58.58,
+"round": 0
+},
+"tm": {
+"twin": "sa",
+"way": "side3",
+"dots": 10833,
+"pct": 75.23,
+"round": 0
+},
+"cm": {
+"twin": "de",
+"way": "side",
+"dots": 9387,
+"pct": 65.19,
+"round": 0
+},
+"pg": {
+"twin": "ao",
+"way": "front",
+"dots": 9384,
+"pct": 65.17,
+"round": 0
+},
+"se": {
+"twin": "bb",
+"way": "side2",
+"dots": 10907,
+"pct": 75.74,
+"round": 0
+},
+"uz": {
+"twin": "sl",
+"way": "upside",
+"dots": 13503,
+"pct": 93.77,
+"round": 0
+},
+"ma": {
+"twin": "cn",
+"way": "front",
+"dots": 13533,
+"pct": 93.98,
+"round": 0
+},
+"iq": {
+"twin": "ye",
+"way": "front",
+"dots": 14003,
+"pct": 97.24,
+"round": 1
+},
+"py": {
+"twin": "fr",
+"way": "side3",
+"dots": 14224,
+"pct": 98.78,
+"round": 1
+},
+"zw": {
+"twin": "sr",
+"way": "front",
+"dots": 6756,
+"pct": 46.92,
+"round": 0
+},
+"jp": {
+"twin": "kr",
+"way": "front",
+"dots": 11105,
+"pct": 77.12,
+"round": 0
+},
+"de": {
+"twin": "cm",
+"way": "side",
+"dots": 9387,
+"pct": 65.19,
+"round": 0
+},
+"cg": {
+"twin": "bj",
+"way": "front",
+"dots": 9936,
+"pct": 69.0,
+"round": 0
+},
+"fi": {
+"twin": "sm",
+"way": "side2",
+"dots": 8432,
+"pct": 58.56,
+"round": 0
+},
+"vn": {
+"twin": "ma",
+"way": "front",
+"dots": 13300,
+"pct": 92.36,
+"round": 0
+},
+"my": {
+"twin": "ph",
+"way": "side3",
+"dots": 7919,
+"pct": 54.99,
+"round": 0
+},
+"no": {
+"twin": "lv",
+"way": "front",
+"dots": 9792,
+"pct": 68.0,
+"round": 0
+},
+"ci": {
+"twin": "ie",
+"way": "back",
+"dots": 14400,
+"pct": 100.0,
+"round": 2
+},
+"pl": {
+"twin": "id",
+"way": "upside",
+"dots": 14400,
+"pct": 100.0,
+"round": 3
+},
+"om": {
+"twin": "mg",
+"way": "side",
+"dots": 9763,
+"pct": 67.8,
+"round": 0
+},
+"it": {
+"twin": "hu",
+"way": "side2",
+"dots": 14400,
+"pct": 100.0,
+"round": 1
+},
+"ph": {
+"twin": "cz",
+"way": "side",
+"dots": 9828,
+"pct": 68.25,
+"round": 0
+},
+"ec": {
+"twin": "co",
+"way": "front",
+"dots": 13489,
+"pct": 93.67,
+"round": 0
+},
+"bf": {
+"twin": "pt",
+"way": "side3",
+"dots": 11773,
+"pct": 81.76,
+"round": 0
+},
+"nz": {
+"twin": "tv",
+"way": "front",
+"dots": 13753,
+"pct": 95.51,
+"round": 1
+},
+"ga": {
+"twin": "vc",
+"way": "side3",
+"dots": 11011,
+"pct": 76.47,
+"round": 0
+},
+"gn": {
+"twin": "ml",
+"way": "back",
+"dots": 14400,
+"pct": 100.0,
+"round": 2
+},
+"gb": {
+"twin": "ge",
+"way": "front",
+"dots": 9697,
+"pct": 67.34,
+"round": 0
+},
+"ug": {
+"twin": "de",
+"way": "front",
+"dots": 6833,
+"pct": 47.45,
+"round": 0
+},
+"gh": {
+"twin": "ml",
+"way": "side3",
+"dots": 13988,
+"pct": 97.14,
+"round": 1
+},
+"ro": {
+"twin": "td",
+"way": "front",
+"dots": 14400,
+"pct": 100.0,
+"round": 1
+},
+"la": {
+"twin": "mn",
+"way": "side",
+"dots": 9692,
+"pct": 67.31,
+"round": 0
+},
+"gy": {
+"twin": "st",
+"way": "front",
+"dots": 10091,
+"pct": 70.08,
+"round": 0
+},
+"by": {
+"twin": "pt",
+"way": "side3",
+"dots": 10851,
+"pct": 75.35,
+"round": 0
+},
+"kg": {
+"twin": "vn",
+"way": "front",
+"dots": 13093,
+"pct": 90.92,
+"round": 0
+},
+"sn": {
+"twin": "ml",
+"way": "front",
+"dots": 14068,
+"pct": 97.69,
+"round": 1
+},
+"sy": {
+"twin": "ps",
+"way": "upside",
+"dots": 10661,
+"pct": 74.03,
+"round": 0
+},
+"kh": {
+"twin": "sz",
+"way": "upside",
+"dots": 10328,
+"pct": 71.72,
+"round": 0
+},
+"uy": {
+"twin": "il",
+"way": "front",
+"dots": 9709,
+"pct": 67.42,
+"round": 0
+},
+"sr": {
+"twin": "bd",
+"way": "side",
+"dots": 8390,
+"pct": 58.26,
+"round": 0
+},
+"tn": {
+"twin": "ch",
+"way": "front",
+"dots": 12869,
+"pct": 89.37,
+"round": 0
+},
+"bd": {
+"twin": "sa",
+"way": "side",
+"dots": 10463,
+"pct": 72.66,
+"round": 0
+},
+"np": {
+"twin": "sg",
+"way": "side",
+"dots": 10317,
+"pct": 71.65,
+"round": 0
+},
+"tj": {
+"twin": "ir",
+"way": "upside",
+"dots": 12912,
+"pct": 89.67,
+"round": 0
+},
+"gr": {
+"twin": "ni",
+"way": "back",
+"dots": 8782,
+"pct": 60.99,
+"round": 0
+},
+"ni": {
+"twin": "hn",
+"way": "upside",
+"dots": 14050,
+"pct": 97.57,
+"round": 1
+},
+"kp": {
+"twin": "cr",
+"way": "front",
+"dots": 10398,
+"pct": 72.21,
+"round": 0
+},
+"mw": {
+"twin": "af",
+"way": "side",
+"dots": 13056,
+"pct": 90.67,
+"round": 0
+},
+"er": {
+"twin": "az",
+"way": "upback",
+"dots": 9269,
+"pct": 64.37,
+"round": 0
+},
+"bj": {
+"twin": "gw",
+"way": "side4",
+"dots": 10009,
+"pct": 69.51,
+"round": 0
+},
+"hn": {
+"twin": "ni",
+"way": "upside",
+"dots": 14050,
+"pct": 97.57,
+"round": 1
+},
+"lr": {
+"twin": "cl",
+"way": "front",
+"dots": 8072,
+"pct": 56.06,
+"round": 0
+},
+"bg": {
+"twin": "ru",
+"way": "front",
+"dots": 9600,
+"pct": 66.67,
+"round": 0
+},
+"cu": {
+"twin": "cr",
+"way": "front",
+"dots": 9063,
+"pct": 62.94,
+"round": 0
+},
+"gt": {
+"twin": "ar",
+"way": "side2",
+"dots": 13877,
+"pct": 96.37,
+"round": 4
+},
+"is": {
+"twin": "cv",
+"way": "side2",
+"dots": 10677,
+"pct": 74.15,
+"round": 0
+},
+"kr": {
+"twin": "jp",
+"way": "front",
+"dots": 11105,
+"pct": 77.12,
+"round": 0
+},
+"hu": {
+"twin": "it",
+"way": "side3",
+"dots": 14400,
+"pct": 100.0,
+"round": 4
+},
+"pt": {
+"twin": "bf",
+"way": "side2",
+"dots": 11773,
+"pct": 81.76,
+"round": 0
+},
+"jo": {
+"twin": "ps",
+"way": "front",
+"dots": 12542,
+"pct": 87.1,
+"round": 0
+},
+"rs": {
+"twin": "sk",
+"way": "upback",
+"dots": 12537,
+"pct": 87.06,
+"round": 0
+},
+"az": {
+"twin": "sl",
+"way": "upside",
+"dots": 9966,
+"pct": 69.21,
+"round": 0
+},
+"at": {
+"twin": "pe",
+"way": "side",
+"dots": 14400,
+"pct": 100.0,
+"round": 4
+},
+"ae": {
+"twin": "ps",
+"way": "upback",
+"dots": 12599,
+"pct": 87.49,
+"round": 0
+},
+"cz": {
+"twin": "cl",
+"way": "front",
+"dots": 11076,
+"pct": 76.92,
+"round": 0
+},
+"pa": {
+"twin": "cl",
+"way": "side3",
+"dots": 9704,
+"pct": 67.39,
+"round": 0
+},
+"sl": {
+"twin": "uz",
+"way": "upside",
+"dots": 13503,
+"pct": 93.77,
+"round": 0
+},
+"ie": {
+"twin": "ci",
+"way": "back",
+"dots": 14400,
+"pct": 100.0,
+"round": 2
+},
+"ge": {
+"twin": "jp",
+"way": "side",
+"dots": 10253,
+"pct": 71.2,
+"round": 0
+},
+"lk": {
+"twin": "me",
+"way": "side3",
+"dots": 7380,
+"pct": 51.25,
+"round": 0
+},
+"lt": {
+"twin": "mm",
+"way": "front",
+"dots": 12846,
+"pct": 89.21,
+"round": 0
+},
+"lv": {
+"twin": "dk",
+"way": "front",
+"dots": 12492,
+"pct": 86.75,
+"round": 0
+},
+"tg": {
+"twin": "cg",
+"way": "side4",
+"dots": 8521,
+"pct": 59.17,
+"round": 0
+},
+"hr": {
+"twin": "fr",
+"way": "side3",
+"dots": 12885,
+"pct": 89.48,
+"round": 0
+},
+"ba": {
+"twin": "ua",
+"way": "upside",
+"dots": 9463,
+"pct": 65.72,
+"round": 0
+},
+"cr": {
+"twin": "kp",
+"way": "front",
+"dots": 10398,
+"pct": 72.21,
+"round": 0
+},
+"sk": {
+"twin": "ru",
+"way": "front",
+"dots": 12691,
+"pct": 88.13,
+"round": 0
+},
+"do": {
+"twin": "lv",
+"way": "front",
+"dots": 7559,
+"pct": 52.49,
+"round": 0
+},
+"ee": {
+"twin": "sm",
+"way": "upside",
+"dots": 9147,
+"pct": 63.52,
+"round": 0
+},
+"dk": {
+"twin": "lv",
+"way": "front",
+"dots": 12492,
+"pct": 86.75,
+"round": 0
+},
+"nl": {
+"twin": "lu",
+"way": "front",
+"dots": 14400,
+"pct": 100.0,
+"round": 1
+},
+"ch": {
+"twin": "tn",
+"way": "front",
+"dots": 12869,
+"pct": 89.37,
+"round": 0
+},
+"bt": {
+"twin": "va",
+"way": "front",
+"dots": 6116,
+"pct": 42.47,
+"round": 0
+},
+"gw": {
+"twin": "bj",
+"way": "side4",
+"dots": 10009,
+"pct": 69.51,
+"round": 0
+},
+"md": {
+"twin": "td",
+"way": "front",
+"dots": 13931,
+"pct": 96.74,
+"round": 1
+},
+"be": {
+"twin": "eg",
+"way": "side2",
+"dots": 9921,
+"pct": 68.9,
+"round": 0
+},
+"ls": {
+"twin": "sl",
+"way": "upside",
+"dots": 12927,
+"pct": 89.77,
+"round": 0
+},
+"am": {
+"twin": "ru",
+"way": "upside",
+"dots": 9600,
+"pct": 66.67,
+"round": 0
+},
+"sb": {
+"twin": "na",
+"way": "front",
+"dots": 8288,
+"pct": 57.56,
+"round": 0
+},
+"al": {
+"twin": "ma",
+"way": "upside",
+"dots": 12474,
+"pct": 86.62,
+"round": 0
+},
+"gq": {
+"twin": "it",
+"way": "side",
+"dots": 12225,
+"pct": 84.9,
+"round": 0
+},
+"bi": {
+"twin": "mr",
+"way": "upside",
+"dots": 7789,
+"pct": 54.09,
+"round": 0
+},
+"ht": {
+"twin": "li",
+"way": "front",
+"dots": 11128,
+"pct": 77.28,
+"round": 0
+},
+"rw": {
+"twin": "mu",
+"way": "front",
+"dots": 10653,
+"pct": 73.98,
+"round": 0
+},
+"mk": {
+"twin": "vn",
+"way": "front",
+"dots": 9373,
+"pct": 65.09,
+"round": 0
+},
+"dj": {
+"twin": "sl",
+"way": "upside",
+"dots": 9879,
+"pct": 68.6,
+"round": 0
+},
+"bz": {
+"twin": "so",
+"way": "side3",
+"dots": 9095,
+"pct": 63.16,
+"round": 0
+},
+"sv": {
+"twin": "ni",
+"way": "back",
+"dots": 14001,
+"pct": 97.23,
+"round": 1
+},
+"il": {
+"twin": "uy",
+"way": "front",
+"dots": 9709,
+"pct": 67.42,
+"round": 0
+},
+"si": {
+"twin": "ru",
+"way": "front",
+"dots": 13759,
+"pct": 95.55,
+"round": 1
+},
+"fj": {
+"twin": "tv",
+"way": "front",
+"dots": 12204,
+"pct": 84.75,
+"round": 0
+},
+"kw": {
+"twin": "it",
+"way": "side",
+"dots": 10801,
+"pct": 75.01,
+"round": 0
+},
+"sz": {
+"twin": "kh",
+"way": "upside",
+"dots": 10328,
+"pct": 71.72,
+"round": 0
+},
+"tl": {
+"twin": "ag",
+"way": "side",
+"dots": 9634,
+"pct": 66.9,
+"round": 0
+},
+"bs": {
+"twin": "bb",
+"way": "side",
+"dots": 10071,
+"pct": 69.94,
+"round": 0
+},
+"me": {
+"twin": "vn",
+"way": "front",
+"dots": 10615,
+"pct": 73.72,
+"round": 0
+},
+"vu": {
+"twin": "kw",
+"way": "upback",
+"dots": 10184,
+"pct": 70.72,
+"round": 0
+},
+"qa": {
+"twin": "bh",
+"way": "front",
+"dots": 13681,
+"pct": 95.01,
+"round": 1
+},
+"jm": {
+"twin": "st",
+"way": "front",
+"dots": 6391,
+"pct": 44.38,
+"round": 0
+},
+"gm": {
+"twin": "mx",
+"way": "side3",
+"dots": 11386,
+"pct": 79.07,
+"round": 0
+},
+"lb": {
+"twin": "ca",
+"way": "side2",
+"dots": 12199,
+"pct": 84.72,
+"round": 0
+},
+"cy": {
+"twin": "jp",
+"way": "side",
+"dots": 10768,
+"pct": 74.78,
+"round": 0
+},
+"ps": {
+"twin": "ae",
+"way": "upback",
+"dots": 12599,
+"pct": 87.49,
+"round": 0
+},
+"bn": {
+"twin": "va",
+"way": "side4",
+"dots": 6051,
+"pct": 42.02,
+"round": 0
+},
+"tt": {
+"twin": "al",
+"way": "front",
+"dots": 10123,
+"pct": 70.3,
+"round": 0
+},
+"cv": {
+"twin": "is",
+"way": "side3",
+"dots": 10677,
+"pct": 74.15,
+"round": 0
+},
+"ws": {
+"twin": "to",
+"way": "front",
+"dots": 10888,
+"pct": 75.61,
+"round": 0
+},
+"lu": {
+"twin": "nl",
+"way": "front",
+"dots": 14400,
+"pct": 100.0,
+"round": 1
+},
+"mu": {
+"twin": "co",
+"way": "upside",
+"dots": 10800,
+"pct": 75.0,
+"round": 0
+},
+"km": {
+"twin": "bj",
+"way": "front",
+"dots": 7330,
+"pct": 50.9,
+"round": 0
+},
+"st": {
+"twin": "gy",
+"way": "front",
+"dots": 10091,
+"pct": 70.08,
+"round": 0
+},
+"ki": {
+"twin": "id",
+"way": "front",
+"dots": 9257,
+"pct": 64.28,
+"round": 0
+},
+"bh": {
+"twin": "qa",
+"way": "front",
+"dots": 13681,
+"pct": 95.01,
+"round": 1
+},
+"dm": {
+"twin": "bd",
+"way": "back",
+"dots": 9509,
+"pct": 66.03,
+"round": 0
+},
+"to": {
+"twin": "cn",
+"way": "side",
+"dots": 12020,
+"pct": 83.47,
+"round": 0
+},
+"sg": {
+"twin": "id",
+"way": "front",
+"dots": 13965,
+"pct": 96.98,
+"round": 1
+},
+"fm": {
+"twin": "so",
+"way": "side",
+"dots": 13225,
+"pct": 91.84,
+"round": 0
+},
+"lc": {
+"twin": "so",
+"way": "upside",
+"dots": 11500,
+"pct": 79.86,
+"round": 0
+},
+"ad": {
+"twin": "td",
+"way": "front",
+"dots": 13684,
+"pct": 95.03,
+"round": 1
+},
+"pw": {
+"twin": "kz",
+"way": "back",
+"dots": 11880,
+"pct": 82.5,
+"round": 0
+},
+"sc": {
+"twin": "na",
+"way": "side",
+"dots": 8114,
+"pct": 56.35,
+"round": 0
+},
+"ag": {
+"twin": "tl",
+"way": "side",
+"dots": 9634,
+"pct": 66.9,
+"round": 0
+},
+"bb": {
+"twin": "se",
+"way": "side3",
+"dots": 10907,
+"pct": 75.74,
+"round": 0
+},
+"vc": {
+"twin": "ga",
+"way": "side2",
+"dots": 11011,
+"pct": 76.47,
+"round": 0
+},
+"gd": {
+"twin": "mv",
+"way": "back",
+"dots": 8314,
+"pct": 57.74,
+"round": 0
+},
+"mt": {
+"twin": "id",
+"way": "side2",
+"dots": 14270,
+"pct": 99.1,
+"round": 4
+},
+"mv": {
+"twin": "ma",
+"way": "side2",
+"dots": 10318,
+"pct": 71.65,
+"round": 0
+},
+"kn": {
+"twin": "tz",
+"way": "front",
+"dots": 9259,
+"pct": 64.3,
+"round": 0
+},
+"mh": {
+"twin": "so",
+"way": "side",
+"dots": 10547,
+"pct": 73.24,
+"round": 0
+},
+"li": {
+"twin": "ht",
+"way": "front",
+"dots": 11128,
+"pct": 77.28,
+"round": 0
+},
+"sm": {
+"twin": "ee",
+"way": "upside",
+"dots": 9147,
+"pct": 63.52,
+"round": 0
+},
+"tv": {
+"twin": "nz",
+"way": "front",
+"dots": 13753,
+"pct": 95.51,
+"round": 1
+},
+"nr": {
+"twin": "fm",
+"way": "side",
+"dots": 12442,
+"pct": 86.4,
+"round": 0
+},
+"mc": {
+"twin": "id",
+"way": "front",
+"dots": 14400,
+"pct": 100.0,
+"round": 1
+},
+"va": {
+"twin": "co",
+"way": "side",
+"dots": 7269,
+"pct": 50.48,
+"round": 0
+}
+}

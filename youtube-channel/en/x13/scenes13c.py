@@ -104,7 +104,7 @@ class SceneC(SceneB):
     # ---- ten thousand races -------------------------------------------------------------------------------------------------------
     def do_quizl(s,c,t,a,b,k):
         s.sky(c,t); th=W("j1","How many",-.1); big(c,"195 COUNTRIES",725,420,150,t,W("j1","One hundred",-.05),th,"#FFFFFF",out=36); big(c,"195 RACES",725,620,150,t,W("j1","one hundred",-.05),th,GOLD,out=36)
-        if t>=th: s.quiz(c,t,a if t<a else th-.1,b,"j1",[("HOW MANY COUNTRIES","How many"),("NEVER WIN?","never win")],("NONE","ABOUT 20","OVER 70"),("A: none","B: about","Or C"),2,"luck","j2",box=(70,80,1310,960))
+        if t>=th: s.quiz(c,t,a if t<a else th-.1,b,"j1",[("HOW MANY COUNTRIES","How many"),("NEVER WIN?","never win")],("NONE","ABOUT 20","OVER 60"),("A: none","B: about","Or C"),2,"luck","j2",box=(70,80,1310,960))
         s.duo(c,t,1520.,1765.,1066.,270.,cards=False); bob(c,1640.,300.,92.,t,look=(-.6,.3))
     def do_first195(s,c,t,a,b,k):
         """every country in the column of its number of wins"""
@@ -139,9 +139,9 @@ class SceneC(SceneB):
             X,Y=POS[CHAMP]; ringmark(c,X,Y,d*.62,t,GOLD,1,6); u=pop(t,t3,.25,.2)*(1-ease((t-t6+.1)/.2)); c.save(); c.translate(1590,316); c.scale(max(.001,u),max(.001,u)); u>0 and (card(c,-300,-200,600,400,GOLD),text(c,"CHAMPION",0,-140,46,GOLD,1,900),small(c,CHAMP,0,4,68),crown(c,0,4-68*.84,84),text(c,UP9[CHAMP],0,126,fit(UP9[CHAMP],60,900,540),"#FFFFFF",1,900),text(c,f"{int(CALL[CHAMP])} WINS",0,182,50,GOLD,1,900)); c.restore()
         if t5<t<t6:
             tq=W("k5","And in",-.05)
-            for j,(tt,rk,nn,ta) in enumerate((("RACES 1 - 5,000",1,OD["h1"][HALF],W("k5","After",-.05)),("RACES 5,001 - 10,000",RANK,OD["h2"][HALF],tq))):
+            for j,(tt,rk,nn,ta) in enumerate(((("RACES 1 - 5,000" if (np.array(OD["h1"])==OD["h1"][HALF]).sum()==1 else "RACES 1 - 5,000 (TIED)"),1,OD["h1"][HALF],W("k5","After",-.05)),("RACES 5,001 - 10,000",RANK,OD["h2"][HALF],tq))):
                 u=pop(t,ta,.25,.12); k_=GREEN if j==0 else RED
-                if u>0: c.save(); c.translate(1590,622+j*190); c.scale(u,u); card(c,-300,-84,600,168,k_); small(c,HALF,-222,8,52); text(c,tt,45,-38,32,"#C9D3FF",1,900); text(c,UP9[HALF],-146,38,fit(UP9[HALF],44,900,210),"#FFFFFF",1,900,"l"); text(c,f"#{rk}",270,52,84,k_,1,900,"r"); c.restore()
+                if u>0: c.save(); c.translate(1590,622+j*190); c.scale(u,u); card(c,-300,-84,600,168,k_); small(c,HALF,-222,8,52); text(c,tt,45,-38,32,"#C9D3FF",1,900); text(c,UP9[HALF],-146,38,fit(UP9[HALF],44,900,186),"#FFFFFF",1,900,"l"); text(c,f"#{rk}",272,50,84 if rk<100 else 76,k_,1,900,"r"); c.restore()
         if t>t6: u=ease((t-t6)/.35); bob(c,1590,360-500*(1-u),150,t,look=(-.3,.2),say=lips(t,"B"),brow=.3); big(c,"WHEN NOBODY GETS OUT:",1590,690,45,t,W("k7","You win",-.05),b,"#FFFFFF",out=14); big(c,f"{BOBN} WINS",1590,800,112,t,W("k7","That's",-.05),b,"#FFC98A",out=28)
         s.duo(c,t,1440.,1770.,1072.,150.,cards=False) if 0 else None
     def do_table(s,c,t,a,b,k):
