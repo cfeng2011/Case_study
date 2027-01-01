@@ -1,3 +1,33 @@
+# Long videos: 3D comparisons and things that double (1 Jan 2027)
+Official YouTube data (search and channel lists), only channels with fewer than 20,000 subscribers, videos longer than 3 minutes. "Middle" is the middle view count of what the search returned; a search shows successful videos first, so the numbers are too high for an average newcomer, but the distance between the topics is real.
+
+| Topic | Middle views | Over 5,000 views |
+|---|---|---|
+| speed comparison 3D | 34,525 | 80% |
+| size comparison 3D | 25,760 (since July: 54,748) | 83% |
+| 3D comparison animation | 17,201 | |
+| height comparison | 14,997 | |
+| planets size comparison | 13,749 | |
+| weight comparison | 12,728 | |
+| "scale of everything" | 414 | |
+| how far in one second | 297 | |
+| doubled every second and couldn't stop | 289, but with very big hits | 32% |
+| ants doubled | 143 | |
+| folding paper | 118 | |
+| what if, Earth, 3D animation | 45 | |
+| jump height on every planet | 31 | |
+| physics puzzles that fool you | 28 | |
+
+Hits of small or new channels:
+- Speed: Airplane Mode 101, flyby speeds at street level, [5.2 million](https://www.youtube.com/watch?v=A5P6Z_UX8Ww). Planetary Scale, rockets, [727,000 in 4 days with 223 subscribers](https://www.youtube.com/watch?v=XRy2XF4Gm1s). MIRAVIUM, the slowest race ever, [249,000](https://www.youtube.com/watch?v=7QUYSmWxeis). Celestia 3D, the fastest things ever, [197,000](https://www.youtube.com/watch?v=ENUcik--5ug). TitanPace, animals against cars, [126,000 with 651 subscribers](https://www.youtube.com/watch?v=F-_dxIPvI78).
+- Doubling in real time: Tenfold, a penny every 6 seconds, [396,000](https://www.youtube.com/watch?v=B61mZnx8I0E). Wrong Dimension TV, a dot every 5 seconds, [255,000](https://www.youtube.com/watch?v=ZfcBmS_8eUc). Also TumbleWorks 192,000 and 1.7 million (1 kg against a googolplex kg), What If Sim 2.1 million, One Small If 435,000, All Answers ("luckier") 800,000.
+- Long videos bring 2 to 6 subscribers per 1,000 views, Shorts 0.2 to 1.
+- Comments under these films: people love details and humor, argue about units (so show both), and complain about padding.
+- Thumbnails that work: a 3D picture with one thing that cannot be true, and a few very big words or one number.
+
+**Decided:** long films of 5 to 8 minutes are the main line from now on: "3D comparison" (speed, size, weight, height) and "one thing that doubles and cannot stop", with a clock or a counter, a question at the start, humor, and our own characters. About one a day as long as the machine can render it. Shorts go on, more and more as cuts from the films.
+
+---
 # New 3D channels: what their Shorts really get (1 Jan 2027)
 All uploads of 32 channels that started after 15 Oct 2026, have fewer than 20,000 subscribers and came up in two searches for 3D animation (official YouTube data). The search shows successful channels first, so these numbers are too high for an average newcomer, but they are one to two powers of ten above puzzle Shorts with a narrator.
 

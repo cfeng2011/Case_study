@@ -1,0 +1,24 @@
+{
+ "title": "The Fastest Things Ever vs. You on the Couch | 3D Speed Comparison",
+ "description": "Everyone gets exactly one second: a snail, a cat, a cheetah, a rifle bullet, the fastest spacecraft ever built. And you, on your couch. In which place does the couch finish: last, tenth or second? Guess first, then watch.\n\n0:00 One second for everyone\n0:25 Snail, tortoise, Sahara ant\n0:56 Usain Bolt, the cat, the cheetah\n1:39 Formula 1 car, falcon, shuttle, jet, sound\n2:15 About that couch\n2:34 Bullet, SR-71, the Moon\n2:54 Space station, Apollo 10, Voyager 1\n3:22 How is the couch doing?\n3:35 Parker Solar Probe\n3:49 Can a couch beat that?\n4:12 Light\n4:36 The winners\n\nWhat did your gut say? And who should get one second next? Tell me in the comments.\n\nThe small print, for the curious:\nSpeed only makes sense when you say: compared to what? The couch does 0 compared to the floor, 465 meters per second compared to the middle of the Earth, 30 kilometers per second compared to the Sun, and about 230 kilometers per second compared to the middle of the Milky Way. The rocket gets that last ride for free, too. So yes, we cheat a little. But only for the couch.\n465 meters per second is a couch at the equator. In New York it is 353, still a little faster than sound. In London it is 290.\nNobody knows the speed of the Sun around the Milky Way exactly. Measurements say 220 to 250 kilometers per second: https://arxiv.org/pdf/2407.12551\nSnail: 33 centimeters in 2 minutes, 1995: https://guinnessworldrecords.com/world-records/70393-fastest-snail-racing\nTortoise, 2014: https://guinnessworldrecords.com/world-records/77951-fastest-tortoise\nSahara silver ant, 108 body lengths per second: https://sciencenews.org/article/sahara-silver-ants-world-fastest-despite-relatively-short-legs\nUsain Bolt: top speed in his 9.58 s world record, 2009. House cat: about 30 mph for a short sprint. Cheetah: 64 mph. Falcon: 242 mph in a dive. Formula 1: 372.5 km/h, 2016.\nBadminton shuttle: 565 km/h, 2023: https://www.guinnessworldrecords.com/world-records/92507-fastest-badminton-hit-male\nSound: in air at 20 degrees Celsius. Rifle bullet: 5.56 mm, about 3,100 feet per second at the muzzle.\nSR-71, 1976: https://www.guinnessworldrecords.com/world-records/63087-fastest-speed-for-a-manned-aircraft\nMoon: https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html\nApollo 10, 1969: https://guinnessworldrecords.com/world-records/66125-fastest-speed-achieved-by-humans\nParker Solar Probe, December 24, 2024: https://www.guinnessworldrecords.com/world-records/66135-fastest-spacecraft-speed.html\nThe racers are drawn in the same size, otherwise you couldn't see them. The tracks and the maps are to scale.\n\nCheck it yourself (Python):\n\nfrom math import pi\nday, year = 86164, 365.256 * 86400  # seconds\nprint(\"Earth turns:\", round(2 * pi * 6378137 / day), \"m per second at the equator\")\nprint(\"Moon:\", round(2 * pi * 384.4e6 / (27.3217 * 86400)), \"m per second\")\nprint(\"Earth around the Sun:\", round(2 * pi * 149.6e6 / year, 1), \"km per second\")\nprint(\"Light:\", round(299792.458 / 40075, 2), \"times around the Earth in one second\")\n\nAnimation generated with code. Narration is an AI voice.\n\n#speed #comparison #3danimation",
+ "tags": [
+  "speed comparison",
+  "3d speed comparison",
+  "fastest things ever",
+  "fastest things in the universe",
+  "how far in one second",
+  "one second",
+  "fastest animals",
+  "cheetah",
+  "usain bolt",
+  "speed of light",
+  "parker solar probe",
+  "sr-71",
+  "3d animation",
+  "comparison",
+  "space",
+  "couch",
+  "science",
+  "earth speed"
+ ]
+}

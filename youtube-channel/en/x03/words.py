@@ -70,7 +70,7 @@ SEQ=[("scene","s0"),
 ("i2",.60,"So the next time someone tells you to get off the couch, tell them how fast you're already going."),
 ("i3",.80,"What did your gut say: last, tenth, or second? And who should get one second next?"),("WAIT",3.2)]
 LONG=dict(slow=5.)
-DIST=dict(snail=.00275,tortoise=.28,sahara=.855,pink=1.4,bolt=12.42,cat=13.4,cheetah=28.7,car=33.53,f1=103.5,falcon=108.,shuttle=157.,jet=250.,sound=343.,couch1=465.,bullet=948.,sr71=980.,moon=1022.,iss=7660.,apollo=11080.,voyager=17000.,couch2=29780.,parker=192000.,couch3=230000.,light=299792458.)      # meters in one second
+DIST=dict(snail=.00275,tortoise=.28,sahara=.855,pink=1.4,bolt=12.42,cat=13.4,cheetah=28.7,car=33.53,f1=103.5,falcon=108.,shuttle=157.,jet=250.,sound=343.,couch1=465.,bullet=945.,sr71=980.,moon=1022.,iss=7660.,apollo=11080.,voyager=17000.,couch2=29780.,parker=192000.,couch3=230000.,light=299792458.)      # meters in one second
 def build(dur):
     t=0.; AT={}; GO={}; SC=[]
     for e in SEQ:
