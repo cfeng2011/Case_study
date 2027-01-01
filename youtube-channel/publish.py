@@ -1,4 +1,4 @@
-"""只向「Gut vs Math」这个新频道发布 en/ 下的英文版。
+"""只向我自己经营的两个频道发布：Gut vs Math（en/），或 CH=cvg 时 Countries vs Gravity（cvg/）。
  publish.py auth-url CLIENT_ID [REDIRECT]   生成授权链接
  publish.py exchange '<跳转后的完整网址>'     换取令牌（存在仓库之外）
  publish.py check                            查看授权的是哪个频道
@@ -21,9 +21,13 @@
 查询 1；上传另有每天 100 次的单独额度。本频道每天尽量不超过 1,000。短视频画面里已有大字幕，不再传字幕文件。
 client_secret 不经过本脚本：由运行环境的代理附加到 accounts.google.com。"""
 import re,sys,os,fcntl,json,base64,hashlib,secrets,time,calendar,csv,urllib.parse as U,urllib.request as R,urllib.error
-NAME="Gut vs Math"; CID="UCh9LSitt9MMANiQwdHPRsOQ"; PL="PLG0laYoqEM-Q"  # @gutvsmathlab；播放列表 Episodes
-D=os.path.dirname(os.path.abspath(__file__))+"/en"
-C=os.path.expanduser("~/.config/gutvsmath-youtube"); API="https://www.googleapis.com/"
+# 两个频道，用环境变量 CH 选；目录、令牌、排期、账本完全分开。不写 CH = Gut vs Math（en/）；CH=cvg = Countries vs Gravity（cvg/，国家和地图）
+# CID=None：频道还没核对过，除了 auth-url、exchange、check 以外全部拒绝
+KANAL={"gut":("Gut vs Math","UCh9LSitt9MMANiQwdHPRsOQ","PLG0laYoqEM-Q","en","gutvsmath-youtube",True),      # @gutvsmathlab；播放列表 Episodes
+"cvg":("Countries vs Gravity",None,None,"cvg","countriesvsgravity-youtube",False)}      # @countriesvsgravity；最后一项：手机号认证过才能传自定义封面
+NAME,CID,PL,SUB,CFG,THUMB=KANAL[os.environ.get("CH","gut")]
+D=os.path.dirname(os.path.abspath(__file__))+"/"+SUB
+C=os.path.expanduser("~/.config/"+CFG); API="https://www.googleapis.com/"
 def load(n): return json.load(open(f"{C}/{n}"))
 def save(n,o):
     os.makedirs(C,mode=0o700,exist_ok=True)
@@ -57,7 +61,7 @@ def remember(ep,i):
     o=ids(); p=o.get(ep); p and p!=i and old(p,True); o[ep]=i; json.dump(o,open(D+"/published.json","w"),indent=1)
 def guard(h):
     c=channel(h); t=c["snippet"]["title"].strip()
-    if c["id"]!=CID: sys.exit(f"拒绝：授权的频道「{t}」({c['id']}) 不是指定的新频道")
+    if not CID or c["id"]!=CID: sys.exit(f"拒绝：授权的频道「{t}」({c['id']}) 不是指定的频道「{NAME}」({CID or '还没核对过 ID'})")
     if t!=NAME: sys.exit(f"拒绝：授权的是「{t}」，不是「{NAME}」")
     return c
 def meta(ep):
@@ -75,9 +79,9 @@ def done(ep,k,i=None):
     return o.get(ep,{}).get(k)==(i or ids().get(ep))
 def assets(h,ep,what):
     i=ids()[ep]; p=f"{D}/{ep}/"
-    if "thumb" in what and os.path.exists(p+"thumbnail.png") and not done(ep,"thumb"):
+    if THUMB and "thumb" in what and os.path.exists(p+"thumbnail.png") and not done(ep,"thumb"):
         http("POST",API+f"upload/youtube/v3/thumbnails/set?videoId={i}",open(p+"thumbnail.png","rb").read(),{**h,"Content-Type":"image/png"}); done(ep,"thumb",i); print("封面完成",ep,flush=True)
-    if "list" in what and not done(ep,"list"):
+    if PL and "list" in what and not done(ep,"list"):
         http("POST",API+"youtube/v3/playlistItems?part=snippet",json.dumps({"snippet":{"playlistId":PL,"resourceId":{"kind":"youtube#video","videoId":i}}}).encode(),{**h,"Content-Type":"application/json"}); done(ep,"list",i); print("已进播放列表",ep,flush=True)
     if "captions" in what and not done(ep,"captions"):
         x="fzj"+secrets.token_hex(8); s=json.dumps({"snippet":{"videoId":i,"language":"en","name":"English"}})
@@ -114,7 +118,7 @@ def plan(h,cap):
     K=[I[ep] for _,ep in L if ep in I]
     for j in range(0,len(K),50): V.update({x["id"]:x["status"] for x in http("GET",API+"youtube/v3/videos?part=status&id="+",".join(K[j:j+50]),None,h)["items"]})
     for at,ep in L:
-        swp=ep in I and ep in p["replace"]; st=V.get(I.get(ep)); m=f"{D}/{ep}/{ep}.mp4"; q=(50 if swp else 0)+(0 if ep[0]=="s" else 50)
+        swp=ep in I and ep in p["replace"]; st=V.get(I.get(ep)); m=f"{D}/{ep}/{ep}.mp4"; q=(50 if swp else 0)+(0 if ep[0]=="s" or not THUMB else 50)
         if ep in I and not st: print("线上找不到，请查：",ep,I[ep]); continue
         if ep in I and not swp:
             if st.get("publishAt","")[:19]!=at[:19]: print("时间不一致：",ep,"线上",st.get("publishAt") or st["privacyStatus"],"计划",at)
@@ -124,7 +128,7 @@ def plan(h,cap):
         if not os.path.exists(m) or os.path.getmtime(m)<max(map(os.path.getmtime,src)): print("先渲染：python3 en/%s/render.py video"%ep); continue
         try: meta(ep)
         except (OSError,KeyError,ValueError,AssertionError) as x: print("说明文件没准备好：",ep,at,repr(x)[:160]); continue
-        if ep[0]!="s" and not os.path.exists(f"{D}/{ep}/thumbnail.png"): print("缺封面：",ep,at); continue
+        if THUMB and ep[0]!="s" and not os.path.exists(f"{D}/{ep}/thumbnail.png"): print("缺封面：",ep,at); continue
         if used()+q>cap: print("额度到上限，下次从这里继续：",ep,at); break
         err=""
         try: swap(h,ep,at) if swp else upload(h,ep,at)
@@ -157,7 +161,7 @@ def stats():
     rows=[[now,"channel","",views,"","",subs,f"{hours:.2f} h"]]
     for ep,i in o.items():
         x=V.get(i); t=x["statistics"] if x else {}; w=per.get(i); rows.append([now,ep,(x["status"]["privacyStatus"]+(" "+x["status"]["publishAt"] if x["status"].get("publishAt") else "")) if x else "?",t.get("viewCount",""),t.get("likeCount",""),t.get("commentCount",""),w[5] if w else "",f"{w[2]} min, {w[3]} s, {w[4]:.0f}%, engaged {w[1]}/{w[0]}" if w else ""])
-    f=os.path.dirname(D)+"/stats.csv"; n=not os.path.exists(f)
+    f=(os.path.dirname(D) if SUB=="en" else D)+"/stats.csv"; n=not os.path.exists(f)
     with open(f,"a",newline="") as g: w=csv.writer(g); w.writerows(([["time_utc","item","status","views","likes","comments","subscribers","watch"]] if n else [])+rows)
     for x in rows: print(*x,sep=" | ")
 def retention(ep):

@@ -1,0 +1,22 @@
+{
+ "title": "Indonesia vs Russia, Germany and Italy: Who Has More People? 🇮🇩 #geography #population",
+ "description": "The largest country in the world gets help from Germany and Italy. Is that enough against Indonesia? Guess first! The area of every ball is its people, and the loser gets launched.\n\nSpoiler:\nRussia + Italy + Germany: 285,964,880 (Russia 143,394,457, Germany 83,644,257, Italy 58,926,166)\nIndonesia: 287,886,782\n\nCheck it yourself (Python):\n\nleft, right = 285_964_880, 287_886_782\nprint('Russia + Italy + Germany' if max(left, right) == left else 'Indonesia', 'by', abs(left - right), 'people')\n\nRussia has nine times as much land as Indonesia, and half as many people.\n\nWho should fight next? Write it in the comments!\n\nNumbers: United Nations, World Population Prospects 2024, middle projection for July 1, 2026. Only the 195 countries count, no territories.\n\nMore countries: the long films on my channel, Countries vs Gravity.\n\nDATA AND LICENSES\nMap: Natural Earth (public domain). Morocco and Western Sahara: contains information from world-countries (https://github.com/mledoze/countries), which is made available here under the Open Database License (ODbL). Parts that the map lists on their own (like Somaliland, Northern Cyprus or Crimea) belong to their UN member here.\nPeople: United Nations, World Population Prospects 2024 (CC BY 3.0 IGO), by way of Our World in Data (CC BY 4.0).\nFlags: drawings from Wikimedia Commons (public domain).\nThe borders in this video are not a statement on any dispute. 195 countries = 193 members of the United Nations plus its 2 observer states.\n\nAnimation, simulation, sounds and music are made with my own code for this video. The narration is an AI voice.\n\n#geography #population #countries #math #shorts",
+ "tags": [
+  "geography",
+  "population",
+  "who has more people",
+  "population comparison",
+  "countries",
+  "countryballs",
+  "country comparison",
+  "math",
+  "guess the answer",
+  "shorts",
+  "indonesia",
+  "russia",
+  "germany",
+  "italy",
+  "indonesia population"
+ ],
+ "chapters": {}
+}

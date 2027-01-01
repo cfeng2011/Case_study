@@ -1,0 +1,20 @@
+{
+ "title": "India vs ALL of Africa: Who Has More People? 🇮🇳🌍 #geography #population",
+ "description": "One country against fifty-four. Who has more people: India, or all of Africa together? Guess first! The area of every ball is its people, and the loser gets launched.\n\nSpoiler:\nIndia: 1,476,625,571\nAfrica: 1,581,984,673 (54 countries, the largest: Nigeria 242 million, Ethiopia 139 million, Egypt 120 million)\n\nCheck it yourself (Python):\n\nleft, right = 1_476_625_571, 1_581_984_673\nprint('India' if max(left, right) == left else 'Africa', 'by', abs(left - right), 'people')\n\nThe tipping point is the very last ball: Nigeria.\n\nWho should fight next? Write it in the comments!\n\nNumbers: United Nations, World Population Prospects 2024, middle projection for July 1, 2026. Only the 195 countries count, no territories.\n\nMore countries: the long films on my channel, Countries vs Gravity.\n\nDATA AND LICENSES\nMap: Natural Earth (public domain). Morocco and Western Sahara: contains information from world-countries (https://github.com/mledoze/countries), which is made available here under the Open Database License (ODbL). Parts that the map lists on their own (like Somaliland, Northern Cyprus or Crimea) belong to their UN member here.\nPeople: United Nations, World Population Prospects 2024 (CC BY 3.0 IGO), by way of Our World in Data (CC BY 4.0).\nFlags: drawings from Wikimedia Commons (public domain).\nThe borders in this video are not a statement on any dispute. 195 countries = 193 members of the United Nations plus its 2 observer states.\n\nAnimation, simulation, sounds and music are made with my own code for this video. The narration is an AI voice.\n\n#geography #population #countries #math #shorts",
+ "tags": [
+  "geography",
+  "population",
+  "who has more people",
+  "population comparison",
+  "countries",
+  "countryballs",
+  "country comparison",
+  "math",
+  "guess the answer",
+  "shorts",
+  "india",
+  "africa",
+  "india vs africa"
+ ],
+ "chapters": {}
+}

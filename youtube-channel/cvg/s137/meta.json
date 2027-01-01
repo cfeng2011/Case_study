@@ -1,0 +1,18 @@
+{
+ "title": "Every country on Earth in ONE planet: how big is it? 🌍 #geography #space #planets",
+ "description": "All 195 countries, stuck together into one ball with the same area. Guess first: like the Moon, like Mars, or like the Earth?\n\nCheck it yourself (Python):\n\nfrom math import pi, sqrt\ncountries = 133_636_508             # km2, all 195 countries together\nprint(\"one ball:\", round(sqrt(countries / pi)), \"km wide\")\nprint(\"Mars:\", 6_779, \"km wide\")\nprint(\"share of the Earth's surface:\", round(100 * countries / (4 * pi * 6_371 ** 2)), \"%\")\n\nThe rest of the Earth is ocean, Antarctica, Greenland and a few other places that are not on the list of the 195 countries.\n\nEvery single country as its own planet, from the smallest to the biggest: on my channel, Countries vs Gravity.\n\nDATA AND LICENSES\nContains information from world-countries (https://github.com/mledoze/countries), which is made available here under the Open Database License (ODbL).\nNumbers: World Bank Open Data (CC BY 4.0), https://data.worldbank.org\nFlags: flag-icons (MIT license).\nThe borders in this video are not a statement on any dispute. 195 countries = 193 members of the United Nations plus its 2 observer states.\n\nAnimation, simulation, sounds and music are made with my own code for this video. The narration is an AI voice.\n\n#geography #space #planets #earth #shorts",
+ "tags": [
+  "geography",
+  "math",
+  "guess the answer",
+  "3d animation",
+  "shorts",
+  "countries as planets",
+  "mars",
+  "earth",
+  "how big is earth",
+  "size comparison",
+  "ocean"
+ ],
+ "chapters": {}
+}

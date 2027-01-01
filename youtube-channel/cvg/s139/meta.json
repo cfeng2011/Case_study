@@ -1,0 +1,20 @@
+{
+ "title": "Your map is LYING to you 🗺️ Which one is really bigger? #geography #maps",
+ "description": "Slide a country down to the equator, and you see its real size. Greenland shrinks to a fourteenth of Africa. So which one is bigger: Sweden or Madagascar? Russia or Africa?\n\nCheck it yourself (Python):\n\nfrom math import cos, radians\nfor place, latitude in ((\"Madagascar\", 19), (\"Sweden\", 62), (\"Greenland\", 72)):\n    print(place, \"is drawn\", round(1 / cos(radians(latitude)) ** 2, 1), \"times too big\")\n\nGerardus Mercator drew this kind of map in 1569, for sailors: every direction on it is right, so you can steer by it. The price is the size. The further a place is from the equator, the more the map blows it up. Many maps on your phone still work this way.\n\nAreas: Greenland 2.17, Africa 30.4, Russia 17.1 million km2; Sweden 450,000 km2, Madagascar 587,000 km2. Outlines: world-countries (open data).\n\nDATA AND LICENSES\nContains information from world-countries (https://github.com/mledoze/countries), which is made available here under the Open Database License (ODbL).\nFlags: flag-icons (MIT license).\nThe borders in this video are not a statement on any dispute. 195 countries = 193 members of the United Nations plus its 2 observer states.\n\nAnimation, simulation, sounds and music are made with my own code for this video. The narration is an AI voice.\n\n#geography #maps #africa #greenland #shorts",
+ "tags": [
+  "geography",
+  "math",
+  "guess the answer",
+  "3d animation",
+  "shorts",
+  "mercator",
+  "true size",
+  "map projection",
+  "world map",
+  "greenland",
+  "africa",
+  "russia",
+  "how big is africa"
+ ],
+ "chapters": {}
+}

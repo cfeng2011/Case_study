@@ -1,0 +1,18 @@
+{
+ "title": "400 times the land. How many times as WIDE? 🤔 Russia vs Switzerland #math #geography",
+ "description": "Russia has about 400 times as much land as Switzerland. Roll both countries into a ball. How many times as wide is Russia?\n\nCheck it yourself (Python):\n\nfrom math import sqrt\nrussia, switzerland = 17_098_242, 41_284        # km2\ntimes = russia / switzerland\nprint(f\"{times:.0f} times as much land, but only {sqrt(times):.1f} times as wide\")\n\nIt's the same with pizza: twice as wide is four times as much pizza. That is why one big pizza often beats two small ones.\n\nDATA AND LICENSES\nContains information from world-countries (https://github.com/mledoze/countries), which is made available here under the Open Database License (ODbL).\nNumbers: World Bank Open Data (CC BY 4.0), https://data.worldbank.org\nFlags: flag-icons (MIT license).\nThe borders in this video are not a statement on any dispute. 195 countries = 193 members of the United Nations plus its 2 observer states.\n\nAnimation, simulation, sounds and music are made with my own code for this video. The narration is an AI voice.\n\n#math #geography #russia #switzerland #shorts",
+ "tags": [
+  "geography",
+  "math",
+  "guess the answer",
+  "3d animation",
+  "shorts",
+  "russia",
+  "switzerland",
+  "square root",
+  "area",
+  "size comparison",
+  "countries as planets"
+ ],
+ "chapters": {}
+}

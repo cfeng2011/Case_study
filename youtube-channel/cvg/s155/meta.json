@@ -1,0 +1,22 @@
+{
+ "title": "Vietnam vs Germany, Austria and Switzerland: Who Has More People? 🇻🇳 #geography",
+ "description": "Vietnam against Germany, Austria, Switzerland and tiny Liechtenstein. Who has more people? Guess first! The area of every ball is its people, and the loser gets launched.\n\nSpoiler:\nVietnam: 102,177,434\nGermany + Austria + Switzerland: 101,799,704 (Germany 83,644,257, Austria 9,107,265, Switzerland 9,007,794, Liechtenstein 40,388)\n\nCheck it yourself (Python):\n\nleft, right = 102_177_434, 101_799_704\nprint('Vietnam' if max(left, right) == left else 'Germany + Austria + Switzerland', 'by', abs(left - right), 'people')\n\nWho should fight next? Write it in the comments!\n\nNumbers: United Nations, World Population Prospects 2024, middle projection for July 1, 2026. Only the 195 countries count, no territories.\n\nMore countries: the long films on my channel, Countries vs Gravity.\n\nDATA AND LICENSES\nMap: Natural Earth (public domain). Morocco and Western Sahara: contains information from world-countries (https://github.com/mledoze/countries), which is made available here under the Open Database License (ODbL). Parts that the map lists on their own (like Somaliland, Northern Cyprus or Crimea) belong to their UN member here.\nPeople: United Nations, World Population Prospects 2024 (CC BY 3.0 IGO), by way of Our World in Data (CC BY 4.0).\nFlags: drawings from Wikimedia Commons (public domain).\nThe borders in this video are not a statement on any dispute. 195 countries = 193 members of the United Nations plus its 2 observer states.\n\nAnimation, simulation, sounds and music are made with my own code for this video. The narration is an AI voice.\n\n#geography #population #countries #math #shorts",
+ "tags": [
+  "geography",
+  "population",
+  "who has more people",
+  "population comparison",
+  "countries",
+  "countryballs",
+  "country comparison",
+  "math",
+  "guess the answer",
+  "shorts",
+  "vietnam",
+  "germany",
+  "austria",
+  "switzerland",
+  "vietnam population"
+ ],
+ "chapters": {}
+}

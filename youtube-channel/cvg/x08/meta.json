@@ -1,0 +1,26 @@
+{
+ "title": "If Your Country Has This Letter, It's GONE! (Only 1 Survives)",
+ "description": "26 letters in a lottery machine. 195 countries. If your country has the letter on the ball, Bob the black hole eats it. Which country is the last one left?\n\n0:00 One letter, 166 countries\n0:23 How the letter lottery works\n1:01 The first ball\n2:13 The worst ball of all\n3:36 The last three\n4:12 Every possible game, checked\n4:58 84 countries that can never win\n5:58 Upside down: you need the letter\n6:45 4 letters, 1 country left\n7:31 Your turn\n\nWhich letters leave only YOUR country? Write them in the comments. The shortest list wins. And if it doesn't work, somebody is hiding in your country.\n\nThe small print, for the curious:\n- The list: 193 members of the United Nations plus its 2 observer states, Vatican City and Palestine. That is a counting rule, not an opinion.\n- Names: the common English ones, so Ivory Coast, not Côte d'Ivoire. The two Congos have their full names. Ü counts as U, é as E, ã as A.\n- The game you see (X, Y, B, J, A, S, V, T, N, G, R) is one possible order. We picked one that tells a good story. That is exactly why one game proves nothing, and why we checked them all.\n\nHow we checked all 403 septillion orders: it only matters which letters are still inside, and for 26 letters that is 2^26 = 67,108,864 cases. For every case the program knows who is left, and it works its way back from the last ball to the first. So these odds are exact, not simulated.\nMost wins: Fiji 10.7%, Togo 10.0%, Peru 3.6%, Yemen 3.3%, Greece 2.9%, Morocco 2.4%, Benin 2.0%, Cuba 2.0%, Chad 1.9%, Qatar 1.7%.\nIn 29.7% of the games the last countries go together, and nobody is left.\n84 countries have a chance of exactly zero: all letters of another country are in their name, so that other country always lasts at least as long.\nUpside down (you need every letter) the best pick is the Democratic Republic of the Congo: 6.4%.\n\nOnly one country: A, E, I and O leave only Cyprus. Of all 2,600 sets of three letters, not one leaves a single country. Of all 14,950 sets of four letters, 7 do.\n\nThe balls in the machine are a physics simulation.\n\nDATA AND LICENSES\nFlags: flag-icons (MIT license).\n195 countries = 193 members of the United Nations plus its 2 observer states.\n\nAnimation, simulation, sounds and music are made with my own code for this video. The narration is an AI voice.\n\n#countries #geography #flags",
+ "tags": [
+  "your country is gone if",
+  "country elimination",
+  "195 countries",
+  "countries elimination",
+  "last country standing",
+  "does your country have this letter",
+  "countries without the letter a",
+  "countries with x",
+  "countries of the world",
+  "country quiz",
+  "geography quiz",
+  "geography",
+  "countryballs",
+  "country planets",
+  "flags of the world",
+  "alphabet",
+  "letter lottery",
+  "countries battle",
+  "probability",
+  "black hole"
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "title": "One Flag In The Americas Is WRONG 🚩 The Answers Spell an ANIMAL #geography #flags #quiz",
+ "description": "Four rounds, four seconds each. In every round, one country on the map wears a wrong flag. The first letters of the wrong countries spell an animal, so you can find the last one without looking. Write it in the comments!\n\nA hint in Python (it finds the animal, not the country):\n\nwrong = [\"Peru\", \"USA\", \"Mexico\"]\nletters = \"\".join(country[0] for country in wrong).lower()\nanimals = \"\"\"bear bird cat cow crab dog duck fish fox frog goat lion owl panda parrot pig pika puma shark snake tiger wolf zebra\"\"\"\nprint([a for a in animals.split() if a.startswith(letters) and len(a) == 4])\n\nThe answers:\n1. Peru: it wore the flag of Jamaica.\n2. USA: it wore the flag of Malaysia, which has 14 stripes, a moon and a star.\n3. Mexico: it wore the flag of Italy. The real one has an eagle in the middle.\n\n...\n\nStuck? The last one is Argentina: it wore the flag of Nicaragua. The real one is light blue, with a golden sun in the middle.\n\nFlags: the 193 members of the United Nations, Vatican City and Palestine; other places stay dark.\n\nMore flags and countries: the long films on my channel, Countries vs Gravity.\n\nDATA AND LICENSES\nMap: Natural Earth (public domain). Morocco and Western Sahara: contains information from world-countries (https://github.com/mledoze/countries), which is made available here under the Open Database License (ODbL). Parts that the map lists on their own (like Somaliland, Northern Cyprus or Crimea) belong to their UN member here.\nFlags: drawings from Wikimedia Commons (public domain).\nThe borders in this video are not a statement on any dispute. 195 countries = 193 members of the United Nations plus its 2 observer states.\n\nAnimation, simulation, sounds and music are made with my own code for this video. The narration is an AI voice.\n\n#geography #flags #quiz #map #shorts",
+ "tags": [
+  "geography",
+  "flags",
+  "flag quiz",
+  "one flag is wrong",
+  "find the wrong flag",
+  "guess the flag",
+  "map quiz",
+  "country flags",
+  "the americas",
+  "math",
+  "riddle",
+  "shorts"
+ ],
+ "chapters": {}
+}

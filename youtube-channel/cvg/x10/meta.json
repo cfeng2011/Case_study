@@ -1,0 +1,27 @@
+{
+ "title": "If Your Country Has Too Few NEIGHBORS, It's DELETED! (Chain Reaction)",
+ "description": "Every round, your country needs one more neighbor. If it has too few, it's gone, and all its neighbors have one less. One chain reaction, 195 countries. How long does yours survive?\n\n0:00 One country falls...\n0:30 The rules, by a black hole without neighbors\n1:08 Round 1: bad news for islands\n1:46 Round 2: Canada, Hans Island and the USA\n2:42 Round 3: stuck between two countries\n3:16 98 left. Guess what happens next!\n3:39 Round 4: who is Brazil's last neighbor?\n4:22 Asia, and why France falls because of Brazil\n5:07 Africa fights the longest\n5:27 The last 13, and what they have to do with your friends\n6:03 Round 5\n6:39 Is there a planet where nobody gets deleted?\n\nWrite your country and its round in the comments, and we'll tell you who took it down.\n\nThe result: Round 1: 39 gone, 156 left. Round 2: 20 gone, 136 left. Round 3: 38 gone, 98 left. Round 4: 85 gone, 13 left. Round 5: 13 gone, 0 left.\nIn round 4, 85 countries fall in 8 waves, and every wave is caused by the one before.\n\nThe small print, for the curious:\n- The list: 193 members of the United Nations plus its 2 observer states, Vatican City and Palestine. That is a counting rule, not an opinion.\n- Neighbors are two countries on this list whose own land touches (313 pairs). Bridges, tunnels and borders at sea don't count. Parts of a country that are far away do count: French Guiana, Ceuta and Melilla, Kaliningrad, Nakhchivan.\n- Places that are not on this list, like Greenland, Gibraltar, Hong Kong, Kosovo and Western Sahara, are gray.\n- We also tried the special cases. With Hans Island as a border of Denmark, Canada, Denmark and the USA last one round longer. With the British bases, Cyprus does, too. But in every version, 13 countries are left after round 4, and nobody survives round 5.\n- \"Every map you can draw on a ball\" means: every country is one piece. Then the average number of neighbors is at most 6 - 12/n with n countries. That comes from Euler's formula.\n- The planet with seven countries is real math: on a donut, seven countries can all touch each other. More than seven can't.\n- The people: a small example network of 62 people, average of 20,000 runs. What's left after you take away everybody with too few friends is called the k-core.\n\nSources\nNeighbors: https://en.wikipedia.org/wiki/List_of_countries_and_territories_by_number_of_land_borders\nHans Island: https://en.wikipedia.org/wiki/Hans_Island\nFrance's longest land border: https://en.wikipedia.org/wiki/Borders_of_France\nThe k-core and spreading news: https://arxiv.org/abs/1001.5285\nSeven countries on a donut: https://en.wikipedia.org/wiki/Heawood_conjecture\nBorders: Natural Earth (public domain).\n\nDATA AND LICENSES\nMap: Natural Earth (public domain). Morocco and Western Sahara: contains information from world-countries (https://github.com/mledoze/countries), which is made available here under the Open Database License (ODbL). Parts that the map lists on their own (like Somaliland, Northern Cyprus or Crimea) belong to their UN member here.\nFlags: flag-icons (MIT license).\nThe borders in this video are not a statement on any dispute. 195 countries = 193 members of the United Nations plus its 2 observer states.\n\nAnimation, simulation, sounds and music are made with my own code for this video. The narration is an AI voice.\n\n#countries #geography #flags",
+ "tags": [
+  "if your country has too few neighbors",
+  "your country is deleted",
+  "country elimination",
+  "195 countries",
+  "countries elimination",
+  "last country standing",
+  "countries with the most neighbors",
+  "countries with one neighbor",
+  "neighbors",
+  "borders",
+  "chain reaction",
+  "countries of the world",
+  "country quiz",
+  "geography quiz",
+  "geography",
+  "flags of the world",
+  "country battle",
+  "countryballs",
+  "four color theorem",
+  "graph theory",
+  "donut planet"
+ ]
+}

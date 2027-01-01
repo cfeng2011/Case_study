@@ -1,0 +1,21 @@
+{
+ "title": "China vs Europe + North America: Who Has More People? 🇨🇳 #geography #population",
+ "description": "One country against sixty-eight. Who has more people: China, or Europe and North America together? Guess first! The area of every ball is its people, and the loser gets launched.\n\nSpoiler:\nEurope + North America: 1,359,397,013 (68 countries, the largest: United States 349 million, Russia 143 million, Mexico 133 million)\nChina: 1,412,914,090\n\nCheck it yourself (Python):\n\nleft, right = 1_359_397_013, 1_412_914_090\nprint('Europe + North America' if max(left, right) == left else 'China', 'by', abs(left - right), 'people')\n\nEurope includes all of Russia here, as in the tables of the UN. North America includes Central America and the Caribbean. The UN counts Hong Kong, Macao and Taiwan apart from China, so they are not in China's number.\n\nWho should fight next? Write it in the comments!\n\nNumbers: United Nations, World Population Prospects 2024, middle projection for July 1, 2026. Only the 195 countries count, no territories.\n\nMore countries: the long films on my channel, Countries vs Gravity.\n\nDATA AND LICENSES\nMap: Natural Earth (public domain). Morocco and Western Sahara: contains information from world-countries (https://github.com/mledoze/countries), which is made available here under the Open Database License (ODbL). Parts that the map lists on their own (like Somaliland, Northern Cyprus or Crimea) belong to their UN member here.\nPeople: United Nations, World Population Prospects 2024 (CC BY 3.0 IGO), by way of Our World in Data (CC BY 4.0).\nFlags: drawings from Wikimedia Commons (public domain).\nThe borders in this video are not a statement on any dispute. 195 countries = 193 members of the United Nations plus its 2 observer states.\n\nAnimation, simulation, sounds and music are made with my own code for this video. The narration is an AI voice.\n\n#geography #population #countries #math #shorts",
+ "tags": [
+  "geography",
+  "population",
+  "who has more people",
+  "population comparison",
+  "countries",
+  "countryballs",
+  "country comparison",
+  "math",
+  "guess the answer",
+  "shorts",
+  "china",
+  "europe",
+  "north america",
+  "china vs usa"
+ ],
+ "chapters": {}
+}
