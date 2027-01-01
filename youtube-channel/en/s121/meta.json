@@ -1,0 +1,23 @@
+{
+ "title": "0%, 50%, 90%, 100% ... what if a ball bounces back 110%? 🌙 #physics #satisfying #3danimation",
+ "description": "Zero percent: splat. Fifty: tired. One hundred: forever. And with 110 percent a ball comes back ten percent higher every single time, which gets out of hand very quickly. Watch Yellow.\n\nCheck it yourself (Python):\n\nfrom math import log, ceil\nstart = 2.0                                          # dropped from two meters\nmoon = (384_400 - 6_371 - 1_737) * 1000              # meters, from ground to ground, on average\nbounces = ceil(log(moon / start) / log(1.1))         # ten percent higher every time\nprint(\"Bounce number\", bounces, \"reaches the Moon.\")\nfor n in (10, 50, 100, 199, 200):\n    print(n, \"bounces:\", f\"{start * 1.1 ** n / 1000:,.2f} km\")\n\nNo real ball can do this: every bounce loses a bit of energy, so 100 percent is already impossible. Ten percent more, two hundred times, is a factor of 190 million.\n\nAnimation generated with code. Narration is an AI voice.\n\n#physics #satisfying #3danimation #shorts",
+ "tags": [
+  "math",
+  "math puzzle",
+  "puzzle",
+  "brain teaser",
+  "guess the answer",
+  "geometry",
+  "riddle",
+  "3d animation",
+  "shorts",
+  "bounce",
+  "exponential growth",
+  "to the moon",
+  "what if",
+  "3d animation",
+  "satisfying",
+  "physics simulation"
+ ],
+ "chapters": {}
+}

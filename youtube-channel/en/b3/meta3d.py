@@ -512,6 +512,16 @@ for swings in range(16, 26):             # one more swing for each friend
     string = g * (period / (2 * pi)) ** 2
     print(swings, "swings:", round(100 * string, 1), "cm of string")
 ""","This is called a pendulum wave. Try it at home: ten nuts on threads of these lengths, let go together. (The formula is for small swings. The friends swing 34 degrees wide, so the animation uses the exact motion.)",["pendulum wave","satisfying loop","pendulum","oddly satisfying"],"#satisfying #3danimation #physics #shorts"),
+"s121":("0%, 50%, 90%, 100% ... what if a ball bounces back 110%? 🌙 #physics #satisfying #3danimation",
+"Zero percent: splat. Fifty: tired. One hundred: forever. And with 110 percent a ball comes back ten percent higher every single time, which gets out of hand very quickly. Watch Yellow.",
+"""from math import log, ceil
+start = 2.0                                          # dropped from two meters
+moon = (384_400 - 6_371 - 1_737) * 1000              # meters, from ground to ground, on average
+bounces = ceil(log(moon / start) / log(1.1))         # ten percent higher every time
+print("Bounce number", bounces, "reaches the Moon.")
+for n in (10, 50, 100, 199, 200):
+    print(n, "bounces:", f"{start * 1.1 ** n / 1000:,.2f} km")
+""","No real ball can do this: every bounce loses a bit of energy, so 100 percent is already impossible. Ten percent more, two hundred times, is a factor of 190 million.",["bounce","exponential growth","to the moon","what if"],"#physics #satisfying #3danimation #shorts"),
 }
 SENT={"s69","s70","s76","s77","s81","s85","s87","s88","s89","s104"}      # uploaded before the market check of 1 Jan: unchanged
 def tags(k,h):
