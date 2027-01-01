@@ -583,6 +583,14 @@ for place, latitude in (("Equator", 0), ("New York", 40.7), ("North Pole", 90)):
     kmh = around * cos(radians(latitude)) / 23.934       # one turn takes 23 hours and 56 minutes
     print(f"{place}: {kmh:,.0f} km/h = {kmh / 1.609344:,.0f} mph")
 ""","You don't feel it because the ground, the air and the oceans all move along with you, at a steady speed. And don't worry: nothing could stop the Earth that quickly.",["earth stops spinning","what if","inertia","equator speed"],"#physics #space #3danimation #shorts"),
+"s130":("Everyone on Earth JUMPS at once: how far does the Earth move? 🌍 #physics #space #3danimation",
+"Eight billion people stand close together and jump at the same moment. How far does that push the Earth: A, a meter, B, a millimeter, or C, less than an atom?",
+"""people = 8.1e9 * 62        # kg: 8.1 billion people, 62 kg each
+earth = 5.972e24           # kg
+jump = 0.30                # m
+print(f"The Earth is {earth / people:.2g} times heavier")
+print(f"It moves {jump * people / earth:.1e} m, and one atom is about 1e-10 m")
+""","And that is with everybody in the same place. Spread around the globe, the pushes cancel each other and the Earth moves even less. When everybody lands, it is back where it was.",["everyone jumps at once","what if","newton third law","earth"],"#physics #space #3danimation #shorts"),
 }
 SENT={"s69","s70","s76","s77","s81","s85","s87","s88","s89","s104"}      # uploaded before the market check of 1 Jan: unchanged
 def tags(k,h):

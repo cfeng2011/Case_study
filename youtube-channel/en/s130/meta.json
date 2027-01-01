@@ -1,0 +1,23 @@
+{
+ "title": "Everyone on Earth JUMPS at once: how far does the Earth move? 🌍 #physics #space #3danimation",
+ "description": "Eight billion people stand close together and jump at the same moment. How far does that push the Earth: A, a meter, B, a millimeter, or C, less than an atom?\n\nCheck it yourself (Python):\n\npeople = 8.1e9 * 62        # kg: 8.1 billion people, 62 kg each\nearth = 5.972e24           # kg\njump = 0.30                # m\nprint(f\"The Earth is {earth / people:.2g} times heavier\")\nprint(f\"It moves {jump * people / earth:.1e} m, and one atom is about 1e-10 m\")\n\nAnd that is with everybody in the same place. Spread around the globe, the pushes cancel each other and the Earth moves even less. When everybody lands, it is back where it was.\n\nAnimation generated with code. Narration is an AI voice.\n\n#physics #space #satisfying #3danimation #shorts",
+ "tags": [
+  "math",
+  "math puzzle",
+  "puzzle",
+  "brain teaser",
+  "guess the answer",
+  "geometry",
+  "riddle",
+  "3d animation",
+  "shorts",
+  "everyone jumps at once",
+  "what if",
+  "newton third law",
+  "earth",
+  "3d animation",
+  "satisfying",
+  "physics simulation"
+ ],
+ "chapters": {}
+}

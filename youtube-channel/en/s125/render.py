@@ -2,7 +2,7 @@
 import sys,os; D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D+"/../b3"); sys.path.insert(0,D)
 from real import *
 class S125(Real):
-    SUBT="just"; SUBD=1.0; FY=0; HOLD={"a":.9,"b":.5,"w":1.3}
+    SUBT="just"; SUBD=1.0; BY=434; FY=0; HOLD={"a":.9,"b":.5,"w":1.3}
     BEATS=dict(how=("q","How big"),abc=("q","A,"),oceans=("a","All the oceans"),ice=("a","all the ice"),rivers=("a","all the rivers"),and_a=("b","it's A"),just=("b","Just"),if_=("w","If Earth"),thin=("w","thinner"))
     def draw(s,c,t):
         s.shade(c,0,430,.40); s.shade(c,1920,1330,.40); A=s.an

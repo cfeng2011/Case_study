@@ -44,7 +44,9 @@ class Real(Show):
             elif b<=t<b+.32: t=b+.32
         return t
     def follow(s,c,t):
-        left=(len(s.F)-(int(t*FPS+1e-6)-sum(1 for f in range(int(s.total*FPS)) if f<=t*FPS and any(a<=f/FPS<b for a,b in s.holes))))/FPS; g=pop(2.3-left,0,.3) if left<2.3 else 0
+        left=(len(s.F)-(int(t*FPS+1e-6)-sum(1 for f in range(int(s.total*FPS)) if f<=t*FPS and any(a<=f/FPS<b for a,b in s.holes))))/FPS; u=2.3-left
+        if abs(s.FY)<80 and s.caps: u=min(u,t-s.caps[-1][1]-.03)      # at the height of the captions: wait for the last one to go
+        g=pop(u,0,.3) if u>0 else 0
         if g<=0 or not s.FOLLOW: return
         A=[(p,j%2) for j,p in enumerate(s.FOLLOW.split("*")) if p]; f=50; w=sum(tw(p,f) for p,_ in A); c.save(); c.translate(540,s.CAPY+s.FY); c.scale(g,g); rr(c,-w/2-34,-44,w+68,84,42,"#0B142B",.82); X=-w/2
         for p,h in A: text(c,p,X,17,f,YEL if h else "#FFFFFF",1,800,"l"); X+=tw(p,f)
