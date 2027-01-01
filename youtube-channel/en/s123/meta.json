@@ -1,0 +1,23 @@
+{
+ "title": "Everyone on Earth in ONE box: how big is it? 📦🌍 #math #satisfying #3danimation",
+ "description": "One person, a thousand, a million, a billion, and then all of us. Guess the size of the box before the last step. Bigger than a city? Bigger than a country?\n\nCheck it yourself (Python):\n\nside = 0.5                               # meters for one person, in each direction\nfor people in (1, 1_000, 1_000_000, 1_000_000_000, 8_000_000_000):\n    box = side * people ** (1 / 3)\n    print(f\"{people:,} people: a box of {box:,.1f} m\")\n\nEverybody gets half a meter each way. That is 125 liters, about twice the volume of a body, but you would have to curl up. For comparison: the Empire State Building is 443 meters tall with its antenna, the Burj Khalifa 828.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #satisfying #3danimation #shorts",
+ "tags": [
+  "math",
+  "math puzzle",
+  "puzzle",
+  "brain teaser",
+  "guess the answer",
+  "geometry",
+  "riddle",
+  "3d animation",
+  "shorts",
+  "world population",
+  "how big",
+  "cube root",
+  "scale comparison",
+  "3d animation",
+  "satisfying",
+  "physics simulation"
+ ],
+ "chapters": {}
+}

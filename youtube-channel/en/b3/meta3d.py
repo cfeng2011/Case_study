@@ -528,6 +528,13 @@ for n in (10, 50, 100, 199, 200):
 for kilos in (4, 25, 60, 80):
     print(kilos, "kg:", f"{kilos * 1000 // lift:,}", "balloons")
 ""","Ten grams is the lift of an 11 inch latex balloon in the helium chart of burton + BURTON, a balloon supplier. The strings would add some weight, so take a few more. The bunch in the animation really has 6,000 balloons in it.",["helium balloons","how many balloons to lift a person","fly with balloons","up"],"#physics #satisfying #3danimation #shorts"),
+"s123":("Everyone on Earth in ONE box: how big is it? 📦🌍 #math #satisfying #3danimation",
+"One person, a thousand, a million, a billion, and then all of us. Guess the size of the box before the last step. Bigger than a city? Bigger than a country?",
+"""side = 0.5                               # meters for one person, in each direction
+for people in (1, 1_000, 1_000_000, 1_000_000_000, 8_000_000_000):
+    box = side * people ** (1 / 3)
+    print(f"{people:,} people: a box of {box:,.1f} m")
+""","Everybody gets half a meter each way. That is 125 liters, about twice the volume of a body, but you would have to curl up. For comparison: the Empire State Building is 443 meters tall with its antenna, the Burj Khalifa 828.",["world population","how big","cube root","scale comparison"],"#math #satisfying #3danimation #shorts"),
 }
 SENT={"s69","s70","s76","s77","s81","s85","s87","s88","s89","s104"}      # uploaded before the market check of 1 Jan: unchanged
 def tags(k,h):
