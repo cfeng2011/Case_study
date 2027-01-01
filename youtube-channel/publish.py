@@ -246,6 +246,15 @@ def main(a):
         for i,t in R.items():
             if t["privacyStatus"]=="private" and not t.get("publishAt"): mark(K[i]); print("已压下",K[i])
             elif t["privacyStatus"]=="private": print("!! 还有定时，请查",K[i],t["publishAt"])
+    elif a[0]=="private":   # private 名字…：已经公开的视频改成私享。只在频道主人点名要求时用
+        h=H(); guard(h); K={ids()[e]:e for e in a[1:]}; L=list(K); J={**h,"Content-Type":"application/json"}
+        look=lambda: {v["id"]:v["status"] for v in http("GET",API+"youtube/v3/videos?part=status&id="+",".join(L),None,h)["items"]}
+        for i,t in look().items():
+            if t["privacyStatus"]!="private": http("PUT",API+"youtube/v3/videos?part=status",json.dumps({"id":i,"status":{**{k:t[k] for k in("license","embeddable","publicStatsViewable","selfDeclaredMadeForKids") if k in t},"privacyStatus":"private","containsSyntheticMedia":False}}).encode(),J)
+        for _ in range(6):
+            time.sleep(2); R=look()
+            if all(t["privacyStatus"]=="private" for t in R.values()): break
+        for i,t in R.items(): ok=t["privacyStatus"]=="private"; ok and mark(K[i]); print("已设为私享" if ok else "!! 还是 "+t["privacyStatus"],K[i])
     elif a[0]=="sync":
         h=H(); guard(h); m=meta(a[1]); b={"id":ids()[a[1]],"snippet":{"title":m["title"],"description":m["description"],"tags":m["tags"],"categoryId":"27","defaultLanguage":"en","defaultAudioLanguage":"en"}}
         http("PUT",API+"youtube/v3/videos?part=snippet",json.dumps(b).encode(),{**h,"Content-Type":"application/json"}); print("已更新",a[1])
