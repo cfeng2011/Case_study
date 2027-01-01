@@ -1,0 +1,23 @@
+{
+ "title": "How steep until even the TRIANGLE rolls? 🔺 #math #satisfying #3danimation",
+ "description": "Six wheels of equal weight: a round one, then 12, 8, 6, 4 and 3 sides. The board tilts slowly, and one after the other they go over. Guess the angle for the triangle before it happens!\n\nCheck it yourself (Python):\n\nfor sides in (12, 8, 6, 4, 3):\n    print(sides, \"sides: over at\", 180 / sides, \"degrees\")\nprint(\"round: at once\")\n\nThe board is so sticky that nothing slides. A shape goes over when its middle has passed the front corner. In a regular shape with n sides, that takes a tilt of 180/n degrees.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #satisfying #3danimation #shorts",
+ "tags": [
+  "math",
+  "math puzzle",
+  "puzzle",
+  "brain teaser",
+  "guess the answer",
+  "geometry",
+  "riddle",
+  "3d animation",
+  "shorts",
+  "polygon wheels",
+  "regular polygons",
+  "tipping point",
+  "physics simulation",
+  "3d animation",
+  "satisfying",
+  "physics simulation"
+ ],
+ "chapters": {}
+}

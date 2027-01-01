@@ -480,8 +480,18 @@ for height in (0.5, 1.0, 1.15, 1.25):        # where you start; the loop is 1.0 
     share = sqrt(2 * left / 0.5)             # speed there / speed needed to stay on
     print(f"start at {height:.0%}: {share:.0%} of the speed you need at the top")
 ""","Without friction, for a rider who slides. Heights are measured at the middle of the rider. A rolling ball has to start at 135 percent, because it also has to spin. Real coasters use a drop shape for the loop instead of a circle.",["loop the loop","roller coaster physics","physics simulation","3d animation"],"#physics #satisfying #3danimation #shorts"),
+"s117":("How steep until even the TRIANGLE rolls? 🔺 #math #satisfying #3danimation",
+"Six wheels of equal weight: a round one, then 12, 8, 6, 4 and 3 sides. The board tilts slowly, and one after the other they go over. Guess the angle for the triangle before it happens!",
+"""for sides in (12, 8, 6, 4, 3):
+    print(sides, "sides: over at", 180 / sides, "degrees")
+print("round: at once")
+""","The board is so sticky that nothing slides. A shape goes over when its middle has passed the front corner. In a regular shape with n sides, that takes a tilt of 180/n degrees.",["polygon wheels","regular polygons","tipping point","physics simulation"],"#math #satisfying #3danimation #shorts"),
 }
+SENT={"s69","s70","s76","s77","s81","s85","s87","s88","s89","s104"}      # uploaded before the market check of 1 Jan: unchanged
+def tags(k,h):
+    """the hashtags of the 3D animation niche behind the topic (RESEARCH.md, 1 Jan 2027)"""
+    return h if k in SENT else " ".join(dict.fromkeys([x for x in h.split() if x!="#shorts"][:2]+["#satisfying","#3danimation","#shorts"]))
 if __name__=="__main__":
     for k in sys.argv[1:] or M:
-        t,d,c,n,tg,h=M[k]; assert len(t)<=100 and "<" not in c+d+n and ">" not in c+d+n,k; print("==",k,"\n"+subprocess.run([sys.executable,"-c",c],capture_output=True,text=True,check=True).stdout,end=""); D=d+"\n\nCheck it yourself (Python):\n\n"+c.rstrip()+("\n\n"+n if n else "")+END+h; assert len(D.encode())<5000
-        json.dump(dict(title=t,description=D,tags=T+tg,chapters={}),open(f"/home/user/Case_study/youtube-channel/en/{k}/meta.json","w"),indent=1,ensure_ascii=False)
+        t,d,c,n,tg,h=M[k]; assert len(t)<=100 and "<" not in c+d+n and ">" not in c+d+n,k; print("==",k,"\n"+subprocess.run([sys.executable,"-c",c],capture_output=True,text=True,check=True).stdout,end=""); D=d+"\n\nCheck it yourself (Python):\n\n"+c.rstrip()+("\n\n"+n if n else "")+END+tags(k,h); assert len(D.encode())<5000
+        json.dump(dict(title=t,description=D,tags=T+tg+([] if k in SENT else ["3d animation","satisfying","physics simulation"]),chapters={}),open(f"/home/user/Case_study/youtube-channel/en/{k}/meta.json","w"),indent=1,ensure_ascii=False)

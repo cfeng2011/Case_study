@@ -1,6 +1,6 @@
 {
  "title": "One block for a round, a square and a triangular hole: possible? #puzzle #geometry",
- "description": "Three holes: a circle, a square and a triangle. One single block passes through all of them and fills each one exactly. Can you picture it before you see it?\n\nCheck it yourself (Python):\n\nfrom math import pi\nwide = tall = 2.0            # the block is as tall as it is wide\nprint(\"round hole:\", round(pi * (wide / 2) ** 2, 2))\nprint(\"square hole:\", wide * tall)\nprint(\"triangular hole:\", wide * tall / 2)\n\nCarve one yourself: take a piece of cucumber that is as tall as it is wide. Make two slanted cuts, from the middle line of the top down to the two sides of the bottom. Done.\n\nAnimation generated with code. Narration is an AI voice.\n\n#puzzle #geometry #iqtest #shorts",
+ "description": "Three holes: a circle, a square and a triangle. One single block passes through all of them and fills each one exactly. Can you picture it before you see it?\n\nCheck it yourself (Python):\n\nfrom math import pi\nwide = tall = 2.0            # the block is as tall as it is wide\nprint(\"round hole:\", round(pi * (wide / 2) ** 2, 2))\nprint(\"square hole:\", wide * tall)\nprint(\"triangular hole:\", wide * tall / 2)\n\nCarve one yourself: take a piece of cucumber that is as tall as it is wide. Make two slanted cuts, from the middle line of the top down to the two sides of the bottom. Done.\n\nAnimation generated with code. Narration is an AI voice.\n\n#puzzle #geometry #satisfying #3danimation #shorts",
  "tags": [
   "math",
   "math puzzle",
@@ -14,7 +14,10 @@
   "shape sorter",
   "one block three holes",
   "spatial puzzle",
-  "3d shapes"
+  "3d shapes",
+  "3d animation",
+  "satisfying",
+  "physics simulation"
  ],
  "chapters": {}
 }
