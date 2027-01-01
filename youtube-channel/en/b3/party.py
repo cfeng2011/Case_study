@@ -224,3 +224,15 @@ class Coin:
         for y in(-th/2,th/2): a_=np.arange(96)/96*math.tau; V2,F2=tube(np.stack([(r-.035)*np.cos(a_),0*a_+y,(r-.035)*np.sin(a_)],1),.03,8,True); o.append(mesh("crim",V2,F2,e))
         s.g=group("coing",o); s.all=o
     def pose(s,at,rot=(0,0,0),on=True): s.g.location=at; s.g.rotation_euler=rot; [show(c,on) for c in s.all]
+def wireclip(k,col,d=.2,r=.036):
+    """paper clip: width along x, legs hang down from the top bend (top at z=0), outer loop at y=-d, inner loop at y=+d; k units per mm"""
+    P=[]
+    def arc(cx,cz,R,a0,a1,n=14): return [(cx+R*math.cos(a),cz+R*math.sin(a)) for a in np.linspace(a0,a1,n)]
+    inner=[(2.2,22.)]+[(2.2,z) for z in(18,13,9.5)]+arc(4.1,8.,1.9,math.pi,math.tau)+[(6.0,z) for z in(12,17,22,26)]; top=arc(3.,27.,3.,0,math.pi,22); outer=[(0.,z) for z in(25,19,13,7)]+arc(3.7,3.7,3.7,math.pi,math.tau,20)+[(7.4,z) for z in(8,13,18,24.)]
+    for q in inner: P.append((q[0]-3.7,d,q[1]-30))
+    for i,q in enumerate(top): u=i/(len(top)-1); P.append((q[0]-3.7,d*math.cos(math.pi*u),q[1]-30))
+    for q in outer: P.append((q[0]-3.7,-d,q[1]-30))
+    P=np.array(P)*[k,1,k]; m=mat("clip"+col,col,.28,metal=.35,spec=.6,coat=.6); o=mesh("clip",*tube(P,r,10),m); e=[ball("ce",tuple(P[0]),r,m,12),ball("ce",tuple(P[-1]),r,m,12)]; g=group("clipg",[o]+e); g["pts"]=0; return g,P
+def twoside(name,front,back,rough=.6):
+    """material with one picture on the front (where the normal points to) and another one on the back"""
+    m=mat(name,rough=rough,tex=front,spec=.3); T=m.node_tree; b=T.nodes["Principled BSDF"]; im=[n for n in T.nodes if n.type=="TEX_IMAGE"][0]; i2=T.nodes.new("ShaderNodeTexImage"); i2.image=bpy.data.images.load(TEX+back+".png",check_existing=True); mp=T.nodes.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value=(-1,1,1); mp.inputs["Location"].default_value=(1,0,0); tc=T.nodes.new("ShaderNodeTexCoord"); T.links.new(tc.outputs["UV"],mp.inputs[0]); T.links.new(mp.outputs[0],i2.inputs[0]); g=T.nodes.new("ShaderNodeNewGeometry"); q=T.nodes.new("ShaderNodeMix"); q.data_type="RGBA"; T.links.new(g.outputs["Backfacing"],q.inputs[0]); T.links.new(im.outputs[0],q.inputs[6]); T.links.new(i2.outputs[0],q.inputs[7]); T.links.new(q.outputs[2],b.inputs["Base Color"]); return m

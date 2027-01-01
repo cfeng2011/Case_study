@@ -378,6 +378,14 @@ dime, quarter = 17.91, 24.26       # how wide they are, in millimeters (U.S. Min
 slot = pi * dime / 2               # half the edge of the hole, pulled straight
 print("the quarter is", quarter, "mm wide, the slot can get up to", round(slot, 1), "mm long")
 ""","Do it yourself: trace a dime on a piece of paper and cut out the circle. Fold the paper through the middle of the hole, with the quarter inside. Now lift both ends of the fold, gently. The round hole becomes a long slot, and the quarter drops out.\\n\\nThe paper in the animation is a simulation: it bends, and the coin falls when the slot is long enough.",["coin trick","quarter and dime","paper trick"],"#puzzle #math #coins #shorts"),
+"s106":("2 paper clips, 1 dollar bill: what happens when you pull? #magic #physics #puzzle",
+"Fold a bill like an S, put on two paper clips, and pull both ends. The clips jump off the bill, and they are linked.",
+"""# what lies behind what, from the front to the back
+layers = ["red wire", "paper", "yellow wire", "paper", "red wire", "paper", "yellow wire"]
+wires = [x for x in layers if x != "paper"]      # the bill is pulled out
+print(", ".join(wires))
+print("they take turns, so they are linked" if wires[:2] == wires[2:] else "they come apart")
+""","Try it: fold the bill in three parts, like an S. One clip holds the front two layers, the other clip holds the back two, both at the top edge. Pull slowly at first, then with a little jerk.\\n\\nIt works with any strip of paper. (The money in this video is play money.)",["paper clip trick","dollar bill trick","science trick"],"#magic #physics #puzzle #shorts"),
 }
 if __name__=="__main__":
     for k in sys.argv[1:] or M:
