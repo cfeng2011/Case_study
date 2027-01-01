@@ -394,6 +394,22 @@ on_board = iron * anchor      # a floating boat pushes away the weight it carrie
 on_the_ground = anchor        # a sunken anchor only pushes away its own size
 print("water pushed away:", on_board, "liters, then only", on_the_ground)
 ""","Try it: let a small bowl full of coins float in a bigger bowl of water and mark the level. Then put the coins into the water instead.\\n\\nThe rope hangs loose, so it doesn't carry any of the weight. All heights in the animation are calculated from the volumes.",["boat and anchor puzzle","archimedes principle","buoyancy","water level"],"#physics #puzzle #science #shorts"),
+"s108":("4 houses, one road: what's the shortest way to connect them? #math #puzzle",
+"Four houses on the corners of a square, 100 feet apart. Three sides make 300 feet. A cross makes 283. There is something shorter, and soap film finds it all by itself.",
+"""from math import sqrt
+side = 100                  # feet between two neighbors
+print("three sides:", 3 * side, "feet")
+print("the cross:", round(2 * sqrt(2) * side), "feet")
+print("split in two:", round((1 + sqrt(3)) * side), "feet")
+""","Try it: two sheets of clear plastic, four screws between them, dip it into soapy water and pull it out.\\n\\nThis is called the Steiner tree problem. Soap film pulls itself into a shape that can't get shorter by small changes. With many pins it may miss the very shortest one.",["shortest path puzzle","steiner tree","soap film","soap bubbles math"],"#math #puzzle #soapfilm #shorts"),
+"s109":("The car speeds up: which way does the helium balloon go? #physics #puzzle",
+"A ball on a string, a passenger and a helium balloon sit in a car. The car suddenly speeds up. Everybody gets pressed backward. Everybody but one.",
+"""from math import atan, degrees
+air, helium = 1.2, 0.17        # a cubic meter, in kilograms
+print("air is about", round(air / helium), "times as heavy as helium")
+push, gravity = 5.4, 9.8       # a quick start, in meters per second, every second
+print("the string leans forward by", round(degrees(atan(push / gravity))), "degrees")
+""","Why: for everything inside, a car that speeds up feels like a car that is tilted backward. The heavy air collects at the back, and the balloon floats the other way, just like it floats up in a quiet room.\\n\\nYou can try it with any helium balloon on a string, as a passenger and with closed windows.",["helium balloon in car","buoyancy","physics puzzle","science experiment"],"#physics #puzzle #science #shorts"),
 }
 if __name__=="__main__":
     for k in sys.argv[1:] or M:

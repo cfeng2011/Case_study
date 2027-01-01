@@ -1,0 +1,20 @@
+{
+ "title": "The car speeds up: which way does the helium balloon go? #physics #puzzle",
+ "description": "A ball on a string, a passenger and a helium balloon sit in a car. The car suddenly speeds up. Everybody gets pressed backward. Everybody but one.\n\nCheck it yourself (Python):\n\nfrom math import atan, degrees\nair, helium = 1.2, 0.17        # a cubic meter, in kilograms\nprint(\"air is about\", round(air / helium), \"times as heavy as helium\")\npush, gravity = 5.4, 9.8       # a quick start, in meters per second, every second\nprint(\"the string leans forward by\", round(degrees(atan(push / gravity))), \"degrees\")\n\nWhy: for everything inside, a car that speeds up feels like a car that is tilted backward. The heavy air collects at the back, and the balloon floats the other way, just like it floats up in a quiet room.\\n\\nYou can try it with any helium balloon on a string, as a passenger and with closed windows.\n\nAnimation generated with code. Narration is an AI voice.\n\n#physics #puzzle #science #shorts",
+ "tags": [
+  "math",
+  "math puzzle",
+  "puzzle",
+  "brain teaser",
+  "guess the answer",
+  "geometry",
+  "riddle",
+  "3d animation",
+  "shorts",
+  "helium balloon in car",
+  "buoyancy",
+  "physics puzzle",
+  "science experiment"
+ ],
+ "chapters": {}
+}
