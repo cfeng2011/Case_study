@@ -202,3 +202,13 @@ class Glove:
         for p,q in(((.34,-.16,1.50),(.34,-.34,1.20)),((.64,-.14,1.52),(.64,-.32,1.24)),((.92,-.10,1.60),(.90,-.26,1.34))): rod(p,q,.20)
         rod((.02,-.30,1.86),(.40,-.50,1.60),.165); P_+=[lathe("wr",[(0,2.05),(.40,2.05),(.42,2.6),(0,2.6)],w,30)]; P_[-1].location=(.40,0,0); k=ring("cuff",.46,.13,w,40,12); k.location=(.40,0,2.38); P_.append(k); l=lathe("slv",[(0,2.5),(.62,2.5),(.66,2.58),(.72,10),(0,10)],c,40); l.location=(.40,0,0); P_.append(l); s.g=group("glove",P_); s.long=long
     def pose(s,at,rot=(0,0,0),on=True): s.g.location=Vector(at)+Vector((0,0,s.long)); s.g.rotation_euler=rot; [show(o,on) for o in s.g.children]
+class Claw:
+    """the grabber of a claw machine; origin: middle of the ring it holds (radius R), three prongs from the hub above"""
+    def __init__(s,R=1.1,col="#F2404F",h=1.35):
+        m=mat("chrome","#DDE4EE",.20,metal=.95,spec=.7); c=mat("clw"+col,col,.35,coat=.5); s.e=[]; s.h=h; o=[lathe("hub",[(0,h-.16),(.34,h-.16),(.44,h-.02),(.44,h+.34),(.30,h+.52),(0,h+.52)],c,36),lathe("cab",[(0,h+.5),(.07,h+.5),(.07,h+12),(0,h+12)],m,14)]; s.g=group("claw",o)
+        P=np.array([(.30,0,0),(R*.62,0,.02),(R+.22,0,-.42),(R+.26,0,-h+.35),(R+.10,0,-h-.10),(R-.22,0,-h-.10)]); E=np.vstack([2*P[0]-P[1],P,2*P[-1]-P[-2]]); C=np.array([.5*(2*E[i]+(E[i+1]-E[i-1])*u+(2*E[i-1]-5*E[i]+4*E[i+1]-E[i+2])*u*u+(3*E[i]-E[i-1]-3*E[i+1]+E[i+2])*u**3) for i in range(1,len(P)) for u in np.linspace(0,1,9)[:8+(i==len(P)-1)]])      # smooth curve through the points
+        for i in range(3): a=math.pi/2+i*math.tau/3; b=mesh("prong",*tube(C,.085,14),m); j=ball("joint",(.34,0,0),.16,c,24); t=ball("tipb",tuple(C[-1]),.10,c,20); e=group("arm",[b,j,t]); e.parent=s.g; s.e.append((e,a))
+    def pose(s,at,open_=0.,on=True):
+        """open_ 0 (holds) .. 1 (wide open)"""
+        s.g.location=at
+        for e,a in s.e: e.matrix_basis=Matrix.Translation((0,0,s.h))@Matrix.Rotation(a,4,"Z")@Matrix.Translation((.34,0,0))@Matrix.Rotation(-.62*open_,4,"Y")@Matrix.Translation((-.34,0,0))

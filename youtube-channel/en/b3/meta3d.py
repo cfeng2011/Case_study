@@ -354,6 +354,23 @@ volume = pi * finger_radius ** 2 * depth   # water that has to make room
 print("your finger makes room for itself:", round(volume, 1), "cubic centimeters")
 print("the kitchen scale shows", round(volume, 1), "grams more")
 ""","Archimedes: the water pushes your finger up with the weight of the water it replaces. And whatever pushes up gets pushed down just as hard. The water also rises a little, so the bottom of the glass feels it.\\n\\nTry it: put a cup of water on a kitchen scale, press tare, dip in a finger.",["buoyancy","archimedes","balance puzzle"],"#physics #science #experiment #shorts"),
+"s103":("Let go of a slinky: what falls first, the top or the bottom? #physics #slowmotion",
+"The bottom of a falling slinky hangs in the air, with nothing below it. For a quarter of a second it has no idea that you let go.",
+"""from math import sqrt
+stretch, g = 1.0, 9.81      # it hangs one meter longer than when it is closed
+t = sqrt(2 * stretch / (3 * g))
+print("the bottom stays in the air for", round(t, 2), "seconds")
+print("then everything falls at", round(g * t, 1), "meters per second")
+""","While it hangs, the spring pulls the bottom up exactly as hard as gravity pulls it down. Letting go at the top changes nothing down there, until the closing turns arrive.\\n\\nThe animation uses the real timing. I also simulated 300 little weights on springs: until the top arrives, the bottom does not move at all.\\n\\nTry it: hang a slinky from a chair, film it in slow motion, let go.",["slinky","slow motion","falling slinky"],"#physics #slowmotion #science #shorts"),
+"s104":("Can you jump through a postcard? #puzzle #papercraft #math",
+"One postcard, one pair of scissors, no glue. Cut it the right way, and you can climb right through it.",
+"""from math import hypot
+width, height, strip = 6, 4, 0.25       # a postcard in inches, cut every quarter inch
+cuts = round(width / strip) - 1         # in, out, in, out
+slanted = hypot(strip, height / 2 - 2 * strip)
+loop = 2 * (cuts - 1) * slanted + 2 * (height - 2 * strip)
+print(cuts, "cuts, then the loop pulled tight is", round(loop / 12, 1), "feet around")
+""","Do it yourself: fold the card the long way. Cut from the fold almost to the edge, then from the edge almost to the fold, and so on. Start and end with a cut from the fold. Then cut open the fold, but leave the first and the last strip whole. Pull gently!\\n\\nThe paper in the animation is a simulation: 4,800 little triangles that bend but do not stretch.",["postcard trick","paper puzzle","topology"],"#puzzle #papercraft #math #shorts"),
 }
 if __name__=="__main__":
     for k in sys.argv[1:] or M:
