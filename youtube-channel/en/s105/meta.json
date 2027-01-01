@@ -1,0 +1,19 @@
+{
+ "title": "Can a quarter fit through a hole the size of a dime? #puzzle #math #trick",
+ "description": "The hole is exactly as big as a dime. The quarter is a third wider. No tearing, no cutting, no stretching. And it still drops through.\n\nCheck it yourself (Python):\n\nfrom math import pi\ndime, quarter = 17.91, 24.26       # how wide they are, in millimeters (U.S. Mint)\nslot = pi * dime / 2               # half the edge of the hole, pulled straight\nprint(\"the quarter is\", quarter, \"mm wide, the slot can get up to\", round(slot, 1), \"mm long\")\n\nDo it yourself: trace a dime on a piece of paper and cut out the circle. Fold the paper through the middle of the hole, with the quarter inside. Now lift both ends of the fold, gently. The round hole becomes a long slot, and the quarter drops out.\\n\\nThe paper in the animation is a simulation: it bends, and the coin falls when the slot is long enough.\n\nAnimation generated with code. Narration is an AI voice.\n\n#puzzle #math #coins #shorts",
+ "tags": [
+  "math",
+  "math puzzle",
+  "puzzle",
+  "brain teaser",
+  "guess the answer",
+  "geometry",
+  "riddle",
+  "3d animation",
+  "shorts",
+  "coin trick",
+  "quarter and dime",
+  "paper trick"
+ ],
+ "chapters": {}
+}

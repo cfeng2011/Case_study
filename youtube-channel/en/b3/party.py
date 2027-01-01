@@ -212,3 +212,15 @@ class Claw:
         """open_ 0 (holds) .. 1 (wide open)"""
         s.g.location=at
         for e,a in s.e: e.matrix_basis=Matrix.Translation((0,0,s.h))@Matrix.Rotation(a,4,"Z")@Matrix.Translation((.34,0,0))@Matrix.Rotation(-.62*open_,4,"Y")@Matrix.Translation((-.34,0,0))
+class Coin:
+    """a coin that stands and shows its face to the camera (-y); origin in its middle"""
+    def __init__(s,r,th,tex,reeds=119):
+        n=reeds*2; a=np.arange(n)/n*math.tau; R=r*np.where(np.arange(n)%2,1.,.985); f=mat("c"+tex,rough=.30,tex=tex,metal=.55,spec=.6,coat=.3,bump=.25); e=mat("cedge","#C4CBD6",.3,metal=.8); V=[(0,-th/2,0),(0,th/2,0)]; F=[]; UV=[]; mi=[]
+        for y in(-th/2,th/2): V+=[(R[i]*math.cos(a[i]),y,R[i]*math.sin(a[i])) for i in range(n)]
+        uv=lambda i,g=1: (.5+g*.5*math.cos(a[i%n]),.5+.5*math.sin(a[i%n]))
+        for i in range(n):
+            j=(i+1)%n; F.append((0,2+i,2+j)); UV+=[(.5,.5),uv(i),uv(j)]; mi.append(0); F.append((1,2+n+j,2+n+i)); UV+=[(.5,.5),uv(j,-1),uv(i,-1)]; mi.append(0); F.append((2+i,2+n+i,2+n+j,2+j)); UV+=[(0,0)]*4; mi.append(1)
+        b=mesh("coin",V,F,[f,e],UV,mi,smooth=False); o=[b]
+        for y in(-th/2,th/2): a_=np.arange(96)/96*math.tau; V2,F2=tube(np.stack([(r-.035)*np.cos(a_),0*a_+y,(r-.035)*np.sin(a_)],1),.03,8,True); o.append(mesh("crim",V2,F2,e))
+        s.g=group("coing",o); s.all=o
+    def pose(s,at,rot=(0,0,0),on=True): s.g.location=at; s.g.rotation_euler=rot; [show(c,on) for c in s.all]

@@ -371,6 +371,13 @@ slanted = hypot(strip, height / 2 - 2 * strip)
 loop = 2 * (cuts - 1) * slanted + 2 * (height - 2 * strip)
 print(cuts, "cuts, then the loop pulled tight is", round(loop / 12, 1), "feet around")
 ""","Do it yourself: fold the card the long way. Cut from the fold almost to the edge, then from the edge almost to the fold, and so on. Start and end with a cut from the fold. Then cut open the fold, but leave the first and the last strip whole. Pull gently!\\n\\nThe paper in the animation is a simulation: 4,800 little triangles that bend but do not stretch.",["postcard trick","paper puzzle","topology"],"#puzzle #papercraft #math #shorts"),
+"s105":("Can a quarter fit through a hole the size of a dime? #puzzle #math #trick",
+"The hole is exactly as big as a dime. The quarter is a third wider. No tearing, no cutting, no stretching. And it still drops through.",
+"""from math import pi
+dime, quarter = 17.91, 24.26       # how wide they are, in millimeters (U.S. Mint)
+slot = pi * dime / 2               # half the edge of the hole, pulled straight
+print("the quarter is", quarter, "mm wide, the slot can get up to", round(slot, 1), "mm long")
+""","Do it yourself: trace a dime on a piece of paper and cut out the circle. Fold the paper through the middle of the hole, with the quarter inside. Now lift both ends of the fold, gently. The round hole becomes a long slot, and the quarter drops out.\\n\\nThe paper in the animation is a simulation: it bends, and the coin falls when the slot is long enough.",["coin trick","quarter and dime","paper trick"],"#puzzle #math #coins #shorts"),
 }
 if __name__=="__main__":
     for k in sys.argv[1:] or M:
