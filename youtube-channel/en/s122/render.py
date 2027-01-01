@@ -15,7 +15,7 @@ class S122(Real):
         if t<cut: s.title(c,["How many balloons","*to make you fly?*"],185,124); return
         x,y=A("disp"); u=(A("dw")[0]-x)/1.07; n=s.count(t); text(c,f"{max(0,60-n*.01):.1f} kg",x,y+.175*u,.50*u,GREEN if n<NB else YEL,1,800,"c")
         for k,b,n_ in zip(KEYS,STEPS[1:],[s.b[k] for k in KEYS[1:]]+[s.one_]): g=pop(t,s.b[k],.25)*(1-sm(t,n_-.15,.12)); s.title(c,[f"*{b:,}* balloons"+("!" if k=="b6k" else "?")],225,132,min(1,g),max(.01,g))
-        g=pop(t,s.one_,.3)*(1-sm(t,s.sixty-.1,.15)); s.title(c,["One balloon lifts","*10 grams*"],185,124,min(1,g),max(.01,g))
+        g=pop(t,s.one_,.3)*(1-sm(t,s.sixty-.1,.15)); s.title(c,["One balloon lifts","*10 grams*"],172,104,min(1,g),max(.01,g))
         g=pop(t,s.sixty,.3)*(1-sm(t,s.down-.15,.15)); s.title(c,["60 kg (132 lb)","= *6,000 balloons*"],185,118,min(1,g),max(.01,g))
         g=pop(t,s.down,.3); s.title(c,["But how do you","*get down?*"],185,132,min(1,g),max(.01,g))
     def sounds(s):

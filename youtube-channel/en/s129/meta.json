@@ -1,0 +1,23 @@
+{
+ "title": "The Earth suddenly STOPS spinning: who stays on their feet? 🌍🛑 #physics #space #3danimation",
+ "description": "Yellow is on the equator, Pink is in New York, Green is on the North Pole. One of them will hardly notice. Who is it: A, B, or C?\n\nCheck it yourself (Python):\n\nfrom math import cos, pi, radians\naround = 2 * pi * 6_378                       # km around the equator\nfor place, latitude in ((\"Equator\", 0), (\"New York\", 40.7), (\"North Pole\", 90)):\n    kmh = around * cos(radians(latitude)) / 23.934       # one turn takes 23 hours and 56 minutes\n    print(f\"{place}: {kmh:,.0f} km/h = {kmh / 1.609344:,.0f} mph\")\n\nYou don't feel it because the ground, the air and the oceans all move along with you, at a steady speed. And don't worry: nothing could stop the Earth that quickly.\n\nAnimation generated with code. Narration is an AI voice.\n\n#physics #space #satisfying #3danimation #shorts",
+ "tags": [
+  "math",
+  "math puzzle",
+  "puzzle",
+  "brain teaser",
+  "guess the answer",
+  "geometry",
+  "riddle",
+  "3d animation",
+  "shorts",
+  "earth stops spinning",
+  "what if",
+  "inertia",
+  "equator speed",
+  "3d animation",
+  "satisfying",
+  "physics simulation"
+ ],
+ "chapters": {}
+}

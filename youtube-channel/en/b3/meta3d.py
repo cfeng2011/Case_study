@@ -575,6 +575,14 @@ for world, g in (("Jupiter", 24.79), ("Earth", 9.81), ("Moon", 1.62), ("Pluto", 
     print(f"{world}: {v * v / 2 / g:.1f} m high, {2 * v / g:.1f} seconds in the air")
 print(f"all of them leave the ground at {v:.1f} m/s")
 ""","The comet is 67P, the one the Rosetta mission landed on: it is so small that about one meter per second is enough to leave it forever. Jupiter has no solid ground, so Orange brought a platform. Gravity values: NASA.",["gravity","jump on other planets","comet 67p","pluto"],"#physics #space #3danimation #shorts"),
+"s129":("The Earth suddenly STOPS spinning: who stays on their feet? 🌍🛑 #physics #space #3danimation",
+"Yellow is on the equator, Pink is in New York, Green is on the North Pole. One of them will hardly notice. Who is it: A, B, or C?",
+"""from math import cos, pi, radians
+around = 2 * pi * 6_378                       # km around the equator
+for place, latitude in (("Equator", 0), ("New York", 40.7), ("North Pole", 90)):
+    kmh = around * cos(radians(latitude)) / 23.934       # one turn takes 23 hours and 56 minutes
+    print(f"{place}: {kmh:,.0f} km/h = {kmh / 1.609344:,.0f} mph")
+""","You don't feel it because the ground, the air and the oceans all move along with you, at a steady speed. And don't worry: nothing could stop the Earth that quickly.",["earth stops spinning","what if","inertia","equator speed"],"#physics #space #3danimation #shorts"),
 }
 SENT={"s69","s70","s76","s77","s81","s85","s87","s88","s89","s104"}      # uploaded before the market check of 1 Jan: unchanged
 def tags(k,h):
