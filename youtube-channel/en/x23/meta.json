@@ -1,0 +1,23 @@
+{
+ "title": "12 Physics Puzzles That Fool Almost Everyone (No. 12 Took 140 Years)",
+ "description": "A balloon that flies the wrong way. A spring that hangs in the air. And a garden sprinkler that blew up Richard Feynman's experiment and wasn't explained until 2024. A few seconds to guess, then you see what really happens. No formulas. How many of the 12 does your gut get right?\n\n0:00 Can your gut solve all 12?\n0:16 1. Ball, disk, or ring\n0:52 2. A finger in the water\n1:24 3. The longer track\n1:55 4. The slinky that hangs in the air\n2:25 5. The balloon in the car\n2:56 6. The loop\n3:32 7. Anchor overboard\n4:05 8. Three slides\n4:39 9. The same slide, three starts\n5:14 10. The Earth stops\n5:43 11. A hole through the Earth\n6:14 12. The sprinkler that sucks\n7:26 How many did you get?\n\nHow many did you get? Tell me in the comments, and tell me which one fooled you!\n\nThe small print, for the curious:\n1: Ball, disk and ring need 1.18, 1.22 and 1.41 times as long as something that slides down without friction. Size and weight cancel out.\n2: Archimedes: the water pushes your finger up with the weight of the water it replaces, and your finger pushes back just as hard. Five centimeters of finger are about 10 grams on a kitchen scale.\n3: Both marbles have the same speed at the end, but the lower one was faster all the way through the dip. With a lot of friction, or a dip that is too deep, it can lose its lead.\n4: A slinky that hangs one meter longer than when it's closed takes about a quarter of a second to close. Until then, nothing changes at the bottom.\n5: Air weighs about 7 times as much as helium.\n6: Without friction, for a rider who slides. A rolling ball has to start at 135%, because it also has to spin.\n7: Iron weighs 7.87 times as much as water.\n8 and 9: The curve is a cycloid, the path of a point on a rolling wheel. Christiaan Huygens found the tie in 1659. Johann Bernoulli asked for the fastest slide in 1696, and Newton solved it in one night: https://mathshistory.st-andrews.ac.uk/HistTopics/Brachistochrone/\n10: The numbers are 1,040 mph at the equator and 790 mph in New York. Nothing could really stop the Earth that quickly.\n11: 38 minutes and 11 seconds with the measured density of the real Earth (Alexander Klotz, 2015), without air. With the same density everywhere it would be 42 minutes.\n12: Ernst Mach wrote about it in 1883. Feynman tells the story of the exploding bottle in \"Surely You're Joking, Mr. Feynman!\". The experiment of 2024 is by Kaizhe Wang, Brennan Sprinkle, Mingxuan Zuo and Leif Ristroph, at New York University: https://doi.org/10.1103/PhysRevLett.132.044003\nEach jet pushes back on its arm, like a rocket turned inside out. Head-on, the two pushes would cancel. But the curved arms press the water to the outside, so the jets come in a little off-center.\nThe water inside the sprinkler in my video is a simplified flow calculation, and the jets miss each other by more than in the lab, so that you can see it. Where it says \"10× speed\", the turning is shown ten times as fast.\n\nCheck it yourself (Python):\n\n# 1: who rolls down first?\nfrom math import sqrt\nfor name, k in ((\"ball\", 2/5), (\"disk\", 1/2), (\"ring\", 1)):\n    print(name, round(sqrt(1 + k), 2))\n\n# 6: how fast are you at the top of the loop?\nfor height in (0.5, 1.0, 1.15, 1.25):\n    print(f\"start at {height:.0%}: {sqrt(max(0, height - 1) * 4):.0%} of the speed you need\")\n\n# 8: three slides, 2 meters high\nfrom math import pi\ng, r = 9.81, 1.0\nprint(\"curve:\", round(pi * sqrt(r / g), 2), \"s\")\nprint(\"steep:\", round(sqrt(4 * r / g) + pi * r / sqrt(4 * g * r), 2), \"s\")\nprint(\"straight:\", round(sqrt(2 * (4 + pi ** 2) * r / (2 * g)), 2), \"s\")\n\nAnimation and simulations made with my own code. Narration is an AI voice.\n\n#physics #puzzle #science",
+ "tags": [
+  "physics puzzles",
+  "physics",
+  "puzzle",
+  "puzzles",
+  "brain teaser",
+  "can you solve",
+  "reverse sprinkler",
+  "feynman sprinkler",
+  "helium balloon in car",
+  "slinky drop",
+  "brachistochrone",
+  "loop the loop",
+  "hole through the earth",
+  "what if the earth stopped spinning",
+  "intuition",
+  "science",
+  "physics riddles"
+ ]
+}

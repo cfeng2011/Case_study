@@ -1,0 +1,20 @@
+{
+ "title": "Suck water INTO a sprinkler: which way does it spin? 💦 #physics #puzzle #feynman",
+ "description": "A lawn sprinkler shoots water out and spins. Put it under water and let it suck the water in instead. The same way? The other way? Or not at all? Richard Feynman's experiment ended with an exploded glass bottle. Take a guess before the answer!\n\nWhy it turns: each jet shoots out of its arm into the middle and pushes back, like a rocket turned inside out. If the two jets met exactly head-on, the two pushes would cancel. But in the curved arms the water gets pressed to the outside, so the jets come in a little off-center. What's left over turns the sprinkler, slowly.\n\nErnst Mach wrote about the question in 1883. In experiments, people saw every possible answer. In 2024 a team at New York University built a sprinkler that floats with almost no friction. It turns backward, about 50 times slower than a normal one:\nhttps://doi.org/10.1103/PhysRevLett.132.044003\n\nThe water inside the sprinkler is a simplified flow calculation, and the jets miss each other by more than in the lab, so that you can see it. Where it says \"10× speed\", the turning is shown ten times as fast.\n\nAnimation and flow calculation made with my own code. Narration is an AI voice.\n\n#physics #puzzle #feynman #science #shorts",
+ "tags": [
+  "reverse sprinkler",
+  "feynman sprinkler",
+  "sprinkler puzzle",
+  "physics puzzle",
+  "physics",
+  "puzzle",
+  "richard feynman",
+  "ernst mach",
+  "which way does it spin",
+  "fluid dynamics",
+  "brain teaser",
+  "3d animation",
+  "science",
+  "shorts"
+ ]
+}

@@ -14,9 +14,9 @@ class S107(Real):
         if a>0: s.tagp(c,"before",x-150,y-52,44,YEL,pop(t,s.goes+.55,.25)*(1-sm(t,s.board_-.1,.15))); s.arrow(c,x+20,y+4,x+20,y+20+(y1-y-24)*min(1,(t-s.goes-.55)/.4),"#FFFFFF",a,15)
         g=pop(t,s.board_+.1,.3)*(1-sm(t,s.ground-.1,.15)); s.title(c,["On board: its *weight*"],205,104,min(1,g),max(.01,g))
         g=pop(t,s.ground+.1,.3)*(1-sm(t,s.iron-.1,.15)); s.title(c,["On the ground: its *size*"],205,96,min(1,g),max(.01,g))
-        g=pop(t,s.iron,.3); s.title(c,["Iron is *7.9 times*","as heavy as water"],185,104,min(1,g),max(.01,g))
+        g=pop(t,s.iron,.3)*(1-sm(t,s.wood_-.15,.15)*(s.W>1080)); s.title(c,["Iron is *7.9 times*","as heavy as water"],185,104,min(1,g),max(.01,g))
         x,y=A("cub"); g=pop(t,s.weigh+.75,.25)*(1-sm(t,s.ground-.05,.15)); s.tagp(c,"as heavy as the anchor",x,y-48,42,YEL,g)
-        x,y=A("cub1"); g=pop(t,s.own+.1,.25); s.tagp(c,"as big as the anchor",x-20,y-50,42,YEL,g)
+        x,y=A("cub1"); g=pop(t,s.own+.1,.25)*(1-sm(t,s.wood_-.25,.15)*(s.W>1080)); s.tagp(c,"as big as the anchor",x-20,y-50,42,YEL,g)
     def sounds(s):
         o=[(b,"mar",note(k),.36,p) for b,k,p in((s.up_,9,-.4),(s.down_,5,0.),(s.same,7,.4))]
         for b in(s.go-.05,s.ground-.10): o+=[(b,"wood",240.,.45,-.3),(b+.74,"thud",95.,.75,.3),(b+.75,"soft",note(1),.7,.3),(b+.82,"soft",note(4),.45,.3),(b+1.69,"clack",420.,.45,.3),(b+1.69,"thud",130.,.35,.3)]+[(b+1.0+.13*j,"mar",note(12+j%3),.12,.3) for j in range(4)]

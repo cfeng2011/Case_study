@@ -6,8 +6,8 @@ import shape as SH
 from shape import RI,RO,HI,HO,XB,RB,YE
 B_=json.load(open(os.environ["BEATS"])) if "BEATS" in os.environ else {}; Q=lambda k,d=0.: B_.get(k,d); BIG=1e6
 YEL_,RED_,CYA_,NAV_="#FFC93C","#F2404F","#39DDFF","#13264C"
-ZC=1.25; OM=3.0; SLOW=OM/50; TX,TY,TZ=2.72,2.34,2.72; LEV=2.28; G_=7.5
-FILM="bang" in B_; TT=Q("tank",3.); FEY=Q("feyn",BIG); BANG=Q("bang",BIG); OTH=Q("others",BIG); FLO=Q("float_",BIG) if FILM else TT; TURN=Q("turned",BIG) if FILM else Q("go",8.); INS=Q("inside",14.); BACK=Q("moon",BIG) if FILM else Q("years",BIG); END=Q("total",30.)
+ZC=1.25; OM=3.0; SLOW=OM/50; FAST_=10.; TX,TY,TZ=2.72,2.34,2.72; LEV=2.28; G_=7.5
+FILM="bang" in B_; TT=Q("tank",3.); FEY=Q("feyn",BIG); BANG=Q("bang",BIG); OTH=Q("others",BIG); FLO=Q("float_",BIG) if FILM else TT; TURN=Q("turned",BIG) if FILM else Q("go",8.); INS=Q("inside",14.); FAST=Q("slow",BIG)+1.45; BACK=Q("moon",BIG) if FILM else Q("years",BIG); END=Q("total",30.)
 def mode(t):
     if t<TT: return "lawn"
     if t>=BACK: return "moon" if FILM else "float"
@@ -54,7 +54,7 @@ def frame(tag,sc=1.):
     for z in(.05,Z+.05):
         o+=[box("edg"+tag,(0,y,z),(2*X+.16,.10,.07),ed,.02,2) for y in(-Y-d/2,Y+d/2)]+[box("edg"+tag,(x,0,z),(.10,2*Y+.06,.07),ed,.02,2) for x in(-X-d/2,X+d/2)]
     o+=[box("edv"+tag,(x,y,Z/2),(.07,.07,Z),ed,.02,2) for x in(-X-d/2,X+d/2) for y in(-Y-d/2,Y+d/2)]; return o
-def wmats(): return [mat("wtop","#7FD2FF",.05,alpha=.40,spec=.9,coat=.7,emit=.12),mat("wbody","#1E9BFF",.08,alpha=.17,spec=.3,emit=.16)]
+def wmats(): return [mat("wtop","#5CC4FF",.05,alpha=.20,spec=.5,coat=.35,emit=.08),mat("wbody","#1E9BFF",.08,alpha=.13,spec=.3,emit=.12)]
 NX,NY=44,30; gx,gy=np.meshgrid(np.linspace(-TX+.01,TX-.01,NX+1),np.linspace(-TY+.01,TY-.01,NY+1),indexing="ij")
 def water(tag):
     M=NY+1; N=(NX+1)*M; F=[(i*M+j,(i+1)*M+j,(i+1)*M+j+1,i*M+j+1) for i in range(NX) for j in range(NY)]; mi=[0]*len(F); rim=[(i,0) for i in range(NX+1)]+[(NX,j) for j in range(1,NY+1)]+[(i,NY) for i in range(NX-1,-1,-1)]+[(0,j) for j in range(NY-1,0,-1)]; R=[i*M+j for i,j in rim]; m=len(R); K=[k for k in range(m) if not(rim[k][1]==NY and rim[(k+1)%m][1]==NY)]; F+=[(N+k,N+(k+1)%m,R[(k+1)%m],R[k]) for k in K]; mi+=[1]*len(K); o=mesh("water"+tag,np.zeros((N+m,3)),F,wmats(),mi=mi); o["rim"]=R; return o
@@ -79,16 +79,17 @@ def build():
     ck=lathe("cork",[(0,4.02),(.42,4.02),(.47,4.50),(0,4.50)],mat("cork","#C98B4B",.85),28); corks=ck; air=mesh("air",*tube(spline([(0,0,4.45),(-.1,0,4.95),(-1.3,-.1,5.15),(-3.0,-.2,4.2),(-3.9,-.3,2.2),(-4.05,-.35,.5)],60),.07,10),mat("air","#3B4664",.5)); bottle=group("bottle",c); z1=2.50; pr=[(r-.035,z) for r,z in BOT if z<z1]; bwat=lathe("bwat",pr+[(2.20,z1),(0,z1)],mat("bwat","#1E9BFF",.06,alpha=.22,spec=.5,emit=.18),48)
     pc=mat("pump","#3D8BFF",.35,coat=.5); pump=[air,lathe("pcy",[(0,0),(.55,0),(.52,.09),(.24,.12),(.24,1.35),(0,1.35)],pc,28),mesh("rod",*tube([(0,0,0),(0,0,1.35)],.055,10),mat("steel","#C9D3E2",.3)),box("grip",(0,0,1.35),(1.05,.20,.20),mat("grip",RED_,.4,coat=.4),.09,4)]
     for o in pump[1:]: o.location=(-4.05,-.35,0)
-    dw=mat("drop","#9FDCFF",.06,spec=.9,coat=.6,emit=.30); drops=Swarm("drops",420,dw); splash=Swarm("splash",240,dw); burst=Swarm("burst",420,mat("drop2","#59BEFF",.06,spec=.9,coat=.6,emit=.28)); beads=[Swarm("bdy",420,mat("bdy","#FFD21F",.5,emit=1.5)),Swarm("bdc",420,mat("bdc",CYA_,.5,emit=1.3))]
+    dw=mat("drop","#9FDCFF",.06,spec=.9,coat=.6,emit=.30); drops=Swarm("drops",420,dw); splash=Swarm("splash",240,dw); burst=Swarm("burst",420,mat("drop2","#59BEFF",.06,spec=.9,coat=.6,emit=.28)); beads=[Swarm("bdy",420,mat("bdy","#FFB400",.5,emit=.62)),Swarm("bdc",420,mat("bdc","#19C3FF",.5,emit=.62))]
     bed=box("bed",(0,0,ZC-.75),(16,16,.1),mat("bed","#2C7FD0",.9,spec=.05,emit=.10),0); pink=Friend("pink",0,0,.5,.72); yel=Friend("yellow",0,0,.5,.72)
     def arrow3(name,r,a0,a1,w,col,h=.10):
         """a flat bent arrow; the head is at a1"""
         n=30; s=1 if a1>a0 else -1; ah=a1-s*.30; V=[];F=[]
         for a in np.linspace(a0,ah,n): V+=[(q*math.cos(a),q*math.sin(a),z) for q,z in((r-w/2,0),(r+w/2,0),(r+w/2,h),(r-w/2,h))]
         F+=[(4*i+j,4*i+(j+1)%4,4*i+4+(j+1)%4,4*i+4+j) for i in range(n-1) for j in range(4)]+[(0,1,2,3)]; k=len(V); T=[((r-w*1.15)*math.cos(ah),(r-w*1.15)*math.sin(ah)),((r+w*1.15)*math.cos(ah),(r+w*1.15)*math.sin(ah)),(r*math.cos(a1),r*math.sin(a1))]; V+=[(*p,0) for p in T]+[(*p,h) for p in T]; F+=[(k,k+1,k+2),(k+3,k+4,k+5),(k,k+1,k+4,k+3),(k+1,k+2,k+5,k+4),(k+2,k,k+3,k+5)]; return mesh(name,V,F,mat("ar"+col,col,.5,emit=.75),smooth=False)
-    A1=arrow3("aG",2.42,math.radians(-142),math.radians(-38),.30,YEL_); A2=[arrow3("aS",2.15,math.radians(-80),math.radians(-14),.30,YEL_),arrow3("aO",2.15,math.radians(-100),math.radians(-166),.30,"#FF6FA0")]; A3=arrow3("aT",2.30,math.radians(150),math.radians(62),.26,"#FF6FA0")
+    A1=arrow3("aG",2.42,math.radians(-142),math.radians(-38),.30,YEL_); A2=[arrow3("aS",2.15,math.radians(-80),math.radians(-14),.30,YEL_),arrow3("aO",2.15,math.radians(-100),math.radians(-166),.30,"#FF6FA0")]; A3=arrow3("aT",1.28,math.radians(150),math.radians(66),.24,"#FF6FA0")
     fan=mesh("fan",np.zeros((2*41,3)),[(2*i,2*i+1,2*i+3,2*i+2) for i in range(40)],mat("fan","#FF6FA0",.6,emit=.9)); marks=[mesh("mrk",*tube([(0,0,0),(.34,0,0)],.035,8),mat("mrk","#FFFFFF",.5,emit=.8)) for _ in range(2)]
-    dots=[[box("dsh",(0,0,0),(.15,.045,.02),mat("dsh"+c_,c_,.5,emit=1.2),0) for _ in range(9)] for c_ in("#FFD21F",CYA_)]
+    def jet(c_): V=[(0,-.028,0),(.80,-.028,0),(.80,-.085,0),(1.,0,0),(.80,.085,0),(.80,.028,0),(0,.028,0)]; return mesh("jet"+c_,V,[tuple(range(7))],mat("jet"+c_,c_,.5,emit=.9),smooth=False)
+    dots=[jet("#FFF3C4"),jet("#DDF7FF")]
     # the bottle in pieces
     global SHV; rs=np.random.default_rng(5); p=np.array(BOT); d=np.r_[0,np.cumsum(np.hypot(*np.diff(p,axis=0).T))]; prof=lambda u:np.stack([np.interp(u,d,p[:,0]),np.interp(u,d,p[:,1])],-1); shards=[]; SHV=[]; nu,na=8,13; gs=mat("shard","#F2FFFA",.03,alpha=.42,spec=.9,emit=.18)
     for i in range(1,nu):
@@ -120,22 +121,24 @@ def swim():
         TR.append(out)
 def emitted(t):
     """water from the two nozzles while it spins: every drop flies on its own"""
-    rate,jet,up=95.,7.0,2.3; T1=(up+math.sqrt(up*up+2*G_*ZC))/G_; te=np.arange(math.ceil((t-T1)*rate),math.floor(t*rate)+1)/rate; te=te[te<TT-.12] if TT<BIG else te; P=[];
+    rate,jet,up=150.,7.0,2.3; T1=(up+math.sqrt(up*up+2*G_*ZC))/G_; te=np.arange(math.ceil((t-T1)*rate),math.floor(t*rate)+1)/rate; te=te[te<TT-.12] if TT<BIG else te; P=[];
     for s in(1,-1):
         h=np.array([XB+RB,-YE-.05])*s; i=np.round(te*rate); j=.5*(np.sin(i*12.9898)*43758.5453%1-.5); k=.5*(np.sin(i*78.233)*12543.123%1-.5); a=OM*te+TH0; p0=rotz(np.broadcast_to(h,(len(te),2)),0)[...]; c,sn=np.cos(a),np.sin(a); R=lambda x,y:np.stack([x*c-y*sn,x*sn+y*c],1); X0=R(h[0]+0*te,h[1]+0*te); d=np.array([0,-1.])*s; V=R(d[0]*jet+k*.9,d[1]*jet*(1+.10*j))+OM*np.stack([-X0[:,1],X0[:,0]],1); u=(t-te)[:,None]; q=X0+V*u; z=ZC+(up*(1+.22*k))*u[:,0]-.5*G_*u[:,0]**2; P.append(np.c_[q,z])
     P=np.concatenate(P) if P else np.zeros((0,3)); return P[P[:,2]>.04]
-TH0=math.radians(-20)
+STOP=math.radians(24 if not FILM else 12); TH0=STOP-OM*(TT-.02)-OM*.16      # so that the S lies broadside when it has stopped
 def theta(t):
     """angle of the sprinkler"""
     m=mode(t); tb=TT-.02
     if m=="lawn" and t<tb: return TH0+OM*t
-    stop=TH0+OM*tb+OM*.16*(1-math.exp(-max(0,t-tb)/.16)); stop=math.radians(-20)+((stop-math.radians(-20)+math.pi/2)%math.pi)-math.pi/2 if False else stop
+    stop=TH0+OM*tb+OM*.16*(1-math.exp(-max(0,t-tb)/.16))
+    if m=="top": return math.radians(8 if WIDE>1 else 84)-SLOW*(t-INS)
     if m=="tank": return stop
     if m=="bottle": h=Q("harder",BANG); return math.radians(-14)+(math.radians(2.4)*math.sin(t*23)*min(1,max(0,(t-h)/.8)) if t>h and t<BANG else 0)
-    s0=math.radians(-8) if FILM else stop
-    return s0-SLOW*max(0,t-TURN)
+    s0=base()
+    return s0-SLOW*(max(0,min(t,FAST)-TURN)+FAST_*max(0,t-FAST))      # slow, then ten times as fast (it says so in the picture)
 def base():
-    return math.radians(-8) if FILM else TH0+OM*(TT-.02)+OM*.16
+    """angle at which the slow turn begins"""
+    return STOP
 def pose(t):
     m=mode(t); th=theta(t); under=m in("tank","float","moon"); wet=m=="lawn" or t<TT+.4; bob=.018*math.sin(2.1*t) if m in("float","moon") else 0.
     fall=0. if t>=TT+.42 else 9.*(1-((t-TT+.0)/.42)**2) if t>=TT else 30.; fall+=.10*abs(math.sin((t-TT-.42)*13))*math.exp(-9*(t-TT-.42)) if TT+.42<t<TT+1.2 else 0.; lev=.12+(LEV-.12)*sm(t,TT+.50,.95) if (m=="tank" or not FILM and t<INS) else LEV
@@ -146,7 +149,7 @@ def pose(t):
     [show(o,under and t>=TT) for o in tank.children]; tank.location=(0,0,fall if (m=="tank" or not FILM and t<TT+1.3) else 0); show(wat,under and t>TT+.50); under and setwater(wat,t,lev,1.+3*math.exp(-2.5*max(0,t-TT-.5)))
     show(hose0,m=="lawn"); show(hose,m=="tank" and t>TT+.42); show(hoseb,m=="bottle" and t<BANG); show(straw,m in("float","moon") and fl_on)
     hs,d_=(HOSE0,-1) if m=="lawn" else (HOSE,1) if m=="tank" else (HOSEB,1); L=np.r_[0,np.cumsum(np.linalg.norm(np.diff(hs,axis=0),axis=1))]; su=Q("suck",TT+2); run=(m=="lawn") or (m=="tank" and t>su) or (m=="bottle" and t<BANG); q=(np.arange(16)*.95+d_*2.6*t)%(16*.95); q=q[(q>.35)&(q<L[-1]-.15)]; bump.set(np.stack([np.interp(q,L,hs[:,k]) for k in range(3)],1),.165,run)
-    P=emitted(t) if wet else np.zeros((0,3)); drops.set(P,.052,wet); sp=m=="bottle" and t<BANG
+    P=emitted(t) if wet else np.zeros((0,3)); drops.set(P,.066,wet); sp=m=="bottle" and t<BANG
     if sp: n=150; u=((t*1.9+np.arange(n)/n)%1)*.62; i=np.arange(n); j=np.sin(i*12.9898)*43758.5453%1-.5; k=np.sin(i*78.233)*12543.123%1-.5; pw=.55+.75*sm(t,Q("harder",BANG)-.1,1.6); splash.set(np.stack([4.5+u*(1.9+j)*pw*1.5,-1.2+k*1.1*u,.42+(3.0*pw)*u-.5*G_*u*u],1),np.where(.42+(3.0*pw)*u-.5*G_*u*u>.03,.05,0.))
     else: splash.set([],0,False)
     # friends
@@ -165,7 +168,7 @@ def pose(t):
     for o,b in zip(A2,("same","other")): g=min(1,max(0,(t-Q(b,BIG)+.05)/.22)); on=ask and g>0; show(o,on); o.location=(0,0,TZ+.32); o.scale=(max(.02,g),)*3
     ro=m=="float" and t>(TURN if not FILM else Q("other2",BIG)); g=min(1,max(0,(t-(TURN if not FILM else Q("other2",BIG)))/.25)); 
     if ro: show(A2[1],True); A2[1].location=(0,0,TZ+.32+.04*math.sin(t*5)); A2[1].scale=(max(.02,g),)*3
-    tr=m in("float",) and t>TURN+.1; show(fan,tr); [show(o,tr) for o in marks]
+    tr=m=="float" and t>TURN+.1 and t<INS; show(fan,tr); [show(o,tr) for o in marks]
     if tr:
         b0=base(); V=[]
         for i in range(41): a=b0+(th-b0)*i/40-math.radians(25.9); V+=[(1.72*math.cos(a),1.72*math.sin(a),0),(2.16*math.cos(a),2.16*math.sin(a),0)]
@@ -190,14 +193,13 @@ def pose(t):
         on=m=="top" and TR is not None
         if on: P,Z,sz=TR[s][min(len(TR[s])-1,max(0,int(round((t-INS+.1)*30))))]; X=rotz(P,th); r=np.hypot(P[:,0],P[:,1]); B.set(np.c_[X,ZC+Z+.02],.027*sz)
         else: B.set([],0,False)
-        ms=Q("miss",BIG); sg=(-1,1)[s]; off=.052*sg*-1
-        for i,o in enumerate(D_s):
-            g=min(1,max(0,(t-ms-.05*i)/.2)) if m=="top" else 0; show(o,g>0); x=sg*(.66-i*.125) ; p=rotz(np.array([x,(.055 if s==1 else -.055)]),th); o.location=(p[0],p[1],ZC+.10); o.rotation_euler=(0,0,th); o.scale=(max(.02,g),)*3
+        ms=Q("miss",BIG); sg=(1,-1)[s]
+        g=sm(t,ms-.05,.45) if m=="top" else 0; show(D_s,g>.02); p=rotz(np.array([sg*.72,.115*sg]),th); D_s.location=(p[0],p[1],ZC+.13); D_s.rotation_euler=(0,0,th+(math.pi if sg>0 else 0)); D_s.scale=(max(.02,1.35*g),1.25,1)
     pu=Q("pushes",BIG); on=m=="top" and t>pu; show(A3,on); A3.location=(0,0,ZC+.10); A3.rotation_euler=(0,0,th+math.radians(6)*math.sin(4*(t-pu))); A3.scale=(max(.02,min(1,(t-pu)/.25)),)*3
     # camera
-    if m=="top": k=sm(t,Q("dont",INS+3),1.1); w=lerp(5.1,2.75,k); w=lerp(w,5.1,sm(t,pu-.35,.8)); camera((0,-.01,ZC+14),(0,0,ZC),w)
+    if m=="top": k=sm(t,Q("dont",Q("miss",BIG)-1.0),1.1); W0=4.9 if WIDE>1 else 3.35; w=lerp(W0,2.2 if WIDE>1 else 2.0,k); w=lerp(w,W0,sm(t,pu-.35,.8)); camera((0,-.01,ZC+14),(0,0,ZC),w)
     elif m=="bottle": w=8.6+.9*sm(t,BANG,.5); sk=.10*math.sin(60*t)*math.exp(-5*(t-BANG)) if t>BANG else 0; camera((.15*math.sin(.3*t)+sk,-17.,6.6+sk),(0+sk,0,2.0),w)
-    elif m=="many": camera((.75,-16.,7.2),(.75,0,.95),6.1)
+    elif m=="many": camera((-.9,-16.,7.0),(-.9,0,1.25),8.2)
     elif m=="moon": k=sm(t,BACK+.05,1.1); camera((0,-17.,lerp(7.2,5.4,k)),(0,0,lerp(1.75,3.55,k)),lerp(7.2,8.9,k))
     elif m=="float" and FILM: k=sm(t,TURN-.3,1.2); camera((0,-15.,lerp(8.6,11.5,k)),(0,0,lerp(2.0,1.95,k)),lerp(7.0,6.1,k))
     else:

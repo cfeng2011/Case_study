@@ -2,7 +2,7 @@
 import sys,os; D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D+"/../b3")
 from real import *
 class S103(Real):
-    SUBT="arr"; FY=175
+    SUBT="arr"; FY=175; SLOWAT=(865,760)
     BEATS=dict(what=("q","What falls"),top_=("q","The top"),bot_=("q","The bottom"),both_=("q","Or both"),tp=("a","The top"),floats=("a","floats"),arr=("a","arrives"),thats=("w","That's"),up=("w","pulls the bottom"),grav=("w","exactly"),quarter=("x","For a"),know=("x","doesn't"))
     HOLD={"a":1.9,"w":1.0,"x":2.0}
     def real(s,t):
@@ -20,7 +20,7 @@ class S103(Real):
         g=pop(t,s.floats-.05,.3)*(1-sm(t,s.thats-.1,.2)); s.title(c,["The bottom *floats!*"],200,112,min(1,g),max(.01,g))
         run=s.go+.1<t<s.thats-.2 or t>s.quarter+.6
         g=pop(t,s.go+.15,.3)*(1-sm(t,s.thats-.2,.15))+pop(t,s.quarter+.6,.3)*(t>s.quarter+.5)
-        if g>0: x,y=865,760; c.save(); c.translate(x,y); c.scale(min(1,g),min(1,g)); rr(c,-132,-78,264,150,34,"#0B142B",.85); text(c,"slow motion",0,-32,36,"#9FC3FF",1,700,"c"); text(c,f"{s.real(t):.2f} s",0,42,66,YEL,1,800,"c"); c.restore()
+        if g>0: x,y=s.SLOWAT; c.save(); c.translate(x,y); c.scale(min(1,g),min(1,g)); rr(c,-132,-78,264,150,34,"#0B142B",.85); text(c,"slow motion",0,-32,36,"#9FC3FF",1,700,"c"); text(c,f"{s.real(t):.2f} s",0,42,66,YEL,1,800,"c"); c.restore()
         bx,by=A("botl"); tx,ty=A("topl"); rx,ry=A("botr")
         g=(pop(t,s.go+.3,.3)*(1-sm(t,s.arr+.25,.15)) if t<s.thats-.2 else pop(t,s.quarter+.8,.3)*(1-sm(t,s.total-1.6,.15)))
         if g>0: p=P("#FFFFFF",.9*min(1,g),6); p.setPathEffect(skia.DashPathEffect.Make([20,16],0)); c.drawLine(bx-70,ry+6,rx+70,ry+6,p); s.tagp(c,"top",tx-85,ty,46,"#FFFFFF",min(1,g)); s.tagp(c,"bottom",bx-105,by-26,46,YEL,min(1,g))

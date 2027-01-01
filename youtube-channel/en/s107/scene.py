@@ -3,7 +3,7 @@ import sys,os; D_=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,
 from party import *
 import phys as P
 B_=json.load(open(os.environ["BEATS"])) if "BEATS" in os.environ else {}; Q=lambda k,d=0.: B_.get(k,d)
-Z0=.14; X,Y=P.TX/2,P.TY/2; BX=-1.15; XS=1.72; ZD=.80*P.HB; NX,NY=90,16; gx,gy=np.meshgrid(np.linspace(-X+.01,X-.01,NX+1),np.linspace(-Y+.01,Y-.01,NY+1),indexing="ij"); S8=P.VA**(1/3); FLY=.74; SINK=.95
+FILM=WIDE>1; WOOD=Q("wood_",1e9) if FILM else 1e9; Z0=.14; X,Y=P.TX/2,P.TY/2; BX=-1.15; XS=1.72; ZD=.80*P.HB; NX,NY=90,16; gx,gy=np.meshgrid(np.linspace(-X+.01,X-.01,NX+1),np.linspace(-Y+.01,Y-.01,NY+1),indexing="ij"); S8=P.VA**(1/3); FLY=.74; SINK=.95
 LEAN=next(a for a in np.linspace(0,.9,181) if XS+(P.TOP+.02)*math.sin(a)+.36*P.SC*math.cos(a)+.12>=X-.03)      # the anchor tips until it leans on the glass
 def build():
     global wat,line,boat,anc,cap,strip,cubes,rope,drops,flag
@@ -21,6 +21,11 @@ def build():
     line=mesh("line",*tube(np.stack([gx[:,0],gy[:,0],0*gx[:,0]],1),.030,8),mat("wline","#D9F3FF",.2,emit=.75)); strip=[box("dash",(-X+.16+.265*i,-Y-.075,Z0+P.H0),(.165,.03,.05),mat("dash",YEL_,.5,emit=.55),.012,2) for i in range(20)]
     boat=hull(); cap=Friend("yellow",0,0,.5,.60); ir=mat("iron","#4A566E",.34,metal=.45,spec=.6,coat=.6); arc=P._a; o=[mesh("arms",*tube(arc,P.K*1.15,20),ir)]+[ball("rb",q,P.K*1.15,ir,24) for q in(arc[0],arc[-1])]
     for a,b,r in P.PARTS[:1]+P.PARTS[11:]: o+=[mesh("rod",*tube([a,b],r,20),ir),ball("rb",a,r,ir,24),ball("rb",b,r,ir,24)]
+    global ancw; ancw=None
+    if FILM:
+        wd=mat("wooden","#C9884A",.6,spec=.25); ow=[mesh("arms",*tube(arc,P.K*1.15,20),wd)]+[ball("rb",q,P.K*1.15,wd,24) for q in(arc[0],arc[-1])]
+        for a,b,r in P.PARTS[:1]+P.PARTS[11:]: ow+=[mesh("rod",*tube([a,b],r,20),wd),ball("rb",a,r,wd,24),ball("rb",b,r,wd,24)]
+        q=ring("eye",.15,.05,wd,36,12); q.rotation_euler=(math.pi/2,0,0); q.location=(0,0,P.TOP+.06); ancw=group("anchorw",ow+[q])
     q=ring("eye",.15,.05,ir,36,12); q.rotation_euler=(math.pi/2,0,0); q.location=(0,0,P.TOP+.06); anc=group("anchor",o+[q])
     rope=mesh("rope",*tube(np.zeros((25,3))+np.arange(25)[:,None]*.01,.030,8),mat("rope","#F4E3C0",.9)); w=mat("cube","#39A9FF",.08,alpha=.52,spec=.8,coat=.8,emit=.26); cubes=[box(f"c{i}",(0,0,0),(S8*.965,S8*.965,S8*.965*(.87 if i==7 else 1)),w,.045,3) for i in range(8)]; drops=[ball("drp",(0,0,0),.065,mat("drop","#A9E0FF",.1,spec=.8,emit=.25),12) for _ in range(12)]
 YEL_="#FFC93C"
@@ -49,6 +54,7 @@ def level(t):
     if k=="deck": q=1.-(1-sm(u,0,.05))*0; d=D0+.05*math.sin(6.*u)*math.exp(-2.2*u)*(t>Q("go")); sub=0.
     elif k=="fall": d=D0+(D1-D0)*step(u,.02,5.2,2.1); sub=P.VA*sm(u,FLY-.05,.22)
     else: d=D1+(D0-D1)*sm(u,.15,.85); sub=P.VA*(1-sm(u,0,.25))
+    if t>WOOD: sub=P.VA*(1-.38*sm(t,WOOD+.85,.5))      # wood that floats takes the place of less water
     return d,(P.VW+P.vol(d)+sub)/P.AT
 def pose(t):
     k,u=state(t); d,lv=level(t); zL=Z0+lv; rock=.022*math.sin(t*1.5); b0=Q("board_")+.75; fall0=Q("go")-.05 if t<Q("board_") else Q("ground")-.10
@@ -68,14 +74,19 @@ def pose(t):
     if k=="deck": pa,an_=on,rock-.0
     elif k=="fall": pa,an_=fallpos(u)
     else: q=u*u*(3-2*u); p1=g_; pa=p1*(1-q)+on*q; pa[2]+=4*1.5*q*(1-q); an_=LEAN*(1-q)
-    A=Matrix.Translation(tuple(pa))@Matrix.Rotation(an_,4,"Y"); anc.matrix_world=A; ey=np.array(A@Vector((0,0,P.TOP+.20))); bw=W((P.LB/2*.93,-.05,P.HB+.05)); L=np.linalg.norm(ey-bw); sag=.18+.30*L; s_=np.linspace(0,1,25)[:,None]; c1=bw*(2/3)+ey/3-np.array([0,.10,sag]); c2=bw/3+ey*(2/3)-np.array([0,.10,sag*.8]); rp=bw*(1-s_)**3+3*c1*s_*(1-s_)**2+3*c2*s_**2*(1-s_)+ey*s_**3; rp[:,2]=np.maximum(rp[:,2],Z0+.04); move(rope,tube(rp,.030,8)[0])
+    A=Matrix.Translation(tuple(pa))@Matrix.Rotation(an_,4,"Y")
+    if t>WOOD-.5:
+        w=t-WOOD-.30; v=sm(t,WOOD+.60,.85); v+=.10*math.sin(7*(t-WOOD-1.45))*math.exp(-2.2*(t-WOOD-1.45)) if t>WOOD+1.45 else 0; z_=Z0+P.BOT; A=Matrix.Translation((XS-.10*v,-.15*v,z_+(zL-.06-z_)*v))@Matrix.Rotation(-math.radians(62)*min(1,v)+.05*math.sin(1.9*t)*min(1,v),4,"X")@Matrix.Rotation(an_*(1-min(1,v)),4,"Y")@Matrix.Scale(1+.16*math.sin(math.pi*min(1,max(0,w/.3+.5))),4)
+        [show(o,t<WOOD+.30) for o in anc.children]; [show(o,t>=WOOD+.30) for o in ancw.children]; ancw.matrix_world=A
+    elif ancw: [show(o,False) for o in ancw.children]
+    anc.matrix_world=A; ey=np.array(A@Vector((0,0,P.TOP+.20))); bw=W((P.LB/2*.93,-.05,P.HB+.05)); L=np.linalg.norm(ey-bw); sag=.18+.30*L; s_=np.linspace(0,1,25)[:,None]; c1=bw*(2/3)+ey/3-np.array([0,.10,sag]); c2=bw/3+ey*(2/3)-np.array([0,.10,sag*.8]); rp=bw*(1-s_)**3+3*c1*s_*(1-s_)**2+3*c2*s_**2*(1-s_)+ey*s_**3; rp[:,2]=np.maximum(rp[:,2],Z0+.04); move(rope,tube(rp,.030,8)[0])
     sp=t-(fall0+FLY)
     for i,o in enumerate(drops):
         on_=k=="fall" and 0<sp-.012*i<.62; show(o,on_)
         if on_: w=sp-.012*i; a=i*math.tau/12+.3; r=.30+w*(1.0+.35*(i%3)); o.location=(XS+r*math.cos(a)*.9,max(-Y+.1,min(Y-.1,r*math.sin(a)*.7)),zL+(3.4+.5*(i%4))*w-7.2*w*w)
     wg,bg,en=Q("weigh")-.1,Q("own"),Q("total",30.); cx,cz=.85,4.92
     for i,o in enumerate(cubes):
-        h=S8*(.87 if i==7 else 1); tt=wg+.085*i; g=min(1,max(0,(t-tt)/.22)); g=g*(1+.35*math.sin(math.pi*g)*(1-g)); out=sm(t,Q("ground")+.05+.03*i,.3) if i!=3 else 0.; g*=1-out; show(o,g>.01); o.scale=(max(.01,g),)*3; o.location=(cx+(i%4-1.5)*S8,0,cz+(i//4)*S8+h/2)
+        h=S8*(.87 if i==7 else 1); tt=wg+.085*i; g=min(1,max(0,(t-tt)/.22)); g=g*(1+.35*math.sin(math.pi*g)*(1-g)); out=sm(t,Q("ground")+.05+.03*i,.3) if i!=3 else 0.; g*=(1-out)*(1-sm(t,WOOD-.25,.2)); show(o,g>.01); o.scale=(max(.01,g),)*3; o.location=(cx+(i%4-1.5)*S8,0,cz+(i//4)*S8+h/2)
         if i==3: q=sm(t,Q("ground")+.25,.5); o.location=(cx+1.5*S8-.35*q,0,cz+h/2+.35*q)
     for i,o in enumerate(strip): g=min(1,max(0,(t-(Q("what")-.1)-.03*i)/.18)); show(o,g>0.02); o.scale=(max(.02,g),1,1)
     bl=(1.4,4.4,7.9,11.6,15.2,18.9,22.6,26.3); jb=hop(t,fall0-.02,.50,.55) if k=="fall" else 0.; cp=W((-.62,0,ZD+.60)); cap.pose(t,tuple(cp),cap.see(tuple(pa) if t<b0+9 else (0,-9,3)),1. if t>Q("goes")+.5 or t<Q("what") else .25,jb+hop(t,en-1.1,.42,.45),bl,turn=.10)

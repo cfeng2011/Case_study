@@ -1,6 +1,18 @@
 [
-["q","A sprinkler shoots water out, and spins. Now put it under water, and suck the water in. Which way does it spin? The same way? The other way? Or not at all?"],
-["a","The other way! But fifty times slower."],
-["w","Look inside. The two jets of water don't meet head-on. They just miss each other. And that pushes the sprinkler around."],
-["x","It took physicists a hundred and forty years to find that out!"]
+[
+"q",
+"A sprinkler shoots water out, and spins. Now put it under water, and suck the water in. Which way does it spin? The same way? The other way? Or not at all?"
+],
+[
+"a",
+"The other way! But fifty times slower."
+],
+[
+"w",
+"Look inside. The two jets of water just miss each other. And that pushes the sprinkler around."
+],
+[
+"x",
+"It took physicists a hundred and forty years to find that out!"
+]
 ]

@@ -36,7 +36,7 @@ class Wide:
     LOW=0
     def lines(s,c,L,y,sz,a=1.,z=1.):
         G=[]; R=[]
-        for p in L: G[-1:]=[G[-1]+" "+p] if G and p.lstrip("*")[0] not in "=+" and G[-1].rstrip("*")[-1] not in ":!." else [*G[-1:],p]      # one sentence, broken again
+        for p in L: G[-1:]=[G[-1]+" "+p] if G and p.lstrip("*")[0] not in "=+" and G[-1].rstrip("*")[-1] not in ":!." and not(p.lstrip("*")[0].isupper() and len(plain(p).split())>1) else [*G[-1:],p]      # one sentence, broken again
         for p in G: k=max(tw(plain(w),sz) for w in p.split()); q=min(sz,sz*s.MX/k); R+=[(r,q) for r in s.breaks(p,q)]
         if a>0:
             c.save(); c.translate(s.X0,y); c.scale(.9+.1*min(1,z),.9+.1*min(1,z)); Y=0
