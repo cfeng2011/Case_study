@@ -92,7 +92,7 @@ class Box:
         c.restore()
     def eyes(s,c,t,x,say=0.,a=1.,mood=.8,look=None,**k):
         """the face on the ground; it looks up when it starts to rain countries"""
-        fx,fy,r=s.kind[5]; z=s.q/ (BXM[1]/1020.) if s.n not in("aus","usa") else 1.; X=s.bb.left()+fx*s.bb.width(); Y=s.bb.top()+fy*s.bb.height(); rain=min(1.,max(0.,(x-.3)/.5)); c.save(); face(c,X,Y,r,look=look or (.25*math.sin(t*1.1),.9*rain+.1),mood=mood,say=max(say,.35*rain),brow=-.5*rain,big=1.08+.18*rain,blink=1. if (t+.9)%3.3<.11 else 0.,al=a,**k); c.restore()
+        fx,fy,r=s.kind[5]; z=s.q/ (BXM[1]/1020.) if s.n not in("aus","usa") else 1.; X=s.bb.left()+fx*s.bb.width(); Y=s.bb.top()+fy*s.bb.height(); rain=min(1.,max(0.,(x-.3)/.5)); c.save(); face(c,X,Y,r,look=look or (.25*math.sin(t*1.1),.9*rain+.1),mood=mood,say=max(say,.35*rain),brow=.55*rain,big=1.08+.18*rain,blink=1. if (t+.9)%3.3<.11 else 0.,al=a,**k); c.restore()
 def ground21(c,b,k):
     """what the ground of a box is made of"""
     if not k: return
@@ -110,7 +110,7 @@ def ground21(c,b,k):
 class Clock:
     """second of the film → second of the physics of a box, and back"""
     def __init__(s,K): s.a=np.array([p[0] for p in K],float); s.x=np.array([p[1] for p in K],float)
-    def phys(s,t): return float(np.interp(t,s.a,s.x,left=s.x[0]-(s.a[0]-t)*.0,right=s.x[-1]))
+    def phys(s,t): return float(np.interp(t,s.a,s.x)) if t>=s.a[0] else float(s.x[0]-(s.a[0]-t))
     def film(s,x):
         """first second of the film at which the physics reaches x"""
         i=int(np.searchsorted(s.x,x,side="left"))
