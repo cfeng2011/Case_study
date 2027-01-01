@@ -535,6 +535,13 @@ for people in (1, 1_000, 1_000_000, 1_000_000_000, 8_000_000_000):
     box = side * people ** (1 / 3)
     print(f"{people:,} people: a box of {box:,.1f} m")
 ""","Everybody gets half a meter each way. That is 125 liters, about twice the volume of a body, but you would have to curl up. For comparison: the Empire State Building is 443 meters tall with its antenna, the Burj Khalifa 828.",["world population","how big","cube root","scale comparison"],"#math #satisfying #3danimation #shorts"),
+"s124":("All the gold ever mined in ONE box: how big is it? 🏆 #math #satisfying #3danimation",
+"Every crown, every coin, every wedding ring, and all the bars in all the vaults: melt everything down and pour it into one box. Guess the size before the last step.",
+"""tons = 222_600                 # metric tons mined so far (World Gold Council, 2026)
+density = 19.32                # metric tons per cubic meter
+for t in (1, 1_000, tons):
+    print(f"{t:,} tons: a cube of {(t / density) ** (1 / 3):.2f} m")
+""","Gold is so heavy that one ton is a cube of only 37 cm. The World Gold Council gives the same size for the whole amount: 22.6 meters on each side.",["gold","all the gold in the world","gold cube","how big"],"#math #satisfying #3danimation #shorts"),
 }
 SENT={"s69","s70","s76","s77","s81","s85","s87","s88","s89","s104"}      # uploaded before the market check of 1 Jan: unchanged
 def tags(k,h):

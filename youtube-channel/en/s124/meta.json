@@ -1,0 +1,23 @@
+{
+ "title": "All the gold ever mined in ONE box: how big is it? 🏆 #math #satisfying #3danimation",
+ "description": "Every crown, every coin, every wedding ring, and all the bars in all the vaults: melt everything down and pour it into one box. Guess the size before the last step.\n\nCheck it yourself (Python):\n\ntons = 222_600                 # metric tons mined so far (World Gold Council, 2026)\ndensity = 19.32                # metric tons per cubic meter\nfor t in (1, 1_000, tons):\n    print(f\"{t:,} tons: a cube of {(t / density) ** (1 / 3):.2f} m\")\n\nGold is so heavy that one ton is a cube of only 37 cm. The World Gold Council gives the same size for the whole amount: 22.6 meters on each side.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #satisfying #3danimation #shorts",
+ "tags": [
+  "math",
+  "math puzzle",
+  "puzzle",
+  "brain teaser",
+  "guess the answer",
+  "geometry",
+  "riddle",
+  "3d animation",
+  "shorts",
+  "gold",
+  "all the gold in the world",
+  "gold cube",
+  "how big",
+  "3d animation",
+  "satisfying",
+  "physics simulation"
+ ],
+ "chapters": {}
+}
