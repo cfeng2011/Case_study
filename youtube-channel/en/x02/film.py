@@ -81,7 +81,7 @@ class Ants(Saga):
         if 337<t<345.03: x,y=s.an("ball"); s.glow(c,x,y,abs(s.an("ballr")[0]-x),"#FF5A1E",.75*sm(t,337,8),1.6)
         if 375.1<t<391: x,y=s.an("hole"); s.glow(c,x,y,abs(s.an("holer")[0]-x)*1.1,"#FF8A3A",.45*sm(t,375.3,1.),2.4)
         if 391<=t<395.2: x,y=s.an("hole"); s.glow(c,x,y,70,"#FFC46A",.8*(1-sm(t,394.6,.5)),3.4)
-        if t<3.4: x,y=s.an("ant"); s.tag_(c,t,.75,3.1,"Anthony",x+250,y-20,54)
+        if t<3.4: x,y=s.an("ant"); s.tag_(c,t,.75,3.1,"Anthony",x+330,y+250,58)
         s.line(c,t,3.0,6.3,"*×2* every *3 seconds*",930,84)
         s.line(c,t,7.0,16.2,"How long until they outweigh the *EARTH*?",872,70); s.options(c,t,(s.five,s.days,s.years),16.2)
         s.line(c,t,16.6,20.4,"runs in *real time*",114,52,620)
@@ -91,9 +91,9 @@ class Ants(Saga):
         for t0,L,sub in MILE:
             if t0-.1<t<t0+3.6: s.pill(c,t,t0+.05,3.4 if not sub else 4.2,L,sub,1130 if 103<t0<132 else 960)
         if 76.6<t<79.2: x,y=s.an("yellow"); s.tag_(c,t,77.0,79.1,"nope.",x+120,y-30,46)
-        if 91.2<t<99: x,y=s.an("elephant"); s.tag_(c,t,91.3,95.5,"5.4 tons",x,y-40,46)
+        if 91.2<t<99: x,y=s.an("elephant"); s.tag_(c,t,91.3,95.5,"5.4 tons",x-330,y+110,50)
         if 104.9<t<122.9:      # how full the garden is
-            n=int(t/3+1e-6); L={35:"1/32 full",36:"1/16 full",37:"1/8 full",38:"1/4 full",39:"1/2 full",40:"FULL"}[min(40,n)]; x,y=s.an("lev"); g=min(1,pop(t,105.0,.3))*(1+.16*math.exp(-(t-3*n)*5))*(1-sm(t,122.7,.2)); s.tagp(c,L,min(1800,x+10),y-34,48 if n<39 else 60,"#FFFFFF" if n<39 else YEL,g)
+            n=int(t/3+1e-6); L={35:"1/32 full",36:"1/16 full",37:"1/8 full",38:"1/4 full",39:"1/2 full",40:"FULL"}[min(40,n)]; x,y=s.an("lev"); g=min(1,pop(t,105.0,.3))*(1+.16*math.exp(-(t-3*n)*5))*(1-sm(t,122.7,.2)); s.tagp(c,L,min(1780,x+10),min(1000,y-34),48 if n<39 else 60,"#FFFFFF" if n<39 else YEL,g)
             s.line(c,t,105.4,111.6,"When is it *half* full?",960,70,1180)
         s.line(c,t,122.9,130.2,"from half full to full: *one* doubling",960,70,1180)
         if 133.5<t<137.6: x,y=s.an("esb"); s.tag_(c,t,134.3,137.6,"331,000 tons",x+190,y+250,44)

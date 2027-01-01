@@ -46,7 +46,7 @@ L=[("q",.35,"This is Anthony. He's an ant, and he has a problem. Every three sec
 ("h4",327.05,"There goes Jupiter."),
 ("h5",330.4,"And now something strange happens. The ants keep doubling, but the ball stops growing. Its own gravity squeezes it."),
 ("h6",339.6,"And when you squeeze something that hard, it gets hot."),
-("h7",345.05,"It lights up. Our ants are a star."),
+("h7",345.05,"It lights up! And now the ants are a star."),
 ("h8",357.05,"And that was the Sun. Fifty-seven seconds after the Earth."),
 ("i1",365.0,"From now on, nothing can hold this ball up. Not even light will get away."),
 ("i2",377.6,"That's a black hole. Made of ants."),
