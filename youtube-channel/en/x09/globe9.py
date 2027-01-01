@@ -14,22 +14,22 @@ def turn(f,roll=0.):
 def along(f,d,ang=0.):
     """camera above f, the direction d (tangent) points ang degrees up from the right side of the screen"""
     d=unit(d-f*(d@f)); u=np.cross(f,d); a=math.radians(ang); return np.stack([d*math.cos(a)-u*math.sin(a),d*math.sin(a)+u*math.cos(a),f])
-def _q(M):
+def q9(M):
     """rotation matrix -> quaternion"""
     t=np.trace(M)
     if t>0: s=math.sqrt(t+1)*2; q=np.array([s/4,(M[2,1]-M[1,2])/s,(M[0,2]-M[2,0])/s,(M[1,0]-M[0,1])/s])
     else:
         i=int(np.argmax(np.diag(M))); j,k=(i+1)%3,(i+2)%3; s=math.sqrt(max(1e-12,1+M[i,i]-M[j,j]-M[k,k]))*2; q=np.zeros(4); q[0]=(M[k,j]-M[j,k])/s; q[i+1]=s/4; q[j+1]=(M[j,i]+M[i,j])/s; q[k+1]=(M[k,i]+M[i,k])/s
     return q/np.linalg.norm(q)
-def _m(q): w,x,y,z=q; return np.array([[1-2*(y*y+z*z),2*(x*y-z*w),2*(x*z+y*w)],[2*(x*y+z*w),1-2*(x*x+z*z),2*(y*z-x*w)],[2*(x*z-y*w),2*(y*z+x*w),1-2*(x*x+y*y)]])
+def m9(q): w,x,y,z=q; return np.array([[1-2*(y*y+z*z),2*(x*y-z*w),2*(x*z+y*w)],[2*(x*y+z*w),1-2*(x*x+z*z),2*(y*z-x*w)],[2*(x*z-y*w),2*(y*z+x*w),1-2*(x*x+y*y)]])
 def mix(A,B,u):
     """from camera A to camera B on the shortest way"""
     if u<=0: return A
     if u>=1: return B
-    a,b=_q(A),_q(B); d=float(a@b); b=b if d>=0 else -b; d=abs(d)
+    a,b=q9(A),q9(B); d=float(a@b); b=b if d>=0 else -b; d=abs(d)
     if d>.9995: q=a+(b-a)*u
     else: w=math.acos(d); q=(a*math.sin((1-u)*w)+b*math.sin(u*w))/math.sin(w)
-    return _m(q/np.linalg.norm(q))
+    return m9(q/np.linalg.norm(q))
 def spin(M,deg):
     """the globe turns to the east by deg degrees (the camera goes around the axis)"""
     a=math.radians(deg); c,s=math.cos(a),math.sin(a); return M@np.array([[c,s,0],[-s,c,0],[0,0,1]])
@@ -47,19 +47,43 @@ class Line:
             L.sort(); s.first[i]=L[0][0]; w=max(L,key=lambda q:q[1]-q[0] if q[1]-q[0]<PI else 2*PI-(q[1]-q[0])); s.lab[i]=(w[0]+w[1])/2 if w[1]-w[0]<PI else 0.
     def at(s,f): return s.a*math.cos(f)+s.b*math.sin(f)
     def dir(s,f): return -s.a*math.sin(f)+s.b*math.cos(f)
+_K=[(0.,(255,255,235,.97)),(.05,(255,246,190,1.)),(.13,(255,178,56,1.)),(.28,(236,78,26,1.)),(.62,(124,28,26,.98)),(1.25,(48,26,38,.95)),(2.0,(30,25,40,.945))]
+def _ramp():
+    o=np.zeros((256,4),np.float32); u=np.arange(256)/127.5
+    for k in range(4): o[:,k]=np.interp(u,[q[0] for q in _K],[q[1][k] for q in _K])
+    return o
+RAMP=_ramp(); COLD=RAMP[-1]; FV=.95      # the colors of a burning country; how fast the fire runs (radians a second)
+class Ground:
+    """what every country looks like at one moment: st 256x5 (red, green, blue, cover, visible), fire 256x5 (seconds since the laser, normal of the line)"""
+    def __init__(s): s.st=np.zeros((256,5),np.float32); s.st[:,4]=1; s.fire=np.full((256,5),-1,np.float32)
+    def burn(s,t,dead,line,N):
+        """dead[i] = second of the hit, line[i] = which row of N hit it"""
+        u=t-dead; old=np.flatnonzero(u>=3.2); s.st[old+1,:4]=COLD
+        for i in np.flatnonzero((u>=0)&(u<3.2)): s.fire[i+1,0]=u[i]; s.fire[i+1,1:4]=N[int(line[i])]
+        return s
+    def mark(s,d):
+        for i,v in d.items(): s.st[i+1,:4]=v; s.fire[i+1,0]=-1
+        return s
+    def dim(s,a,keep=(),col=(16,22,54)):
+        """everything but the countries in keep goes dark"""
+        if a<=0: return s
+        k=np.ones(256,bool); k[[i+1 for i in keep]]=False; k[0]=False; q=s.st[k]; q[:,:3]=q[:,:3]*(1-a)+np.array(col,np.float32)*a if 0 else np.where(q[:,3:4]>.5,q[:,:3],np.array(col,np.float32)); q[:,3]=np.maximum(q[:,3],a); s.st[k]=q; return s
+    def only(s,keep,rest=0.,sea=0.):
+        """the other countries and the sea become transparent"""
+        k=np.ones(256,bool); k[[i+1 for i in keep]]=False; s.st[k,4]=rest; s.st[0,4]=sea; return s
 class Globe:
     LV=5
     def __init__(s,light=(-.46,.52,.72)):
-        s.rgb=[np.load(f"{W9}rgb{k}.npy",mmap_mode="r") for k in range(s.LV)]; s.id=[np.load(f"{W9}id{k}.npy",mmap_mode="r") for k in range(s.LV)]; s.w=np.array([a.shape[1] for a in s.id],np.int32); P_=ctypes.c_void_p; s.pr=(P_*s.LV)(*[a.ctypes.data for a in s.rgb]); s.pi=(P_*s.LV)(*[a.ctypes.data for a in s.id]); s.L=ctypes.CDLL(W9+"globe.so"); s.light=unit(np.array(light)); s.st=np.zeros((256,4),np.float32); s._buf={}
-    def paint(s,c,cx,cy,R,M,st=None,sea=1.,aS=1.,aL=1.,side=1,rim=.75,glow=1.):
-        """draws the globe on the canvas: middle cx,cy and radius R in the units of the picture"""
-        m=c.getTotalMatrix(); k=math.hypot(m.getScaleX(),m.getSkewY()); X=m.getScaleX()*cx+m.getTranslateX(); Y=m.getScaleY()*cy+m.getTranslateY(); r=R*k; b=c.getDeviceClipBounds(); W,H=b.right(),b.bottom()
-        x0,y0,x1,y1=max(0,int(X-r-2)),max(0,int(Y-r-2)),min(W,int(X+r+3)),min(H,int(Y+r+3))
+        s.rgb=[np.load(f"{W9}rgb{k}.npy",mmap_mode="r") for k in range(s.LV)]; s.id=[np.load(f"{W9}id{k}.npy",mmap_mode="r") for k in range(s.LV)]; s.w=np.array([a.shape[1] for a in s.id],np.int32); P_=ctypes.c_void_p; s.pr=(P_*s.LV)(*[a.ctypes.data for a in s.rgb]); s.pi=(P_*s.LV)(*[a.ctypes.data for a in s.id]); s.L=ctypes.CDLL(W9+"globe.so"); s.light=unit(np.array(light)); s.L.globe.restype=None
+    def paint(s,c,cx,cy,R,M,g=None,sea=1.,side=1,rim=.75,glow=1.,lum=1.,clip=None,a=1.):
+        """draws the globe on the canvas: middle cx,cy and radius R in the units of the picture; clip (x0,y0,x1,y1)"""
+        m=c.getTotalMatrix(); k=math.hypot(m.getScaleX(),m.getSkewY()); X=m.getScaleX()*cx+m.getTranslateX(); Y=m.getScaleY()*cy+m.getTranslateY(); r=R*k; b=c.getDeviceClipBounds(); x0,y0,x1,y1=max(b.left(),int(X-r-2)),max(b.top(),int(Y-r-2)),min(b.right(),int(X+r+3)),min(b.bottom(),int(Y+r+3))
+        if clip: x0,y0,x1,y1=max(x0,int(clip[0]*k)),max(y0,int(clip[1]*k)),min(x1,int(clip[2]*k)),min(y1,int(clip[3]*k))
         if x1<=x0 or y1<=y0: return
-        w,h=x1-x0,y1-y0; o=np.zeros((h,w,4),np.uint8); st=(s.st if st is None else st).astype(np.float32); par=np.array([X-x0,Y-y0,r,*s.light,sea,aS,aL,side,rim],np.float32); MM=np.asarray(M,np.float32).ravel()
-        V=ctypes.c_void_p; s.L.globe(V(o.ctypes.data),w,h,w*4,V(par.ctypes.data),V(MM.ctypes.data),s.LV,s.pr,s.pi,V(s.w.ctypes.data),V(st.ctypes.data))
-        if glow>0 and side>0: a=skia.Paint(AntiAlias=True,Shader=skia.GradientShader.MakeRadial((cx,cy),R*1.16,[skia.Color4f(.35,.65,1.,.0),skia.Color4f(.35,.65,1.,.62*glow),skia.Color4f(.30,.50,1.,.22*glow),skia.Color4f(.30,.45,1.,0.)],[.84,.865,.92,1.])); c.drawCircle(cx,cy,R*1.16,a)
-        im=skia.Image.frombytes(o.tobytes(),(w,h),skia.kBGRA_8888_ColorType); c.save(); c.resetMatrix(); c.drawImage(im,x0,y0); c.restore()
+        g=g or Ground(); w,h=x1-x0,y1-y0; o=np.zeros((h,w,4),np.uint8); V=ctypes.c_void_p; par=np.array([X-x0,Y-y0,r,*s.light,sea,side,rim,FV,lum],np.float32); MM=np.ascontiguousarray(M,np.float32).ravel(); p=lambda q: V(q.ctypes.data)
+        s.L.globe(p(o),w,h,w*4,p(par),p(MM),s.LV,s.pr,s.pi,p(s.w),p(g.st),p(g.fire),p(RAMP))
+        if glow>0 and side>0: c.drawCircle(cx,cy,R*1.16,skia.Paint(AntiAlias=True,Shader=skia.GradientShader.MakeRadial((cx,cy),R*1.16,[skia.Color4f(.35,.65,1.,.0),skia.Color4f(.35,.65,1.,.62*glow*a),skia.Color4f(.30,.50,1.,.20*glow*a),skia.Color4f(.30,.45,1.,0.)],[.84,.865,.92,1.])))
+        im=skia.Image.frombytes(o.tobytes(),(w,h),skia.kBGRA_8888_ColorType); c.save(); c.resetMatrix(); c.drawImage(im,x0,y0,skia.SamplingOptions(),skia.Paint(Alphaf=a)); c.restore()
 def spot(M,cx,cy,R,p): q=M@p; return cx+R*q[0],cy-R*q[1],q[2]
 def trace(M,cx,cy,R,L,f0=0.,f1=2*PI,front=True,n=180):
     """the visible part of a line between the angles f0 and f1 as a path"""
@@ -76,20 +100,3 @@ def trace(M,cx,cy,R,L,f0=0.,f1=2*PI,front=True,n=180):
 def half(M,cx,cy,R,n,k=40):
     """the front half of a whole line, fast"""
     v=M@n; s=math.hypot(v[0],v[1]); a=np.array([-v[1]/s,v[0]/s,0.]) if s>1e-9 else np.array([1.,0,0]); b=np.cross(v,a); b=b if b[2]>0 else -b; f=np.linspace(0,PI,k); X=cx+R*(a[0]*np.cos(f)+b[0]*np.sin(f)); Y=cy-R*(a[1]*np.cos(f)+b[1]*np.sin(f)); p=skia.Path(); p.addPoly([skia.Point(float(x),float(y)) for x,y in zip(X,Y)],False); return p
-_K=[(0.,(255,255,240,.0)),(.04,(255,255,240,1.)),(.16,(255,190,70,1.)),(.40,(235,70,25,1.)),(.90,(95,22,24,.97)),(1.7,(33,27,42,.955))]
-def burn(u):
-    """a country u seconds after the hit: white, orange, red, black"""
-    if u<=0: return (0,0,0,0.)
-    for (a,p),(b,q) in zip(_K,_K[1:]):
-        if u<b: f=(u-a)/(b-a); return tuple(x+(y-x)*f for x,y in zip(p,q))
-    return _K[-1][1]
-def states(dead,t,mark={},dim=0.,keep=()):
-    """colors of all numbers at second t. dead: second of the hit for every country; mark {country: (r,g,b,a)}; dim: all that is not in keep goes dark"""
-    st=np.zeros((256,4),np.float32); u=t-dead; st[1:N9+1][u>=1.7]=_K[-1][1]
-    for i in np.flatnonzero((u>0)&(u<1.7)): st[i+1]=burn(float(u[i]))
-    if dim>0:
-        for i in range(N9):
-            if i not in keep and u[i]<0: st[i+1]=(16,22,54,dim)
-        st[200]=(16,22,54,dim); st[201]=(30,38,76,dim)
-    for i,v in mark.items(): st[i+1]=v
-    return st

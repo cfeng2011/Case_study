@@ -1,0 +1,406 @@
+[
+[
+"o1",
+"If this laser touches your country, it's gone!"
+],
+[
+"o2",
+"Italy. Croatia. Romania. Pakistan. India. China. Vietnam. Indonesia. Australia!"
+],
+[
+"o3",
+"Thirty-eight countries. With one single line!"
+],
+[
+"o4",
+"And that was just a test. Today, the lines are random. And they don't stop until only one country is left."
+],
+[
+"o5",
+"So find yours. Now!"
+],
+[
+"r1",
+"I'm full. So I bought a laser."
+],
+[
+"r2",
+"Who sells a laser to a black hole?"
+],
+[
+"r3",
+"It was on sale."
+],
+[
+"r4",
+"The rules are simple. Every line is random. It goes perfectly straight, all the way around the Earth. And one touch is enough. Even if it's just your smallest island."
+],
+[
+"r5",
+"Islands? Then I'm taking Kiribati! It's just a few tiny dots in the ocean. Nobody can hit that!"
+],
+[
+"r6",
+"I'm taking Vatican City. The smallest country in the world."
+],
+[
+"a1",
+"Line one!"
+],
+[
+"a2",
+"South Africa. Angola. Congo. Sudan. Libya."
+],
+[
+"a3",
+"Greece. Bulgaria. Romania. Hungary. Poland. Lithuania. Finland. Sweden. Norway."
+],
+[
+"a4",
+"Across the Arctic Ocean. And... the United States!"
+],
+[
+"a5",
+"Wait! It only hit Alaska!"
+],
+[
+"a6",
+"Alaska is the United States. One touch is enough."
+],
+[
+"a7",
+"Twenty-seven countries, gone. With the very first line!"
+],
+[
+"b1",
+"Is that a lot? How many countries does a random line hit, on average? A: three. B: thirteen. Or C: thirty?"
+],
+[
+"b2",
+"B! Thirteen."
+],
+[
+"b3",
+"I tried forty million lines. Not a single one missed everybody. And this is the emptiest one. It hits only one country: Russia."
+],
+[
+"b4",
+"That's not a laser line. That's a boat trip!"
+],
+[
+"c1",
+"Line two!"
+],
+[
+"c2",
+"Mexico. Guatemala. Honduras. Nicaragua. Colombia. Venezuela. Guyana. Suriname. And France!"
+],
+[
+"c3",
+"France? That's South America!"
+],
+[
+"c4",
+"That's French Guiana. It's a real part of France, just like Paris. They even pay with euros. And Europe's space rockets start there."
+],
+[
+"c5",
+"I need a new map."
+],
+[
+"c6",
+"Zimbabwe. Madagascar. Indonesia. One hundred fifty-two left."
+],
+[
+"d1",
+"Line three!"
+],
+[
+"d2",
+"Japan. China. Germany. Austria. Switzerland. Italy. Spain. Algeria. Morocco. Senegal."
+],
+[
+"d3",
+"It even hit Liechtenstein?"
+],
+[
+"d4",
+"Yes! And the chance was only one in seven hundred eighteen. Bad luck, Liechtenstein."
+],
+[
+"d5",
+"One hundred thirty-four are left. Is yours still there?"
+],
+[
+"e1",
+"Look at Chile and Türkiye. They have almost the same size. Which one gets hit more often? A: Chile. B: Türkiye. Or C: both the same?"
+],
+[
+"e2",
+"A! Chile. More than twice as often."
+],
+[
+"e3",
+"But they're the same size!"
+],
+[
+"e4",
+"The laser doesn't care about size. Put a rubber band around a country. The longer the band, the more lines hit it."
+],
+[
+"e5",
+"And now it gets really cool. Divide the rubber band by the equator, and you get the exact chance. Türkiye: one in ten. Chile: more than one in five!"
+],
+[
+"f1",
+"Line four!"
+],
+[
+"f2",
+"South Korea. Mongolia. Kazakhstan. Croatia. Tunisia. Argentina. And... Chile!"
+],
+[
+"f3",
+"You and your rubber band!"
+],
+[
+"g1",
+"Line five!"
+],
+[
+"g2",
+"Ghana. Nigeria. Cameroon. Tanzania. Australia."
+],
+[
+"g3",
+"Kiribati is safe. Kiribati is safe. Kiribati is..."
+],
+[
+"g4",
+"No!"
+],
+[
+"g5",
+"Kiribati isn't a dot, Gut. It's thirty-three islands, all over the Pacific. Switzerland is fifty times bigger. But Kiribati gets hit almost as often!"
+],
+[
+"g6",
+"Okay, okay. New pick! The Philippines!"
+],
+[
+"g7",
+"Gut. The Philippines have more than seven thousand islands."
+],
+[
+"h1",
+"And here's something crazy. Every line that hits the Philippines also hits one other country. Always! Is it A: Indonesia. B: Vietnam. Or C: Brazil?"
+],
+[
+"h2",
+"C! Brazil!"
+],
+[
+"h3",
+"Brazil? That's on the other side of the world!"
+],
+[
+"h4",
+"Exactly! Look through the Earth. Brazil is exactly opposite. And a straight line that goes through one point always goes through the opposite point, too."
+],
+[
+"h5",
+"So Brazil can never win this game. When the Philippines go, Brazil goes."
+],
+[
+"h6",
+"Seventeen countries can never win. Italy, for example. You can't hit San Marino without hitting Italy."
+],
+[
+"i1",
+"Line six!"
+],
+[
+"i2",
+"Not the Philippines. Please, not the Philippines."
+],
+[
+"i3",
+"Luxembourg. Belarus. Kyrgyzstan. Vietnam. And... the Philippines."
+],
+[
+"i4",
+"I hate this laser!"
+],
+[
+"i5",
+"Malaysia. New Zealand. Peru. Bolivia. And on the other side: Brazil!"
+],
+[
+"i6",
+"One island. I need just one island! Nauru! It's the smallest island country in the world!"
+],
+[
+"i7",
+"Wow, Gut. That's a really good pick."
+],
+[
+"j1",
+"Seven!"
+],
+[
+"j2",
+"Eight!"
+],
+[
+"j3",
+"Nine!"
+],
+[
+"j4",
+"Ten!"
+],
+[
+"j5",
+"Ten lines. And only eighty countries are left. Pause, and look for yours!"
+],
+[
+"j6",
+"That's a really bad day for the world. Usually, one hundred seventeen would still be here."
+],
+[
+"k1",
+"Now guess. How many lines does it take until only one country is left? A: fifty. B: five hundred. Or C: three thousand five hundred?"
+],
+[
+"k2",
+"C! About three thousand five hundred."
+],
+[
+"k3",
+"That takes forever!"
+],
+[
+"k4",
+"Not with turbo."
+],
+[
+"l1",
+"One hundred lines. All the big countries are gone. Only twenty-four small ones are left."
+],
+[
+"l2",
+"One thousand lines. And only five are left!"
+],
+[
+"m1",
+"Singapore. San Marino. Monaco. Nauru. And Vatican City."
+],
+[
+"m2",
+"Ha! We're both still in!"
+],
+[
+"m3",
+"But look at the rubber bands. The one around Vatican City is only three kilometers long! A line hits it once in fourteen thousand tries."
+],
+[
+"m4",
+"So from here, the Vatican wins two out of three games. And Nauru? One in eighteen."
+],
+[
+"m5",
+"So you're telling me there's a chance!"
+],
+[
+"m6",
+"This is boring. I'm turning it up."
+],
+[
+"m7",
+"Hey! You can't just change the laser!"
+],
+[
+"m8",
+"My laser. My rules."
+],
+[
+"m9",
+"One hundred kilometers thick! Now it doesn't matter how small you are. The laser is bigger than all of these countries. Suddenly, everybody has almost the same chance!"
+],
+[
+"m10",
+"I love this laser!"
+],
+[
+"n1",
+"Singapore! Gone. San Marino! Gone. Monaco! Gone."
+],
+[
+"n2",
+"Only two are left. Gut... versus... Math!"
+],
+[
+"n4",
+"Oh! Only fifteen kilometers!"
+],
+[
+"n5",
+"Aah! Twenty kilometers!"
+],
+[
+"n6",
+"One last shot."
+],
+[
+"n7",
+"Oh no."
+],
+[
+"n8",
+"Yes! I won! I won against Math!"
+],
+[
+"n9",
+"Nauru wins! The smallest island country in the world!"
+],
+[
+"n10",
+"Well done, Gut. But with the thin laser, I win twelve times as often as you."
+],
+[
+"n11",
+"But it wasn't the thin laser!"
+],
+[
+"n12",
+"True. Even the best odds only help you as long as nobody changes the game."
+],
+[
+"p1",
+"Here are the chances for every country. Pause, and find yours!"
+],
+[
+"p2",
+"And write your country in the comments. I'll tell you what's exactly on the other side of the world!"
+],
+[
+"p3",
+"And subscribe. Or I turn it up again."
+],
+[
+"q1",
+"One more shot!"
+],
+[
+"q2",
+"Ow!"
+],
+[
+"q3",
+"Light bends around black holes, Bob."
+],
+[
+"q4",
+"So that's why it was on sale!"
+]
+]

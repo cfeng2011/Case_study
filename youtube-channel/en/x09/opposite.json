@@ -1,0 +1,1476 @@
+{
+"ru": [
+[
+"the Southern Ocean",
+56.5
+],
+[
+"the Pacific Ocean",
+28.0
+],
+[
+"the Atlantic Ocean",
+10.7
+],
+[
+"other land 201",
+3.5
+]
+],
+"ca": [
+[
+"the Indian Ocean",
+53.9
+],
+[
+"the Southern Ocean",
+30.8
+],
+[
+"other land 201",
+15.2
+]
+],
+"us": [
+[
+"the Indian Ocean",
+77.9
+],
+[
+"the Southern Ocean",
+21.3
+]
+],
+"cn": [
+[
+"the Pacific Ocean",
+56.9
+],
+[
+"Argentina",
+21.6
+],
+[
+"the Atlantic Ocean",
+16.5
+],
+[
+"Chile",
+4.8
+]
+],
+"br": [
+[
+"the Pacific Ocean",
+88.6
+],
+[
+"Indonesia",
+6.0
+],
+[
+"Philippines",
+3.1
+],
+[
+"Malaysia",
+2.3
+]
+],
+"au": [
+[
+"the Atlantic Ocean",
+100.0
+]
+],
+"in": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"ar": [
+[
+"China",
+72.8
+],
+[
+"the Pacific Ocean",
+13.6
+],
+[
+"Mongolia",
+9.7
+],
+[
+"Russia",
+3.7
+]
+],
+"kz": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"dz": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"cd": [
+[
+"the Pacific Ocean",
+99.9
+]
+],
+"sa": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"mx": [
+[
+"the Indian Ocean",
+100.0
+]
+],
+"id": [
+[
+"Brazil",
+26.5
+],
+[
+"the Atlantic Ocean",
+25.9
+],
+[
+"Colombia",
+17.1
+],
+[
+"Venezuela",
+11.4
+],
+[
+"the Pacific Ocean",
+7.2
+],
+[
+"Ecuador",
+7.0
+],
+[
+"Guyana",
+3.4
+]
+],
+"sd": [
+[
+"the Pacific Ocean",
+99.8
+]
+],
+"ly": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"ir": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"mn": [
+[
+"the Pacific Ocean",
+63.7
+],
+[
+"Argentina",
+17.4
+],
+[
+"Chile",
+9.6
+],
+[
+"the Atlantic Ocean",
+9.3
+]
+],
+"pe": [
+[
+"the Pacific Ocean",
+61.3
+],
+[
+"Vietnam",
+13.1
+],
+[
+"Cambodia",
+12.1
+],
+[
+"Malaysia",
+6.9
+],
+[
+"Laos",
+3.3
+],
+[
+"Thailand",
+2.7
+]
+],
+"td": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"ne": [
+[
+"the Pacific Ocean",
+99.6
+]
+],
+"ao": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"ml": [
+[
+"the Pacific Ocean",
+98.3
+],
+[
+"Fiji",
+1.7
+]
+],
+"za": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"co": [
+[
+"the Pacific Ocean",
+49.4
+],
+[
+"Indonesia",
+28.7
+],
+[
+"the Indian Ocean",
+21.3
+]
+],
+"et": [
+[
+"the Pacific Ocean",
+99.9
+]
+],
+"bo": [
+[
+"the Pacific Ocean",
+95.2
+],
+[
+"Philippines",
+3.5
+],
+[
+"China",
+1.3
+]
+],
+"mr": [
+[
+"the Pacific Ocean",
+97.9
+],
+[
+"other land 200",
+1.1
+],
+[
+"Vanuatu",
+1.0
+]
+],
+"eg": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"tz": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"ng": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"ve": [
+[
+"the Pacific Ocean",
+38.5
+],
+[
+"the Indian Ocean",
+37.7
+],
+[
+"Indonesia",
+23.8
+]
+],
+"na": [
+[
+"the Pacific Ocean",
+99.9
+]
+],
+"mz": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"pk": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"tr": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"cl": [
+[
+"China",
+60.6
+],
+[
+"Mongolia",
+20.0
+],
+[
+"Russia",
+14.5
+],
+[
+"the Pacific Ocean",
+4.9
+]
+],
+"zm": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"mm": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"af": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"so": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"cf": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"ss": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"ua": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"mg": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"bw": [
+[
+"the Pacific Ocean",
+97.0
+],
+[
+"United States",
+3.0
+]
+],
+"ke": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"fr": [
+[
+"the Pacific Ocean",
+97.8
+],
+[
+"Indonesia",
+1.5
+]
+],
+"ye": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"th": [
+[
+"the Pacific Ocean",
+93.3
+],
+[
+"Peru",
+6.7
+]
+],
+"es": [
+[
+"the Pacific Ocean",
+72.1
+],
+[
+"New Zealand",
+27.9
+]
+],
+"tm": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"cm": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"pg": [
+[
+"the Atlantic Ocean",
+100.0
+]
+],
+"se": [
+[
+"the Southern Ocean",
+72.3
+],
+[
+"the Pacific Ocean",
+27.7
+]
+],
+"uz": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"ma": [
+[
+"the Pacific Ocean",
+99.2
+]
+],
+"iq": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"py": [
+[
+"the Pacific Ocean",
+91.4
+],
+[
+"other land 200",
+8.2
+]
+],
+"zw": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"jp": [
+[
+"the Atlantic Ocean",
+98.7
+]
+],
+"de": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"cg": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"fi": [
+[
+"the Southern Ocean",
+99.8
+]
+],
+"vn": [
+[
+"Peru",
+51.0
+],
+[
+"the Pacific Ocean",
+49.0
+]
+],
+"my": [
+[
+"Brazil",
+58.0
+],
+[
+"Peru",
+27.2
+],
+[
+"Ecuador",
+12.9
+],
+[
+"Colombia",
+1.9
+]
+],
+"no": [
+[
+"the Southern Ocean",
+86.9
+],
+[
+"the Pacific Ocean",
+10.4
+],
+[
+"other land 201",
+2.7
+]
+],
+"ci": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"pl": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"om": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"it": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"ph": [
+[
+"Brazil",
+87.1
+],
+[
+"Bolivia",
+12.8
+]
+],
+"ec": [
+[
+"Indonesia",
+52.0
+],
+[
+"the Pacific Ocean",
+26.7
+],
+[
+"Malaysia",
+16.6
+],
+[
+"the Indian Ocean",
+4.4
+]
+],
+"bf": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"nz": [
+[
+"Spain",
+52.4
+],
+[
+"the Atlantic Ocean",
+40.3
+],
+[
+"Portugal",
+5.6
+],
+[
+"Morocco",
+1.1
+]
+],
+"ga": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"gn": [
+[
+"the Pacific Ocean",
+99.5
+]
+],
+"gb": [
+[
+"the Pacific Ocean",
+99.0
+]
+],
+"ug": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"gh": [
+[
+"the Pacific Ocean",
+99.9
+]
+],
+"ro": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"la": [
+[
+"the Pacific Ocean",
+81.3
+],
+[
+"Peru",
+18.7
+]
+],
+"gy": [
+[
+"the Pacific Ocean",
+68.2
+],
+[
+"Indonesia",
+30.7
+],
+[
+"the Indian Ocean",
+1.2
+]
+],
+"by": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"kg": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"sn": [
+[
+"the Pacific Ocean",
+97.6
+],
+[
+"Vanuatu",
+2.4
+]
+],
+"sy": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"kh": [
+[
+"Peru",
+86.3
+],
+[
+"the Pacific Ocean",
+13.7
+]
+],
+"uy": [
+[
+"the Pacific Ocean",
+99.3
+]
+],
+"sr": [
+[
+"the Pacific Ocean",
+90.8
+],
+[
+"Indonesia",
+9.2
+]
+],
+"tn": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"bd": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"np": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"tj": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"gr": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"ni": [
+[
+"the Indian Ocean",
+100.0
+]
+],
+"kp": [
+[
+"the Atlantic Ocean",
+100.0
+]
+],
+"mw": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"er": [
+[
+"the Pacific Ocean",
+99.9
+]
+],
+"bj": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"hn": [
+[
+"the Indian Ocean",
+100.0
+]
+],
+"lr": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"bg": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"cu": [
+[
+"the Indian Ocean",
+100.0
+]
+],
+"gt": [
+[
+"the Indian Ocean",
+100.0
+]
+],
+"is": [
+[
+"the Southern Ocean",
+100.0
+]
+],
+"kr": [
+[
+"the Atlantic Ocean",
+97.9
+],
+[
+"Brazil",
+1.2
+]
+],
+"hu": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"pt": [
+[
+"the Pacific Ocean",
+83.7
+],
+[
+"New Zealand",
+16.3
+]
+],
+"jo": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"rs": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"az": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"at": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"ae": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"cz": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"pa": [
+[
+"the Indian Ocean",
+100.0
+]
+],
+"sl": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"ie": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"ge": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"lk": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"lt": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"lv": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"tg": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"hr": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"ba": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"cr": [
+[
+"the Indian Ocean",
+100.0
+]
+],
+"sk": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"do": [
+[
+"the Indian Ocean",
+100.0
+]
+],
+"ee": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"dk": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"nl": [
+[
+"the Pacific Ocean",
+99.1
+]
+],
+"ch": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"bt": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"gw": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"md": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"be": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"ls": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"am": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"sb": [
+[
+"the Atlantic Ocean",
+95.6
+],
+[
+"Guinea",
+4.3
+]
+],
+"al": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"gq": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"bi": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"ht": [
+[
+"the Indian Ocean",
+100.0
+]
+],
+"rw": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"mk": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"dj": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"bz": [
+[
+"the Indian Ocean",
+100.0
+]
+],
+"sv": [
+[
+"the Indian Ocean",
+100.0
+]
+],
+"il": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"si": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"fj": [
+[
+"Mali",
+99.7
+]
+],
+"kw": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"sz": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"tl": [
+[
+"the Atlantic Ocean",
+100.0
+]
+],
+"bs": [
+[
+"the Indian Ocean",
+100.0
+]
+],
+"me": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"vu": [
+[
+"Mauritania",
+68.3
+],
+[
+"Senegal",
+31.2
+]
+],
+"qa": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"jm": [
+[
+"the Indian Ocean",
+100.0
+]
+],
+"gm": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"lb": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"cy": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"ps": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"bn": [
+[
+"Brazil",
+100.0
+]
+],
+"tt": [
+[
+"the Indian Ocean",
+100.0
+]
+],
+"cv": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"ws": [
+[
+"Niger",
+100.0
+]
+],
+"lu": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"mu": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"km": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"st": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"ki": [
+[
+"the Atlantic Ocean",
+57.6
+],
+[
+"DR Congo",
+37.6
+],
+[
+"Sudan",
+2.4
+],
+[
+"Central African Republic",
+1.6
+]
+],
+"bh": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"dm": [
+[
+"the Indian Ocean",
+100.0
+]
+],
+"to": [
+[
+"Algeria",
+69.0
+],
+[
+"Niger",
+31.0
+]
+],
+"sg": [
+[
+"Ecuador",
+100.0
+]
+],
+"fm": [
+[
+"the Atlantic Ocean",
+84.7
+],
+[
+"Brazil",
+15.3
+]
+],
+"lc": [
+[
+"the Indian Ocean",
+100.0
+]
+],
+"ad": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"pw": [
+[
+"Brazil",
+100.0
+]
+],
+"sc": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"ag": [
+[
+"the Indian Ocean",
+100.0
+]
+],
+"bb": [
+[
+"the Indian Ocean",
+100.0
+]
+],
+"vc": [
+[
+"the Indian Ocean",
+100.0
+]
+],
+"gd": [
+[
+"the Indian Ocean",
+100.0
+]
+],
+"mt": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"mv": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"kn": [
+[
+"the Indian Ocean",
+100.0
+]
+],
+"mh": [
+[
+"the Atlantic Ocean",
+100.0
+]
+],
+"li": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"sm": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"tv": [
+[
+"Ghana",
+74.9
+],
+[
+"Ivory Coast",
+25.1
+]
+],
+"nr": [
+[
+"the Atlantic Ocean",
+100.0
+]
+],
+"mc": [
+[
+"the Pacific Ocean",
+100.0
+]
+],
+"va": [
+[
+"the Pacific Ocean",
+100.0
+]
+]
+}
