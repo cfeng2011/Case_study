@@ -1,0 +1,23 @@
+{
+ "title": "You can keep ONE box: which has the most gold? 💰 #math #satisfying #3danimation",
+ "description": "One big gold ball, 64 smaller ones, or 4,096 tiny ones, all in boxes of the same size. Choose one before I melt them all down.\n\nCheck it yourself (Python):\n\nfrom math import pi\nbox = 2.0                                # all boxes are equal cubes\nfor per_side in (1, 4, 16, 100):\n    balls = per_side ** 3\n    radius = box / per_side / 2\n    gold = balls * 4 / 3 * pi * radius ** 3\n    print(f\"{balls:,} balls: {gold / box ** 3:.1%} of the box is gold\")\n\nThis is for balls stacked in straight rows, each one in its own cube. Shifted layers, like oranges at the market, can hold up to 74 percent, if the balls are small compared with the box.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #satisfying #3danimation #shorts",
+ "tags": [
+  "math",
+  "math puzzle",
+  "puzzle",
+  "brain teaser",
+  "guess the answer",
+  "geometry",
+  "riddle",
+  "3d animation",
+  "shorts",
+  "sphere packing",
+  "gold balls",
+  "volume puzzle",
+  "which has more",
+  "3d animation",
+  "satisfying",
+  "physics simulation"
+ ],
+ "chapters": {}
+}

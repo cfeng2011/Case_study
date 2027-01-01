@@ -493,6 +493,16 @@ print("The hole is", round(100 * (1 - hole / ball)), "percent too small.")
 long = 1 / hole ** 2                 # a tube as wide as the hole, same volume
 print("As a tube, the ball is", round(long * 2 / 3, 2), "times as long as before.")
 ""","A real calculation: every ball is an elastic skin around a fixed volume, like a water balloon, with 2,562 points and 1,200 steps per second. Only the stiffness of the skin changes. The percentages are my slider from steel to slime.",["soft body simulation","0 to 100 softness","squeeze through","jelly"],"#satisfying #3danimation #physics #shorts"),
+"s119":("You can keep ONE box: which has the most gold? 💰 #math #satisfying #3danimation",
+"One big gold ball, 64 smaller ones, or 4,096 tiny ones, all in boxes of the same size. Choose one before I melt them all down.",
+"""from math import pi
+box = 2.0                                # all boxes are equal cubes
+for per_side in (1, 4, 16, 100):
+    balls = per_side ** 3
+    radius = box / per_side / 2
+    gold = balls * 4 / 3 * pi * radius ** 3
+    print(f"{balls:,} balls: {gold / box ** 3:.1%} of the box is gold")
+""","This is for balls stacked in straight rows, each one in its own cube. Shifted layers, like oranges at the market, can hold up to 74 percent, if the balls are small compared with the box.",["sphere packing","gold balls","volume puzzle","which has more"],"#math #satisfying #3danimation #shorts"),
 }
 SENT={"s69","s70","s76","s77","s81","s85","s87","s88","s89","s104"}      # uploaded before the market check of 1 Jan: unchanged
 def tags(k,h):
