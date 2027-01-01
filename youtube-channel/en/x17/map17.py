@@ -162,6 +162,7 @@ class Map17(Fab):
         s.sprite(c,q,X,Y,k*g,rot,w_,st_,big)
     def sprite(s,c,q,X,Y,k,rot=0.,dirn=0.,stretch=0.,big=False,a=1.,clip=None):
         """a cookie freely on the screen: middle X,Y; k points per map unit"""
+        if k<=.001 or a<=0: return
         x0,y0,x1,y1=PL[q]["box"]; cx,cy=ctr(q); im=ck(q,big); r=skia.Rect.MakeLTRB(x0-cx,y0-cy,x1-cx,y1-cy); c.save(); c.translate(X,Y)
         if stretch>0: c.rotate(math.degrees(dirn)); c.scale(1+stretch,1/(1+.6*stretch)); c.rotate(-math.degrees(dirn))
         c.rotate(rot); c.scale(k,k); clip and c.clipPath(clip,skia.ClipOp.kDifference,True); c.save(); c.translate(3.5/k*1.2,6/k*1.2); c.drawImageRect(im,r,SP,skia.Paint(AntiAlias=True,ColorFilter=skia.ColorFilters.Blend(C4("#0A0618"),skia.BlendMode.kSrcIn),Alphaf=.35*a)); c.restore(); c.drawImageRect(im,r,SP,skia.Paint(AntiAlias=True,Alphaf=a)); c.restore()

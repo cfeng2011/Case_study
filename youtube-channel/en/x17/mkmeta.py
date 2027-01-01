@@ -3,6 +3,10 @@ import json,os,sys
 D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D); from rules17 import *
 T=json.load(open(D+"/times.json")); mm=lambda t: f"{int(t)//60}:{int(t)%60:02}"; SC={n:a for n,a,b in T["SHOTS"]}; st=lambda n: next(a for m,s,a,b in T["ST"] if m==n)
 CH=[("hook","Bob is eating America"),("rule","Nine rules"),("wall","Pick your state"),("r1","Rule 1: no neighbors"),("r2","Rule 2: more cows than people"),("r3","Rule 3: smaller than one lake"),("quiz1","How many colors does a map need?"),("r4","Rule 4: chocolate in the Mississippi"),("r5","Rule 5: lower than one tower"),("r6","Rule 6: the first thirteen"),("ten","The last ten: make your guess"),("quiz2","Which letter is in no state's name?"),("r7","Rule 7: ends with an A"),("r8","Rule 8: Route 66"),("r9","Rule 9: dunked in the ocean"),("duel","The last two"),("bite","Who took a bite out of this state?"),("again","We try all 362,880 orders"),("unlucky","The unluckiest six states"),("table","When was your state eaten?")]
+_k=[]
+for _a,_x in CH:                       # YouTube wants every chapter to be 10 seconds or longer
+    if not _k or int(st(_a))-int(st(_k[-1][0]) if len(_k)>1 else 0)>=10: _k.append((_a,_x))
+CH=_k
 RN=["No neighbors","More cows than people","Smaller than Lake Superior","Touches the Mississippi","No mountain as high as the Burj Khalifa","One of the first thirteen","Name ends with an A","Route 66","Touches the ocean"]
 d=f"""A hungry black hole sits down at a map of America made of cookies. Nine rules, 50 states. If a rule fits your state, it gets eaten, and only ONE state survives. Say your state out loud before you start!
 
