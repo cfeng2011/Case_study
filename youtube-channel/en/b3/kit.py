@@ -167,7 +167,7 @@ class Kit:
         for j,o in enumerate(opts):
             u=pop(t,W(k,ph[j],-.03),.22,.18); g_=R_ and j==good; bad=R_ and j!=good
             if u<=0: continue
-            g=u*(1+.07*g_*math.exp(-3*(t-AT[ans]))); X=107+j*(w+36)+w/2; f=.35 if bad else 1.; c.save(); c.translate(X,y+h/2); c.scale(g,g); rr(c,-w/2,-h/2,w,h,30,"#1E8F5A" if g_ else "#26305F",.96*f); rr(c,-w/2,-h/2,w,h,30,GREEN if g_ else "#9FB0FF",.9*f,5.); c.drawCircle(-w/2+52,-h/2+52,34,P(GOLD,f)); text(c,"ABC"[j],-w/2+52,-h/2+68,46,INK,f,900)
+            g=u*(1+.07*g_*math.exp(-3*max(0.,t-AT[ans]))); X=107+j*(w+36)+w/2; f=.35 if bad else 1.; c.save(); c.translate(X,y+h/2); c.scale(g,g); rr(c,-w/2,-h/2,w,h,30,"#1E8F5A" if g_ else "#26305F",.96*f); rr(c,-w/2,-h/2,w,h,30,GREEN if g_ else "#9FB0FF",.9*f,5.); c.drawCircle(-w/2+52,-h/2+52,34,P(GOLD,f)); text(c,"ABC"[j],-w/2+52,-h/2+68,46,INK,f,900)
             if pic: pic(c,t,j,f); text(c,o,0,h/2-34,fit(o,50,900,w-50),"#FFFFFF",f,900)
             else: text(c,o,14,64,fit(o,180,900,w-60),"#FFFFFF",f,900)
             c.restore(); g_ and check(c,X+w/2-50,y+44,28,1.,13.,"#FFFFFF")

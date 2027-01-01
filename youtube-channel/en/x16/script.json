@@ -1,0 +1,434 @@
+[
+[
+"o1",
+"Heads or tails?"
+],
+[
+"o2",
+"Quick! Say it out loud!"
+],
+[
+"f1",
+"Tails!"
+],
+[
+"o3",
+"Did you say heads? Then this black hole just ate you."
+],
+[
+"o4",
+"And four billion other people!"
+],
+[
+"o5",
+"Here's the game. Everybody on Earth guesses a coin. If you're wrong, you get eaten. And we go on until only one person is left."
+],
+[
+"o6",
+"How many rounds will that take? A: thirty-three. B: one thousand. Or C: one million?"
+],
+[
+"o7",
+"Eight billion people? One million rounds!"
+],
+[
+"o8",
+"We'll see! And if you're already out, cheer for your country. Which of these flags will be the last one?"
+],
+[
+"a1",
+"Round two!"
+],
+[
+"f2",
+"Heads!"
+],
+[
+"a2",
+"Two billion people are left. That's like going back to the year 1928."
+],
+[
+"a3",
+"Round three!"
+],
+[
+"f3",
+"Tails!"
+],
+[
+"a4",
+"One billion. Like in the time of Napoleon."
+],
+[
+"f4",
+"Tails again!"
+],
+[
+"f5",
+"And again, tails!"
+],
+[
+"a5",
+"Three tails in a row! So now it has to be heads!"
+],
+[
+"f6",
+"Heads!"
+],
+[
+"a6",
+"See? I knew it!"
+],
+[
+"a7",
+"That was luck. A coin can't remember what it did before."
+],
+[
+"f7",
+"Tails!"
+],
+[
+"f8",
+"Heads! Yum!"
+],
+[
+"f9",
+"Tails!"
+],
+[
+"a8",
+"Round ten!"
+],
+[
+"f10",
+"Tails again!"
+],
+[
+"a9",
+"And there goes the first country. Goodbye, Vatican City!"
+],
+[
+"a10",
+"Are you still in? Then you're one in a thousand!"
+],
+[
+"a11",
+"Only eight flags left! Three more rounds, and we're done!"
+],
+[
+"a12",
+"No. Each of these flags is still one million people."
+],
+[
+"a13",
+"Oh."
+],
+[
+"b1",
+"So now, every flag is one thousand people."
+],
+[
+"f11",
+"Tails!"
+],
+[
+"f12",
+"Heads!"
+],
+[
+"f13",
+"Heads again!"
+],
+[
+"b2",
+"Less than one million people are left on Earth. And Tuvalu is out."
+],
+[
+"f14",
+"Tails!"
+],
+[
+"f15",
+"Tails again!"
+],
+[
+"b3",
+"Monaco, San Marino, Andorra, Saint Kitts and Nevis: all out."
+],
+[
+"b4",
+"Wait! Two heads, two tails. I see a pattern! So next comes heads!"
+],
+[
+"f16",
+"Heads!"
+],
+[
+"b5",
+"Yes! And heads again!"
+],
+[
+"f17",
+"Heads again!"
+],
+[
+"b6",
+"Now everybody left on Earth fits into one stadium."
+],
+[
+"b7",
+"And now tails, two times!"
+],
+[
+"f18",
+"Tails!"
+],
+[
+"f19",
+"Tails again!"
+],
+[
+"b8",
+"Goodbye, Iceland. Goodbye, Luxembourg."
+],
+[
+"b9",
+"I cracked the code! Two times heads!"
+],
+[
+"f20",
+"Heads!"
+],
+[
+"b10",
+"After twenty rounds, seven thousand eight hundred twenty-five people are left. This is how many your country still has."
+],
+[
+"c1",
+"And from now on, every flag is one person."
+],
+[
+"f21",
+"Heads again!"
+],
+[
+"c2",
+"Six in a row! I'm a genius! And now everybody, say tails!"
+],
+[
+"c3",
+"Don't listen to him!"
+],
+[
+"f22",
+"Heads!"
+],
+[
+"c4",
+"What?"
+],
+[
+"c5",
+"Mmm! Orange!"
+],
+[
+"c6",
+"There never was a pattern. Flip a coin often enough, and you'll see one everywhere."
+],
+[
+"f23",
+"Tails!"
+],
+[
+"c7",
+"Twenty-two countries in one bite! Switzerland, Belgium, the Netherlands: all gone."
+],
+[
+"c8",
+"Excuse me."
+],
+[
+"c9",
+"I'm back!"
+],
+[
+"f24",
+"Heads!"
+],
+[
+"c10",
+"Everybody left on Earth fits into one jumbo jet. But South Korea and Kenya are not on board."
+],
+[
+"f25",
+"Heads again!"
+],
+[
+"c11",
+"Spain is out. South Africa is out. But one person from tiny Bahrain is still in!"
+],
+[
+"c12",
+"Go, Bahrain!"
+],
+[
+"f26",
+"And again, heads!"
+],
+[
+"c13",
+"Exactly one hundred people are left. No more Brazil. No more Russia. No more Japan."
+],
+[
+"c14",
+"But Bahrain is still in!"
+],
+[
+"f27",
+"Heads! Yum!"
+],
+[
+"c15",
+"No! Not Bahrain!"
+],
+[
+"c16",
+"That person was right twenty-six times in a row. That's one in sixty-seven million!"
+],
+[
+"f28",
+"Tails!"
+],
+[
+"c17",
+"Thirty people. One classroom."
+],
+[
+"f29",
+"Tails again!"
+],
+[
+"d1",
+"Thirteen people from nine countries. Now pick one! Who will be the last person on Earth?"
+],
+[
+"d2",
+"The USA! They always win!"
+],
+[
+"f30",
+"Tails!"
+],
+[
+"d3",
+"No more USA. No more China. Five people are left."
+],
+[
+"f31",
+"Heads!"
+],
+[
+"d4",
+"And now there are two: India against Indonesia!"
+],
+[
+"f32",
+"Heads!"
+],
+[
+"d5",
+"Both are right!"
+],
+[
+"d6",
+"Hey! Where's my dinner?"
+],
+[
+"f33",
+"Tails!"
+],
+[
+"d7",
+"Indonesia wins! The last person on Earth!"
+],
+[
+"d8",
+"It took thirty-three rounds. Because every round cuts the world in half. And if you halve eight billion thirty-three times, only one is left."
+],
+[
+"e1",
+"Thirty-three right guesses in a row! What a genius!"
+],
+[
+"e2",
+"No. Somebody had to be left. If eight billion people guess, one of them always looks like a genius."
+],
+[
+"e3",
+"Oh yeah? Then ask for guess number thirty-four!"
+],
+[
+"f34",
+"Heads."
+],
+[
+"e4",
+"Right!"
+],
+[
+"f35",
+"Heads again."
+],
+[
+"e5",
+"Right again!"
+],
+[
+"f36",
+"Heads!"
+],
+[
+"e6",
+"Please, tell me the lottery numbers!"
+],
+[
+"f37",
+"Tails! Finally!"
+],
+[
+"e7",
+"It was always fifty-fifty."
+],
+[
+"g1",
+"One more guess. How often did the average person play? A: two times. B: eight times. Or C: thirty-three times?"
+],
+[
+"g2",
+"A! Just two times. Half of the world was out after the very first coin."
+],
+[
+"g3",
+"That still makes sixteen billion guesses. My computer made every single one of them, in less than a second."
+],
+[
+"g4",
+"And if we play one hundred more times? China wins sixteen times, India nine times. Even little Singapore wins once! But twenty-seven times nobody wins, because the last ones are all wrong at the same time."
+],
+[
+"g5",
+"And here's the round that ended your country."
+],
+[
+"h1",
+"Which round did you get to? Tell us in the comments!"
+],
+[
+"h2",
+"Half of you should say: round one."
+],
+[
+"h3",
+"Heads or tails?"
+]
+]
