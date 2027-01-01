@@ -1,0 +1,20 @@
+{
+ "title": "How high must you start to survive the loop? 🎢 #physics #satisfying #3danimation",
+ "description": "Four brave friends, four starting heights, one loop. Half the height, the same height, 15 percent more ... who makes it around? The fall is calculated, not drawn by hand.\n\nCheck it yourself (Python):\n\nfrom math import sqrt\nfor height in (0.5, 1.0, 1.15, 1.25):        # where you start; the loop is 1.0 high\n    left = max(0, height - 1.0)              # height you still have left at the top\n    share = sqrt(2 * left / 0.5)             # speed there / speed needed to stay on\n    print(f\"start at {height:.0%}: {share:.0%} of the speed you need at the top\")\n\nWithout friction, for a rider who slides. Heights are measured at the middle of the rider. A rolling ball has to start at 135 percent, because it also has to spin. Real coasters use a drop shape for the loop instead of a circle.\n\nAnimation generated with code. Narration is an AI voice.\n\n#physics #satisfying #3danimation #shorts",
+ "tags": [
+  "math",
+  "math puzzle",
+  "puzzle",
+  "brain teaser",
+  "guess the answer",
+  "geometry",
+  "riddle",
+  "3d animation",
+  "shorts",
+  "loop the loop",
+  "roller coaster physics",
+  "physics simulation",
+  "3d animation"
+ ],
+ "chapters": {}
+}

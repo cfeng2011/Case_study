@@ -474,13 +474,11 @@ for start in (0, 0.4, 0.7):
 ""","Without friction, for a slide 2 meters high. The curve is a cycloid, the path of a point on a rolling wheel. Christiaan Huygens found this in 1659 and used it to build a better pendulum clock.",["tautochrone","same time slide","cycloid","physics puzzle"],"#physics #puzzle #race #shorts"),
 "s116":("How high must you start to survive the loop? 🎢 #physics #satisfying #3danimation",
 "Four brave friends, four starting heights, one loop. Half the height, the same height, 15 percent more ... who makes it around? The fall is calculated, not drawn by hand.",
-"""def result(height):                      # height = start, the loop is 1.0 high
-    g = 9.81
-    speed_squared = 2 * g * (height - 1.0)   # left at the very top
-    needed = g * 0.5                     # to stay on a loop with radius 0.5
-    return "makes it" if speed_squared + 1e-9 >= needed else "falls off"
-for height in (0.5, 1.0, 1.15, 1.25):
-    print(f"{height:.0%} of the loop:", result(height))
+"""from math import sqrt
+for height in (0.5, 1.0, 1.15, 1.25):        # where you start; the loop is 1.0 high
+    left = max(0, height - 1.0)              # height you still have left at the top
+    share = sqrt(2 * left / 0.5)             # speed there / speed needed to stay on
+    print(f"start at {height:.0%}: {share:.0%} of the speed you need at the top")
 ""","Without friction, for a rider who slides. Heights are measured at the middle of the rider. A rolling ball has to start at 135 percent, because it also has to spin. Real coasters use a drop shape for the loop instead of a circle.",["loop the loop","roller coaster physics","physics simulation","3d animation"],"#physics #satisfying #3danimation #shorts"),
 }
 if __name__=="__main__":
