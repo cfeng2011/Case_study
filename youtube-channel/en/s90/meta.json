@@ -1,0 +1,19 @@
+{
+ "title": "Cut way off center… can 2 people still share it fairly? #pizza #math",
+ "description": "Eight slices, all cut through one point far from the middle. Every slice has a different size. Take turns, slice by slice around the pizza, and you both get exactly half. Even the crust is shared fairly.\n\nCheck it yourself (Python):\n\nfrom math import cos, sin, pi, sqrt\nR, off, first = 1, 0.45, 0.3                 # pizza, how far off center, first cut\nN, share = 20000, [0, 0]\nfor k in range(8):\n    for i in range(N):\n        a = first + (k + (i + 0.5) / N) * pi / 4\n        r = sqrt(R * R - (off * sin(a)) ** 2) - off * cos(a)      # from the point to the crust\n        share[k % 2] += r * r / 2 * pi / 4 / N\nprint([round(100 * s / (pi * R * R), 3) for s in share], \"percent\")\n\nThe cuts have to cross in one point, with equal angles between them. This is called the pizza theorem: en.wikipedia.org/wiki/Pizza_theorem\n\nAnimation generated with code. Narration is an AI voice.\n\n#pizza #math #puzzle #shorts",
+ "tags": [
+  "math",
+  "math puzzle",
+  "puzzle",
+  "brain teaser",
+  "guess the answer",
+  "geometry",
+  "riddle",
+  "3d animation",
+  "shorts",
+  "pizza theorem",
+  "fair share",
+  "pizza math"
+ ],
+ "chapters": {}
+}

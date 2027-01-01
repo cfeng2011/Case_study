@@ -1,0 +1,19 @@
+{
+ "title": "Can you cut this brownie into 4 equal pieces of the same shape? #math #puzzle",
+ "description": "A brownie in the shape of an L. The four pieces have to be exactly the same: same size, same shape.\n\nCheck it yourself (Python):\n\nfrom itertools import combinations\nbox = [(x, y) for x in range(4) for y in range(4)]\nbrownie = set(box) - {(2, 2), (3, 2), (2, 3), (3, 3)}\nsmall = [{(x + a, y + b) for a in (0, 1) for b in (0, 1)} - {(x + c, y + d)}\n         for x in range(3) for y in range(3) for c in (0, 1) for d in (0, 1)]\nsmall = [s for s in small if s.issubset(brownie)]\nways = [w for w in combinations(small, 4) if set().union(*w) == brownie]\nprint(\"ways to do it with little L's:\", len(ways))\n\nEvery little L can be cut the same way again, and again. Shapes like that are called rep-tiles.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #puzzle #geometry #shorts",
+ "tags": [
+  "math",
+  "math puzzle",
+  "puzzle",
+  "brain teaser",
+  "guess the answer",
+  "geometry",
+  "riddle",
+  "3d animation",
+  "shorts",
+  "rep-tile",
+  "cut into 4 equal pieces",
+  "L shape puzzle"
+ ],
+ "chapters": {}
+}

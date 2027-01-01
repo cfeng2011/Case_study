@@ -1,0 +1,19 @@
+{
+ "title": "Can a cube fit through a cube of the same size? #math #puzzle",
+ "description": "Two cubes, exactly the same size. One of them gets a hole, and the other one goes straight through. The trick: look at the cube from a corner. It's a hexagon, and there's room in it for the whole square.\n\nCheck it yourself (Python):\n\nside = 1                                     # both cubes are the same size\nhole = (6 ** 0.5 - 2 ** 0.5) * side          # biggest square inside that hexagon\nprint(\"the cube is\", side, \"wide, the hole can be\", round(hole, 4), \"wide\")\nbest = 3 * 2 ** 0.5 / 4                      # tilt the cube just right\nprint(\"best possible hole:\", round(best, 4))\n\nThe story goes back to a bet that Prince Rupert won in the 1600s. John Wallis wrote it down in 1693. With the best possible tilt, even a cube that's 6% bigger fits through.\\n\\nMore: en.wikipedia.org/wiki/Prince_Rupert's_cube\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #puzzle #geometry #shorts",
+ "tags": [
+  "math",
+  "math puzzle",
+  "puzzle",
+  "brain teaser",
+  "guess the answer",
+  "geometry",
+  "riddle",
+  "3d animation",
+  "shorts",
+  "cube through cube",
+  "prince rupert cube",
+  "impossible puzzle"
+ ],
+ "chapters": {}
+}

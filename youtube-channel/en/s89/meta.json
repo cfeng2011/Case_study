@@ -1,0 +1,20 @@
+{
+ "title": "This car has square wheels. Can it drive smoothly? #math #physics",
+ "description": "On a flat road, every quarter turn is a bump. But on a road made of upside-down chains, the axles stay at exactly the same height all the time.\n\nCheck it yourself (Python):\n\nfrom math import cosh, sinh, sqrt, asinh\nhalf = 1                                     # half the side of a square wheel\nfor i in range(6):\n    x = i / 5 * asinh(1)                     # from the top of a bump down into the gap\n    road = sqrt(2) - cosh(x)                 # a hanging chain, upside down\n    wheel = sqrt(half ** 2 + sinh(x) ** 2)   # from the road straight up to the axle\n    print(\"road\", round(road, 3), \"+ wheel\", round(wheel, 3), \"= axle\", round(road + wheel, 3))\n\nYou can ride a real one: a bike with square wheels and a road like this are at Macalester College in Minnesota. Mathematician Stan Wagon and bike mechanic Loren Kellen built the first one in 1997.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #physics #engineering #shorts",
+ "tags": [
+  "math",
+  "math puzzle",
+  "puzzle",
+  "brain teaser",
+  "guess the answer",
+  "geometry",
+  "riddle",
+  "3d animation",
+  "shorts",
+  "square wheels",
+  "catenary",
+  "hanging chain",
+  "physics"
+ ],
+ "chapters": {}
+}

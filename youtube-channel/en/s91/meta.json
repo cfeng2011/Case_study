@@ -1,0 +1,20 @@
+{
+ "title": "Orange ring or Earth ring… which has more volume? #math #puzzle",
+ "description": "Drill through the middle of a ball until the ring that's left is exactly 2 inches high. Do it with an orange and with the whole Earth: both rings have the same volume. The Earth's ring is 25,000 miles around, but thinner than an atom.\n\nCheck it yourself (Python):\n\nfrom math import pi\nh, n = 2, 20000                              # height of the ring in inches, layers\nfor R in (1.5, 10, 300):                     # an orange, a beach ball, a hot-air balloon\n    hole = R * R - h * h / 4                 # radius of the hole, squared\n    volume = 0\n    for i in range(n):\n        z = (i + 0.5) / n * h - h / 2\n        volume += pi * (R * R - z * z - hole) * h / n\n    print(\"radius\", R, \"inches: ring of\", round(volume, 4), \"cubic inches\")\n\nThis is known as the napkin ring problem.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #puzzle #geometry #shorts",
+ "tags": [
+  "math",
+  "math puzzle",
+  "puzzle",
+  "brain teaser",
+  "guess the answer",
+  "geometry",
+  "riddle",
+  "3d animation",
+  "shorts",
+  "napkin ring problem",
+  "volume",
+  "sphere",
+  "earth"
+ ],
+ "chapters": {}
+}

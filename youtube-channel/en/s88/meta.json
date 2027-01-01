@@ -1,0 +1,20 @@
+{
+ "title": "Cut this paper ring along the middle: how many rings do you get? #math #puzzle",
+ "description": "One strip of paper, half a twist, glued into a ring. Cut it along the middle and it doesn't fall apart. Cut it again and it does, but the two rings can't leave each other. Try it: paper, tape, scissors, two minutes.\n\nCheck it yourself (Python):\n\ndef rings(half_twists, lanes):          # cut into lanes, then follow every lane around\n    todo, count = set(range(lanes)), 0\n    while todo:\n        lane = start = min(todo)\n        while True:\n            todo.discard(lane)\n            if half_twists % 2: lane = lanes - 1 - lane      # half a twist swaps the sides\n            if lane == start: break\n        count += 1\n    return count\nprint(\"half a twist, cut along the middle:\", rings(1, 2))\nprint(\"the long ring has 4 half twists, cut again:\", rings(4, 2))\n\nThis ring is called a Möbius strip.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #puzzle #mobius #shorts",
+ "tags": [
+  "math",
+  "math puzzle",
+  "puzzle",
+  "brain teaser",
+  "guess the answer",
+  "geometry",
+  "riddle",
+  "3d animation",
+  "shorts",
+  "mobius strip",
+  "möbius strip",
+  "paper trick",
+  "topology"
+ ],
+ "chapters": {}
+}

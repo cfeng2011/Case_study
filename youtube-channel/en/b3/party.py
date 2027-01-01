@@ -139,3 +139,40 @@ class Scales:
 def step(t,t0,w=7.5,d=3.2):
     """how a scale answers to a weight put on at t0: 0 before, swings, settles at 1"""
     u=t-t0; return 0. if u<=0 else 1-math.exp(-d*u)*(math.cos(w*u)+d/w*math.sin(w*u))
+class Scissors:
+    """tip towards +x, blades in the x-y plane, the pivot in the origin"""
+    def __init__(s,k=1.,col="#FFC21F"):
+        m=mat("sciss","#C9D2DE",.22,metal=.9,spec=.6); h=mat("scissh",col,.35,coat=.5); s.h=[]; s.k=k
+        for q in(1,-1):
+            bl=np.array([(-.16,-.10),(.15,-.15),(1.55,-.03),(1.62,.0),(.2,.07),(-.16,.10)])*[1,q]; ar=np.array([(.1,-.11),(.1,.09),(-.85,.44),(-.92,.26)])*[1,q]; o=[]
+            for nm,P_,mm,z in(("blade",bl,m,.0),("arm",ar,h,.0)): P_=P_ if q>0 else P_[::-1]; o.append(prism(nm,P_,z+.035*q-.03,z+.035*q+.03,mm,bev=.012))
+            r=ring("grip",.30,.085,h,36,12); r.location=(-1.12,.44*q,.035*q); r.scale=(1.15,.92,1); o.append(r); s.h.append(group("half",o))
+        b=ball("pin",(0,0,.07),.075,mat("pin","#8792A3",.3,metal=.8),20); s.g=group("sciss",s.h+[b]); s.all=[c for g in s.h for c in g.children]+[b]; s.g.scale=(k,k,k)
+    def pose(s,at,rot=(0,0,0),open_=.3,on=True):
+        s.g.location=at; s.g.rotation_euler=rot; s.h[0].rotation_euler=(0,0,open_/2); s.h[1].rotation_euler=(0,0,-open_/2); [show(o,on) for o in s.all]
+def donut(R=2.05,r=1.23,nu=224,nv=72,seed=3,sprinkles=110):
+    """closed torus mesh with glaze (middle in the origin) and loose sprinkles [(mesh vertices, colour index, place)]"""
+    G=np.load(os.path.dirname(os.path.abspath(__file__))+"/tex/donut_glaze.npy"); rg=np.random.default_rng(seed); a=np.arange(nu)/nu*math.tau; b=np.arange(nv)/nv*math.tau
+    lift=lambda u,v:.045*G[(np.asarray(v)%1*G.shape[0]).astype(int)%G.shape[0],(np.asarray(u)%1*G.shape[1]).astype(int)%G.shape[1]]
+    U,Vv=np.meshgrid(a/math.tau,b/math.tau,indexing="ij"); q=r+lift(U,Vv); V=np.stack([(R+q*np.cos(Vv*math.tau))*np.cos(U*math.tau),(R+q*np.cos(Vv*math.tau))*np.sin(U*math.tau),q*np.sin(Vv*math.tau)],-1).reshape(-1,3)
+    F=[(i*nv+j,((i+1)%nu)*nv+j,((i+1)%nu)*nv+(j+1)%nv,i*nv+(j+1)%nv) for i in range(nu) for j in range(nv)]; uv=np.array([(x/nu,y/nv) for i in range(nu) for j in range(nv) for x,y in((i,j),(i+1,j),(i+1,j+1),(i,j+1))])
+    m=mat("donut",rough=.38,tex="donut",spec=.5,coat=.3); o=mesh("donut",V,F,m,uv); sp=[]
+    for _ in range(sprinkles):
+        u,v=rg.uniform(),rg.uniform(.075,.45); A_,B_=u*math.tau,v*math.tau; n=np.array([math.cos(B_)*math.cos(A_),math.cos(B_)*math.sin(A_),math.sin(B_)]); p=np.array([(R+(r+.05)*math.cos(B_))*math.cos(A_),(R+(r+.05)*math.cos(B_))*math.sin(A_),(r+.05)*math.sin(B_)]); t=np.cross(n,rg.normal(size=3)); t/=np.linalg.norm(t); k=np.linspace(-1,1,7)[:,None]; P=p+t*k*.13+n*.012; W_,F_=tube(P,.042*np.sqrt(np.maximum(.12,1-.92*k[:,0]**4)),8); sp.append((W_,F_,int(rg.integers(5)),p))
+    return o,sp
+def parts(o):
+    """split a mesh into its loose parts → [object], biggest first, with .vol"""
+    bm=bmesh.new(); bm.from_mesh(o.data); bm.verts.ensure_lookup_table(); seen=set(); out=[]
+    for v in bm.verts:
+        if v.index in seen: continue
+        st=[v]; seen.add(v.index); c=[]
+        while st:
+            x=st.pop(); c.append(x.index)
+            for e in x.link_edges:
+                y=e.other_vert(x)
+                if y.index not in seen: seen.add(y.index); st.append(y)
+        out.append(set(c))
+    bm.free(); R_=[]
+    for c in out:
+        b2=bmesh.new(); b2.from_mesh(o.data); b2.verts.ensure_lookup_table(); bmesh.ops.delete(b2,geom=[v for v in b2.verts if v.index not in c],context="VERTS"); d=bpy.data.meshes.new(o.name); [d.materials.append(m) for m in o.data.materials]; vol=abs(b2.calc_volume()); b2.to_mesh(d); b2.free(); R_.append((vol,put(bpy.data.objects.new(o.name,d))))
+    bpy.data.objects.remove(o,do_unlink=True); return sorted(R_,key=lambda q:-q[0])

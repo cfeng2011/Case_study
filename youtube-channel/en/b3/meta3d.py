@@ -164,6 +164,107 @@ print("2 medium:", 2 * medium ** 2)
 print("corner:", round(degrees(2 * asin(large / 2 / medium)), 1), "degrees")
 print("a fair swap for two medium ones:", round(medium * 2 ** 0.5, 2), "inches")
 ""","Wider than 90 degrees: take the large one. Narrower: take the two medium ones.",["pizza math","pythagorean theorem","which pizza deal is better"],"#pizza #math #pythagoras #shorts"),
+"s87":("Can a cube fit through a cube of the same size? #math #puzzle",
+"Two cubes, exactly the same size. One of them gets a hole, and the other one goes straight through. The trick: look at the cube from a corner. It's a hexagon, and there's room in it for the whole square.",
+"""side = 1                                     # both cubes are the same size
+hole = (6 ** 0.5 - 2 ** 0.5) * side          # biggest square inside that hexagon
+print("the cube is", side, "wide, the hole can be", round(hole, 4), "wide")
+best = 3 * 2 ** 0.5 / 4                      # tilt the cube just right
+print("best possible hole:", round(best, 4))
+""","The story goes back to a bet that Prince Rupert won in the 1600s. John Wallis wrote it down in 1693. With the best possible tilt, even a cube that's 6% bigger fits through.\\n\\nMore: en.wikipedia.org/wiki/Prince_Rupert's_cube",["cube through cube","prince rupert cube","impossible puzzle"],"#math #puzzle #geometry #shorts"),
+"s88":("Cut this paper ring along the middle: how many rings do you get? #math #puzzle",
+"One strip of paper, half a twist, glued into a ring. Cut it along the middle and it doesn't fall apart. Cut it again and it does, but the two rings can't leave each other. Try it: paper, tape, scissors, two minutes.",
+"""def rings(half_twists, lanes):          # cut into lanes, then follow every lane around
+    todo, count = set(range(lanes)), 0
+    while todo:
+        lane = start = min(todo)
+        while True:
+            todo.discard(lane)
+            if half_twists % 2: lane = lanes - 1 - lane      # half a twist swaps the sides
+            if lane == start: break
+        count += 1
+    return count
+print("half a twist, cut along the middle:", rings(1, 2))
+print("the long ring has 4 half twists, cut again:", rings(4, 2))
+""","This ring is called a Möbius strip.",["mobius strip","möbius strip","paper trick","topology"],"#math #puzzle #mobius #shorts"),
+"s89":("This car has square wheels. Can it drive smoothly? #math #physics",
+"On a flat road, every quarter turn is a bump. But on a road made of upside-down chains, the axles stay at exactly the same height all the time.",
+"""from math import cosh, sinh, sqrt, asinh
+half = 1                                     # half the side of a square wheel
+for i in range(6):
+    x = i / 5 * asinh(1)                     # from the top of a bump down into the gap
+    road = sqrt(2) - cosh(x)                 # a hanging chain, upside down
+    wheel = sqrt(half ** 2 + sinh(x) ** 2)   # from the road straight up to the axle
+    print("road", round(road, 3), "+ wheel", round(wheel, 3), "= axle", round(road + wheel, 3))
+""","You can ride a real one: a bike with square wheels and a road like this are at Macalester College in Minnesota. Mathematician Stan Wagon and bike mechanic Loren Kellen built the first one in 1997.",["square wheels","catenary","hanging chain","physics"],"#math #physics #engineering #shorts"),
+"s90":("Cut way off center… can 2 people still share it fairly? #pizza #math",
+"Eight slices, all cut through one point far from the middle. Every slice has a different size. Take turns, slice by slice around the pizza, and you both get exactly half. Even the crust is shared fairly.",
+"""from math import cos, sin, pi, sqrt
+R, off, first = 1, 0.45, 0.3                 # pizza, how far off center, first cut
+N, share = 20000, [0, 0]
+for k in range(8):
+    for i in range(N):
+        a = first + (k + (i + 0.5) / N) * pi / 4
+        r = sqrt(R * R - (off * sin(a)) ** 2) - off * cos(a)      # from the point to the crust
+        share[k % 2] += r * r / 2 * pi / 4 / N
+print([round(100 * s / (pi * R * R), 3) for s in share], "percent")
+""","The cuts have to cross in one point, with equal angles between them. This is called the pizza theorem: en.wikipedia.org/wiki/Pizza_theorem",["pizza theorem","fair share","pizza math"],"#pizza #math #puzzle #shorts"),
+"s91":("Orange ring or Earth ring… which has more volume? #math #puzzle",
+"Drill through the middle of a ball until the ring that's left is exactly 2 inches high. Do it with an orange and with the whole Earth: both rings have the same volume. The Earth's ring is 25,000 miles around, but thinner than an atom.",
+"""from math import pi
+h, n = 2, 20000                              # height of the ring in inches, layers
+for R in (1.5, 10, 300):                     # an orange, a beach ball, a hot-air balloon
+    hole = R * R - h * h / 4                 # radius of the hole, squared
+    volume = 0
+    for i in range(n):
+        z = (i + 0.5) / n * h - h / 2
+        volume += pi * (R * R - z * z - hole) * h / n
+    print("radius", R, "inches: ring of", round(volume, 4), "cubic inches")
+""","This is known as the napkin ring problem.",["napkin ring problem","volume","sphere","earth"],"#math #puzzle #geometry #shorts"),
+"s92":("Can you split this cake fairly with just 1 straight cut? #cake #math #puzzle",
+"Somebody already took a crooked piece out of the middle. Cut through the middle of the cake and the middle of the hole, and both sides are exactly the same.",
+"""from math import cos, sin, radians
+n, turn, sides = 1000, radians(27), {True: 0, False: 0}
+hx, hy = 1.25, 0.72                          # the middle of the missing piece
+for i in range(n):
+    for j in range(n):
+        x, y = 6 * ((i + 0.5) / n - 0.5), 4.7 * ((j + 0.5) / n - 0.5)
+        a = (x - hx) * cos(turn) + (y - hy) * sin(turn)
+        b = (y - hy) * cos(turn) - (x - hx) * sin(turn)
+        eaten = int(abs(a) / 0.975) == 0 and int(abs(b) / 0.625) == 0
+        side = hx * y - hy * x               # which side of the cut?
+        if not eaten: sides[side == abs(side)] += 1
+print("crumbs on each side:", list(sides.values()))
+""","Why it works: every straight line through the middle of a rectangle cuts it in half. So both sides lose the same amount.",["fair share","cake puzzle","one cut"],"#cake #math #puzzle #shorts"),
+"s94":("Cut a paper roll at an angle and unroll it: what shape is the edge? #math",
+"A straight cut through a roll of wrapping paper, and a curved edge on the table. It's the same curve as a pure sound. Try it: roll up a sheet of paper tightly and cut it at an angle.",
+"""from math import sin, pi
+radius, tilt = 2, 0.6                        # the roll, and how slanted the cut is
+for i in range(25):
+    way = i / 24 * 2 * 2 * pi * radius       # two turns, unrolled
+    height = radius * tilt * sin(way / radius)
+    print(" " * round(20 + 14 * height) + "o")
+""","The curve is called a sine wave.",["sine wave","wrapping paper","paper trick"],"#math #sinewave #puzzle #shorts"),
+"s95":("Can you cut this brownie into 4 equal pieces of the same shape? #math #puzzle",
+"A brownie in the shape of an L. The four pieces have to be exactly the same: same size, same shape.",
+"""from itertools import combinations
+box = [(x, y) for x in range(4) for y in range(4)]
+brownie = set(box) - {(2, 2), (3, 2), (2, 3), (3, 3)}
+small = [{(x + a, y + b) for a in (0, 1) for b in (0, 1)} - {(x + c, y + d)}
+         for x in range(3) for y in range(3) for c in (0, 1) for d in (0, 1)]
+small = [s for s in small if s.issubset(brownie)]
+ways = [w for w in combinations(small, 4) if set().union(*w) == brownie]
+print("ways to do it with little L's:", len(ways))
+""","Every little L can be cut the same way again, and again. Shapes like that are called rep-tiles.",["rep-tile","cut into 4 equal pieces","L shape puzzle"],"#math #puzzle #geometry #shorts"),
+"s93":("What's the most pieces of donut with just 3 cuts? #donut #math #puzzle",
+"Three straight cuts, one donut. Six is easy, nine is clever, and thirteen is the maximum. Tilt the knife, so that all three cuts cross in one point inside the dough. And yes, crumbs count.",
+"""def donut(cuts):                 # most pieces of a donut
+    return (cuts ** 3 + 3 * cuts ** 2 + 8 * cuts) // 6
+def cake(cuts):                  # most pieces of a cake, without a hole
+    return (cuts ** 3 + 5 * cuts + 6) // 6
+for cuts in range(1, 7):
+    print(cuts, "cuts: donut", donut(cuts), "pieces, cake", cake(cuts))
+""","The cuts in the video were found by a small search program: 13 pieces, with the smallest one as big as possible. It's still a crumb.\\n\\nMore: mathworld.wolfram.com/TorusCutting.html",["donut","torus cutting","3 cuts 13 pieces"],"#donut #math #puzzle #shorts"),
 }
 if __name__=="__main__":
     for k in sys.argv[1:] or M:

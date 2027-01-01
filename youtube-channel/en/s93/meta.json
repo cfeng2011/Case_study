@@ -1,0 +1,19 @@
+{
+ "title": "What's the most pieces of donut with just 3 cuts? #donut #math #puzzle",
+ "description": "Three straight cuts, one donut. Six is easy, nine is clever, and thirteen is the maximum. Tilt the knife, so that all three cuts cross in one point inside the dough. And yes, crumbs count.\n\nCheck it yourself (Python):\n\ndef donut(cuts):                 # most pieces of a donut\n    return (cuts ** 3 + 3 * cuts ** 2 + 8 * cuts) // 6\ndef cake(cuts):                  # most pieces of a cake, without a hole\n    return (cuts ** 3 + 5 * cuts + 6) // 6\nfor cuts in range(1, 7):\n    print(cuts, \"cuts: donut\", donut(cuts), \"pieces, cake\", cake(cuts))\n\nThe cuts in the video were found by a small search program: 13 pieces, with the smallest one as big as possible. It's still a crumb.\\n\\nMore: mathworld.wolfram.com/TorusCutting.html\n\nAnimation generated with code. Narration is an AI voice.\n\n#donut #math #puzzle #shorts",
+ "tags": [
+  "math",
+  "math puzzle",
+  "puzzle",
+  "brain teaser",
+  "guess the answer",
+  "geometry",
+  "riddle",
+  "3d animation",
+  "shorts",
+  "donut",
+  "torus cutting",
+  "3 cuts 13 pieces"
+ ],
+ "chapters": {}
+}
