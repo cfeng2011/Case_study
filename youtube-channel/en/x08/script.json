@@ -1,0 +1,446 @@
+[
+[
+"o1",
+"Is there an A in your country's name?"
+],
+[
+"o2",
+"Mmm! A!"
+],
+[
+"o3",
+"Then it's gone! One letter, and one hundred sixty-six countries have just disappeared."
+],
+[
+"o4",
+"And there are twenty-five more letters. In the end, only one country is left."
+],
+[
+"o5",
+"So find yours. Now!"
+],
+[
+"r1",
+"I'm on a diet. I only eat letters."
+],
+[
+"r2",
+"This is Bob. He's a black hole. And these are the twenty-six letters. They come out one by one. If your country has that letter, Bob eats it. The last country wins."
+],
+[
+"r3",
+"Easy! I'm taking a really, really long name! Saint Vincent and the Grenadines! It can lose a few letters!"
+],
+[
+"r4",
+"That's not how it works, Gut. Every letter is a handle. And Bob needs only one handle to grab you."
+],
+[
+"r5",
+"Saint Vincent and the Grenadines has twelve different letters. So that's twelve handles!"
+],
+[
+"r6",
+"I'm taking Fiji. F, I, J. Only three handles. No country has fewer."
+],
+[
+"x1",
+"X!"
+],
+[
+"x2",
+"Only two countries in the whole world have an X. Do you know them?"
+],
+[
+"x3",
+"Mexico! And Luxembourg!"
+],
+[
+"x4",
+"Last time, Mexico beat Bob. This time, it's gone with the very first ball."
+],
+[
+"x5",
+"Adiós!"
+],
+[
+"y1",
+"Y!"
+],
+[
+"y2",
+"Why? I don't know why!"
+],
+[
+"y3",
+"No, Gut. The letter Y."
+],
+[
+"y4",
+"Italy. Germany. Egypt. Norway. Twenty countries, gone."
+],
+[
+"y5",
+"But only one country in the world starts with a Y. Yemen."
+],
+[
+"b1",
+"B! Like Bob!"
+],
+[
+"b2",
+"Brazil. Belgium. Cuba. Lebanon. Forty-three countries!"
+],
+[
+"b3",
+"But Saint Vincent is still here!"
+],
+[
+"j1",
+"J!"
+],
+[
+"j2",
+"Ha! Fiji! Fiji has a J!"
+],
+[
+"j3",
+"Japan. Jordan. Jamaica. Tajikistan. And Fiji."
+],
+[
+"j4",
+"Three handles: gone! Twelve handles: still here! I'm a genius!"
+],
+[
+"j5",
+"You're lucky. To survive four balls with twelve handles, that's a chance of one in fifteen."
+],
+[
+"a1",
+"A!"
+],
+[
+"a2",
+"Oh no."
+],
+[
+"a3",
+"The United States. China. India. Russia. France. Canada. Australia. One hundred eleven countries, with one single ball!"
+],
+[
+"a4",
+"Saint Vincent! And the Grenadines!"
+],
+[
+"a5",
+"Only fourteen are left. Is yours still there? No? Then pick a new one!"
+],
+[
+"a6",
+"Togo! Three handles! See? I'm learning!"
+],
+[
+"a7",
+"That's actually a good pick. I'm taking Peru."
+],
+[
+"s1",
+"S!"
+],
+[
+"s2",
+"Who has an S? Quick!"
+],
+[
+"s3",
+"Sweden. The Philippines. Comoros. Lesotho. Timor-Leste. And Liechtenstein!"
+],
+[
+"v1",
+"V!"
+],
+[
+"v2",
+"Hello? Anybody?"
+],
+[
+"v3",
+"Nobody has a V. Bad luck, Bob."
+],
+[
+"t1",
+"T! Finally!"
+],
+[
+"t2",
+"The United Kingdom. Montenegro. And Togo."
+],
+[
+"t3",
+"My three handles!"
+],
+[
+"t4",
+"Okay. Greece! They have gyros!"
+],
+[
+"n1",
+"N!"
+],
+[
+"n2",
+"Goodbye, Niger. Now there are only four left."
+],
+[
+"g1",
+"G!"
+],
+[
+"g2",
+"G? Like Gut?"
+],
+[
+"g3",
+"Like Greece."
+],
+[
+"g4",
+"My gyros! Okay, okay. Morocco! They have couscous!"
+],
+[
+"f1",
+"Three countries are left. And now look at their letters. It's beautiful!"
+],
+[
+"f2",
+"Chile and Morocco share a C. Chile and Peru share an E. And Morocco and Peru share an R."
+],
+[
+"f3",
+"So if one of these three balls comes, the game is over at once. C: Peru wins. E: Morocco wins. R: Chile wins."
+],
+[
+"f4",
+"But Chile has the most handles. Its chance to win is only one in four."
+],
+[
+"f5",
+"E! E! E!"
+],
+[
+"f6",
+"C! C! C!"
+],
+[
+"f7",
+"R!"
+],
+[
+"f8",
+"No!"
+],
+[
+"f9",
+"Chile! Nobody picked Chile. And Chile wins!"
+],
+[
+"l1",
+"Ha! Your Fiji was gone after four balls! Math doesn't work!"
+],
+[
+"l2",
+"It does. Fiji was the best pick of all. But even a good bet can lose. So you can't judge it by one game."
+],
+[
+"l3",
+"That's why I checked all of them. There are four hundred three septillion different orders."
+],
+[
+"l4",
+"That takes forever!"
+],
+[
+"l5",
+"There's a trick. It doesn't matter in which order the letters came out. It only matters which ones are still inside. And that's only sixty-seven million cases."
+],
+[
+"l6",
+"And here's the result. Fiji wins more often than any other country: eleven percent. Togo: ten. Peru: three and a half. And Chile? One in one hundred fourteen."
+],
+[
+"l7",
+"But there's somebody who wins even more often."
+],
+[
+"l8",
+"Me!"
+],
+[
+"l9",
+"In thirty percent of the games, the last countries go together. And nobody is left."
+],
+[
+"z1",
+"And now it gets strange. Eighty-four countries never win. In none of these games. Their chance is exactly zero."
+],
+[
+"z2",
+"Come on! Anybody can be lucky!"
+],
+[
+"z3",
+"Not Somalia. Because another country is hiding inside. Look! Mali!"
+],
+[
+"z4",
+"Every ball that hits Mali hits Somalia, too. So Somalia can never be the last one."
+],
+[
+"z5",
+"Inside Romania, there's Oman. Inside Nigeria, there's Niger."
+],
+[
+"z6",
+"And the letters can be in any order. You can even use them twice. Portugal: Togo. Germany: Yemen. Pakistan: Spain. And inside the United States: India, Sudan, and Tunisia!"
+],
+[
+"z7",
+"And Australia?"
+],
+[
+"z8",
+"Austria."
+],
+[
+"z9",
+"I knew it! It's the same country!"
+],
+[
+"z10",
+"It's not the same country, Gut."
+],
+[
+"z11",
+"But nobody beats the Democratic Republic of the Congo. Seventy-four other countries are hiding in that name!"
+],
+[
+"z12",
+"That's not a name. That's a suitcase!"
+],
+[
+"z13",
+"So who's hiding in your country? Pause here, and look it up."
+],
+[
+"u1",
+"I want a rematch! Upside down!"
+],
+[
+"u2",
+"Okay. Now you need the letter. If you don't have it, you're gone."
+],
+[
+"u3",
+"Fiji! Short names are good! I've learned that!"
+],
+[
+"u4",
+"Not this time. Now you want as many letters as you can get. I'm taking the Democratic Republic of the Congo!"
+],
+[
+"u5",
+"Q!"
+],
+[
+"u6",
+"Uh-oh."
+],
+[
+"u7",
+"One ball. One hundred ninety-one countries!"
+],
+[
+"u8",
+"Only four countries have a Q. Iraq. Qatar. Mozambique. And Equatorial Guinea."
+],
+[
+"u9",
+"U!"
+],
+[
+"u10",
+"Bye, Iraq. Bye, Qatar."
+],
+[
+"u11",
+"Z!"
+],
+[
+"u12",
+"Mozambique wins!"
+],
+[
+"u13",
+"And you lost again!"
+],
+[
+"u14",
+"Yes. And I would take the Congo again. Every single time."
+],
+[
+"q1",
+"I don't like luck. I want to choose the letters myself!"
+],
+[
+"q2",
+"Good idea! Here's a puzzle. You want to get rid of one hundred ninety-four countries, so that only one is left. How many letters do you need? A: four. B: nine. Or C: fourteen?"
+],
+[
+"q3",
+"A! Only four!"
+],
+[
+"q4",
+"First, the A."
+],
+[
+"q5",
+"Then the E."
+],
+[
+"q6",
+"The O."
+],
+[
+"q7",
+"And the I."
+],
+[
+"q8",
+"Cyprus! The only country in the world without an A, E, I, or O."
+],
+[
+"q9",
+"So that's what the Y is good for!"
+],
+[
+"q10",
+"And three letters are never enough. I tried all two thousand six hundred combinations."
+],
+[
+"k1",
+"Now it's your turn. Which letters leave only your country? Write them in the comments. The shortest list wins!"
+],
+[
+"k2",
+"And if it doesn't work, somebody is hiding in your country."
+],
+[
+"k3",
+"B. U. R. P."
+],
+[
+"k4",
+"At least he can spell."
+]
+]
