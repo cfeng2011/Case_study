@@ -522,6 +522,12 @@ print("Bounce number", bounces, "reaches the Moon.")
 for n in (10, 50, 100, 199, 200):
     print(n, "bounces:", f"{start * 1.1 ** n / 1000:,.2f} km")
 ""","No real ball can do this: every bounce loses a bit of energy, so 100 percent is already impossible. Ten percent more, two hundred times, is a factor of 190 million.",["bounce","exponential growth","to the moon","what if"],"#physics #satisfying #3danimation #shorts"),
+"s122":("How many balloons do you need to fly? 🎈 10? 100? 1,000? #physics #satisfying #3danimation",
+"Ten balloons, a hundred, a thousand ... and Yellow is still sitting on the scale. Make your guess, then watch the numbers. (Please do not try this. Getting down is the hard part.)",
+"""lift = 10                 # grams, one normal 11 inch party balloon filled with helium
+for kilos in (4, 25, 60, 80):
+    print(kilos, "kg:", f"{kilos * 1000 // lift:,}", "balloons")
+""","Ten grams is the lift of an 11 inch latex balloon in the helium chart of burton + BURTON, a balloon supplier. The strings would add some weight, so take a few more. The bunch in the animation really has 6,000 balloons in it.",["helium balloons","how many balloons to lift a person","fly with balloons","up"],"#physics #satisfying #3danimation #shorts"),
 }
 SENT={"s69","s70","s76","s77","s81","s85","s87","s88","s89","s104"}      # uploaded before the market check of 1 Jan: unchanged
 def tags(k,h):

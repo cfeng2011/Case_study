@@ -1,0 +1,23 @@
+{
+ "title": "How many balloons do you need to fly? 🎈 10? 100? 1,000? #physics #satisfying #3danimation",
+ "description": "Ten balloons, a hundred, a thousand ... and Yellow is still sitting on the scale. Make your guess, then watch the numbers. (Please do not try this. Getting down is the hard part.)\n\nCheck it yourself (Python):\n\nlift = 10                 # grams, one normal 11 inch party balloon filled with helium\nfor kilos in (4, 25, 60, 80):\n    print(kilos, \"kg:\", f\"{kilos * 1000 // lift:,}\", \"balloons\")\n\nTen grams is the lift of an 11 inch latex balloon in the helium chart of burton + BURTON, a balloon supplier. The strings would add some weight, so take a few more. The bunch in the animation really has 6,000 balloons in it.\n\nAnimation generated with code. Narration is an AI voice.\n\n#physics #satisfying #3danimation #shorts",
+ "tags": [
+  "math",
+  "math puzzle",
+  "puzzle",
+  "brain teaser",
+  "guess the answer",
+  "geometry",
+  "riddle",
+  "3d animation",
+  "shorts",
+  "helium balloons",
+  "how many balloons to lift a person",
+  "fly with balloons",
+  "up",
+  "3d animation",
+  "satisfying",
+  "physics simulation"
+ ],
+ "chapters": {}
+}
