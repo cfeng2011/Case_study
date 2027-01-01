@@ -1,5 +1,5 @@
-"""x21: which countries fit into an outline, exactly as they are? The outline and the tile as pictures (10 km a pixel); their overlap for every place at once by Fourier, in steps of 3 degrees.
-python3 fit21.py OUTLINE one CODE… | many CODE… (each as many copies as one after the other finds a place) | all CODE,CODE,… (greedy, the largest first)"""
+"""x22: which countries fit into an outline, exactly as they are? The outline and the tile as pictures (10 km a pixel); their overlap for every place at once by Fourier, in steps of 3 degrees.
+python3 fit22.py OUTLINE one CODE… | many CODE… (each as many copies as one after the other finds a place) | all CODE,CODE,… (greedy, the largest first)"""
 import sys,os,math,json; FD=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[FD+"/../b3",FD+"/../x09"]
 import numpy as np,skia
 import tiles as TL,lands as LA

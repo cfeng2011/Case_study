@@ -1,10 +1,10 @@
-"""x21: do all these countries fit into the outline at the same time? Guided local search: everything lies in the box with overlaps; again and again one tile that overlaps jumps to the place (every place, many directions, by Fourier) where its weighted overlap is smallest; overlaps that stay become more expensive.
-python3 nest21.py OUTLINE N|CODE:COUNT,CODE,… [km per pixel] [minutes] [seed] [start.json]  → $WORK/x21/nest_OUTLINE_N.json when nothing overlaps any more"""
+"""x22: do all these countries fit into the outline at the same time? Guided local search: everything lies in the box with overlaps; again and again one tile that overlaps jumps to the place (every place, many directions, by Fourier) where its weighted overlap is smallest; overlaps that stay become more expensive.
+python3 nest22.py OUTLINE N|CODE:COUNT,CODE,… [km per pixel] [minutes] [seed] [start.json]  → $WORK/x21/nest_OUTLINE_N.json when nothing overlaps any more"""
 import sys,os,math,json,time; FD=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[FD,FD+"/../b3",FD+"/../x09"]
 import numpy as np,skia
 from scipy import fft as F,ndimage as nd
 import tiles as TL
-from fit21 import Box,shape,WH,BL
+from fit22 import Box,shape,WH,BL
 def pic(w,h,f): q=skia.Surface(w,h); c=q.getCanvas(); f(c); return q.makeImageSnapshot().toarray()[:,:,0]
 class Nest:
     def __init__(s,name,L,g=12.,seed=0,lim=110,rmin=0.,start=None):

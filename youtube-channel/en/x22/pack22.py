@@ -1,10 +1,10 @@
-"""x21: the N smallest countries into an outline, the largest first, every one where it touches the most (greedy; overlap and contact for all places at once by Fourier).
-python3 pack21.py OUTLINE N [km per pixel] [step in degrees] [variant] → $WORK/x21/pack_OUTLINE_N_V.json [(code, x, y, angle)] + who found no place"""
+"""x22: the N smallest countries into an outline, the largest first, every one where it touches the most (greedy; overlap and contact for all places at once by Fourier).
+python3 pack22.py OUTLINE N [km per pixel] [step in degrees] [variant] → $WORK/x21/pack_OUTLINE_N_V.json [(code, x, y, angle)] + who found no place"""
 import sys,os,math,json,time; FD=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[FD,FD+"/../b3",FD+"/../x09"]
 import numpy as np,skia
 from scipy import fft as F,ndimage as nd
 import tiles as TL
-from fit21 import Box,shape,WH,BL
+from fit22 import Box,shape,WH,BL
 def mask(w,h,f,lim): q=skia.Surface(w,h); c=q.getCanvas(); f(c); return q.makeImageSnapshot().toarray()[:,:,0]>lim
 def run(name,N,g=9.,step=6,var=0,codes=None,say=True,lim=70):
     D=TL.load(list(json.load(open(FD+"/../x19/people.json")))); b=Box(name,g); order=codes or sorted([c for c in D if c!=name],key=lambda c:D[c]["km2"])[:N]; rg=np.random.default_rng(var); L=sorted(order,key=lambda c:-D[c]["km2"]*(1+.12*rg.normal() if var else 1)); miss=[]; z0=time.time()

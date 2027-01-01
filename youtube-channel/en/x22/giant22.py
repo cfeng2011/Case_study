@@ -1,10 +1,10 @@
-"""x21: does ONE big country fit into the outline? All places, 3 degrees at a time on a coarse grid; then the six best directions again in steps of .5 degrees on a fine grid. Prints how much of it always stays outside and keeps the best place.
-python3 giant21.py OUTLINE CODE…  → $WORK/x21/giant_OUTLINE.json"""
+"""x22: does ONE big country fit into the outline? All places, 3 degrees at a time on a coarse grid; then the six best directions again in steps of .5 degrees on a fine grid. Prints how much of it always stays outside and keeps the best place.
+python3 giant22.py OUTLINE CODE…  → $WORK/x21/giant_OUTLINE.json"""
 import sys,os,math,json,time; FD=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[FD,FD+"/../b3",FD+"/../x09"]
 import numpy as np,skia
 from scipy import fft as F
 import tiles as TL
-from fit21 import Box,shape,WH,BL
+from fit22 import Box,shape,WH,BL
 def pic(w,h,f): q=skia.Surface(w,h); c=q.getCanvas(); f(c); return q.makeImageSnapshot().toarray()[:,:,0]
 def level(name,code,dirs,g):
     """the smallest area outside for every direction: [(km² outside, x, y, direction)]; pixels count by how much they are covered"""
