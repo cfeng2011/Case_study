@@ -550,6 +550,17 @@ print(f"{math.pi / 6 * d ** 3 / 1e9:.2f} billion cubic km of water")
 print(f"{(d / 12742) ** 3:.2%} of Earth's volume")
 print(f"sea on a basketball: {3.7 / 6371 * 120:.2f} mm deep")
 ""","The sea looks endless because it covers 71% of the globe, but on average it is only 3.7 km deep. Earth is 12,742 km across.",["water on earth","all the water in one ball","scale comparison","earth"],"#math #satisfying #3danimation #shorts"),
+"s126":("How fast must you throw a ball to hit YOURSELF in the back? 🌍 #physics #space #3danimation",
+"Throw it, and it lands. Throw it harder, and it lands further away. But the Earth is round, so there is a speed where the ground curves away just as fast as the ball falls ...",
+"""from math import pi, sqrt
+GM, earth, start = 398_600, 6_371, 6_371 + 400        # km; thrown from the height of the Space Station, no air
+mph = 1.609344 / 3600                                 # one mile per hour in km per second
+for speed in (6_000, 12_000, 16_500, 17_000):
+    a = 1 / (2 / start - (speed * mph) ** 2 / GM)     # half the length of the path around the Earth's center
+    low, lap = 2 * a - start - earth, 2 * pi * sqrt(a ** 3 / GM) / 60
+    print(f"{speed:,} mph: lowest point {low:,.0f} km, {'lands' if low == -abs(low) else f'back after {lap:.0f} minutes'}")
+print(f"never comes back: {sqrt(2 * GM / start) / mph:,.0f} mph")
+""","Isaac Newton had this idea more than 300 years ago, with a cannon on a very high mountain. Yellow is the only thing that is not to scale.",["orbit","newtons cannonball","space station","how satellites stay up"],"#physics #space #3danimation #shorts"),
 }
 SENT={"s69","s70","s76","s77","s81","s85","s87","s88","s89","s104"}      # uploaded before the market check of 1 Jan: unchanged
 def tags(k,h):

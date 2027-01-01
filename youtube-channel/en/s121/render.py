@@ -8,6 +8,7 @@ def km(n):
     if h<1000: return f"{h:.0f} m"
     h/=1000; k=10**max(0,len(str(int(h)))-3); return f"{h:.1f} km" if h<10 else f"{int(h/k)*k:,} km"
 class S121(Real):
+    SUB="More like this?"
     THINK=.05; SUBT="moon"; SUBD=.9; BY=420; FOLLOW=""; HOLD={"q":.15,"b":.2,"c":.9,"d":2.3}
     BEATS=dict(z0=("b","Zero"),z50=("b","Fifty"),z90=("b","Ninety"),z100=("b","One"),but=("c","But"),ten=("c","Ten"),after=("d","After"),moon=("d","the Moon"))
     def draw(s,c,t):

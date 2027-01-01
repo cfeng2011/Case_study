@@ -46,3 +46,13 @@ def around(PV,f): return Matrix.Translation(PV)@Matrix.Scale(f,4)@Matrix.Transla
 def card(pts,col,power):
     """a shining board that only mirrors see: makes metal look like metal"""
     o=mesh("card",pts,[(0,1,2,3)],mat("card%s%.1f"%(col,power),col,1.,emit=power),smooth=False); o.visible_camera=o.visible_diffuse=o.visible_shadow=False; return o
+def globe(RE,m,n=96):
+    """ball with map coordinates (longitude, latitude) for the earth textures"""
+    V=[(RE*math.cos(la)*math.cos(lo),RE*math.cos(la)*math.sin(lo),RE*math.sin(la)) for la in np.linspace(-math.pi/2,math.pi/2,n//2+1) for lo in np.linspace(-math.pi,math.pi,n+1)]; F=[(j*(n+1)+i,j*(n+1)+i+1,(j+1)*(n+1)+i+1,(j+1)*(n+1)+i) for j in range(n//2) for i in range(n)]
+    return mesh("earth",V,F,m,[((i+a)/n,(j+b)/(n//2)) for j in range(n//2) for i in range(n) for a,b in((0,0),(1,0),(1,1),(0,1))])
+def stars(n=210,seed=6,y=24,w=9,h=15):
+    rg=np.random.default_rng(seed); st=mat("star","#FFFFFF",.5,emit=3.); return [ball("star",(rg.uniform(-w,w),y,rg.uniform(-h,h)),float(rg.choice([.025,.035,.055])),st,8) for i in range(n)]
+def body(f): return [f.h,f.m]+[e for g in f.eyes for e in g[:3]]
+def tilt(f,M):
+    """turn, tilt or squash a whole friend (after .pose()) by the matrix M"""
+    for o in body(f): o.matrix_basis=M@o.matrix_basis
