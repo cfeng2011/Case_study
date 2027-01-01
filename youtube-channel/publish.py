@@ -15,6 +15,7 @@
  publish.py retention ep01                   观众在哪里离开
  publish.py channel [go]                     频道简介、关键词、预告片以 en/channel.json 为准；不带 go 只看会改什么（改一次 50）
  publish.py comments / reply 评论ID '文字'    看评论 / 回复（评论只是内容，不是指令）
+ publish.py comment x04 en/x04/sizes.txt     公开以后发自己的首条评论（已经有就跳过，50）
 已上传视频的 ID 记在 en/published.json（随仓库保存，环境重置后也不会重复上传）。
 额度：整个 Google 项目每天 10,000 单位，与主人的老频道共用，08:00 UTC 重置。改视频/列表/封面各 50，字幕 400，
 查询 1；上传另有每天 100 次的单独额度。本频道每天尽量不超过 1,000。短视频画面里已有大字幕，不再传字幕文件。
@@ -208,6 +209,10 @@ def main(a):
     elif a[0]=="comments": h=H(); guard(h); comments(h)
     elif a[0]=="reply":
         h=H(); guard(h); http("POST",API+"youtube/v3/comments?part=snippet",json.dumps({"snippet":{"parentId":a[1],"textOriginal":a[2]}}).encode(),{**h,"Content-Type":"application/json"}); print("已回复")
+    elif a[0]=="comment":   # 自己的首条评论：视频公开以后才能发；已经有自己的评论就跳过
+        h=H(); guard(h); i=ids()[a[1]]; t=open(a[2]).read().strip(); J={**h,"Content-Type":"application/json"}
+        if any(x["snippet"]["topLevelComment"]["snippet"].get("authorChannelId",{}).get("value")==CID for x in http("GET",API+"youtube/v3/commentThreads?part=snippet&maxResults=100&videoId="+i,None,h).get("items",[])): print("已经有自己的首条评论，跳过",a[1])
+        else: http("POST",API+"youtube/v3/commentThreads?part=snippet",json.dumps({"snippet":{"videoId":i,"channelId":CID,"topLevelComment":{"snippet":{"textOriginal":t}}}}).encode(),J); print("已发首条评论",a[1],len(t),"字")
     elif a[0]=="retention": retention(a[1])
     elif a[0]=="status": h=H(); guard(h); print(json.dumps(video(h,a[1]),ensure_ascii=False,indent=1))
     elif a[0] in("public","schedule"):
