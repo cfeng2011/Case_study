@@ -58,8 +58,9 @@ def band(total,L,hits=(),rise=(),roll=(),mode=lambda t:"show",key=lambda t:0,fan
     for a,z,g in roll:
         tq=a; j=0
         while tq<z: u=(tq-a)/(z-a); add(tq,get(snare_,j%4),g*(.06+.34*u**1.5)*(1 if j%2 else .85),.12*(-1)**j); j%4==0 and add(tq,get(timp_,38 if j%8 else 36,.5),g*(.05+.20*u**1.3),0.); tq+=.0625; j+=1
-    for a,g in hits:
-        C,r=chord(a+.02,mode,key); add(a,get(kick_),g*.9); add(a,get(crash_),g*.26,.2); add(a,get(timp_,int(near(r,38))),g*.55); add(a,get(fbass_,int(near(r,38)),.4),g*.5); [add(a+.003*j,get(horn_,int(near(c,m)),.42,False,j),g*.20,p) for j,(c,m,p) in enumerate(((C[0],60,-.4),(C[1],65,.1),(C[2],69,.4),(C[0],77,-.1)))]
+    for a,g,*m_ in hits:      # (second, loudness, how much brass and cymbal: less while Bob calls)
+        m_=m_[0] if m_ else 1.
+        C,r=chord(a+.02,mode,key); add(a,get(kick_),g*.9); add(a,get(crash_),g*.26*m_,.2); add(a,get(timp_,int(near(r,38))),g*.55); add(a,get(fbass_,int(near(r,38)),.4),g*.5); [add(a+.003*j,get(horn_,int(near(c,m)),.42,False,j),g*.20*m_,p) for j,(c,m,p) in enumerate(((C[0],60,-.4),(C[1],65,.1),(C[2],69,.4),(C[0],77,-.1)))]
     for a,g in fan:      # da-da-da-daaa: triplets up the chord, then two long chords
         k=key(a)
         for j,(q,M,d) in enumerate(((0,(65,69,72),.14),(.333,(65,69,72),.14),(.667,(65,69,72),.14),(1,(69,72,77),.42),(2,(65,69,72),.14),(2.333,(69,72,77),.14),(2.667,(72,77,81),.14),(3,(74,77,82),.42),(4,(76,79,84),.42),(5,(77,81,89),1.5))): [add(a+q*B,get(horn_,m+k,d+.06,False,i),g*.26,(-.35,.35,0)[i]) for i,m in enumerate(M)]; add(a+q*B,get(snare_,j%4),g*.18); q in(1,3,5) and (add(a+q*B,get(timp_,41+k if q!=3 else 36+k),g*.6),add(a+q*B,get(crash_),g*.18,.2))

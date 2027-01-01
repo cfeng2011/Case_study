@@ -89,7 +89,7 @@ def atlas(w,mood,eyes):
         for i in range(N9):
             b,a=divmod(i,m); X,Y=a*cw+cw/2,b*ch+ch/2; g.save(); g.clipRect(skia.Rect.MakeXYWH(a*cw,b*ch,cw,ch)); guest16(g,CC9[i],X,Y+w*.03,w,mood) if eyes else cardf(g,CC9[i],X,Y,w,sh=False); g.restore()
         _AT[k]=(g_.makeImageSnapshot().withDefaultMipmaps(),cw,ch,m,w)
-        while len(_AT)>14: _AT.popitem(last=False)
+        while len(_AT)>3 and (len(_AT)>14 or sum(z[0].width()*z[0].height() for z in _AT.values())>80e6): _AT.popitem(last=False)      # at most ≈ 430 MB for every process
     _AT.move_to_end(k); return _AT[k]
 def flock(c,m0,cc,x,y,w,rot,mood,g,a=1.):
     """draws flags: cc countries, x y middle, w width, rot radians, mood, g = with eyes and legs"""

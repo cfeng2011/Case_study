@@ -18,7 +18,7 @@ class Game(Sound,Scenes,Flat):
     def video(s,only="",pool=4):
         """pieces of exactly six seconds; only = "A-B": just draw the pieces between these seconds; KEEP=1 keeps what is there"""
         import show,time; from multiprocessing import get_context; n=int(s.total*s.FP); m=6*s.FP; K=-(-n//m); show._S=s; os.makedirs(s.out,exist_ok=True); lo,hi=(float(x) for x in only.split("-")) if only else (0,1e9); J=[i for i in range(K) if lo<=i*6<hi and not(os.environ.get("KEEP") and os.path.exists(f"{s.out}/c{i:03}.mp4"))]; z=time.time()
-        with get_context("fork").Pool(int(os.environ.get("POOL",pool))) as p: p.starmap(show._go,[(i,i*m,min(n,i*m+m),s.out) for i in J],chunksize=1)
+        with get_context("fork").Pool(int(os.environ.get("POOL",pool)),maxtasksperchild=3) as p: p.starmap(show._go,[(i,i*m,min(n,i*m+m),s.out) for i in J],chunksize=1)
         print(len(J),"pieces drawn in",round(time.time()-z),"s",flush=True)
         if only: return
         open(s.out+"/l.txt","w").write("".join(f"file c{i:03}.mp4\n" for i in range(K))); s.track(s.out); f=f"{s.d}/{s.name}.mp4"

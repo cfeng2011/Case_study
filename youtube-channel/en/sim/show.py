@@ -141,7 +141,7 @@ class Show(lib.Episode):
     # ---- sound: voice, the simulation's notes (quieter under the voice), interface sounds, a soft pad
     def track(s,out):
         n=int(s.total*SR); v=np.zeros(n+2*SR,np.float32)
-        for k,_ in s.sc: y=np.frombuffer(subprocess.check_output(["ffmpeg","-v","error","-i",f"{s.d}/audio/{k}.mp3","-f","f32le","-ac","1","-ar",str(SR),"-"]),np.float32); i=int(s.t0[k]*SR); v[i:i+len(y)]+=y
+        for k,_ in s.sc: y=np.frombuffer(subprocess.check_output(["ffmpeg","-v","error","-i",f"{s.d}/audio/{k}.mp3","-f","f32le","-ac","1","-ar",str(SR),"-"]),np.float32); i=int(s.t0[k]*SR); v[i:i+len(y)]+=y*getattr(s,"VG",{}).get(k,1.)
         v=v[:n]; loud=np.abs(v)>.02; v=v*(.16/max(1e-6,math.sqrt((v[loud]**2).mean()))); q=np.convolve(np.add.reduceat(np.abs(v),np.arange(0,n,480)),np.ones(25)/25,"same")/480; duck=1-.62*np.clip(np.interp(np.arange(n),np.arange(len(q))*480,q)/.05,0,1)
         ev=[z for r in s.R for z in r.sound() if r.T.q-.2<=z[0]<r.T.end]+[z for r in s.R if r.T.has("y") for z in r.bonus_sound() if r.T.end<=z[0]<r.T.last]+s.extra_sound(); x=mix(s.total,ev)*s.SIMVOL*duck[:,None].astype(np.float32); ui=[]
         for a,k in s.UI:

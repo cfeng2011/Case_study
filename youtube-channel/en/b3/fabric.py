@@ -75,7 +75,9 @@ class Fab(Kit):
     def flat(s,key,w,h,f):
         """a picture that is drawn once for every size of the film"""
         k=(key,round(s.m0,3))
-        if k not in s._im: q=surf(int(w*s.m0),int(h*s.m0)); g=q.getCanvas(); g.clear(skia.ColorTRANSPARENT); g.scale(s.m0,s.m0); f(g); s._im[k]=q.makeImageSnapshot()
+        if k in s._im: s._im[k]=s._im.pop(k); return s._im[k]
+        q=surf(int(w*s.m0),int(h*s.m0)); g=q.getCanvas(); g.clear(skia.ColorTRANSPARENT); g.scale(s.m0,s.m0); f(g); s._im[k]=q.makeImageSnapshot()
+        while len(s._im)>8 and sum(z.width()*z.height() for z in s._im.values())>60e6: s._im.pop(next(iter(s._im)))      # a zooming camera makes a new size for every picture: keep at most 240 MB
         return s._im[k]
     def put(s,c,im,x=0.,y=0.,a=1.): c.save(); c.translate(x,y); c.scale(1/s.m0,1/s.m0); c.drawImage(im,0,0,skia.SamplingOptions(skia.FilterMode.kLinear),skia.Paint(Alphaf=a)); c.restore()
     def sayf(s,c,t,who_,xc,tipx,y,sz=36,mx=20,keys=(),only=None,**k):

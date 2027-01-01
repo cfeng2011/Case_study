@@ -40,6 +40,7 @@ def gulp_(s=1.):
 def jet_(d=2.4): u=tt_(d); n=np.random.default_rng(8).normal(size=len(u)); v=u/d; y=res(n,500+900*np.sin(np.pi*v),1.2); return (y/np.abs(y).max()*np.sin(np.pi*v)**1.3).astype(np.float32)
 def school_(d=1.1): u=tt_(d); y=sum(np.sin(math.tau*f*u)*a for f,a in((1870,1.),(2810,.7),(4420,.45),(5650,.3)))*(.55+.45*np.sign(np.sin(math.tau*19*u))); return (y*np.minimum(1,u/.01)*np.minimum(1,(d-u)/.25).clip(0)*.35).astype(np.float32)
 class Sound:
+    VG={k:1.28 if k in("f1","f3","f4","f5","f7","f9","f10","f11","f14","f15","f18","f19","f23","f28","f29","f30","f33","f37") else 1.55 for k in AT if k.startswith("f")}      # the calls are a little louder
     def sounds(s):
         E=[]; add=lambda *v: E.append(v); fx=lambda t,y,g,p=0.: s.fx.append((t,y,g,p)); OH=crowd_(1.3,"ooh",30,7); AW=crowd_(1.7,"aww",30,9); YE=[crowd_(2.4+.5*j,"yeah",34+6*j,j+1) for j in range(3)]; TH=thump_(); ST_=stamp_(); FK,LD=flick_(),land_(); CL=[clink_(3500+420*j,j) for j in range(5)]
         def bells(t,M=(72,76,79),g=.3,d=.1): [add(t+d*i,"bell",note(t,m),g,(-.3,.3)[i%2]) for i,m in enumerate(M)]
@@ -106,7 +107,7 @@ class Sound:
         for e in words.SEQ:      # everybody who talks gets a quiet band
             if len(e)==4 and not e[0].startswith("f"): at(AT[e[0]]-.08,INFO); at(Z_(e[0])+.06,ROOM)
         for r,(sp,up,ld) in FL.items():
-            d=ld-up; at(up,FLY); q=.45+.35*min(1.,r/20); r!=33 and roll.append((max(up,ld-2.2),ld-.03,q)); hits.append((ld,.34+.20*min(1.,r/16)+.22*(r in(10,22,26,30,33,37)))); at(ld,GAME); r in(10,20,26) and rise.append((up+.1,ld,.16))
+            d=ld-up; at(up,FLY); q=.45+.35*min(1.,r/20); r!=33 and roll.append((max(up,ld-2.2),ld-.03,q)); hits.append((ld,.34+.20*min(1.,r/16)+.22*(r in(10,22,26,30,33,37)),.38)); at(ld,GAME); r in(10,20,26) and rise.append((up+.1,ld,.16))
         for N,sc,a,b in STG:
             if N=="rule": at(a,INFO); hits.append((a+.06,.6))
             elif N in("quiz1","quiz2"): at(a,QUIZ); k=dict(quiz1="o6",quiz2="g1")[N]; at(AT[k]-.05,QUIZ); q0,q1=ask(sc); at(q0,ASK_); rise.append((q1-1.2,q1,.18)); at(q1,INFO)
