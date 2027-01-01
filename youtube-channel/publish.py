@@ -24,7 +24,7 @@ import re,sys,os,fcntl,json,base64,hashlib,secrets,time,calendar,csv,urllib.pars
 # 两个频道，用环境变量 CH 选；目录、令牌、排期、账本完全分开。不写 CH = Gut vs Math（en/）；CH=cvg = Countries vs Gravity（cvg/，国家和地图）
 # CID=None：频道还没核对过，除了 auth-url、exchange、check 以外全部拒绝
 KANAL={"gut":("Gut vs Math","UCh9LSitt9MMANiQwdHPRsOQ","PLG0laYoqEM-Q","en","gutvsmath-youtube",True),      # @gutvsmathlab；播放列表 Episodes
-"cvg":("Countries vs Gravity",None,None,"cvg","countriesvsgravity-youtube",False)}      # @countriesvsgravity；最后一项：手机号认证过才能传自定义封面
+"cvg":(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"cvg/name.txt")).read().strip(),None,None,"cvg","countriesvsgravity-youtube",False)}      # @countriesvsgravity；最后一项：手机号认证过才能传自定义封面
 NAME,CID,PL,SUB,CFG,THUMB=KANAL[os.environ.get("CH","gut")]
 D=os.path.dirname(os.path.abspath(__file__))+"/"+SUB
 C=os.path.expanduser("~/.config/"+CFG); API="https://www.googleapis.com/"

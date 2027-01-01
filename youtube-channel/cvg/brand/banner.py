@@ -26,6 +26,6 @@ for code in big:
 F=os.environ["S"]+"/fonts/pop/"; f=[x for x in os.listdir(F) if "ExtraBold" in x and "Italic" not in x] or [x for x in os.listdir(F) if "Bold" in x and "Italic" not in x]; tf=skia.Typeface.MakeFromFile(F+f[0])
 def word(t,x,y,sz,col,st):
     fo=skia.Font(tf,sz); b=skia.TextBlob.MakeFromString(t,fo); w=fo.measureText(t); c.drawTextBlob(b,x-w/2,y,skia.Paint(AntiAlias=True,Color=H("#1B1246"),Style=skia.Paint.kStroke_Style,StrokeWidth=st,StrokeJoin=skia.Paint.kRound_Join)); c.drawTextBlob(b,x-w/2,y,skia.Paint(AntiAlias=True,Color=H(col))); return w
-w1=word("COUNTRIES",CX,CY-18,196,"#FFFFFF",44); w2=word("vs GRAVITY",CX,CY+122,138,"#FFE14A",38); w3=word("195 countries. Real shapes. Real physics.",CX,CY+188,46,"#FFFFFF",20); print("widths",w1,w2,w3,"tiles",k)
+N_=open(B+"/../name.txt").read().split(); w1=word(N_[0].upper(),CX,CY-18,196,"#FFFFFF",44); w2=word(" ".join(N_[1:-1])+" "+N_[-1].upper(),CX,CY+122,138,"#FFE14A",38); w3=word("195 countries. Real shapes. Real physics.",CX,CY+188,46,"#FFFFFF",20); print("widths",w1,w2,w3,"tiles",k)
 if len(sys.argv)>2: g=skia.Paint(Color=skia.ColorRED,Style=skia.Paint.kStroke_Style,StrokeWidth=3); c.drawRect(skia.Rect.MakeXYWH(507,508.5,1546,423),g); c.drawRect(skia.Rect.MakeXYWH(0,508.5,2560,423),g)
 s.makeImageSnapshot().save(sys.argv[1],skia.kPNG)

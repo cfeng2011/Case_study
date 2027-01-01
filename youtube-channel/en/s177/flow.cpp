@@ -1,0 +1,23 @@
+// Water that is sucked into an S-shaped sprinkler, seen from above: a two-dimensional flow (lattice Boltzmann, regularized, with a small-eddy model) around and inside the two arms and the hub.
+// flow OUT RE STEPS [drag of the water in the hub] [strength of the small-eddy model] [push that moves the fast water to the outer side of the bend: in a round pipe two small whirls do that, a flat flow does not have them] -> OUT.bin (nx ny, then ux uy of the last step, mean of the last tenth) and the spin of the water that enters the hub. One unit = S cells; the same shape as in shape.py
+#include <cstdio>
+#include <cstdlib>
+#include <cmath>
+#include <vector>
+#include <string>
+using namespace std; typedef float F;
+const double S=80, RI=.16, RO=.235, HI=.56, HO=.635, XB=1.25, RB=.50, YE=.85, RS=.34; const int NX=352,NY=224;
+static double arm(double x,double y,bool&open){ // distance to the middle line of the right arm; open: beyond the nozzle
+  open=false; double d=1e9; if(x<=XB) d=min(d,hypot(x-max(.30,min(XB,x)),y)); double cx=XB,cy=-RB; double a=atan2(y-cy,x-cx); if(a>=0&&a<=M_PI/2) d=min(d,fabs(hypot(x-cx,y-cy)-RB)); double X=XB+RB; if(y<=-RB&&y>=-YE) d=min(d,fabs(x-X)); if(y<-YE&&fabs(x-X)<RO+.02&&y>-YE-.3) open=true; return d; }
+int main(int c,char**v){ string out=v[1]; double Re=atof(v[2]); int N=atoi(v[3]); double AL=c>4?atof(v[4]):0.,CS=c>5?atof(v[5]):.10,GA=c>6?atof(v[6]):0.; double U=.05,w=2*RI*S,nu=U*w/Re,tp=3*nu+.5,dum=0;
+  int ex[9]={0,1,0,-1,0,1,-1,-1,1},ey[9]={0,0,1,0,-1,1,1,-1,-1},op[9]={0,3,4,1,2,7,8,5,6}; double W[9]={4./9,1./9,1./9,1./9,1./9,1./36,1./36,1./36,1./36}; int n=NX*NY; vector<char> sol(n,0); vector<F> sk(n,0); double A=0;
+  for(int j=0;j<NY;j++)for(int i=0;i<NX;i++){ double x=(i-NX/2+.5)/S,y=(j-NY/2+.5)/S; bool o1,o2; double d1=arm(x,y,o1),d2=arm(-x,-y,o2),r=hypot(x,y); bool ch=(d1<RI)||(d2<RI),wa=(d1<RO&&!o1)||(d2<RO&&!o2); bool s=false; if(r<HI) s=false; else if(r<HO) s=!ch; else s=wa&&!ch; sol[j*NX+i]=s; if(r<RS){ double g=1-pow(r/RS,4); sk[j*NX+i]=g; A+=g; } }
+  double sig=2*w*U/A; vector<F> f(9*n),g(9*n); for(int k=0;k<n;k++)for(int q=0;q<9;q++) f[9*k+q]=W[q]; vector<double> mx(n,0),my(n,0); int m=0; vector<F> ux(n,0),uy(n,0);
+  for(int t=0;t<N;t++){ double ramp=min(1.,t/4000.);
+    for(int j=0;j<NY;j++)for(int i=0;i<NX;i++){ int k=j*NX+i; if(sol[k]) continue; F*p=&f[9*k]; double r=0,x=0,y=0; for(int q=0;q<9;q++){ r+=p[q]; x+=p[q]*ex[q]; y+=p[q]*ey[q]; } x/=r; y/=r; bool b=i==0||j==0||i==NX-1||j==NY-1; if(b){ r=1; } ux[k]=x; uy[k]=y; double e[9],u2=1.5*(x*x+y*y); for(int q=0;q<9;q++){ double z=3*(ex[q]*x+ey[q]*y); e[q]=W[q]*r*(1+z+.5*z*z-u2); } double h[9]; if(b) for(int q=0;q<9;q++) h[q]=e[q]; else { double pxx=0,pxy=0,pyy=0; for(int q=0;q<9;q++){ double z=p[q]-e[q]; pxx+=z*ex[q]*ex[q]; pxy+=z*ex[q]*ey[q]; pyy+=z*ey[q]*ey[q]; } double Q=sqrt(pxx*pxx+2*pxy*pxy+pyy*pyy),te=.5*(tp+sqrt(tp*tp+18*1.41421*CS*CS*Q/r)),om=1-1/te; for(int q=0;q<9;q++) h[q]=e[q]+om*W[q]*4.5*((ex[q]*ex[q]-1./3)*pxx+2*ex[q]*ey[q]*pxy+(ey[q]*ey[q]-1./3)*pyy); } double z=1-sig*ramp*sk[k]; if(GA>0){ double X=(i-NX/2+.5)/S,Y=(j-NY/2+.5)/S; if(fabs(X)>.70&&fabs(X)<XB&&fabs(Y)<RI){ double fx=-GA*ramp*Y/RI; for(int q=0;q<9;q++) h[q]+=3*W[q]*r*fx*ex[q]; } } if(AL>0&&hypot((i-NX/2+.5)/S,(j-NY/2+.5)/S)<HI) for(int q=0;q<9;q++) h[q]-=3*W[q]*r*AL*(x*ex[q]+y*ey[q]); 
+      for(int q=0;q<9;q++){ int a=i+ex[q],bb=j+ey[q]; if(a<0||bb<0||a>=NX||bb>=NY) continue; int l=bb*NX+a; if(sol[l]) g[9*k+op[q]]=h[q]*z; else g[9*l+q]=h[q]*z; } }
+    for(int j=0;j<NY;j++)for(int i=0;i<NX;i++) if(i==0||j==0||i==NX-1||j==NY-1){ int k=j*NX+i; for(int q=0;q<9;q++){ int a=i-ex[q],bb=j-ey[q]; if(a<0||bb<0||a>=NX||bb>=NY) g[9*k+q]=W[q]; } }
+    f.swap(g); if(t>=N-N/10){ for(int k=0;k<n;k++){ mx[k]+=ux[k]; my[k]+=uy[k]; } m++; }
+    if(t%6000==5999||t==N-1){ double q1=0,l1=0,um=0,ho=0; int i0=NX/2+(int)(HI*S)+2; for(int j=0;j<NY;j++){ int k=j*NX+i0; double y=(j-NY/2+.5)/S; if(!sol[k]&&fabs(y)<RI){ q1+=-ux[k]; l1+=-ux[k]*(y)*fabs(ux[k]); um=max(um,(double)-ux[k]); } } double lz=0,mm=0; for(int j=0;j<NY;j++)for(int i=0;i<NX;i++){ double x=(i-NX/2+.5)/S,y=(j-NY/2+.5)/S; if(hypot(x,y)<HI&&!sol[j*NX+i]){ lz+=x*uy[j*NX+i]-y*ux[j*NX+i]; mm+=1; } } printf("step %d  flow per arm %.3f (wanted %.3f)  fastest %.4f  jet off the middle by %.3f of the channel  mean spin of the water in the hub %.5f\n",t+1,q1,w*U,um,l1/(q1*um+1e-9)/(2*RI),lz/mm/U); fflush(stdout); }
+  }
+  FILE*o=fopen((out+".bin").c_str(),"wb"); int d[2]={NX,NY}; fwrite(d,4,2,o); for(int k=0;k<n;k++){ F a=ux[k]/U,b=uy[k]/U; if(sol[k]) a=b=NAN; fwrite(&a,4,1,o); fwrite(&b,4,1,o); } for(int k=0;k<n;k++){ F a=mx[k]/m/U,b=my[k]/m/U; if(sol[k]) a=b=NAN; fwrite(&a,4,1,o); fwrite(&b,4,1,o); } fclose(o); return 0; }

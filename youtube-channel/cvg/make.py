@@ -2,7 +2,7 @@
 python3 cvg/make.py : writes cvg/NAME/meta.json (own text, sources and licenses), links film, thumbnail, voice; prints what is too long or still names the other channel
 python3 cvg/make.py plan 2027-01-02 : writes cvg/plan.json: one Short a day, two long films a week, never two of a kind in a row"""
 import json,os,re,sys,datetime as dt
-C=os.path.dirname(os.path.abspath(__file__)); E=C+"/../en"
+C=os.path.dirname(os.path.abspath(__file__)); E=C+"/../en"; NAME=open(C+"/name.txt").read().strip()      # the name of the channel stands in name.txt
 # data behind every film; the license texts were read at the source on 1 Jan 2027
 T=dict(
 ne="Map: Natural Earth (public domain). Morocco and Western Sahara: contains information from world-countries (https://github.com/mledoze/countries), which is made available here under the Open Database License (ODbL). Parts that the map lists on their own (like Somaliland, Northern Cyprus or Crimea) belong to their UN member here.",
@@ -22,7 +22,7 @@ REST=[n for n in USE if n not in SHORTS+FILMS]
 def text(n):
     m=json.load(open(f"{E}/{n}/meta.json")); d=m["description"]
     if "@CHAPTERS@" in d: d=d.replace("@CHAPTERS@",open(f"{E}/{n}/chapters.txt").read().strip())
-    d=d.replace("6:50 Gut vs Math","6:50 The last bet").replace("the long videos on my channel, Gut vs Math","the long films on my channel, Countries vs Gravity").replace("on my channel, Gut vs Math","on my channel, Countries vs Gravity").replace("Guess first, then check.","Guess first!")
+    d=d.replace("6:50 Gut vs Math","6:50 The last bet").replace("the long videos on my channel, Gut vs Math","the long films on my channel, "+NAME).replace("on my channel, Gut vs Math","on my channel, "+NAME).replace("Guess first, then check.","Guess first!")
     d=re.sub(r"(?:Simulation and animation|Animation(?: and physics)?) (?:generated|made) with code\. Narration is an AI voice\.?","",d)
     for x in(r"Flags: flag-icons \(MIT(?: license)?\)\.?",r"Flags: drawings from Wikimedia Commons \(public domain\)\.?",r"Outlines: Natural Earth\.?(?=\n)",r"Map: Natural Earth, equal-area\.",r"Map: Natural Earth\. Drawings of the flags: Wikimedia Commons, public domain\."): d=re.sub(r"[ \t]*"+x,"",d)
     tags=re.search(r"\n(#\w+(?: #\w+)*)\s*$",d); d=d[:tags.start()] if tags else d; d=re.sub(r"\n{3,}","\n\n",d).strip()
