@@ -152,8 +152,10 @@ class Row18(Fab):
         """under the ground: Gut and Math, how many are left, and who was eaten in this round [(second, country)]"""
         x0,y0,x1,y1=372.,858.,1896.,1066.; rr(c,x0,y0,x1-x0,y1-y0,26,"#070C26",.80*a); rr(c,x0,y0,x1-x0,y1-y0,26,"#FFFFFF",.22*a,2.5); lt_=[z for z,_ in eaten if z<=t]; k=len(lt_); d=t-lt_[-1] if lt_ else 9.; g=1+.22*math.exp(-11*d)
         text(c,str(left-k),x0+118,y0+118,104*g,"#FFFFFF" if d>.12 else "#FF9AA4",a,900); text(c,lt,x0+118,y0+154,20,"#AFC0FF",a,800); b=(left-k)/195; rr(c,x0+28,y0+170,180,14,7,"#26305F",a); rr(c,x0+28,y0+170,max(8.,180*b),14,7,"#39D98A" if b>.5 else GOLD if b>.15 else RED,a); c.drawLine(x0+236,y0+20,x0+236,y1-20,P("#FFFFFF",.20*a,2)); n=total or len(eaten)
-        if not n: return
+        if not n:
+            xm=(x0+236+x1)/2; text(c,"ONLY ONE COUNTRY IS LEFT",xm,y0+34,24,GOLD,a,800); cardf(c,"ru",xm-120,y0+118,150,a,h=108,sh=False); text(c,"RUSSIA",xm-10+tw("RUSSIA",60,900)/2,y0+138,60,"#FFFFFF",a,900); return
         text(c,tt if k else "WHO IS EATEN NOW?",(x0+236+x1)/2,y0+32,22,GOLD if k else "#AFC0FF",a,800); nm=names if names is not None else (.27 if n<=17 else 0.); L=gridf(list(range(n)),(x0+256,y0+42,x1-16,y1-10),nm,.10 if n<30 else .07,row=(n+1)//2 if 12<n<20 else None,asp=.72)
+        if n==1: L=[((x0+236+x1)/2,y0+104,150.)]
         for j,(z,q) in enumerate(eaten):
             X,Y,w=L[j]
             if t<z: rr(c,X-w/2,Y-w*.36,w,w*.72,w*.06,"#FFFFFF",.07*a); continue
@@ -167,14 +169,14 @@ class Row18(Fab):
         """the stamp over the first country that is too big"""
         if not r.saved or t<r.bonk+.30: return
         C,px=r.view(t); q=r.saved; x=EX+(r.x[q]-C)*px; R=r.r[q]*px; a=min(1.,(r.t1+.3-t)/.25); y=max(300.,G-2.2*R-96); big(c,tx,x,y,66,t,r.bonk+.30,r.t1+.3,GREEN,out=13,rot=-6)
-    def talk(s,c,t,x0=372.,y=966.,w=1500.,sz=46,gk_={},mk_={}):
+    def talk(s,c,t,x0=372.,y=966.,w=1500.,sz=46,gk_={},mk_={},card=True):
         """Gut and Math in the corner; what they say stands beside them in large letters (for scenes without the board)"""
-        s.crew(c,t,gk_=gk_,mk_=mk_,bub=False)
+        s.crew(c,t,gk_=gk_,mk_=mk_,bub=False,card=card)
         for v,nm,col in(("G","GUT","#FF8A3C"),("M","MATH","#4D94FF")):
             q=talking(t,v,.02,.30)
             if q is None: continue
             P2=s.places(("say",q),lambda: [(a,digits(x)) for a,x in thoughts(q)]); j=max(0,sum(t>=p[0]-.06 for p in P2)-1); t0,tx=P2[j]; t1=P2[j+1][0]-.06 if j+1<len(P2) else Z_(q)+.30; g=min(1.,max(0.,(t-t0+.06)/.14)); a=max(0.,min(1.,(t1-t)/.15)); L=wrapf(tx,46).split("|"); z=min(sz,fit(max(L,key=len),sz,800,w-90)); ww=max(tw(k,z,800) for k in L)+76; h=len(L)*z*1.22+34; c.save(); c.translate(x0,y); c.scale(.9+.1*g,.9+.1*g); rr(c,0,-h/2,ww,h,26,"#FFFFFF",a); rr(c,0,-h/2,ww,h,26,col,a,5.); c.drawPath(skia.Path().moveTo(2,-20).lineTo(-26,-34).lineTo(2,10).close(),P("#FFFFFF",a)); rr(c,26,-h/2-19,tw(nm,24,900)+32,36,18,col,a); text(c,nm,42+tw(nm,24,900)/2,-h/2+8,24,"#FFFFFF",a,900); [text(c,k,38+tw(k,z,800)/2,-h/2+17+z*.95+i*z*1.22,z,"#15204A",a,800) for i,k in enumerate(L)]; c.restore()
-    def crew(s,c,t,keys=(),mx=18,sz=33,gk_={},mk_={},only=None,by=846.,bub=True):
+    def crew(s,c,t,keys=(),mx=18,sz=33,gk_={},mk_={},only=None,by=846.,bub=True,card=True):
         """Gut and Math in the corner, over Gut's head the country he has chosen"""
         p=s.pick(t); K={}; G_=lips(t,"G")
         if p:
@@ -182,7 +184,7 @@ class Row18(Fab):
             if 0<=d<2.4: K=dict(mood=-1.,shock=min(1.,max(0.,1.6-d*.6)),look=(.7,.3))
             elif p[0]<=t<p[0]+1.2: K=dict(mood=1.,cheer=.8)
         K.update(gk_); K.setdefault("look",(.8,.25)); gut(c,96,1072,196,t,say=G_,**K); mth(c,258,1072,196,t,say=lips(t,"M"),**{"look":(.7,.25),**mk_})
-        if p and not talking(t,"G",.02,.3) and not talking(t,"M",.02,.3): s.pickcard(c,t,p,*((96,812) if bub else (480,966)))
+        if p and card and not talking(t,"G",.02,.3) and not talking(t,"M",.02,.3): s.pickcard(c,t,p,*((96,812) if bub else (480,966)))
         for w,x in(("G",100.),("M",262.)) if bub else (): s.saynum(c,t,w,210.,x,by+18,sz,mx,keys)
     def pickcard(s,c,t,p,x,y,k=1.):
         a,q,z=p; u=pop(t,a,.25,.3)*k; out=t>=z
@@ -195,7 +197,7 @@ class Row18(Fab):
         P2=s.places(("say",q),lambda: [(a,digits(x)) for a,x in thoughts(q)]); j=max(0,sum(t>=p[0]-.06 for p in P2)-1); t0,tx=P2[j]; t1=P2[j+1][0]-.06 if j+1<len(P2) else Z_(q)+.30; u=t-t0+(.06 if j else 0.); g=min(1.,max(0.,u/.14)); g*=1+.18*math.sin(g*PI); bubf(c,wrapf(tx,max(mx,len(tx)/3.3)),xc,tipx,y,sz,max(0.,min(1.,(t1-t)/.15)),g,x0=x0,**k)
     def facts(s,c,t,x,y,w,rows,end,sz=40,col="#0A1030"):
         """a small board: rows [(second, flag code or number of a thing or None, words, number, color)]"""
-        h=sz*1.62; n=sum(t>=z[0] for z in rows); a=min(1.,(end-t)/.2)
+        rows=sorted(rows,key=lambda z:z[0]); h=sz*1.62; n=sum(t>=z[0] for z in rows); a=min(1.,(end-t)/.2)
         if not n or a<=0: return
         u=pop(t,rows[0][0],.2,.1); H=h*len(rows)+20; c.save(); c.translate(x+w/2,y+H/2); c.scale(u,u); c.translate(-w/2,-H/2); rr(c,0,0,w,H,22,col,.90*a); rr(c,0,0,w,H,22,"#FFFFFF",.35*a,2.5)
         for j,(z,q,tx,num,k) in enumerate(rows):

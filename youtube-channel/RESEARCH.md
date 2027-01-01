@@ -1,3 +1,22 @@
+# If this is bigger than your country: size elimination (1 Jan 2027, 18:00 UTC)
+Official search, videos longer than 3 minutes from channels with fewer than 20,000 subscribers; middle = half of the videos got more views than this.
+
+| Question to the search | Middle | Over 5,000 views |
+|---|---|---|
+| if your country is smaller than this, it's out | **34,966** | **85 %** |
+| if this is bigger than your country, it's deleted | 5,499 | 52 % |
+| one marble per million people, race | 5,579 | 51 % |
+| US states that almost existed | 196 | 20 % |
+| one state is fake | 82 | 15 % |
+
+- "If your country is smaller than this" is the best result of all questions so far. Hits of very small channels: [If Your Country's Tallest Building Is Too Short](https://www.youtube.com/watch?v=bua9WCxQwng) 326,530 views (1,740 subscribers), "If a City Has More People Than Your Country, It's Deleted" 280,537 (Eight Billion Dots, 3,530), "If a Brazilian State Is Bigger Than Your Country, It's Deleted" 244,862 (GeoMorph, 1,230), "If a US State Is RICHER Than Your Country, It's Deleted" 233,864 (Globe Referee, 490), "If Your Country's Tallest Statue Is Too Short" 197,728, "If the Ball Hits Your Country (Big Countries Get Extra Lives)" 183,190.
+- Related hits: "How Many Countries Fit Inside INDIA by POPULATION?" 491,774, "What If The USA and Canada Merged" 375,343, "January 1 Is NOT New Year in These Countries" 306,809, "How Many Countries Fit Inside Mars?" 109,441, [Why Arkansas Is the Opposite of Every U.S. State](https://www.youtube.com/watch?v=F2r1M-2gBBs) 210,241.
+- Fake states are weak on the whole; single hits are [One US State Is FAKE](https://www.youtube.com/watch?v=qQJXvrCL9nw) 47,346 and [TWO US States Are FAKE](https://www.youtube.com/watch?v=2E-2UvEl17w) 36,724.
+
+**Decided:** x18 is "If this airport is bigger than your country, it's deleted", with fourteen different things instead of one list, countries as balls of true size, a character for everything that eats, and an ending nobody expects (Pluto). If it works, the same engine makes a series: things that cost more than a country makes in a year, schools and cities with more people than a country.
+
+---
+
 # US states, missing pieces, and everybody on Earth (1 Jan 2027, 17:00 UTC)
 Official search, channels under 20,000 subscribers, longer than 3 minutes, published since 1 Oct 2026.
 
