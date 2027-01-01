@@ -10,3 +10,5 @@ en/x04/art/
 en/x05/art/
 # Lichtwege um das Schwarze Loch: entstehen in 2 s mit en/x07/lens.cpp
 en/x07/lens.npz
+# Grenzen als Punkte auf der Kugel: entstehen mit en/x09/geo9.py
+en/x09/geo.npz

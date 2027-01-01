@@ -93,7 +93,7 @@ class SceneC(SceneB):
         g<.3 and (s.duo(c,t,1.,200.,1720.,1060.,300.,cards=False),s.says(c,t,300.,720.,46,22,1)); t>ts+1.18 and c.drawRect(skia.Rect.MakeWH(1920,1080),P("#020104",min(1.,(t-ts-1.18)/.06)))
 class Scenes(SceneC):
     def draw(s,c,t):
-        c.clear(skia.ColorBLACK); k=max(0,next((i for i in range(len(STG)) if STG[i][2]<=t<STG[i][3]),len(STG)-1)); N,sc,a,b=STG[k]; al_=fade(t,a-.001 if k==0 else a,b+.05 if k+1<len(STG) else b+9,.16,.14); flip=0.
+        M_=c.getTotalMatrix(); s.m0=math.hypot(M_.getScaleX(),M_.getSkewY()); c.clear(skia.ColorBLACK); k=max(0,next((i for i in range(len(STG)) if STG[i][2]<=t<STG[i][3]),len(STG)-1)); N,sc,a,b=STG[k]; al_=fade(t,a-.001 if k==0 else a,b+.05 if k+1<len(STG) else b+9,.16,.14); flip=0.
         if "u1" in AT: q=W("u1","Upside",-.05); flip=180*(float(sm(t,q,.45))-float(sm(t,AT["u2"]-.15,.45)))
         if flip: c.save(); c.translate(960,540); c.rotate(flip); z=1-.16*math.sin(math.radians(min(flip,180))); c.scale(z,z); c.translate(-960,-540)
         s.back(c,t,PALOF.get(sc,0)); getattr(s,"do_"+N)(c,t,a,b,al_)

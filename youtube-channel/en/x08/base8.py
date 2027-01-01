@@ -160,7 +160,7 @@ def tile(c,ch,x,y,s_,col="#FFFFFF",bg="#26305F",a=1.,edge="#9FB0FF",rot=0.,handl
 _SPR={}
 def small(c,i,x,y,R,roll=0.,a=1.,ex=1.):
     """a small flag ball: the shader draws it once for every size, then it is only moved and turned"""
-    r=R*abs(c.getTotalMatrix().getScaleX()); k=max(18,int(math.ceil(math.log(max(8.,r))/math.log(1.13)))); q=_SPR.get((i,k))
+    M_=c.getTotalMatrix(); r=R*math.hypot(M_.getScaleX(),M_.getSkewY()); k=max(18,int(math.ceil(math.log(max(8.,r))/math.log(1.13)))); q=_SPR.get((i,k))
     if q is None: z=1.13**k; n=int(2*z+8); g=surf(n,n); h=g.getCanvas(); h.clear(skia.ColorTRANSPARENT); flag(h,flagim(i),n/2,n/2,z,0.,0.,.14,1.,.8); q=_SPR[i,k]=(g.makeImageSnapshot().withDefaultMipmaps(),z,n)
     im,z,n=q; m=n/2*R/z; p=skia.Paint(AntiAlias=True,Alphaf=a); ex!=1. and p.setColorFilter(skia.ColorFilters.Blend(skia.Color4f(min(1.,ex),min(1.,ex),min(1.,ex),1.).toColor(),skia.BlendMode.kModulate)); c.save(); c.translate(x,y); c.rotate(math.degrees(roll)); c.drawImageRect(im,skia.Rect.MakeLTRB(-m,-m,m,m),SP,p); c.restore()
 SMALL=56.

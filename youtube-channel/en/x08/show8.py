@@ -89,9 +89,9 @@ class Show8:
     def setup(s): s.sky=Sky(9); s._bg={}; lips(0,"M"); s.lay={}
     def back(s,c,t,k=0):
         """colors of the scene, and big letters that float far behind"""
-        m=c.getTotalMatrix().getScaleX(); key=(round(abs(m),3),k)
+        m=s.m0; key=(round(m,3),k)
         if key not in s._bg:
-            m=abs(m); q=surf(int(2040*m),int(1080*m)); g=q.getCanvas(); g.scale(m,m); g.clear(0xFF070B22); g.scale(2040/1920,1); s.sky.draw(g,3.+k*7,k*300.,*PAL[k]); rg=np.random.default_rng(k+4); L=list(rg.permutation(list(A8.ABC26)))
+            q=surf(int(2040*m),int(1080*m)); g=q.getCanvas(); g.scale(m,m); g.clear(0xFF070B22); g.scale(2040/1920,1); s.sky.draw(g,3.+k*7,k*300.,*PAL[k]); rg=np.random.default_rng(k+4); L=list(rg.permutation(list(A8.ABC26)))
             for j in range(16): g.save(); g.translate(120*(j%8)*2+rg.uniform(0,90)+30,270+540*(j//8)+rg.uniform(-130,130)); g.rotate(rg.uniform(-28,28)); z=rg.uniform(150,330); g.drawString(L[j],-z*.35,z*.35,font(z,900),P("#FFFFFF",.040)); g.restore()
             s._bg[key]=q.makeImageSnapshot()
         x=-60+56*math.sin(t*.05); c.drawImageRect(s._bg[key],skia.Rect.MakeXYWH(x,0,2040,1080),skia.SamplingOptions(skia.FilterMode.kLinear))
