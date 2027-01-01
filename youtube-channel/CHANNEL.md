@@ -14,7 +14,7 @@ Mission: let people see where their gut goes wrong, and let them check it themse
 
 ## Plan (changed 1 Jan 2027)
 - **Main line: long films of 7 to 12 minutes with all 195 countries, planets and 3D comparisons, above all battles and elimination** ("only one survives"): real physics, a score, real odds, "pick your country". Why: `RESEARCH.md`, 1 Jan: films like that are the only kind that new channels with under 20,000 subscribers regularly bring to 10,000 views and more. Goal: about one a day, up to two. What makes ours different: true numbers, every country named, two commentators who bet against each other, something to learn in every film.
-- Order of release: **x04 every country as its own planet** (7:36, 1 Jan 16:00 UTC), **x06 the planets eat each other** (10:28, 2 Jan 16:00), **x07 nine rules, one survivor** (10:08, 2 Jan 20:00), **x08 the letter lottery** (7:49, 3 Jan 16:00), **x05 the same land for every person** (7:11, 4 Jan 16:00), **x09 the laser** (7:56, 4 Jan 20:00). Then x10 (the sea rises until one country is left), x03 (the fastest things ever against a couch), x02 (one ant doubles every 3 seconds), x01 (12 cutting puzzles). More ideas: a marble race on the globe, escape from a black hole, every US state as a planet, secret twins, the real age of every country, viewers' own rules.
+- Order of release: **x04 every country as its own planet** (7:36, 1 Jan 16:00 UTC), **x06 the planets eat each other** (10:28, 2 Jan 16:00), **x07 nine rules, one survivor** (10:08, 2 Jan 20:00), **x08 the letter lottery** (7:49, 3 Jan 16:00), **x05 the same land for every person** (7:11, 4 Jan 16:00), **x09 the laser** (7:56, 4 Jan 20:00), **x10 too few neighbors** (chain reaction, 5 Jan 16:00). Then x11 (a rising sea, if we find an idea of our own), x03 (the fastest things ever against a couch), x02 (one ant doubles every 3 seconds), x01 (12 cutting puzzles). More ideas: a marble race on the globe, escape from a black hole, every US state as a planet, secret twins, the real age of every country, viewers' own rules.
 - Always the same characters: Gut (orange, bets with the stomach) and Math (a calculator) for the battles; Yellow, Pink, the cat, Anthony the ant and the Earth with a face for the others.
 - Every scene of a film that works alone also becomes a Short with a guess.
 - **Shorts are 3D puzzles you can touch with your eyes**: cut it, fold it, fit it, roll it. A table, three friends with party hats, one object, one question. Research on 31 Dec (see `RESEARCH.md`): cut-and-fit puzzles in 3D are by far the hottest maths format for new channels. No new probability puzzles.
@@ -162,6 +162,14 @@ All paths below `en/`. Folder names: `qNN` quiz, `epNN` single topic, `sNN` Shor
 - `lines.cpp` tests which countries a straight line hits: 40 million lines in a few minutes. Chance = rubber band around the country / equator (Crofton); the simulation agrees within 0.1%.
 - `globe9.py` has the camera and the `Line` class, `base9.py` the clock and all cuts, `show9.py` the lettering, lists, Bob's gun, questions; `scenes9a/b/c.py`; `sound9.py`.
 - `opposite.json` holds what is on the other side of the world for every country: use it to answer comments.
+
+### Too few neighbors (`en/x10/`, since 1 Jan 2027)
+- `neigh.py` has the 313 pairs of neighbors (`neighbors.json`) and plays the game; `strict()` checks that no country on the screen goes too early or too late. `python3 why.py Poland` tells the story of one country (who took it down): use it to answer comments.
+- `base10.py` holds the second at which every country goes and the cameras, `show10.py` the numbers, lists, cards and the pieces that jump into Bob's mouth, `scenes10a/b/c.py`, `sound10.py`.
+- `torus.cpp` + `donut.py` paint the donut planet (seven countries, all 21 pairs touch), `balls.py` made-up planets with 32, 100 or very many countries, `net10.py` the small network of friends.
+
+### Shared kit for films with a script (`en/b3/kit.py`, since x10)
+- The clock (`W(line, "words")` = second at which these words are spoken, `st(scene)`, `ask`), names and flags, cameras (`View`, `Glide`), bubbles, questions with three answers, countries cut out of the globe. A new film starts with `import words; from kit import *`.
 
 ### Checks: all must pass before upload
 - `./check.sh NAME …`: about -15 LUFS, peak below -1 dBFS, no black frames, no long silence.

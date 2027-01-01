@@ -1,0 +1,386 @@
+[
+[
+"o1",
+"If your country has fewer than two neighbors, it's deleted!"
+],
+[
+"o2",
+"Canada has only one. Gone!"
+],
+[
+"o3",
+"And now the USA has only one left. Gone!"
+],
+[
+"o4",
+"You can't just delete the USA!"
+],
+[
+"o5",
+"It's a chain reaction. One country falls, and takes the next one with it. And today, it hits the whole world."
+],
+[
+"o6",
+"One hundred ninety-five countries. Every round, you need one more neighbor. So find yours, now!"
+],
+[
+"o7",
+"And at the end, I'll show you a very strange planet, where nobody gets deleted."
+],
+[
+"r1",
+"I'm a black hole. I have zero neighbors."
+],
+[
+"r2",
+"Because you ate them, Bob!"
+],
+[
+"r3",
+"So now, everybody needs neighbors. Too few? Then you're lunch."
+],
+[
+"r4",
+"Here's how it works. Your neighbors are the countries that touch yours, on land. Bridges and tunnels don't count. In round one, you need one neighbor. In round two, two. And so on."
+],
+[
+"r5",
+"But watch out. When a country is gone, all its neighbors have one less. And then they might be next."
+],
+[
+"r6",
+"Easy! I'm taking Germany. It has nine neighbors!"
+],
+[
+"r7",
+"Not bad. I'm taking Uzbekistan."
+],
+[
+"r8",
+"Uzbeki... what? That only has five!"
+],
+[
+"r9",
+"Just wait."
+],
+[
+"a1",
+"Round one! You need one neighbor."
+],
+[
+"a2",
+"Bad news for the islands. But one of these three survives. A: Japan. B: Cuba. Or C: the United Kingdom?"
+],
+[
+"a3",
+"C! Northern Ireland is part of the United Kingdom. And it touches Ireland."
+],
+[
+"a4",
+"But Japan. The Philippines. Sri Lanka. Madagascar. Iceland. Cuba. Jamaica. New Zealand. All gone!"
+],
+[
+"a5",
+"Even Australia? That's a whole continent!"
+],
+[
+"a6",
+"A whole continent, and not one neighbor."
+],
+[
+"a7",
+"Thirty-nine gone. One hundred fifty-six left."
+],
+[
+"b1",
+"Round two! You need two."
+],
+[
+"b2",
+"Portugal only has Spain. Gone. Denmark only has Germany. Gone. Ireland and the United Kingdom only have each other. Gone!"
+],
+[
+"b3",
+"Vatican City and San Marino both sit inside Italy. And Lesotho sits inside South Africa. Gone!"
+],
+[
+"b4",
+"And Canada only has the United States."
+],
+[
+"b5",
+"Stop! What about Hans Island?"
+],
+[
+"b6",
+"Good one! Hans Island is a tiny rock in the Arctic. One part belongs to Canada, the other part to Greenland. That's a real border!"
+],
+[
+"b7",
+"But Greenland governs itself. So here, it doesn't count as Denmark. If it did, this little rock would save Canada. And even the USA! For exactly one round."
+],
+[
+"b8",
+"Too bad."
+],
+[
+"b9",
+"So the USA is gone, too. And it goes on. Indonesia loses Timor-Leste and Papua New Guinea. Gone! And that takes down Malaysia."
+],
+[
+"b10",
+"One hundred thirty-six left."
+],
+[
+"c1",
+"Round three! You need three."
+],
+[
+"c2",
+"That's bad for everybody who's stuck between two countries. Nepal. Bhutan. Mongolia. Moldova. Liechtenstein. Andorra."
+],
+[
+"c3",
+"Uruguay. Mexico. Morocco. The Netherlands. Sweden. Twenty-nine countries in one bite!"
+],
+[
+"c4",
+"But Spain is safe! It has four neighbors."
+],
+[
+"c5",
+"It had four. Portugal is gone. Andorra is gone. Morocco is gone. Only France is left. Goodbye, Spain!"
+],
+[
+"c6",
+"And Saudi Arabia had seven. Now it has two."
+],
+[
+"c7",
+"Ninety-eight left."
+],
+[
+"d1",
+"Ninety-eight? That's half the world! This is going to take all day."
+],
+[
+"d2",
+"Really? Then guess! In round four, you need four neighbors. How many countries are left after that? A: seventy-five. B: forty-five. Or C: thirteen?"
+],
+[
+"d3",
+"C! Only thirteen!"
+],
+[
+"d4",
+"What? How?"
+],
+[
+"d5",
+"Let's watch it in slow motion."
+],
+[
+"e1",
+"Round four! You need four."
+],
+[
+"e2",
+"South America. Chile only has three. Gone. Colombia, Venezuela, Paraguay. Gone. And that takes down Argentina, Peru, and Bolivia."
+],
+[
+"e3",
+"Now Brazil. It had ten neighbors. But only one is left. Who is it? A: Ecuador. B: France. Or C: Uruguay?"
+],
+[
+"e4",
+"B! France!"
+],
+[
+"e5",
+"France? That's on the other side of the ocean!"
+],
+[
+"e6",
+"But French Guiana is part of France. And it's right next to Brazil. France's longest border isn't with Spain. It's with Brazil!"
+],
+[
+"e7",
+"One neighbor. That's not enough. Now South America is empty. Except for a little piece of France."
+],
+[
+"f1",
+"Asia. India had six neighbors. Three are left. Gone! Vietnam. Thailand. Laos. Iraq."
+],
+[
+"g1",
+"But Europe is safe! Everybody has tons of neighbors there."
+],
+[
+"g2",
+"Belgium. Latvia. Greece. Bulgaria. Croatia."
+],
+[
+"g3",
+"Uh-oh."
+],
+[
+"g4",
+"And now France. It had ten neighbors. It still had four. But one of them was Brazil!"
+],
+[
+"g5",
+"France falls because of Brazil?"
+],
+[
+"g6",
+"Yes! Then Italy. Switzerland. Hungary."
+],
+[
+"g7",
+"Stay away from Germany!"
+],
+[
+"g8",
+"Austria. Ukraine. And... Germany."
+],
+[
+"g9",
+"No! My nine neighbors!"
+],
+[
+"g10",
+"And the last three: Poland, Czechia, and Slovakia. From Portugal to Ukraine, Europe is empty."
+],
+[
+"h1",
+"Africa fights the longest. Ghana. Egypt. Nigeria. Kenya. Sudan. Tanzania. DR Congo, with nine neighbors! South Africa."
+],
+[
+"h2",
+"And then there's one single country left in all of Africa. Botswana!"
+],
+[
+"h3",
+"Go, Botswana!"
+],
+[
+"h4",
+"It has zero neighbors."
+],
+[
+"h5",
+"Oh."
+],
+[
+"i1",
+"Eighty-five countries, in one chain reaction. And these thirteen are still here."
+],
+[
+"i2",
+"What? Uzbekistan is still there?"
+],
+[
+"i3",
+"Of course! France had ten neighbors. Kyrgyzstan only has four. But all four are still here."
+],
+[
+"i4",
+"So it's not about how many neighbors you have. It's about how many of them stay."
+],
+[
+"i5",
+"Scientists do the same with people. They take away everybody with too few friends, again and again. And the ones who are left can spread news better than the people with the most friends."
+],
+[
+"i6",
+"Pause here, and find your round. Then write it in the comments!"
+],
+[
+"j1",
+"New pick! China! Fourteen neighbors. Nobody has more!"
+],
+[
+"j2",
+"Round five! You need five."
+],
+[
+"j3",
+"Russia had fourteen, too. Now it has four. Gone! Armenia. Georgia. Kyrgyzstan. Tajikistan. Türkiye. Turkmenistan."
+],
+[
+"j4",
+"Ha! Only six are left, and China is still here!"
+],
+[
+"j5",
+"So is Uzbekistan. But look at your neighbors, Gut."
+],
+[
+"j6",
+"One. Two. Uh... where did everybody go?"
+],
+[
+"j7",
+"Zero. Nobody survives round five."
+],
+[
+"j8",
+"So... it's a tie?"
+],
+[
+"j9",
+"It's a tie."
+],
+[
+"k1",
+"That's not fair! Our world just has a bad map!"
+],
+[
+"k2",
+"Then let's find a better one. You've seen it many times. A soccer ball! Thirty-two countries, and every one has five or six neighbors. This planet survives round five."
+],
+[
+"k3",
+"Ha! Now do round six!"
+],
+[
+"k4",
+"Round six kills it. And not just this one. It kills every map you can draw on a ball. With a hundred countries, or a billion."
+],
+[
+"k5",
+"Because on a ball, the average is always less than six. So somebody has five or fewer. Bob eats them, and you get a new map, with the same problem. Until nothing is left."
+],
+[
+"k6",
+"So which planet survives round six? A: a bigger one. B: one with more countries. Or C: a donut?"
+],
+[
+"k7",
+"C! A donut!"
+],
+[
+"k8",
+"Seven countries. And every one of them touches all six others. Round six? Nobody has to go!"
+],
+[
+"k9",
+"I'm moving to the donut!"
+],
+[
+"l1",
+"Did somebody say... donut?"
+],
+[
+"l2",
+"Bob. No. Bob!"
+],
+[
+"l3",
+"Mmm. Tastes like seven countries."
+],
+[
+"l4",
+"Subscribe. I'm still hungry."
+]
+]

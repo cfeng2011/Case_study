@@ -1,3 +1,19 @@
+# Neighbors against a rising sea (1 Jan 2027, 11:00 UTC)
+Official search, channels under 20,000 subscribers, longer than 3 minutes.
+
+| Query | From small channels | Middle views | Over 5,000 views |
+|---|---|---|---|
+| if your country has too few neighbors, it's deleted | 49 of 50 | 12,305 | 71% |
+| the sea rises, which country survives | | 7,917 | 54% |
+
+- Neighbors: [Too Few Neighbours](https://www.youtube.com/watch?v=pg00p0Y_gSE) (The Map Purge) 28,852 views and 265 comments, [If Your Neighbour Is Deleted](https://www.youtube.com/watch?v=U8HtZZo6yP0) (Untaleables) 93,760, [Too Many Neighbours](https://www.youtube.com/watch?v=olqQJGuED4o) (Map Survivors) 6,478. None of them counts the chain reaction through, and none asks whether there is a map that survives.
+- Rising sea: [Map Tally](https://www.youtube.com/watch?v=fUhD7PAjLjg) 60,278, [Quiet Studio](https://www.youtube.com/watch?v=PcklksXPSjY) 40,492 in four days, [Rivals Anonymous](https://www.youtube.com/watch?v=b9X547i_uEo) 9,741, [a tsunami](https://www.youtube.com/watch?v=USigUA2WVok) 57,564.
+- Also strong: [How many countries fit inside INDIA by population?](https://www.youtube.com/watch?v=WCehiDoozgg) (The Geographist) 476,129 in six days with 2,050 subscribers.
+
+**Decided:** x10 is about neighbors: every round you need one more, and everybody who goes takes one away from others. It uses the globe of x09, every number on the screen is counted, and it ends with a question nobody else asks: is there a planet where nobody is deleted? (A donut.) The rising sea stays on the list as x11, but only with an idea of its own.
+
+---
+
 # Lines, letters, rising bars: which elimination works best (1 Jan 2027, 10:00 UTC)
 Official search, channels under 20,000 subscribers, longer than 3 minutes. 50 results per query.
 
@@ -13,7 +29,7 @@ Official search, channels under 20,000 subscribers, longer than 3 minutes. 50 re
 - Rising bar: [tallest building](https://www.youtube.com/watch?v=bua9WCxQwng) 324,677 from Built Big with 1,740 subscribers; the same channel has statues (197,018), fastest car (159,612) and trains (153,067).
 - New in late December: [every country has a missing piece](https://www.youtube.com/watch?v=eiAbmSyAIRU) 138,656, [real age of every country](https://www.youtube.com/watch?v=oe3t7fikj-E) 128,196, [draws the world from memory](https://www.youtube.com/watch?v=h971R-1Giyo) 104,096, [touch the smallest country](https://www.youtube.com/watch?v=6ivJvUpfPPQ) 79,415, [we deleted the alphabet](https://www.youtube.com/watch?v=NZTXG3n-keY) 75,983, [lost its last letter](https://www.youtube.com/watch?v=rfqCBzgLJbY) 63,882, [the water is rising](https://www.youtube.com/watch?v=z82T7SI6v60) 56,424.
 
-**Decided:** x08 (letters from a lottery machine) and x09 (a laser on the real globe) are made. Next: a rising sea over the real globe with real heights (x10), because it joins the rising bar with the map and we already have the globe. Jump heights and MrBeast are dropped.
+**Decided:** x08 (letters from a lottery machine) and x09 (a laser on the real globe) are made. The plan was a rising sea over the real globe with real heights next (changed one hour later, see above). Jump heights and MrBeast are dropped.
 
 ---
 

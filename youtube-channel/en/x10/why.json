@@ -1,0 +1,4428 @@
+{
+"ru": {
+"country": "Russia",
+"neighbors": 14,
+"names": [
+"Azerbaijan",
+"Belarus",
+"China",
+"Estonia",
+"Finland",
+"Georgia",
+"Kazakhstan",
+"Latvia",
+"Lithuania",
+"Mongolia",
+"North Korea",
+"Norway",
+"Poland",
+"Ukraine"
+],
+"round": 5,
+"wave": 1,
+"need": 5,
+"left": [
+"Azerbaijan",
+"China",
+"Georgia",
+"Kazakhstan"
+],
+"lost": [
+"Estonia (round 3)",
+"Mongolia (round 3)",
+"North Korea (round 3)",
+"Finland (round 3)",
+"Norway (round 3)",
+"Latvia (round 4)",
+"Lithuania (round 4)",
+"Belarus (round 4)",
+"Ukraine (round 4)",
+"Poland (round 4)"
+],
+"last_straw": [
+"Poland"
+],
+"before": 182,
+"longer": 6
+},
+"ca": {
+"country": "Canada",
+"neighbors": 1,
+"names": [
+"United States"
+],
+"round": 2,
+"wave": 1,
+"need": 2,
+"left": [
+"United States"
+],
+"lost": [],
+"last_straw": [],
+"before": 39,
+"longer": 139
+},
+"us": {
+"country": "United States",
+"neighbors": 2,
+"names": [
+"Canada",
+"Mexico"
+],
+"round": 2,
+"wave": 2,
+"need": 2,
+"left": [
+"Mexico"
+],
+"lost": [
+"Canada (round 2)"
+],
+"last_straw": [
+"Canada"
+],
+"before": 56,
+"longer": 137
+},
+"cn": {
+"country": "China",
+"neighbors": 14,
+"names": [
+"Afghanistan",
+"Bhutan",
+"India",
+"Kazakhstan",
+"Kyrgyzstan",
+"Laos",
+"Mongolia",
+"Myanmar",
+"Nepal",
+"North Korea",
+"Pakistan",
+"Russia",
+"Tajikistan",
+"Vietnam"
+],
+"round": 5,
+"wave": 2,
+"need": 5,
+"left": [
+"Afghanistan",
+"Kazakhstan"
+],
+"lost": [
+"Bhutan (round 3)",
+"Mongolia (round 3)",
+"Nepal (round 3)",
+"North Korea (round 3)",
+"India (round 4)",
+"Vietnam (round 4)",
+"Laos (round 4)",
+"Myanmar (round 4)",
+"Pakistan (round 4)",
+"Kyrgyzstan (round 5)",
+"Russia (round 5)",
+"Tajikistan (round 5)"
+],
+"last_straw": [
+"Kyrgyzstan",
+"Russia",
+"Tajikistan"
+],
+"before": 189,
+"longer": 0
+},
+"br": {
+"country": "Brazil",
+"neighbors": 10,
+"names": [
+"Argentina",
+"Bolivia",
+"Colombia",
+"France",
+"Guyana",
+"Paraguay",
+"Peru",
+"Suriname",
+"Uruguay",
+"Venezuela"
+],
+"round": 4,
+"wave": 3,
+"need": 4,
+"left": [
+"France"
+],
+"lost": [
+"Uruguay (round 3)",
+"Colombia (round 4)",
+"Guyana (round 4)",
+"Paraguay (round 4)",
+"Suriname (round 4)",
+"Venezuela (round 4)",
+"Argentina (round 4)",
+"Bolivia (round 4)",
+"Peru (round 4)"
+],
+"last_straw": [
+"Argentina",
+"Bolivia",
+"Peru"
+],
+"before": 141,
+"longer": 43
+},
+"au": {
+"country": "Australia",
+"neighbors": 0,
+"names": [],
+"round": 1,
+"wave": 1,
+"need": 1,
+"left": [],
+"lost": [],
+"last_straw": [],
+"before": 0,
+"longer": 156
+},
+"in": {
+"country": "India",
+"neighbors": 6,
+"names": [
+"Bangladesh",
+"Bhutan",
+"China",
+"Myanmar",
+"Nepal",
+"Pakistan"
+],
+"round": 4,
+"wave": 1,
+"need": 4,
+"left": [
+"China",
+"Myanmar",
+"Pakistan"
+],
+"lost": [
+"Bangladesh (round 3)",
+"Bhutan (round 3)",
+"Nepal (round 3)"
+],
+"last_straw": [
+"Bangladesh",
+"Bhutan",
+"Nepal"
+],
+"before": 97,
+"longer": 72
+},
+"ar": {
+"country": "Argentina",
+"neighbors": 5,
+"names": [
+"Bolivia",
+"Brazil",
+"Chile",
+"Paraguay",
+"Uruguay"
+],
+"round": 4,
+"wave": 2,
+"need": 4,
+"left": [
+"Bolivia",
+"Brazil"
+],
+"lost": [
+"Uruguay (round 3)",
+"Chile (round 4)",
+"Paraguay (round 4)"
+],
+"last_straw": [
+"Chile",
+"Paraguay"
+],
+"before": 123,
+"longer": 54
+},
+"kz": {
+"country": "Kazakhstan",
+"neighbors": 5,
+"names": [
+"China",
+"Kyrgyzstan",
+"Russia",
+"Turkmenistan",
+"Uzbekistan"
+],
+"round": 5,
+"wave": 2,
+"need": 5,
+"left": [
+"China",
+"Uzbekistan"
+],
+"lost": [
+"Kyrgyzstan (round 5)",
+"Russia (round 5)",
+"Turkmenistan (round 5)"
+],
+"last_straw": [
+"Kyrgyzstan",
+"Russia",
+"Turkmenistan"
+],
+"before": 189,
+"longer": 0
+},
+"dz": {
+"country": "Algeria",
+"neighbors": 6,
+"names": [
+"Libya",
+"Mali",
+"Mauritania",
+"Morocco",
+"Niger",
+"Tunisia"
+],
+"round": 4,
+"wave": 2,
+"need": 4,
+"left": [
+"Libya",
+"Mali",
+"Niger"
+],
+"lost": [
+"Morocco (round 3)",
+"Tunisia (round 3)",
+"Mauritania (round 4)"
+],
+"last_straw": [
+"Mauritania"
+],
+"before": 123,
+"longer": 54
+},
+"cd": {
+"country": "DR Congo",
+"neighbors": 9,
+"names": [
+"Angola",
+"Burundi",
+"Central African Republic",
+"Republic of the Congo",
+"Rwanda",
+"South Sudan",
+"Tanzania",
+"Uganda",
+"Zambia"
+],
+"round": 4,
+"wave": 6,
+"need": 4,
+"left": [
+"Angola",
+"Central African Republic",
+"Zambia"
+],
+"lost": [
+"Burundi (round 4)",
+"Rwanda (round 4)",
+"Uganda (round 4)",
+"Republic of the Congo (round 4)",
+"South Sudan (round 4)",
+"Tanzania (round 4)"
+],
+"last_straw": [
+"Republic of the Congo",
+"South Sudan",
+"Tanzania"
+],
+"before": 167,
+"longer": 21
+},
+"sa": {
+"country": "Saudi Arabia",
+"neighbors": 7,
+"names": [
+"Iraq",
+"Jordan",
+"Kuwait",
+"Oman",
+"Qatar",
+"United Arab Emirates",
+"Yemen"
+],
+"round": 3,
+"wave": 3,
+"need": 3,
+"left": [
+"Iraq",
+"Jordan"
+],
+"lost": [
+"Qatar (round 2)",
+"Kuwait (round 3)",
+"United Arab Emirates (round 3)",
+"Yemen (round 3)",
+"Oman (round 3)"
+],
+"last_straw": [
+"Oman"
+],
+"before": 96,
+"longer": 98
+},
+"mx": {
+"country": "Mexico",
+"neighbors": 3,
+"names": [
+"Belize",
+"Guatemala",
+"United States"
+],
+"round": 3,
+"wave": 1,
+"need": 3,
+"left": [
+"Belize",
+"Guatemala"
+],
+"lost": [
+"United States (round 2)"
+],
+"last_straw": [
+"United States"
+],
+"before": 59,
+"longer": 107
+},
+"id": {
+"country": "Indonesia",
+"neighbors": 3,
+"names": [
+"Malaysia",
+"Papua New Guinea",
+"Timor-Leste"
+],
+"round": 2,
+"wave": 2,
+"need": 2,
+"left": [
+"Malaysia"
+],
+"lost": [
+"Papua New Guinea (round 2)",
+"Timor-Leste (round 2)"
+],
+"last_straw": [
+"Papua New Guinea",
+"Timor-Leste"
+],
+"before": 56,
+"longer": 137
+},
+"sd": {
+"country": "Sudan",
+"neighbors": 7,
+"names": [
+"Central African Republic",
+"Chad",
+"Egypt",
+"Eritrea",
+"Ethiopia",
+"Libya",
+"South Sudan"
+],
+"round": 4,
+"wave": 4,
+"need": 4,
+"left": [
+"Central African Republic",
+"Chad",
+"South Sudan"
+],
+"lost": [
+"Eritrea (round 4)",
+"Egypt (round 4)",
+"Ethiopia (round 4)",
+"Libya (round 4)"
+],
+"last_straw": [
+"Libya"
+],
+"before": 152,
+"longer": 35
+},
+"ly": {
+"country": "Libya",
+"neighbors": 6,
+"names": [
+"Algeria",
+"Chad",
+"Egypt",
+"Niger",
+"Sudan",
+"Tunisia"
+],
+"round": 4,
+"wave": 3,
+"need": 4,
+"left": [
+"Chad",
+"Niger",
+"Sudan"
+],
+"lost": [
+"Tunisia (round 3)",
+"Algeria (round 4)",
+"Egypt (round 4)"
+],
+"last_straw": [
+"Algeria",
+"Egypt"
+],
+"before": 141,
+"longer": 43
+},
+"ir": {
+"country": "Iran",
+"neighbors": 7,
+"names": [
+"Afghanistan",
+"Armenia",
+"Azerbaijan",
+"Iraq",
+"Pakistan",
+"Turkmenistan",
+"Türkiye"
+],
+"round": 5,
+"wave": 2,
+"need": 5,
+"left": [
+"Afghanistan",
+"Azerbaijan"
+],
+"lost": [
+"Pakistan (round 4)",
+"Iraq (round 4)",
+"Armenia (round 5)",
+"Turkmenistan (round 5)",
+"Türkiye (round 5)"
+],
+"last_straw": [
+"Armenia",
+"Turkmenistan",
+"Türkiye"
+],
+"before": 189,
+"longer": 0
+},
+"mn": {
+"country": "Mongolia",
+"neighbors": 2,
+"names": [
+"China",
+"Russia"
+],
+"round": 3,
+"wave": 1,
+"need": 3,
+"left": [
+"China",
+"Russia"
+],
+"lost": [],
+"last_straw": [],
+"before": 59,
+"longer": 107
+},
+"pe": {
+"country": "Peru",
+"neighbors": 5,
+"names": [
+"Bolivia",
+"Brazil",
+"Chile",
+"Colombia",
+"Ecuador"
+],
+"round": 4,
+"wave": 2,
+"need": 4,
+"left": [
+"Bolivia",
+"Brazil"
+],
+"lost": [
+"Ecuador (round 3)",
+"Chile (round 4)",
+"Colombia (round 4)"
+],
+"last_straw": [
+"Chile",
+"Colombia"
+],
+"before": 123,
+"longer": 54
+},
+"td": {
+"country": "Chad",
+"neighbors": 6,
+"names": [
+"Cameroon",
+"Central African Republic",
+"Libya",
+"Niger",
+"Nigeria",
+"Sudan"
+],
+"round": 4,
+"wave": 5,
+"need": 4,
+"left": [
+"Central African Republic"
+],
+"lost": [
+"Libya (round 4)",
+"Nigeria (round 4)",
+"Cameroon (round 4)",
+"Niger (round 4)",
+"Sudan (round 4)"
+],
+"last_straw": [
+"Cameroon",
+"Niger",
+"Sudan"
+],
+"before": 160,
+"longer": 28
+},
+"ne": {
+"country": "Niger",
+"neighbors": 7,
+"names": [
+"Algeria",
+"Benin",
+"Burkina Faso",
+"Chad",
+"Libya",
+"Mali",
+"Nigeria"
+],
+"round": 4,
+"wave": 4,
+"need": 4,
+"left": [
+"Chad"
+],
+"lost": [
+"Algeria (round 4)",
+"Benin (round 4)",
+"Burkina Faso (round 4)",
+"Libya (round 4)",
+"Mali (round 4)",
+"Nigeria (round 4)"
+],
+"last_straw": [
+"Burkina Faso",
+"Libya",
+"Mali",
+"Nigeria"
+],
+"before": 152,
+"longer": 35
+},
+"ao": {
+"country": "Angola",
+"neighbors": 4,
+"names": [
+"DR Congo",
+"Namibia",
+"Republic of the Congo",
+"Zambia"
+],
+"round": 4,
+"wave": 6,
+"need": 4,
+"left": [
+"DR Congo",
+"Namibia",
+"Zambia"
+],
+"lost": [
+"Republic of the Congo (round 4)"
+],
+"last_straw": [
+"Republic of the Congo"
+],
+"before": 167,
+"longer": 21
+},
+"ml": {
+"country": "Mali",
+"neighbors": 7,
+"names": [
+"Algeria",
+"Burkina Faso",
+"Guinea",
+"Ivory Coast",
+"Mauritania",
+"Niger",
+"Senegal"
+],
+"round": 4,
+"wave": 3,
+"need": 4,
+"left": [
+"Burkina Faso",
+"Niger"
+],
+"lost": [
+"Guinea (round 4)",
+"Mauritania (round 4)",
+"Senegal (round 4)",
+"Algeria (round 4)",
+"Ivory Coast (round 4)"
+],
+"last_straw": [
+"Algeria",
+"Ivory Coast"
+],
+"before": 141,
+"longer": 43
+},
+"za": {
+"country": "South Africa",
+"neighbors": 6,
+"names": [
+"Botswana",
+"Eswatini",
+"Lesotho",
+"Mozambique",
+"Namibia",
+"Zimbabwe"
+],
+"round": 4,
+"wave": 7,
+"need": 4,
+"left": [
+"Botswana",
+"Namibia",
+"Zimbabwe"
+],
+"lost": [
+"Lesotho (round 2)",
+"Eswatini (round 3)",
+"Mozambique (round 4)"
+],
+"last_straw": [
+"Mozambique"
+],
+"before": 174,
+"longer": 14
+},
+"co": {
+"country": "Colombia",
+"neighbors": 5,
+"names": [
+"Brazil",
+"Ecuador",
+"Panama",
+"Peru",
+"Venezuela"
+],
+"round": 4,
+"wave": 1,
+"need": 4,
+"left": [
+"Brazil",
+"Peru",
+"Venezuela"
+],
+"lost": [
+"Ecuador (round 3)",
+"Panama (round 3)"
+],
+"last_straw": [
+"Ecuador",
+"Panama"
+],
+"before": 97,
+"longer": 72
+},
+"et": {
+"country": "Ethiopia",
+"neighbors": 6,
+"names": [
+"Djibouti",
+"Eritrea",
+"Kenya",
+"Somalia",
+"South Sudan",
+"Sudan"
+],
+"round": 4,
+"wave": 2,
+"need": 4,
+"left": [
+"Kenya",
+"South Sudan",
+"Sudan"
+],
+"lost": [
+"Djibouti (round 4)",
+"Eritrea (round 4)",
+"Somalia (round 4)"
+],
+"last_straw": [
+"Djibouti",
+"Eritrea",
+"Somalia"
+],
+"before": 123,
+"longer": 54
+},
+"bo": {
+"country": "Bolivia",
+"neighbors": 5,
+"names": [
+"Argentina",
+"Brazil",
+"Chile",
+"Paraguay",
+"Peru"
+],
+"round": 4,
+"wave": 2,
+"need": 4,
+"left": [
+"Argentina",
+"Brazil",
+"Peru"
+],
+"lost": [
+"Chile (round 4)",
+"Paraguay (round 4)"
+],
+"last_straw": [
+"Chile",
+"Paraguay"
+],
+"before": 123,
+"longer": 54
+},
+"mr": {
+"country": "Mauritania",
+"neighbors": 3,
+"names": [
+"Algeria",
+"Mali",
+"Senegal"
+],
+"round": 4,
+"wave": 1,
+"need": 4,
+"left": [
+"Algeria",
+"Mali",
+"Senegal"
+],
+"lost": [],
+"last_straw": [],
+"before": 97,
+"longer": 72
+},
+"eg": {
+"country": "Egypt",
+"neighbors": 4,
+"names": [
+"Israel",
+"Libya",
+"Palestine",
+"Sudan"
+],
+"round": 4,
+"wave": 2,
+"need": 4,
+"left": [
+"Israel",
+"Libya",
+"Sudan"
+],
+"lost": [
+"Palestine (round 4)"
+],
+"last_straw": [
+"Palestine"
+],
+"before": 123,
+"longer": 54
+},
+"tz": {
+"country": "Tanzania",
+"neighbors": 8,
+"names": [
+"Burundi",
+"DR Congo",
+"Kenya",
+"Malawi",
+"Mozambique",
+"Rwanda",
+"Uganda",
+"Zambia"
+],
+"round": 4,
+"wave": 5,
+"need": 4,
+"left": [
+"DR Congo",
+"Mozambique",
+"Zambia"
+],
+"lost": [
+"Burundi (round 4)",
+"Malawi (round 4)",
+"Rwanda (round 4)",
+"Kenya (round 4)",
+"Uganda (round 4)"
+],
+"last_straw": [
+"Uganda"
+],
+"before": 160,
+"longer": 28
+},
+"ng": {
+"country": "Nigeria",
+"neighbors": 4,
+"names": [
+"Benin",
+"Cameroon",
+"Chad",
+"Niger"
+],
+"round": 4,
+"wave": 3,
+"need": 4,
+"left": [
+"Cameroon",
+"Chad",
+"Niger"
+],
+"lost": [
+"Benin (round 4)"
+],
+"last_straw": [
+"Benin"
+],
+"before": 141,
+"longer": 43
+},
+"ve": {
+"country": "Venezuela",
+"neighbors": 3,
+"names": [
+"Brazil",
+"Colombia",
+"Guyana"
+],
+"round": 4,
+"wave": 1,
+"need": 4,
+"left": [
+"Brazil",
+"Colombia",
+"Guyana"
+],
+"lost": [],
+"last_straw": [],
+"before": 97,
+"longer": 72
+},
+"na": {
+"country": "Namibia",
+"neighbors": 4,
+"names": [
+"Angola",
+"Botswana",
+"South Africa",
+"Zambia"
+],
+"round": 4,
+"wave": 7,
+"need": 4,
+"left": [
+"Botswana",
+"South Africa",
+"Zambia"
+],
+"lost": [
+"Angola (round 4)"
+],
+"last_straw": [
+"Angola"
+],
+"before": 174,
+"longer": 14
+},
+"mz": {
+"country": "Mozambique",
+"neighbors": 6,
+"names": [
+"Eswatini",
+"Malawi",
+"South Africa",
+"Tanzania",
+"Zambia",
+"Zimbabwe"
+],
+"round": 4,
+"wave": 6,
+"need": 4,
+"left": [
+"South Africa",
+"Zambia",
+"Zimbabwe"
+],
+"lost": [
+"Eswatini (round 3)",
+"Malawi (round 4)",
+"Tanzania (round 4)"
+],
+"last_straw": [
+"Tanzania"
+],
+"before": 167,
+"longer": 21
+},
+"pk": {
+"country": "Pakistan",
+"neighbors": 4,
+"names": [
+"Afghanistan",
+"China",
+"India",
+"Iran"
+],
+"round": 4,
+"wave": 2,
+"need": 4,
+"left": [
+"Afghanistan",
+"China",
+"Iran"
+],
+"lost": [
+"India (round 4)"
+],
+"last_straw": [
+"India"
+],
+"before": 123,
+"longer": 54
+},
+"tr": {
+"country": "Türkiye",
+"neighbors": 8,
+"names": [
+"Armenia",
+"Azerbaijan",
+"Bulgaria",
+"Georgia",
+"Greece",
+"Iran",
+"Iraq",
+"Syria"
+],
+"round": 5,
+"wave": 1,
+"need": 5,
+"left": [
+"Armenia",
+"Azerbaijan",
+"Georgia",
+"Iran"
+],
+"lost": [
+"Greece (round 4)",
+"Bulgaria (round 4)",
+"Iraq (round 4)",
+"Syria (round 4)"
+],
+"last_straw": [
+"Bulgaria",
+"Iraq",
+"Syria"
+],
+"before": 182,
+"longer": 6
+},
+"cl": {
+"country": "Chile",
+"neighbors": 3,
+"names": [
+"Argentina",
+"Bolivia",
+"Peru"
+],
+"round": 4,
+"wave": 1,
+"need": 4,
+"left": [
+"Argentina",
+"Bolivia",
+"Peru"
+],
+"lost": [],
+"last_straw": [],
+"before": 97,
+"longer": 72
+},
+"zm": {
+"country": "Zambia",
+"neighbors": 8,
+"names": [
+"Angola",
+"Botswana",
+"DR Congo",
+"Malawi",
+"Mozambique",
+"Namibia",
+"Tanzania",
+"Zimbabwe"
+],
+"round": 4,
+"wave": 7,
+"need": 4,
+"left": [
+"Botswana",
+"Namibia",
+"Zimbabwe"
+],
+"lost": [
+"Malawi (round 4)",
+"Tanzania (round 4)",
+"Angola (round 4)",
+"DR Congo (round 4)",
+"Mozambique (round 4)"
+],
+"last_straw": [
+"Angola",
+"DR Congo",
+"Mozambique"
+],
+"before": 174,
+"longer": 14
+},
+"mm": {
+"country": "Myanmar",
+"neighbors": 5,
+"names": [
+"Bangladesh",
+"China",
+"India",
+"Laos",
+"Thailand"
+],
+"round": 4,
+"wave": 2,
+"need": 4,
+"left": [
+"China",
+"Laos"
+],
+"lost": [
+"Bangladesh (round 3)",
+"India (round 4)",
+"Thailand (round 4)"
+],
+"last_straw": [
+"India",
+"Thailand"
+],
+"before": 123,
+"longer": 54
+},
+"af": {
+"country": "Afghanistan",
+"neighbors": 6,
+"names": [
+"China",
+"Iran",
+"Pakistan",
+"Tajikistan",
+"Turkmenistan",
+"Uzbekistan"
+],
+"round": 5,
+"wave": 2,
+"need": 5,
+"left": [
+"China",
+"Iran",
+"Uzbekistan"
+],
+"lost": [
+"Pakistan (round 4)",
+"Tajikistan (round 5)",
+"Turkmenistan (round 5)"
+],
+"last_straw": [
+"Tajikistan",
+"Turkmenistan"
+],
+"before": 189,
+"longer": 0
+},
+"so": {
+"country": "Somalia",
+"neighbors": 3,
+"names": [
+"Djibouti",
+"Ethiopia",
+"Kenya"
+],
+"round": 4,
+"wave": 1,
+"need": 4,
+"left": [
+"Djibouti",
+"Ethiopia",
+"Kenya"
+],
+"lost": [],
+"last_straw": [],
+"before": 97,
+"longer": 72
+},
+"cf": {
+"country": "Central African Republic",
+"neighbors": 6,
+"names": [
+"Cameroon",
+"Chad",
+"DR Congo",
+"Republic of the Congo",
+"South Sudan",
+"Sudan"
+],
+"round": 4,
+"wave": 6,
+"need": 4,
+"left": [
+"DR Congo"
+],
+"lost": [
+"Cameroon (round 4)",
+"Sudan (round 4)",
+"Chad (round 4)",
+"Republic of the Congo (round 4)",
+"South Sudan (round 4)"
+],
+"last_straw": [
+"Chad",
+"Republic of the Congo",
+"South Sudan"
+],
+"before": 167,
+"longer": 21
+},
+"ss": {
+"country": "South Sudan",
+"neighbors": 6,
+"names": [
+"Central African Republic",
+"DR Congo",
+"Ethiopia",
+"Kenya",
+"Sudan",
+"Uganda"
+],
+"round": 4,
+"wave": 5,
+"need": 4,
+"left": [
+"Central African Republic",
+"DR Congo"
+],
+"lost": [
+"Ethiopia (round 4)",
+"Kenya (round 4)",
+"Sudan (round 4)",
+"Uganda (round 4)"
+],
+"last_straw": [
+"Sudan",
+"Uganda"
+],
+"before": 160,
+"longer": 28
+},
+"ua": {
+"country": "Ukraine",
+"neighbors": 7,
+"names": [
+"Belarus",
+"Hungary",
+"Moldova",
+"Poland",
+"Romania",
+"Russia",
+"Slovakia"
+],
+"round": 4,
+"wave": 6,
+"need": 4,
+"left": [
+"Poland",
+"Russia",
+"Slovakia"
+],
+"lost": [
+"Moldova (round 3)",
+"Belarus (round 4)",
+"Romania (round 4)",
+"Hungary (round 4)"
+],
+"last_straw": [
+"Hungary"
+],
+"before": 167,
+"longer": 21
+},
+"mg": {
+"country": "Madagascar",
+"neighbors": 0,
+"names": [],
+"round": 1,
+"wave": 1,
+"need": 1,
+"left": [],
+"lost": [],
+"last_straw": [],
+"before": 0,
+"longer": 156
+},
+"bw": {
+"country": "Botswana",
+"neighbors": 4,
+"names": [
+"Namibia",
+"South Africa",
+"Zambia",
+"Zimbabwe"
+],
+"round": 4,
+"wave": 8,
+"need": 4,
+"left": [],
+"lost": [
+"Namibia (round 4)",
+"South Africa (round 4)",
+"Zambia (round 4)",
+"Zimbabwe (round 4)"
+],
+"last_straw": [
+"Namibia",
+"South Africa",
+"Zambia",
+"Zimbabwe"
+],
+"before": 181,
+"longer": 13
+},
+"ke": {
+"country": "Kenya",
+"neighbors": 5,
+"names": [
+"Ethiopia",
+"Somalia",
+"South Sudan",
+"Tanzania",
+"Uganda"
+],
+"round": 4,
+"wave": 3,
+"need": 4,
+"left": [
+"South Sudan",
+"Tanzania",
+"Uganda"
+],
+"lost": [
+"Somalia (round 4)",
+"Ethiopia (round 4)"
+],
+"last_straw": [
+"Ethiopia"
+],
+"before": 141,
+"longer": 43
+},
+"fr": {
+"country": "France",
+"neighbors": 10,
+"names": [
+"Andorra",
+"Belgium",
+"Brazil",
+"Germany",
+"Italy",
+"Luxembourg",
+"Monaco",
+"Spain",
+"Suriname",
+"Switzerland"
+],
+"round": 4,
+"wave": 4,
+"need": 4,
+"left": [
+"Germany",
+"Italy",
+"Switzerland"
+],
+"lost": [
+"Monaco (round 2)",
+"Andorra (round 3)",
+"Spain (round 3)",
+"Belgium (round 4)",
+"Luxembourg (round 4)",
+"Suriname (round 4)",
+"Brazil (round 4)"
+],
+"last_straw": [
+"Brazil"
+],
+"before": 152,
+"longer": 35
+},
+"ye": {
+"country": "Yemen",
+"neighbors": 2,
+"names": [
+"Oman",
+"Saudi Arabia"
+],
+"round": 3,
+"wave": 1,
+"need": 3,
+"left": [
+"Oman",
+"Saudi Arabia"
+],
+"lost": [],
+"last_straw": [],
+"before": 59,
+"longer": 107
+},
+"th": {
+"country": "Thailand",
+"neighbors": 4,
+"names": [
+"Cambodia",
+"Laos",
+"Malaysia",
+"Myanmar"
+],
+"round": 4,
+"wave": 1,
+"need": 4,
+"left": [
+"Cambodia",
+"Laos",
+"Myanmar"
+],
+"lost": [
+"Malaysia (round 2)"
+],
+"last_straw": [
+"Malaysia"
+],
+"before": 97,
+"longer": 72
+},
+"es": {
+"country": "Spain",
+"neighbors": 4,
+"names": [
+"Andorra",
+"France",
+"Morocco",
+"Portugal"
+],
+"round": 3,
+"wave": 2,
+"need": 3,
+"left": [
+"France"
+],
+"lost": [
+"Portugal (round 2)",
+"Andorra (round 3)",
+"Morocco (round 3)"
+],
+"last_straw": [
+"Andorra",
+"Morocco"
+],
+"before": 88,
+"longer": 99
+},
+"tm": {
+"country": "Turkmenistan",
+"neighbors": 4,
+"names": [
+"Afghanistan",
+"Iran",
+"Kazakhstan",
+"Uzbekistan"
+],
+"round": 5,
+"wave": 1,
+"need": 5,
+"left": [
+"Afghanistan",
+"Iran",
+"Kazakhstan",
+"Uzbekistan"
+],
+"lost": [],
+"last_straw": [],
+"before": 182,
+"longer": 6
+},
+"cm": {
+"country": "Cameroon",
+"neighbors": 6,
+"names": [
+"Central African Republic",
+"Chad",
+"Equatorial Guinea",
+"Gabon",
+"Nigeria",
+"Republic of the Congo"
+],
+"round": 4,
+"wave": 4,
+"need": 4,
+"left": [
+"Central African Republic",
+"Chad",
+"Republic of the Congo"
+],
+"lost": [
+"Equatorial Guinea (round 3)",
+"Gabon (round 3)",
+"Nigeria (round 4)"
+],
+"last_straw": [
+"Nigeria"
+],
+"before": 152,
+"longer": 35
+},
+"pg": {
+"country": "Papua New Guinea",
+"neighbors": 1,
+"names": [
+"Indonesia"
+],
+"round": 2,
+"wave": 1,
+"need": 2,
+"left": [
+"Indonesia"
+],
+"lost": [],
+"last_straw": [],
+"before": 39,
+"longer": 139
+},
+"se": {
+"country": "Sweden",
+"neighbors": 2,
+"names": [
+"Finland",
+"Norway"
+],
+"round": 3,
+"wave": 1,
+"need": 3,
+"left": [
+"Finland",
+"Norway"
+],
+"lost": [],
+"last_straw": [],
+"before": 59,
+"longer": 107
+},
+"uz": {
+"country": "Uzbekistan",
+"neighbors": 5,
+"names": [
+"Afghanistan",
+"Kazakhstan",
+"Kyrgyzstan",
+"Tajikistan",
+"Turkmenistan"
+],
+"round": 5,
+"wave": 2,
+"need": 5,
+"left": [
+"Afghanistan",
+"Kazakhstan"
+],
+"lost": [
+"Kyrgyzstan (round 5)",
+"Tajikistan (round 5)",
+"Turkmenistan (round 5)"
+],
+"last_straw": [
+"Kyrgyzstan",
+"Tajikistan",
+"Turkmenistan"
+],
+"before": 189,
+"longer": 0
+},
+"ma": {
+"country": "Morocco",
+"neighbors": 2,
+"names": [
+"Algeria",
+"Spain"
+],
+"round": 3,
+"wave": 1,
+"need": 3,
+"left": [
+"Algeria",
+"Spain"
+],
+"lost": [],
+"last_straw": [],
+"before": 59,
+"longer": 107
+},
+"iq": {
+"country": "Iraq",
+"neighbors": 6,
+"names": [
+"Iran",
+"Jordan",
+"Kuwait",
+"Saudi Arabia",
+"Syria",
+"Türkiye"
+],
+"round": 4,
+"wave": 3,
+"need": 4,
+"left": [
+"Iran",
+"Syria",
+"Türkiye"
+],
+"lost": [
+"Kuwait (round 3)",
+"Saudi Arabia (round 3)",
+"Jordan (round 4)"
+],
+"last_straw": [
+"Jordan"
+],
+"before": 141,
+"longer": 43
+},
+"py": {
+"country": "Paraguay",
+"neighbors": 3,
+"names": [
+"Argentina",
+"Bolivia",
+"Brazil"
+],
+"round": 4,
+"wave": 1,
+"need": 4,
+"left": [
+"Argentina",
+"Bolivia",
+"Brazil"
+],
+"lost": [],
+"last_straw": [],
+"before": 97,
+"longer": 72
+},
+"zw": {
+"country": "Zimbabwe",
+"neighbors": 4,
+"names": [
+"Botswana",
+"Mozambique",
+"South Africa",
+"Zambia"
+],
+"round": 4,
+"wave": 7,
+"need": 4,
+"left": [
+"Botswana",
+"South Africa",
+"Zambia"
+],
+"lost": [
+"Mozambique (round 4)"
+],
+"last_straw": [
+"Mozambique"
+],
+"before": 174,
+"longer": 14
+},
+"jp": {
+"country": "Japan",
+"neighbors": 0,
+"names": [],
+"round": 1,
+"wave": 1,
+"need": 1,
+"left": [],
+"lost": [],
+"last_straw": [],
+"before": 0,
+"longer": 156
+},
+"de": {
+"country": "Germany",
+"neighbors": 9,
+"names": [
+"Austria",
+"Belgium",
+"Czechia",
+"Denmark",
+"France",
+"Luxembourg",
+"Netherlands",
+"Poland",
+"Switzerland"
+],
+"round": 4,
+"wave": 6,
+"need": 4,
+"left": [
+"Austria",
+"Czechia",
+"Poland"
+],
+"lost": [
+"Denmark (round 2)",
+"Netherlands (round 3)",
+"Belgium (round 4)",
+"Luxembourg (round 4)",
+"France (round 4)",
+"Switzerland (round 4)"
+],
+"last_straw": [
+"Switzerland"
+],
+"before": 167,
+"longer": 21
+},
+"cg": {
+"country": "Republic of the Congo",
+"neighbors": 5,
+"names": [
+"Angola",
+"Cameroon",
+"Central African Republic",
+"DR Congo",
+"Gabon"
+],
+"round": 4,
+"wave": 5,
+"need": 4,
+"left": [
+"Angola",
+"Central African Republic",
+"DR Congo"
+],
+"lost": [
+"Gabon (round 3)",
+"Cameroon (round 4)"
+],
+"last_straw": [
+"Cameroon"
+],
+"before": 160,
+"longer": 28
+},
+"fi": {
+"country": "Finland",
+"neighbors": 3,
+"names": [
+"Norway",
+"Russia",
+"Sweden"
+],
+"round": 3,
+"wave": 2,
+"need": 3,
+"left": [
+"Norway",
+"Russia"
+],
+"lost": [
+"Sweden (round 3)"
+],
+"last_straw": [
+"Sweden"
+],
+"before": 88,
+"longer": 99
+},
+"vn": {
+"country": "Vietnam",
+"neighbors": 3,
+"names": [
+"Cambodia",
+"China",
+"Laos"
+],
+"round": 4,
+"wave": 1,
+"need": 4,
+"left": [
+"Cambodia",
+"China",
+"Laos"
+],
+"lost": [],
+"last_straw": [],
+"before": 97,
+"longer": 72
+},
+"my": {
+"country": "Malaysia",
+"neighbors": 3,
+"names": [
+"Brunei",
+"Indonesia",
+"Thailand"
+],
+"round": 2,
+"wave": 3,
+"need": 2,
+"left": [
+"Thailand"
+],
+"lost": [
+"Brunei (round 2)",
+"Indonesia (round 2)"
+],
+"last_straw": [
+"Indonesia"
+],
+"before": 58,
+"longer": 136
+},
+"no": {
+"country": "Norway",
+"neighbors": 3,
+"names": [
+"Finland",
+"Russia",
+"Sweden"
+],
+"round": 3,
+"wave": 2,
+"need": 3,
+"left": [
+"Finland",
+"Russia"
+],
+"lost": [
+"Sweden (round 3)"
+],
+"last_straw": [
+"Sweden"
+],
+"before": 88,
+"longer": 99
+},
+"ci": {
+"country": "Ivory Coast",
+"neighbors": 5,
+"names": [
+"Burkina Faso",
+"Ghana",
+"Guinea",
+"Liberia",
+"Mali"
+],
+"round": 4,
+"wave": 2,
+"need": 4,
+"left": [
+"Burkina Faso",
+"Mali"
+],
+"lost": [
+"Liberia (round 3)",
+"Ghana (round 4)",
+"Guinea (round 4)"
+],
+"last_straw": [
+"Ghana",
+"Guinea"
+],
+"before": 123,
+"longer": 54
+},
+"pl": {
+"country": "Poland",
+"neighbors": 7,
+"names": [
+"Belarus",
+"Czechia",
+"Germany",
+"Lithuania",
+"Russia",
+"Slovakia",
+"Ukraine"
+],
+"round": 4,
+"wave": 7,
+"need": 4,
+"left": [
+"Czechia",
+"Russia",
+"Slovakia"
+],
+"lost": [
+"Lithuania (round 4)",
+"Belarus (round 4)",
+"Germany (round 4)",
+"Ukraine (round 4)"
+],
+"last_straw": [
+"Germany",
+"Ukraine"
+],
+"before": 174,
+"longer": 14
+},
+"om": {
+"country": "Oman",
+"neighbors": 3,
+"names": [
+"Saudi Arabia",
+"United Arab Emirates",
+"Yemen"
+],
+"round": 3,
+"wave": 2,
+"need": 3,
+"left": [
+"Saudi Arabia"
+],
+"lost": [
+"United Arab Emirates (round 3)",
+"Yemen (round 3)"
+],
+"last_straw": [
+"United Arab Emirates",
+"Yemen"
+],
+"before": 88,
+"longer": 99
+},
+"it": {
+"country": "Italy",
+"neighbors": 6,
+"names": [
+"Austria",
+"France",
+"San Marino",
+"Slovenia",
+"Switzerland",
+"Vatican City"
+],
+"round": 4,
+"wave": 5,
+"need": 4,
+"left": [
+"Austria",
+"Switzerland"
+],
+"lost": [
+"San Marino (round 2)",
+"Vatican City (round 2)",
+"France (round 4)",
+"Slovenia (round 4)"
+],
+"last_straw": [
+"France",
+"Slovenia"
+],
+"before": 160,
+"longer": 28
+},
+"ph": {
+"country": "Philippines",
+"neighbors": 0,
+"names": [],
+"round": 1,
+"wave": 1,
+"need": 1,
+"left": [],
+"lost": [],
+"last_straw": [],
+"before": 0,
+"longer": 156
+},
+"ec": {
+"country": "Ecuador",
+"neighbors": 2,
+"names": [
+"Colombia",
+"Peru"
+],
+"round": 3,
+"wave": 1,
+"need": 3,
+"left": [
+"Colombia",
+"Peru"
+],
+"lost": [],
+"last_straw": [],
+"before": 59,
+"longer": 107
+},
+"bf": {
+"country": "Burkina Faso",
+"neighbors": 6,
+"names": [
+"Benin",
+"Ghana",
+"Ivory Coast",
+"Mali",
+"Niger",
+"Togo"
+],
+"round": 4,
+"wave": 3,
+"need": 4,
+"left": [
+"Mali",
+"Niger"
+],
+"lost": [
+"Ghana (round 4)",
+"Togo (round 4)",
+"Benin (round 4)",
+"Ivory Coast (round 4)"
+],
+"last_straw": [
+"Benin",
+"Ivory Coast"
+],
+"before": 141,
+"longer": 43
+},
+"nz": {
+"country": "New Zealand",
+"neighbors": 0,
+"names": [],
+"round": 1,
+"wave": 1,
+"need": 1,
+"left": [],
+"lost": [],
+"last_straw": [],
+"before": 0,
+"longer": 156
+},
+"ga": {
+"country": "Gabon",
+"neighbors": 3,
+"names": [
+"Cameroon",
+"Equatorial Guinea",
+"Republic of the Congo"
+],
+"round": 3,
+"wave": 2,
+"need": 3,
+"left": [
+"Cameroon",
+"Republic of the Congo"
+],
+"lost": [
+"Equatorial Guinea (round 3)"
+],
+"last_straw": [
+"Equatorial Guinea"
+],
+"before": 88,
+"longer": 99
+},
+"gn": {
+"country": "Guinea",
+"neighbors": 6,
+"names": [
+"Guinea-Bissau",
+"Ivory Coast",
+"Liberia",
+"Mali",
+"Senegal",
+"Sierra Leone"
+],
+"round": 4,
+"wave": 1,
+"need": 4,
+"left": [
+"Ivory Coast",
+"Mali",
+"Senegal"
+],
+"lost": [
+"Guinea-Bissau (round 3)",
+"Sierra Leone (round 3)",
+"Liberia (round 3)"
+],
+"last_straw": [
+"Liberia"
+],
+"before": 97,
+"longer": 72
+},
+"gb": {
+"country": "United Kingdom",
+"neighbors": 1,
+"names": [
+"Ireland"
+],
+"round": 2,
+"wave": 1,
+"need": 2,
+"left": [
+"Ireland"
+],
+"lost": [],
+"last_straw": [],
+"before": 39,
+"longer": 139
+},
+"ug": {
+"country": "Uganda",
+"neighbors": 5,
+"names": [
+"DR Congo",
+"Kenya",
+"Rwanda",
+"South Sudan",
+"Tanzania"
+],
+"round": 4,
+"wave": 4,
+"need": 4,
+"left": [
+"DR Congo",
+"South Sudan",
+"Tanzania"
+],
+"lost": [
+"Rwanda (round 4)",
+"Kenya (round 4)"
+],
+"last_straw": [
+"Kenya"
+],
+"before": 152,
+"longer": 35
+},
+"gh": {
+"country": "Ghana",
+"neighbors": 3,
+"names": [
+"Burkina Faso",
+"Ivory Coast",
+"Togo"
+],
+"round": 4,
+"wave": 1,
+"need": 4,
+"left": [
+"Burkina Faso",
+"Ivory Coast",
+"Togo"
+],
+"lost": [],
+"last_straw": [],
+"before": 97,
+"longer": 72
+},
+"ro": {
+"country": "Romania",
+"neighbors": 5,
+"names": [
+"Bulgaria",
+"Hungary",
+"Moldova",
+"Serbia",
+"Ukraine"
+],
+"round": 4,
+"wave": 4,
+"need": 4,
+"left": [
+"Hungary",
+"Serbia",
+"Ukraine"
+],
+"lost": [
+"Moldova (round 3)",
+"Bulgaria (round 4)"
+],
+"last_straw": [
+"Bulgaria"
+],
+"before": 152,
+"longer": 35
+},
+"la": {
+"country": "Laos",
+"neighbors": 5,
+"names": [
+"Cambodia",
+"China",
+"Myanmar",
+"Thailand",
+"Vietnam"
+],
+"round": 4,
+"wave": 2,
+"need": 4,
+"left": [
+"China",
+"Myanmar"
+],
+"lost": [
+"Cambodia (round 4)",
+"Thailand (round 4)",
+"Vietnam (round 4)"
+],
+"last_straw": [
+"Cambodia",
+"Thailand",
+"Vietnam"
+],
+"before": 123,
+"longer": 54
+},
+"gy": {
+"country": "Guyana",
+"neighbors": 3,
+"names": [
+"Brazil",
+"Suriname",
+"Venezuela"
+],
+"round": 4,
+"wave": 1,
+"need": 4,
+"left": [
+"Brazil",
+"Suriname",
+"Venezuela"
+],
+"lost": [],
+"last_straw": [],
+"before": 97,
+"longer": 72
+},
+"by": {
+"country": "Belarus",
+"neighbors": 5,
+"names": [
+"Latvia",
+"Lithuania",
+"Poland",
+"Russia",
+"Ukraine"
+],
+"round": 4,
+"wave": 3,
+"need": 4,
+"left": [
+"Poland",
+"Russia",
+"Ukraine"
+],
+"lost": [
+"Latvia (round 4)",
+"Lithuania (round 4)"
+],
+"last_straw": [
+"Lithuania"
+],
+"before": 141,
+"longer": 43
+},
+"kg": {
+"country": "Kyrgyzstan",
+"neighbors": 4,
+"names": [
+"China",
+"Kazakhstan",
+"Tajikistan",
+"Uzbekistan"
+],
+"round": 5,
+"wave": 1,
+"need": 5,
+"left": [
+"China",
+"Kazakhstan",
+"Tajikistan",
+"Uzbekistan"
+],
+"lost": [],
+"last_straw": [],
+"before": 182,
+"longer": 6
+},
+"sn": {
+"country": "Senegal",
+"neighbors": 5,
+"names": [
+"Gambia",
+"Guinea",
+"Guinea-Bissau",
+"Mali",
+"Mauritania"
+],
+"round": 4,
+"wave": 1,
+"need": 4,
+"left": [
+"Guinea",
+"Mali",
+"Mauritania"
+],
+"lost": [
+"Gambia (round 2)",
+"Guinea-Bissau (round 3)"
+],
+"last_straw": [
+"Guinea-Bissau"
+],
+"before": 97,
+"longer": 72
+},
+"sy": {
+"country": "Syria",
+"neighbors": 5,
+"names": [
+"Iraq",
+"Israel",
+"Jordan",
+"Lebanon",
+"Türkiye"
+],
+"round": 4,
+"wave": 3,
+"need": 4,
+"left": [
+"Iraq",
+"Türkiye"
+],
+"lost": [
+"Lebanon (round 3)",
+"Israel (round 4)",
+"Jordan (round 4)"
+],
+"last_straw": [
+"Israel",
+"Jordan"
+],
+"before": 141,
+"longer": 43
+},
+"kh": {
+"country": "Cambodia",
+"neighbors": 3,
+"names": [
+"Laos",
+"Thailand",
+"Vietnam"
+],
+"round": 4,
+"wave": 1,
+"need": 4,
+"left": [
+"Laos",
+"Thailand",
+"Vietnam"
+],
+"lost": [],
+"last_straw": [],
+"before": 97,
+"longer": 72
+},
+"uy": {
+"country": "Uruguay",
+"neighbors": 2,
+"names": [
+"Argentina",
+"Brazil"
+],
+"round": 3,
+"wave": 1,
+"need": 3,
+"left": [
+"Argentina",
+"Brazil"
+],
+"lost": [],
+"last_straw": [],
+"before": 59,
+"longer": 107
+},
+"sr": {
+"country": "Suriname",
+"neighbors": 3,
+"names": [
+"Brazil",
+"France",
+"Guyana"
+],
+"round": 4,
+"wave": 1,
+"need": 4,
+"left": [
+"Brazil",
+"France",
+"Guyana"
+],
+"lost": [],
+"last_straw": [],
+"before": 97,
+"longer": 72
+},
+"tn": {
+"country": "Tunisia",
+"neighbors": 2,
+"names": [
+"Algeria",
+"Libya"
+],
+"round": 3,
+"wave": 1,
+"need": 3,
+"left": [
+"Algeria",
+"Libya"
+],
+"lost": [],
+"last_straw": [],
+"before": 59,
+"longer": 107
+},
+"bd": {
+"country": "Bangladesh",
+"neighbors": 2,
+"names": [
+"India",
+"Myanmar"
+],
+"round": 3,
+"wave": 1,
+"need": 3,
+"left": [
+"India",
+"Myanmar"
+],
+"lost": [],
+"last_straw": [],
+"before": 59,
+"longer": 107
+},
+"np": {
+"country": "Nepal",
+"neighbors": 2,
+"names": [
+"China",
+"India"
+],
+"round": 3,
+"wave": 1,
+"need": 3,
+"left": [
+"China",
+"India"
+],
+"lost": [],
+"last_straw": [],
+"before": 59,
+"longer": 107
+},
+"tj": {
+"country": "Tajikistan",
+"neighbors": 4,
+"names": [
+"Afghanistan",
+"China",
+"Kyrgyzstan",
+"Uzbekistan"
+],
+"round": 5,
+"wave": 1,
+"need": 5,
+"left": [
+"Afghanistan",
+"China",
+"Kyrgyzstan",
+"Uzbekistan"
+],
+"lost": [],
+"last_straw": [],
+"before": 182,
+"longer": 6
+},
+"gr": {
+"country": "Greece",
+"neighbors": 4,
+"names": [
+"Albania",
+"Bulgaria",
+"North Macedonia",
+"Türkiye"
+],
+"round": 4,
+"wave": 2,
+"need": 4,
+"left": [
+"Bulgaria",
+"North Macedonia",
+"Türkiye"
+],
+"lost": [
+"Albania (round 4)"
+],
+"last_straw": [
+"Albania"
+],
+"before": 123,
+"longer": 54
+},
+"ni": {
+"country": "Nicaragua",
+"neighbors": 2,
+"names": [
+"Costa Rica",
+"Honduras"
+],
+"round": 3,
+"wave": 1,
+"need": 3,
+"left": [
+"Costa Rica",
+"Honduras"
+],
+"lost": [],
+"last_straw": [],
+"before": 59,
+"longer": 107
+},
+"kp": {
+"country": "North Korea",
+"neighbors": 3,
+"names": [
+"China",
+"Russia",
+"South Korea"
+],
+"round": 3,
+"wave": 1,
+"need": 3,
+"left": [
+"China",
+"Russia"
+],
+"lost": [
+"South Korea (round 2)"
+],
+"last_straw": [
+"South Korea"
+],
+"before": 59,
+"longer": 107
+},
+"mw": {
+"country": "Malawi",
+"neighbors": 3,
+"names": [
+"Mozambique",
+"Tanzania",
+"Zambia"
+],
+"round": 4,
+"wave": 1,
+"need": 4,
+"left": [
+"Mozambique",
+"Tanzania",
+"Zambia"
+],
+"lost": [],
+"last_straw": [],
+"before": 97,
+"longer": 72
+},
+"er": {
+"country": "Eritrea",
+"neighbors": 3,
+"names": [
+"Djibouti",
+"Ethiopia",
+"Sudan"
+],
+"round": 4,
+"wave": 1,
+"need": 4,
+"left": [
+"Djibouti",
+"Ethiopia",
+"Sudan"
+],
+"lost": [],
+"last_straw": [],
+"before": 97,
+"longer": 72
+},
+"bj": {
+"country": "Benin",
+"neighbors": 4,
+"names": [
+"Burkina Faso",
+"Niger",
+"Nigeria",
+"Togo"
+],
+"round": 4,
+"wave": 2,
+"need": 4,
+"left": [
+"Burkina Faso",
+"Niger",
+"Nigeria"
+],
+"lost": [
+"Togo (round 4)"
+],
+"last_straw": [
+"Togo"
+],
+"before": 123,
+"longer": 54
+},
+"hn": {
+"country": "Honduras",
+"neighbors": 3,
+"names": [
+"El Salvador",
+"Guatemala",
+"Nicaragua"
+],
+"round": 3,
+"wave": 2,
+"need": 3,
+"left": [
+"Guatemala"
+],
+"lost": [
+"El Salvador (round 3)",
+"Nicaragua (round 3)"
+],
+"last_straw": [
+"El Salvador",
+"Nicaragua"
+],
+"before": 88,
+"longer": 99
+},
+"lr": {
+"country": "Liberia",
+"neighbors": 3,
+"names": [
+"Guinea",
+"Ivory Coast",
+"Sierra Leone"
+],
+"round": 3,
+"wave": 2,
+"need": 3,
+"left": [
+"Guinea",
+"Ivory Coast"
+],
+"lost": [
+"Sierra Leone (round 3)"
+],
+"last_straw": [
+"Sierra Leone"
+],
+"before": 88,
+"longer": 99
+},
+"bg": {
+"country": "Bulgaria",
+"neighbors": 5,
+"names": [
+"Greece",
+"North Macedonia",
+"Romania",
+"Serbia",
+"Türkiye"
+],
+"round": 4,
+"wave": 3,
+"need": 4,
+"left": [
+"Romania",
+"Serbia",
+"Türkiye"
+],
+"lost": [
+"Greece (round 4)",
+"North Macedonia (round 4)"
+],
+"last_straw": [
+"Greece",
+"North Macedonia"
+],
+"before": 141,
+"longer": 43
+},
+"cu": {
+"country": "Cuba",
+"neighbors": 0,
+"names": [],
+"round": 1,
+"wave": 1,
+"need": 1,
+"left": [],
+"lost": [],
+"last_straw": [],
+"before": 0,
+"longer": 156
+},
+"gt": {
+"country": "Guatemala",
+"neighbors": 4,
+"names": [
+"Belize",
+"El Salvador",
+"Honduras",
+"Mexico"
+],
+"round": 3,
+"wave": 2,
+"need": 3,
+"left": [
+"Honduras"
+],
+"lost": [
+"Belize (round 3)",
+"El Salvador (round 3)",
+"Mexico (round 3)"
+],
+"last_straw": [
+"Belize",
+"El Salvador",
+"Mexico"
+],
+"before": 88,
+"longer": 99
+},
+"is": {
+"country": "Iceland",
+"neighbors": 0,
+"names": [],
+"round": 1,
+"wave": 1,
+"need": 1,
+"left": [],
+"lost": [],
+"last_straw": [],
+"before": 0,
+"longer": 156
+},
+"kr": {
+"country": "South Korea",
+"neighbors": 1,
+"names": [
+"North Korea"
+],
+"round": 2,
+"wave": 1,
+"need": 2,
+"left": [
+"North Korea"
+],
+"lost": [],
+"last_straw": [],
+"before": 39,
+"longer": 139
+},
+"hu": {
+"country": "Hungary",
+"neighbors": 7,
+"names": [
+"Austria",
+"Croatia",
+"Romania",
+"Serbia",
+"Slovakia",
+"Slovenia",
+"Ukraine"
+],
+"round": 4,
+"wave": 5,
+"need": 4,
+"left": [
+"Austria",
+"Slovakia",
+"Ukraine"
+],
+"lost": [
+"Croatia (round 4)",
+"Romania (round 4)",
+"Serbia (round 4)",
+"Slovenia (round 4)"
+],
+"last_straw": [
+"Romania",
+"Serbia",
+"Slovenia"
+],
+"before": 160,
+"longer": 28
+},
+"pt": {
+"country": "Portugal",
+"neighbors": 1,
+"names": [
+"Spain"
+],
+"round": 2,
+"wave": 1,
+"need": 2,
+"left": [
+"Spain"
+],
+"lost": [],
+"last_straw": [],
+"before": 39,
+"longer": 139
+},
+"jo": {
+"country": "Jordan",
+"neighbors": 5,
+"names": [
+"Iraq",
+"Israel",
+"Palestine",
+"Saudi Arabia",
+"Syria"
+],
+"round": 4,
+"wave": 2,
+"need": 4,
+"left": [
+"Iraq",
+"Israel",
+"Syria"
+],
+"lost": [
+"Saudi Arabia (round 3)",
+"Palestine (round 4)"
+],
+"last_straw": [
+"Palestine"
+],
+"before": 123,
+"longer": 54
+},
+"rs": {
+"country": "Serbia",
+"neighbors": 7,
+"names": [
+"Bosnia and Herzegovina",
+"Bulgaria",
+"Croatia",
+"Hungary",
+"Montenegro",
+"North Macedonia",
+"Romania"
+],
+"round": 4,
+"wave": 4,
+"need": 4,
+"left": [
+"Hungary",
+"Romania"
+],
+"lost": [
+"Bosnia and Herzegovina (round 4)",
+"Montenegro (round 4)",
+"North Macedonia (round 4)",
+"Bulgaria (round 4)",
+"Croatia (round 4)"
+],
+"last_straw": [
+"Bulgaria",
+"Croatia"
+],
+"before": 152,
+"longer": 35
+},
+"az": {
+"country": "Azerbaijan",
+"neighbors": 5,
+"names": [
+"Armenia",
+"Georgia",
+"Iran",
+"Russia",
+"Türkiye"
+],
+"round": 5,
+"wave": 2,
+"need": 5,
+"left": [
+"Iran"
+],
+"lost": [
+"Armenia (round 5)",
+"Georgia (round 5)",
+"Russia (round 5)",
+"Türkiye (round 5)"
+],
+"last_straw": [
+"Armenia",
+"Georgia",
+"Russia",
+"Türkiye"
+],
+"before": 189,
+"longer": 0
+},
+"at": {
+"country": "Austria",
+"neighbors": 8,
+"names": [
+"Czechia",
+"Germany",
+"Hungary",
+"Italy",
+"Liechtenstein",
+"Slovakia",
+"Slovenia",
+"Switzerland"
+],
+"round": 4,
+"wave": 6,
+"need": 4,
+"left": [
+"Czechia",
+"Germany",
+"Slovakia"
+],
+"lost": [
+"Liechtenstein (round 3)",
+"Slovenia (round 4)",
+"Hungary (round 4)",
+"Italy (round 4)",
+"Switzerland (round 4)"
+],
+"last_straw": [
+"Hungary",
+"Italy",
+"Switzerland"
+],
+"before": 167,
+"longer": 21
+},
+"ae": {
+"country": "United Arab Emirates",
+"neighbors": 2,
+"names": [
+"Oman",
+"Saudi Arabia"
+],
+"round": 3,
+"wave": 1,
+"need": 3,
+"left": [
+"Oman",
+"Saudi Arabia"
+],
+"lost": [],
+"last_straw": [],
+"before": 59,
+"longer": 107
+},
+"cz": {
+"country": "Czechia",
+"neighbors": 4,
+"names": [
+"Austria",
+"Germany",
+"Poland",
+"Slovakia"
+],
+"round": 4,
+"wave": 7,
+"need": 4,
+"left": [
+"Poland",
+"Slovakia"
+],
+"lost": [
+"Austria (round 4)",
+"Germany (round 4)"
+],
+"last_straw": [
+"Austria",
+"Germany"
+],
+"before": 174,
+"longer": 14
+},
+"pa": {
+"country": "Panama",
+"neighbors": 2,
+"names": [
+"Colombia",
+"Costa Rica"
+],
+"round": 3,
+"wave": 1,
+"need": 3,
+"left": [
+"Colombia",
+"Costa Rica"
+],
+"lost": [],
+"last_straw": [],
+"before": 59,
+"longer": 107
+},
+"sl": {
+"country": "Sierra Leone",
+"neighbors": 2,
+"names": [
+"Guinea",
+"Liberia"
+],
+"round": 3,
+"wave": 1,
+"need": 3,
+"left": [
+"Guinea",
+"Liberia"
+],
+"lost": [],
+"last_straw": [],
+"before": 59,
+"longer": 107
+},
+"ie": {
+"country": "Ireland",
+"neighbors": 1,
+"names": [
+"United Kingdom"
+],
+"round": 2,
+"wave": 1,
+"need": 2,
+"left": [
+"United Kingdom"
+],
+"lost": [],
+"last_straw": [],
+"before": 39,
+"longer": 139
+},
+"ge": {
+"country": "Georgia",
+"neighbors": 4,
+"names": [
+"Armenia",
+"Azerbaijan",
+"Russia",
+"Türkiye"
+],
+"round": 5,
+"wave": 1,
+"need": 5,
+"left": [
+"Armenia",
+"Azerbaijan",
+"Russia",
+"Türkiye"
+],
+"lost": [],
+"last_straw": [],
+"before": 182,
+"longer": 6
+},
+"lk": {
+"country": "Sri Lanka",
+"neighbors": 0,
+"names": [],
+"round": 1,
+"wave": 1,
+"need": 1,
+"left": [],
+"lost": [],
+"last_straw": [],
+"before": 0,
+"longer": 156
+},
+"lt": {
+"country": "Lithuania",
+"neighbors": 4,
+"names": [
+"Belarus",
+"Latvia",
+"Poland",
+"Russia"
+],
+"round": 4,
+"wave": 2,
+"need": 4,
+"left": [
+"Belarus",
+"Poland",
+"Russia"
+],
+"lost": [
+"Latvia (round 4)"
+],
+"last_straw": [
+"Latvia"
+],
+"before": 123,
+"longer": 54
+},
+"lv": {
+"country": "Latvia",
+"neighbors": 4,
+"names": [
+"Belarus",
+"Estonia",
+"Lithuania",
+"Russia"
+],
+"round": 4,
+"wave": 1,
+"need": 4,
+"left": [
+"Belarus",
+"Lithuania",
+"Russia"
+],
+"lost": [
+"Estonia (round 3)"
+],
+"last_straw": [
+"Estonia"
+],
+"before": 97,
+"longer": 72
+},
+"tg": {
+"country": "Togo",
+"neighbors": 3,
+"names": [
+"Benin",
+"Burkina Faso",
+"Ghana"
+],
+"round": 4,
+"wave": 1,
+"need": 4,
+"left": [
+"Benin",
+"Burkina Faso",
+"Ghana"
+],
+"lost": [],
+"last_straw": [],
+"before": 97,
+"longer": 72
+},
+"hr": {
+"country": "Croatia",
+"neighbors": 5,
+"names": [
+"Bosnia and Herzegovina",
+"Hungary",
+"Montenegro",
+"Serbia",
+"Slovenia"
+],
+"round": 4,
+"wave": 3,
+"need": 4,
+"left": [
+"Hungary",
+"Serbia",
+"Slovenia"
+],
+"lost": [
+"Bosnia and Herzegovina (round 4)",
+"Montenegro (round 4)"
+],
+"last_straw": [
+"Montenegro"
+],
+"before": 141,
+"longer": 43
+},
+"ba": {
+"country": "Bosnia and Herzegovina",
+"neighbors": 3,
+"names": [
+"Croatia",
+"Montenegro",
+"Serbia"
+],
+"round": 4,
+"wave": 1,
+"need": 4,
+"left": [
+"Croatia",
+"Montenegro",
+"Serbia"
+],
+"lost": [],
+"last_straw": [],
+"before": 97,
+"longer": 72
+},
+"cr": {
+"country": "Costa Rica",
+"neighbors": 2,
+"names": [
+"Nicaragua",
+"Panama"
+],
+"round": 3,
+"wave": 1,
+"need": 3,
+"left": [
+"Nicaragua",
+"Panama"
+],
+"lost": [],
+"last_straw": [],
+"before": 59,
+"longer": 107
+},
+"sk": {
+"country": "Slovakia",
+"neighbors": 5,
+"names": [
+"Austria",
+"Czechia",
+"Hungary",
+"Poland",
+"Ukraine"
+],
+"round": 4,
+"wave": 7,
+"need": 4,
+"left": [
+"Czechia",
+"Poland"
+],
+"lost": [
+"Hungary (round 4)",
+"Austria (round 4)",
+"Ukraine (round 4)"
+],
+"last_straw": [
+"Austria",
+"Ukraine"
+],
+"before": 174,
+"longer": 14
+},
+"do": {
+"country": "Dominican Republic",
+"neighbors": 1,
+"names": [
+"Haiti"
+],
+"round": 2,
+"wave": 1,
+"need": 2,
+"left": [
+"Haiti"
+],
+"lost": [],
+"last_straw": [],
+"before": 39,
+"longer": 139
+},
+"ee": {
+"country": "Estonia",
+"neighbors": 2,
+"names": [
+"Latvia",
+"Russia"
+],
+"round": 3,
+"wave": 1,
+"need": 3,
+"left": [
+"Latvia",
+"Russia"
+],
+"lost": [],
+"last_straw": [],
+"before": 59,
+"longer": 107
+},
+"dk": {
+"country": "Denmark",
+"neighbors": 1,
+"names": [
+"Germany"
+],
+"round": 2,
+"wave": 1,
+"need": 2,
+"left": [
+"Germany"
+],
+"lost": [],
+"last_straw": [],
+"before": 39,
+"longer": 139
+},
+"nl": {
+"country": "Netherlands",
+"neighbors": 2,
+"names": [
+"Belgium",
+"Germany"
+],
+"round": 3,
+"wave": 1,
+"need": 3,
+"left": [
+"Belgium",
+"Germany"
+],
+"lost": [],
+"last_straw": [],
+"before": 59,
+"longer": 107
+},
+"ch": {
+"country": "Switzerland",
+"neighbors": 5,
+"names": [
+"Austria",
+"France",
+"Germany",
+"Italy",
+"Liechtenstein"
+],
+"round": 4,
+"wave": 5,
+"need": 4,
+"left": [
+"Austria",
+"Germany",
+"Italy"
+],
+"lost": [
+"Liechtenstein (round 3)",
+"France (round 4)"
+],
+"last_straw": [
+"France"
+],
+"before": 160,
+"longer": 28
+},
+"bt": {
+"country": "Bhutan",
+"neighbors": 2,
+"names": [
+"China",
+"India"
+],
+"round": 3,
+"wave": 1,
+"need": 3,
+"left": [
+"China",
+"India"
+],
+"lost": [],
+"last_straw": [],
+"before": 59,
+"longer": 107
+},
+"gw": {
+"country": "Guinea-Bissau",
+"neighbors": 2,
+"names": [
+"Guinea",
+"Senegal"
+],
+"round": 3,
+"wave": 1,
+"need": 3,
+"left": [
+"Guinea",
+"Senegal"
+],
+"lost": [],
+"last_straw": [],
+"before": 59,
+"longer": 107
+},
+"md": {
+"country": "Moldova",
+"neighbors": 2,
+"names": [
+"Romania",
+"Ukraine"
+],
+"round": 3,
+"wave": 1,
+"need": 3,
+"left": [
+"Romania",
+"Ukraine"
+],
+"lost": [],
+"last_straw": [],
+"before": 59,
+"longer": 107
+},
+"be": {
+"country": "Belgium",
+"neighbors": 4,
+"names": [
+"France",
+"Germany",
+"Luxembourg",
+"Netherlands"
+],
+"round": 4,
+"wave": 1,
+"need": 4,
+"left": [
+"France",
+"Germany",
+"Luxembourg"
+],
+"lost": [
+"Netherlands (round 3)"
+],
+"last_straw": [
+"Netherlands"
+],
+"before": 97,
+"longer": 72
+},
+"ls": {
+"country": "Lesotho",
+"neighbors": 1,
+"names": [
+"South Africa"
+],
+"round": 2,
+"wave": 1,
+"need": 2,
+"left": [
+"South Africa"
+],
+"lost": [],
+"last_straw": [],
+"before": 39,
+"longer": 139
+},
+"am": {
+"country": "Armenia",
+"neighbors": 4,
+"names": [
+"Azerbaijan",
+"Georgia",
+"Iran",
+"Türkiye"
+],
+"round": 5,
+"wave": 1,
+"need": 5,
+"left": [
+"Azerbaijan",
+"Georgia",
+"Iran",
+"Türkiye"
+],
+"lost": [],
+"last_straw": [],
+"before": 182,
+"longer": 6
+},
+"sb": {
+"country": "Solomon Islands",
+"neighbors": 0,
+"names": [],
+"round": 1,
+"wave": 1,
+"need": 1,
+"left": [],
+"lost": [],
+"last_straw": [],
+"before": 0,
+"longer": 156
+},
+"al": {
+"country": "Albania",
+"neighbors": 3,
+"names": [
+"Greece",
+"Montenegro",
+"North Macedonia"
+],
+"round": 4,
+"wave": 1,
+"need": 4,
+"left": [
+"Greece",
+"Montenegro",
+"North Macedonia"
+],
+"lost": [],
+"last_straw": [],
+"before": 97,
+"longer": 72
+},
+"gq": {
+"country": "Equatorial Guinea",
+"neighbors": 2,
+"names": [
+"Cameroon",
+"Gabon"
+],
+"round": 3,
+"wave": 1,
+"need": 3,
+"left": [
+"Cameroon",
+"Gabon"
+],
+"lost": [],
+"last_straw": [],
+"before": 59,
+"longer": 107
+},
+"bi": {
+"country": "Burundi",
+"neighbors": 3,
+"names": [
+"DR Congo",
+"Rwanda",
+"Tanzania"
+],
+"round": 4,
+"wave": 1,
+"need": 4,
+"left": [
+"DR Congo",
+"Rwanda",
+"Tanzania"
+],
+"lost": [],
+"last_straw": [],
+"before": 97,
+"longer": 72
+},
+"ht": {
+"country": "Haiti",
+"neighbors": 1,
+"names": [
+"Dominican Republic"
+],
+"round": 2,
+"wave": 1,
+"need": 2,
+"left": [
+"Dominican Republic"
+],
+"lost": [],
+"last_straw": [],
+"before": 39,
+"longer": 139
+},
+"rw": {
+"country": "Rwanda",
+"neighbors": 4,
+"names": [
+"Burundi",
+"DR Congo",
+"Tanzania",
+"Uganda"
+],
+"round": 4,
+"wave": 2,
+"need": 4,
+"left": [
+"DR Congo",
+"Tanzania",
+"Uganda"
+],
+"lost": [
+"Burundi (round 4)"
+],
+"last_straw": [
+"Burundi"
+],
+"before": 123,
+"longer": 54
+},
+"mk": {
+"country": "North Macedonia",
+"neighbors": 4,
+"names": [
+"Albania",
+"Bulgaria",
+"Greece",
+"Serbia"
+],
+"round": 4,
+"wave": 2,
+"need": 4,
+"left": [
+"Bulgaria",
+"Greece",
+"Serbia"
+],
+"lost": [
+"Albania (round 4)"
+],
+"last_straw": [
+"Albania"
+],
+"before": 123,
+"longer": 54
+},
+"dj": {
+"country": "Djibouti",
+"neighbors": 3,
+"names": [
+"Eritrea",
+"Ethiopia",
+"Somalia"
+],
+"round": 4,
+"wave": 1,
+"need": 4,
+"left": [
+"Eritrea",
+"Ethiopia",
+"Somalia"
+],
+"lost": [],
+"last_straw": [],
+"before": 97,
+"longer": 72
+},
+"bz": {
+"country": "Belize",
+"neighbors": 2,
+"names": [
+"Guatemala",
+"Mexico"
+],
+"round": 3,
+"wave": 1,
+"need": 3,
+"left": [
+"Guatemala",
+"Mexico"
+],
+"lost": [],
+"last_straw": [],
+"before": 59,
+"longer": 107
+},
+"sv": {
+"country": "El Salvador",
+"neighbors": 2,
+"names": [
+"Guatemala",
+"Honduras"
+],
+"round": 3,
+"wave": 1,
+"need": 3,
+"left": [
+"Guatemala",
+"Honduras"
+],
+"lost": [],
+"last_straw": [],
+"before": 59,
+"longer": 107
+},
+"il": {
+"country": "Israel",
+"neighbors": 5,
+"names": [
+"Egypt",
+"Jordan",
+"Lebanon",
+"Palestine",
+"Syria"
+],
+"round": 4,
+"wave": 2,
+"need": 4,
+"left": [
+"Egypt",
+"Jordan",
+"Syria"
+],
+"lost": [
+"Lebanon (round 3)",
+"Palestine (round 4)"
+],
+"last_straw": [
+"Palestine"
+],
+"before": 123,
+"longer": 54
+},
+"si": {
+"country": "Slovenia",
+"neighbors": 4,
+"names": [
+"Austria",
+"Croatia",
+"Hungary",
+"Italy"
+],
+"round": 4,
+"wave": 4,
+"need": 4,
+"left": [
+"Austria",
+"Hungary",
+"Italy"
+],
+"lost": [
+"Croatia (round 4)"
+],
+"last_straw": [
+"Croatia"
+],
+"before": 152,
+"longer": 35
+},
+"fj": {
+"country": "Fiji",
+"neighbors": 0,
+"names": [],
+"round": 1,
+"wave": 1,
+"need": 1,
+"left": [],
+"lost": [],
+"last_straw": [],
+"before": 0,
+"longer": 156
+},
+"kw": {
+"country": "Kuwait",
+"neighbors": 2,
+"names": [
+"Iraq",
+"Saudi Arabia"
+],
+"round": 3,
+"wave": 1,
+"need": 3,
+"left": [
+"Iraq",
+"Saudi Arabia"
+],
+"lost": [],
+"last_straw": [],
+"before": 59,
+"longer": 107
+},
+"sz": {
+"country": "Eswatini",
+"neighbors": 2,
+"names": [
+"Mozambique",
+"South Africa"
+],
+"round": 3,
+"wave": 1,
+"need": 3,
+"left": [
+"Mozambique",
+"South Africa"
+],
+"lost": [],
+"last_straw": [],
+"before": 59,
+"longer": 107
+},
+"tl": {
+"country": "Timor-Leste",
+"neighbors": 1,
+"names": [
+"Indonesia"
+],
+"round": 2,
+"wave": 1,
+"need": 2,
+"left": [
+"Indonesia"
+],
+"lost": [],
+"last_straw": [],
+"before": 39,
+"longer": 139
+},
+"bs": {
+"country": "Bahamas",
+"neighbors": 0,
+"names": [],
+"round": 1,
+"wave": 1,
+"need": 1,
+"left": [],
+"lost": [],
+"last_straw": [],
+"before": 0,
+"longer": 156
+},
+"me": {
+"country": "Montenegro",
+"neighbors": 4,
+"names": [
+"Albania",
+"Bosnia and Herzegovina",
+"Croatia",
+"Serbia"
+],
+"round": 4,
+"wave": 2,
+"need": 4,
+"left": [
+"Croatia",
+"Serbia"
+],
+"lost": [
+"Albania (round 4)",
+"Bosnia and Herzegovina (round 4)"
+],
+"last_straw": [
+"Albania",
+"Bosnia and Herzegovina"
+],
+"before": 123,
+"longer": 54
+},
+"vu": {
+"country": "Vanuatu",
+"neighbors": 0,
+"names": [],
+"round": 1,
+"wave": 1,
+"need": 1,
+"left": [],
+"lost": [],
+"last_straw": [],
+"before": 0,
+"longer": 156
+},
+"qa": {
+"country": "Qatar",
+"neighbors": 1,
+"names": [
+"Saudi Arabia"
+],
+"round": 2,
+"wave": 1,
+"need": 2,
+"left": [
+"Saudi Arabia"
+],
+"lost": [],
+"last_straw": [],
+"before": 39,
+"longer": 139
+},
+"jm": {
+"country": "Jamaica",
+"neighbors": 0,
+"names": [],
+"round": 1,
+"wave": 1,
+"need": 1,
+"left": [],
+"lost": [],
+"last_straw": [],
+"before": 0,
+"longer": 156
+},
+"gm": {
+"country": "Gambia",
+"neighbors": 1,
+"names": [
+"Senegal"
+],
+"round": 2,
+"wave": 1,
+"need": 2,
+"left": [
+"Senegal"
+],
+"lost": [],
+"last_straw": [],
+"before": 39,
+"longer": 139
+},
+"lb": {
+"country": "Lebanon",
+"neighbors": 2,
+"names": [
+"Israel",
+"Syria"
+],
+"round": 3,
+"wave": 1,
+"need": 3,
+"left": [
+"Israel",
+"Syria"
+],
+"lost": [],
+"last_straw": [],
+"before": 59,
+"longer": 107
+},
+"cy": {
+"country": "Cyprus",
+"neighbors": 0,
+"names": [],
+"round": 1,
+"wave": 1,
+"need": 1,
+"left": [],
+"lost": [],
+"last_straw": [],
+"before": 0,
+"longer": 156
+},
+"ps": {
+"country": "Palestine",
+"neighbors": 3,
+"names": [
+"Egypt",
+"Israel",
+"Jordan"
+],
+"round": 4,
+"wave": 1,
+"need": 4,
+"left": [
+"Egypt",
+"Israel",
+"Jordan"
+],
+"lost": [],
+"last_straw": [],
+"before": 97,
+"longer": 72
+},
+"bn": {
+"country": "Brunei",
+"neighbors": 1,
+"names": [
+"Malaysia"
+],
+"round": 2,
+"wave": 1,
+"need": 2,
+"left": [
+"Malaysia"
+],
+"lost": [],
+"last_straw": [],
+"before": 39,
+"longer": 139
+},
+"tt": {
+"country": "Trinidad and Tobago",
+"neighbors": 0,
+"names": [],
+"round": 1,
+"wave": 1,
+"need": 1,
+"left": [],
+"lost": [],
+"last_straw": [],
+"before": 0,
+"longer": 156
+},
+"cv": {
+"country": "Cape Verde",
+"neighbors": 0,
+"names": [],
+"round": 1,
+"wave": 1,
+"need": 1,
+"left": [],
+"lost": [],
+"last_straw": [],
+"before": 0,
+"longer": 156
+},
+"ws": {
+"country": "Samoa",
+"neighbors": 0,
+"names": [],
+"round": 1,
+"wave": 1,
+"need": 1,
+"left": [],
+"lost": [],
+"last_straw": [],
+"before": 0,
+"longer": 156
+},
+"lu": {
+"country": "Luxembourg",
+"neighbors": 3,
+"names": [
+"Belgium",
+"France",
+"Germany"
+],
+"round": 4,
+"wave": 1,
+"need": 4,
+"left": [
+"Belgium",
+"France",
+"Germany"
+],
+"lost": [],
+"last_straw": [],
+"before": 97,
+"longer": 72
+},
+"mu": {
+"country": "Mauritius",
+"neighbors": 0,
+"names": [],
+"round": 1,
+"wave": 1,
+"need": 1,
+"left": [],
+"lost": [],
+"last_straw": [],
+"before": 0,
+"longer": 156
+},
+"km": {
+"country": "Comoros",
+"neighbors": 0,
+"names": [],
+"round": 1,
+"wave": 1,
+"need": 1,
+"left": [],
+"lost": [],
+"last_straw": [],
+"before": 0,
+"longer": 156
+},
+"st": {
+"country": "São Tomé and Príncipe",
+"neighbors": 0,
+"names": [],
+"round": 1,
+"wave": 1,
+"need": 1,
+"left": [],
+"lost": [],
+"last_straw": [],
+"before": 0,
+"longer": 156
+},
+"ki": {
+"country": "Kiribati",
+"neighbors": 0,
+"names": [],
+"round": 1,
+"wave": 1,
+"need": 1,
+"left": [],
+"lost": [],
+"last_straw": [],
+"before": 0,
+"longer": 156
+},
+"bh": {
+"country": "Bahrain",
+"neighbors": 0,
+"names": [],
+"round": 1,
+"wave": 1,
+"need": 1,
+"left": [],
+"lost": [],
+"last_straw": [],
+"before": 0,
+"longer": 156
+},
+"dm": {
+"country": "Dominica",
+"neighbors": 0,
+"names": [],
+"round": 1,
+"wave": 1,
+"need": 1,
+"left": [],
+"lost": [],
+"last_straw": [],
+"before": 0,
+"longer": 156
+},
+"to": {
+"country": "Tonga",
+"neighbors": 0,
+"names": [],
+"round": 1,
+"wave": 1,
+"need": 1,
+"left": [],
+"lost": [],
+"last_straw": [],
+"before": 0,
+"longer": 156
+},
+"sg": {
+"country": "Singapore",
+"neighbors": 0,
+"names": [],
+"round": 1,
+"wave": 1,
+"need": 1,
+"left": [],
+"lost": [],
+"last_straw": [],
+"before": 0,
+"longer": 156
+},
+"fm": {
+"country": "Micronesia",
+"neighbors": 0,
+"names": [],
+"round": 1,
+"wave": 1,
+"need": 1,
+"left": [],
+"lost": [],
+"last_straw": [],
+"before": 0,
+"longer": 156
+},
+"lc": {
+"country": "Saint Lucia",
+"neighbors": 0,
+"names": [],
+"round": 1,
+"wave": 1,
+"need": 1,
+"left": [],
+"lost": [],
+"last_straw": [],
+"before": 0,
+"longer": 156
+},
+"ad": {
+"country": "Andorra",
+"neighbors": 2,
+"names": [
+"France",
+"Spain"
+],
+"round": 3,
+"wave": 1,
+"need": 3,
+"left": [
+"France",
+"Spain"
+],
+"lost": [],
+"last_straw": [],
+"before": 59,
+"longer": 107
+},
+"pw": {
+"country": "Palau",
+"neighbors": 0,
+"names": [],
+"round": 1,
+"wave": 1,
+"need": 1,
+"left": [],
+"lost": [],
+"last_straw": [],
+"before": 0,
+"longer": 156
+},
+"sc": {
+"country": "Seychelles",
+"neighbors": 0,
+"names": [],
+"round": 1,
+"wave": 1,
+"need": 1,
+"left": [],
+"lost": [],
+"last_straw": [],
+"before": 0,
+"longer": 156
+},
+"ag": {
+"country": "Antigua and Barbuda",
+"neighbors": 0,
+"names": [],
+"round": 1,
+"wave": 1,
+"need": 1,
+"left": [],
+"lost": [],
+"last_straw": [],
+"before": 0,
+"longer": 156
+},
+"bb": {
+"country": "Barbados",
+"neighbors": 0,
+"names": [],
+"round": 1,
+"wave": 1,
+"need": 1,
+"left": [],
+"lost": [],
+"last_straw": [],
+"before": 0,
+"longer": 156
+},
+"vc": {
+"country": "Saint Vincent and the Grenadines",
+"neighbors": 0,
+"names": [],
+"round": 1,
+"wave": 1,
+"need": 1,
+"left": [],
+"lost": [],
+"last_straw": [],
+"before": 0,
+"longer": 156
+},
+"gd": {
+"country": "Grenada",
+"neighbors": 0,
+"names": [],
+"round": 1,
+"wave": 1,
+"need": 1,
+"left": [],
+"lost": [],
+"last_straw": [],
+"before": 0,
+"longer": 156
+},
+"mt": {
+"country": "Malta",
+"neighbors": 0,
+"names": [],
+"round": 1,
+"wave": 1,
+"need": 1,
+"left": [],
+"lost": [],
+"last_straw": [],
+"before": 0,
+"longer": 156
+},
+"mv": {
+"country": "Maldives",
+"neighbors": 0,
+"names": [],
+"round": 1,
+"wave": 1,
+"need": 1,
+"left": [],
+"lost": [],
+"last_straw": [],
+"before": 0,
+"longer": 156
+},
+"kn": {
+"country": "Saint Kitts and Nevis",
+"neighbors": 0,
+"names": [],
+"round": 1,
+"wave": 1,
+"need": 1,
+"left": [],
+"lost": [],
+"last_straw": [],
+"before": 0,
+"longer": 156
+},
+"mh": {
+"country": "Marshall Islands",
+"neighbors": 0,
+"names": [],
+"round": 1,
+"wave": 1,
+"need": 1,
+"left": [],
+"lost": [],
+"last_straw": [],
+"before": 0,
+"longer": 156
+},
+"li": {
+"country": "Liechtenstein",
+"neighbors": 2,
+"names": [
+"Austria",
+"Switzerland"
+],
+"round": 3,
+"wave": 1,
+"need": 3,
+"left": [
+"Austria",
+"Switzerland"
+],
+"lost": [],
+"last_straw": [],
+"before": 59,
+"longer": 107
+},
+"sm": {
+"country": "San Marino",
+"neighbors": 1,
+"names": [
+"Italy"
+],
+"round": 2,
+"wave": 1,
+"need": 2,
+"left": [
+"Italy"
+],
+"lost": [],
+"last_straw": [],
+"before": 39,
+"longer": 139
+},
+"tv": {
+"country": "Tuvalu",
+"neighbors": 0,
+"names": [],
+"round": 1,
+"wave": 1,
+"need": 1,
+"left": [],
+"lost": [],
+"last_straw": [],
+"before": 0,
+"longer": 156
+},
+"nr": {
+"country": "Nauru",
+"neighbors": 0,
+"names": [],
+"round": 1,
+"wave": 1,
+"need": 1,
+"left": [],
+"lost": [],
+"last_straw": [],
+"before": 0,
+"longer": 156
+},
+"mc": {
+"country": "Monaco",
+"neighbors": 1,
+"names": [
+"France"
+],
+"round": 2,
+"wave": 1,
+"need": 2,
+"left": [
+"France"
+],
+"lost": [],
+"last_straw": [],
+"before": 39,
+"longer": 139
+},
+"va": {
+"country": "Vatican City",
+"neighbors": 1,
+"names": [
+"Italy"
+],
+"round": 2,
+"wave": 1,
+"need": 2,
+"left": [
+"Italy"
+],
+"lost": [],
+"last_straw": [],
+"before": 39,
+"longer": 139
+}
+}

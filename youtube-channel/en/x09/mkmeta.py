@@ -23,8 +23,8 @@ The rubber band: for a country without far-away islands, chance = length of the 
 Sources
 Crofton formula: https://en.wikipedia.org/wiki/Crofton_formula
 French Guiana: https://www.esa.int/Enabling_Support/Space_Transportation/Europe_s_Spaceport/Europe_s_Spaceport2
-Kiribati: https://www.cia.gov/the-world-factbook/about/archives/2022/countries/kiribati
-Nauru: https://www.cia.gov/the-world-factbook/about/archives/2022/countries/nauru
+Kiribati: https://en.wikipedia.org/wiki/Kiribati
+Nauru: https://en.wikipedia.org/wiki/Nauru
 Philippines, 7,641 islands: https://en.wikipedia.org/wiki/List_of_islands_of_the_Philippines
 Borders: Natural Earth (public domain). Flags: flag-icons (MIT license)
 

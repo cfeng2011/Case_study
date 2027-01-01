@@ -2,7 +2,7 @@
 import sys,os,ctypes,json,math,numpy as np,skia
 D9=os.path.dirname(os.path.abspath(__file__)); WD=os.environ.get("WORK","/tmp/claude-0/s/791909806012/scratchpad/work"); W9=WD+"/x09/"; PI=math.pi; RE=6371.0088
 F9=json.load(open(D9+"/../x07/facts.json")); NM9=[f["n"] for f in F9]; CC9=[f["c"] for f in F9]; IX9={c:i for i,c in enumerate(CC9)}; N9=len(CC9)
-Z9=np.load(D9+"/geo.npz"); WHO=Z9["who"]; OFF=np.concatenate([[0],np.cumsum(Z9["n"])]); PTS=Z9["pts"].astype(np.float64); HOF=np.concatenate([[0],np.cumsum(Z9["hn"])]); HULL=Z9["hull"]
+Z9=dict(np.load(D9+"/geo.npz")); WHO=Z9["who"]; OFF=np.concatenate([[0],np.cumsum(Z9["n"])]); PTS=Z9["pts"].astype(np.float64); HOF=np.concatenate([[0],np.cumsum(Z9["hn"])]); HULL=Z9["hull"]
 unit=lambda v: v/np.linalg.norm(v)
 def ll(lo,la): lo,la=math.radians(lo),math.radians(la); return np.array([math.cos(la)*math.cos(lo),math.cos(la)*math.sin(lo),math.sin(la)])
 def lola(p): return math.degrees(math.atan2(p[1],p[0])),math.degrees(math.asin(max(-1.,min(1.,p[2]/np.linalg.norm(p)))))
