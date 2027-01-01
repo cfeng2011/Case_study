@@ -1,0 +1,23 @@
+{
+ "title": "All the water on Earth in ONE ball: A, B, or C? 💧🌍 #math #satisfying #3danimation",
+ "description": "Oceans, ice, rivers, clouds: collect every drop in one ball and hold it next to the Earth. Which size is right? Ball B is as big as the Moon.\n\nCheck it yourself (Python):\n\nimport math\nd = 1385                            # km across: all the water on, in and above the Earth (USGS)\nprint(f\"{math.pi / 6 * d ** 3 / 1e9:.2f} billion cubic km of water\")\nprint(f\"{(d / 12742) ** 3:.2%} of Earth's volume\")\nprint(f\"sea on a basketball: {3.7 / 6371 * 120:.2f} mm deep\")\n\nThe sea looks endless because it covers 71% of the globe, but on average it is only 3.7 km deep. Earth is 12,742 km across.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #satisfying #3danimation #shorts",
+ "tags": [
+  "math",
+  "math puzzle",
+  "puzzle",
+  "brain teaser",
+  "guess the answer",
+  "geometry",
+  "riddle",
+  "3d animation",
+  "shorts",
+  "water on earth",
+  "all the water in one ball",
+  "scale comparison",
+  "earth",
+  "3d animation",
+  "satisfying",
+  "physics simulation"
+ ],
+ "chapters": {}
+}

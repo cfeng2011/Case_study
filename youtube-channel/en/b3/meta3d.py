@@ -542,6 +542,14 @@ density = 19.32                # metric tons per cubic meter
 for t in (1, 1_000, tons):
     print(f"{t:,} tons: a cube of {(t / density) ** (1 / 3):.2f} m")
 ""","Gold is so heavy that one ton is a cube of only 37 cm. The World Gold Council gives the same size for the whole amount: 22.6 meters on each side.",["gold","all the gold in the world","gold cube","how big"],"#math #satisfying #3danimation #shorts"),
+"s125":("All the water on Earth in ONE ball: A, B, or C? 💧🌍 #math #satisfying #3danimation",
+"Oceans, ice, rivers, clouds: collect every drop in one ball and hold it next to the Earth. Which size is right? Ball B is as big as the Moon.",
+"""import math
+d = 1385                            # km across: all the water on, in and above the Earth (USGS)
+print(f"{math.pi / 6 * d ** 3 / 1e9:.2f} billion cubic km of water")
+print(f"{(d / 12742) ** 3:.2%} of Earth's volume")
+print(f"sea on a basketball: {3.7 / 6371 * 120:.2f} mm deep")
+""","The sea looks endless because it covers 71% of the globe, but on average it is only 3.7 km deep. Earth is 12,742 km across.",["water on earth","all the water in one ball","scale comparison","earth"],"#math #satisfying #3danimation #shorts"),
 }
 SENT={"s69","s70","s76","s77","s81","s85","s87","s88","s89","s104"}      # uploaded before the market check of 1 Jan: unchanged
 def tags(k,h):
