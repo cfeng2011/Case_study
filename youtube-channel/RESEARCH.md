@@ -1,3 +1,22 @@
+# Market check: what new maths channels live on (31 Dec 2026)
+Searches with the official API, 16 channels younger than a year, and their videos one by one.
+
+| Channel (start) | Subscribers | Views | Views per subscriber | What it shows |
+|---|---|---|---|---|
+| illumind (Apr 2026) | 10,700 | 33.6 million | 3,138 | 3D: cut a rug, a tree, paper rings; 6 of 95 videos over 1 million |
+| Algo Duel | | | 4,825 | algorithms racing, a giant Rubik's cube with 7.4 million |
+| OddlyCoded | | | 2,086 | simulations |
+| median of all 16 | | | about 840 | |
+
+- **Cut and fit in 3D is the hottest idea.** "Can you make this rug fit with just one cut?" 16.5 million, a Christmas tree with one cut 5.3 million, two paper rings that become a square 4.4 million, nine squares that wrap a gift 2.5 million, a square cake for five 1.6 million. Most other videos of the same channel: 3,000 to 170,000. So it's the idea that decides, video by video.
+- Long videos that work on small channels: "from easy to IMPOSSIBLE" ladders and single surprising topics, 8 to 11 minutes (Numeron 860,604 views with 482 seconds, Brainplainer 379,416 with 540 seconds, an infinity ladder 207,819).
+- Probability Shorts of new channels: 129 views in the middle.
+- Measured against this: 1,000 subscribers need 0.8 to 3 million views. At 4,000 views a day that takes 7 months or more. It takes one or two hits, not more of the same.
+
+**Decided:** 3D puzzles as the main line, four a day, many different ideas; one ladder film every week. No copies: own objects, own scenes, own scripts, own measurements, and sources in the description.
+
+---
+
 # What gets new English channels off the ground (30 Dec 2026)
 From the official YouTube search and statistics: videos since June 2026 from channels that are new and under 20,000 subscribers. Which videos the search returns is partly chance, so this is good for comparing topics, not for predicting views.
 
