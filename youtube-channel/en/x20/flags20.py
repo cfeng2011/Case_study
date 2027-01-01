@@ -36,6 +36,7 @@ def main(src,now,out):
     no=[c for c in re.findall(r'fill="(#[0-9a-fA-F]{6})"',W["no"])]; W["is_f"]=svg(2500,1800,f'<path d="M0,0H2500V1800H0" fill="{no[0]}"/><path d="M700,0h400V1800h-400M0,700H2500v400H0" fill="#fff"/><path d="M800,0h200V1800h-200M0,800H2500v200H0" fill="{no[-1]}"/>')
     W["tr_f"]=svg(1200,800,'<rect width="1200" height="800" fill="#E30A17"/><circle cx="375" cy="400" r="200" fill="#fff"/><circle cx="325" cy="400" r="160" fill="#E30A17"/><polygon fill="#fff" points="583.334,400 764.235,458.779 652.431,304.894 652.431,495.106 764.235,341.221"/>')
     W["us49"]=us49()
+    for k,vb in(("ar","272 170 256 160"),("ar_f","272 170 256 160"),("dm","440 220 320 160"),("dm_f","440 220 320 160")): W[k+"_z"]=re.sub(r'viewBox="[^"]+"',f'viewBox="{vb}"',W[k],count=1)      # the sun and the parrot, large
     for k,s in W.items(): open(f"{out}/svg/{k}.svg","w",encoding="utf-8").write(s if "viewBox" in s or k not in("ss",) else s.replace('width="1140" height="570"','viewBox="0 0 1140 570"'))
     r=subprocess.check_output(["node",os.path.dirname(os.path.abspath(__file__))+"/draw.js",out+"/svg",out+"/fl",*W],text=True); json.dump({k:v for k,v in json.loads(r).items()},open(os.path.dirname(os.path.abspath(__file__))+"/sizes.json","w")); print(len(W),"flags drawn")
 if __name__=="__main__": main(*sys.argv[1:4])
