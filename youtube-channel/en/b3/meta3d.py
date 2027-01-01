@@ -386,6 +386,14 @@ wires = [x for x in layers if x != "paper"]      # the bill is pulled out
 print(", ".join(wires))
 print("they take turns, so they are linked" if wires[:2] == wires[2:] else "they come apart")
 ""","Try it: fold the bill in three parts, like an S. One clip holds the front two layers, the other clip holds the back two, both at the top edge. Pull slowly at first, then with a little jerk.\\n\\nIt works with any strip of paper. (The money in this video is play money.)",["paper clip trick","dollar bill trick","science trick"],"#magic #physics #puzzle #shorts"),
+"s107":("Anchor overboard: does the water level go up or down? #physics #puzzle",
+"A little boat with an iron anchor floats in a tank. The captain throws the anchor into the water. Does the level go up, down, or stay the same? Take a guess before the splash.",
+"""iron = 7.87             # how many times as heavy as water
+anchor = 1.0            # size of the anchor in liters
+on_board = iron * anchor      # a floating boat pushes away the weight it carries
+on_the_ground = anchor        # a sunken anchor only pushes away its own size
+print("water pushed away:", on_board, "liters, then only", on_the_ground)
+""","Try it: let a small bowl full of coins float in a bigger bowl of water and mark the level. Then put the coins into the water instead.\\n\\nThe rope hangs loose, so it doesn't carry any of the weight. All heights in the animation are calculated from the volumes.",["boat and anchor puzzle","archimedes principle","buoyancy","water level"],"#physics #puzzle #science #shorts"),
 }
 if __name__=="__main__":
     for k in sys.argv[1:] or M:

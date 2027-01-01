@@ -17,6 +17,6 @@ def main():
             j=NY-1 if s>0 else 0; b=1 if s>0 else 0
             a=np.radians(165-30*(k-1)/2)*s
             for i,a_,dx in((k*w-1,1,0.),): h.append(at(i,j,a_,b)); tg.append((R*np.cos(a),0.,R*np.sin(a)))
-    nf=95; u=np.clip(np.arange(nf)/62,0,1); u=u*u*(3-2*u); T=np.array([X[h]*(1-q)+np.array(tg)*q for q in u]); P=sheet.solve(X,F,h,T,"s104",steps=int(os.environ.get("ST",60)),damp=3.,bend=float(os.environ.get("BE",2e-5)),push=1.2,rest=rest)
+    nf=95; u=np.clip(np.arange(nf)/62,0,1); u=u*u*(3-2*u); T=np.array([X[h]*(1-q)+np.array(tg)*q for q in u]); P=sheet.solve(X,F,h,T,"s104",steps=int(os.environ.get("ST",400)),damp=3.,bend=float(os.environ.get("BE",3e-7)),push=1.2,rest=rest)
     r=np.hypot(P[-1][:,0],P[-1][:,2]); print("loop of",len(V),"points; free hole radius",round(float(r.min()),2),"depth",np.round([P[-1][:,1].min(),P[-1][:,1].max()],2)); np.savez_compressed(sheet.WD+"/s104/sim.npz",P=P,F=F,UV=UV,h=np.array(h))
 if __name__=="__main__": main()
