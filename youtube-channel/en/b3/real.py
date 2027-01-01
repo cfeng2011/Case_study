@@ -8,6 +8,7 @@ FPS=30; WD=os.environ.get("WORK","/tmp/claude-0/s/791909806012/scratchpad/work")
 class Real(Show):
     BEATS={}; HOLD={}; THINK=2.1; DISP=(); PW=810; SPP=4; JOBS=1; CAPY=1510; ASK=""; ASK_Y=250; NIGHT=None; PH=0; ENV={}; LG=(.10,.20); CUT=(); FOLLOW="A new puzzle *every day*"; FY=-128      # CUT: ((beat where something goes out, beat where it goes on or "end"),…)
     def __init__(s,d):
+        bad=[k for k in s.BEATS if hasattr(type(s),k)]; assert not bad,f"beat names that are methods already: {bad}"
         s.v=True; s.scene=d+"/scene.py"; s.R=[types.SimpleNamespace(disp=list(s.DISP))]; s.W,s.H=1080,1920; s.Z=4/3; lib.W,lib.H,lib.FPS=1080,1920,FPS; s.CHAP=False; s.LEAD,s.GAP=s.LG; s.PAUSE={"q":s.THINK+.15,**s.HOLD}; lib.Episode.__init__(s,d); s.SFX=[]; s.UI=[]
         s.b={k:s.t0[v[0]]+s.at(v[0],v[1])+(v[2] if len(v)>2 else 0) for k,v in s.BEATS.items()}; s.b["cd"]=s.t0["q"]+s.al["q"][1][-1]+.08; s.b["go"]=s.b["cd"]+s.THINK; s.b["total"]=s.total; s.chunks(); s.R=[]; s.out=f"{WD}/{s.name}"; s.pl=s.out+"/plates"; s._im={}
         s.holes=[(s.b[a]-.06,s.total if b=="end" else s.b[b]-.13) for a,b in s.CUT]; s.F=[f for f in range(int(s.total*FPS)) if not any(a<=f/FPS<b for a,b in s.holes)]      # the pictures that stay

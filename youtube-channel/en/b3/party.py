@@ -176,3 +176,19 @@ def parts(o):
     for c in out:
         b2=bmesh.new(); b2.from_mesh(o.data); b2.verts.ensure_lookup_table(); bmesh.ops.delete(b2,geom=[v for v in b2.verts if v.index not in c],context="VERTS"); d=bpy.data.meshes.new(o.name); [d.materials.append(m) for m in o.data.materials]; vol=abs(b2.calc_volume()); b2.to_mesh(d); b2.free(); R_.append((vol,put(bpy.data.objects.new(o.name,d))))
     bpy.data.objects.remove(o,do_unlink=True); return sorted(R_,key=lambda q:-q[0])
+def garden(hgt,size=9.,n=150,sky="#9CD2FF",seed=3,trees=True,y1=5.5):
+    """outdoors: a lawn with the height hgt(x,y) near the middle, hills, trees, clouds"""
+    reset(sky,.80,expo=.10); sun("sun",(.45,.80,-.95),4.0,5,"#FFF1D8"); g=mat("grass",rough=.95,tex="grass",spec=.1); a=np.linspace(-size,size,n); X,Y=np.meshgrid(a,a,indexing="ij"); Zh=np.vectorize(hgt)(X,Y); V=np.stack([X,Y,Zh],-1).reshape(-1,3); F=[(i*n+j,(i+1)*n+j,(i+1)*n+j+1,i*n+j+1) for i in range(n-1) for j in range(n-1)]; k=2*size/(n-1)
+    uv=np.array([((i+p)*k/5.2,(j+q)*k/5.2) for i in range(n-1) for j in range(n-1) for p,q in((0,0),(1,0),(1,1),(0,1))]); mesh("lawn",V,F,g,uv); z0=float(Zh.min())-.25; mesh("far",[(-80,-40,z0),(80,-40,z0),(80,90,z0),(-80,90,z0)],[(0,1,2,3)],mat("grass2","#6DB556",.95)); rg=np.random.default_rng(seed)
+    for i in range(15): r=rg.uniform(7,13); ball("hill",(-38+i*5.6+rg.uniform(-1,1),rg.uniform(34,52),-r*.50),r,mat("hill"+str(i%3),("#7CC25E","#69B352","#8CCB6B")[i%3],.95),40,(1.5,1,.90))
+    if trees:
+        leaf=[mat("lf%d"%i,c,.85) for i,c in enumerate(("#3F9B4F","#55AE55","#2F8750"))]; trunk=mat("trunk","#7A5236",.85)
+        for i in range(17): x=-20+i*2.5+rg.uniform(-.7,.7); y=rg.uniform(y1+5,y1+12); s=rg.uniform(1.,1.6); P_=[lathe("tr",[(0,0),(.20,0),(.15,1.5),(0,1.5)],trunk,10)]+[ball("lv",(dx,dy,dz),r,leaf[(i+j)%3],22) for j,(dx,dy,dz,r) in enumerate(((0,0,2.2,1.05),(.6,.1,1.8,.75),(-.6,-.1,1.85,.78)))]; t=group("tree",P_); t.location=(x,y,z0); t.scale=(s,s,s)
+    for i in range(9):
+        x,y,z=-34+i*8.5+rg.uniform(-2,2),66,rg.uniform(16,28); [ball("cl",(x+dx,y,z+dz),r,mat("cloud","#FFFFFF",1.,emit=.45),24,(1.25,.6,.8)) for dx,dz,r in((0,0,2.),(2.1,-.2,1.5),(-2.1,-.3,1.4),(.8,.9,1.4))]
+    pc=[mat("pt%d"%i,c,.7) for i,c in enumerate(("#FFFFFF","#FFD84A","#FF8FB8"))]; ye=mat("ptm","#FFC21F",.7); D=bpy.data
+    for i in range(70):
+        x,y=rg.uniform(-size*.8,size*.8),rg.uniform(-6,size*.9)
+        if math.hypot(x,y)<3.0: continue
+        z=hgt(x,y); c=pc[i%3]; r=rg.uniform(.07,.11); [ball("pl",(x+r*1.1*math.cos(b),y+r*1.1*math.sin(b),z+.12),r*.75,c,8,(1,1,.35)) for b in np.arange(5)*math.tau/5]; ball("pm",(x,y,z+.14),r*.55,ye,8)
+    return z0

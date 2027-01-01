@@ -32,10 +32,12 @@ Mission: let people see where their gut goes wrong, and let them check it themse
 | Infinity (`endless.py`) | s57 0.999…, s58 hotel, s59 ten in one out, s60 last bounce, s61 snowflake, s62 ant on a rope, s63 soldiers, s64 new order new sum, s65 horn, s66 lamp, s67 line fills a square, s68 leaning books | q07, 1 Jan: s58, s60, s61, s68, s62, s65, s59, s57 |
 
 ### 3D puzzles
-| Made | Shorts |
+| Group | Shorts |
 |---|---|
-| Cut and fit | s69 blanket with a hole, s70 two blankets, s71 triangle table, s72 cake in 8, s75 pizza, s76 linked bagel, s77 round table to square, s78 star with one cut, s79 two knives, s84 bread, s85 hexagon, s86 pizza deal, s90 pizza off center, s92 cake with a hole, s93 donut, s95 brownie |
-| Matches, rings, shapes | s73 six matches, s74 fish, s80 to s83, s87 cube through cube, s88 Möbius ring, s89 square wheels, s91 orange and Earth, s94 paper roll |
+| Cut and fit | s69 blanket with a hole, s70 two blankets, s71 triangle table, s80 cross, s85 star with one cut, s79 cube to hexagon, s95 brownie |
+| Share fairly | s72 cake in 8, s75 pizza with 4 cuts, s84 cake for 7, s86 pizza deal, s90 pizza off center, s92 cake with a hole |
+| Looks impossible | s76 linked bagel, s77 free chocolate, s81 one more can, s87 cube through cube, s88 Möbius ring, s89 square wheels, s91 orange and Earth, s93 donut, s94 paper roll |
+| Matches, pegs, glasses | s73 six matches, s74 fish, s78 gold links, s82 half-filled glasses, s83 nine pegs |
 
 ### Numbers so far
 | When | What |

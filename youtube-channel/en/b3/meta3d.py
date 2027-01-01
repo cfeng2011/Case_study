@@ -265,6 +265,46 @@ def cake(cuts):                  # most pieces of a cake, without a hole
 for cuts in range(1, 7):
     print(cuts, "cuts: donut", donut(cuts), "pieces, cake", cake(cuts))
 ""","The cuts in the video were found by a small search program: 13 pieces, with the smallest one as big as possible. It's still a crumb.\\n\\nMore: mathworld.wolfram.com/TorusCutting.html",["donut","torus cutting","3 cuts 13 pieces"],"#donut #math #puzzle #shorts"),
+"s96":("Can a drill make a square hole? #math #engineering #puzzle",
+"Drills turn in circles, so their holes are round. Except with this bit: a rounded triangle that's exactly as wide as the square in every direction. While it turns, it touches all four sides at once.",
+"""from math import cos, sin, pi
+third = 2 * pi / 3
+corner = [(cos(k * third) / 3 ** .5, sin(k * third) / 3 ** .5) for k in range(3)]
+edge = []                                  # every side is an arc around the opposite corner
+for k in range(3):
+    for i in range(1001):
+        a = k * third + pi - pi / 6 + pi / 3 * i / 1000
+        edge.append((corner[k][0] + cos(a), corner[k][1] + sin(a)))
+for degrees in range(0, 180, 30):          # how wide is it, seen from different directions?
+    d = degrees * pi / 180
+    reach = [x * cos(d) + y * sin(d) for x, y in edge]
+    print(degrees, "degrees: width", round(max(reach) - min(reach), 3))
+""","The shape is called a Reuleaux triangle. Henry Watts patented a drill like this in 1914, and similar ones are older. It reaches 98.8% of the square: only the corners stay a little round. And the middle of the bit has to run in a small loop, three times per turn.\\n\\nMore: en.wikipedia.org/wiki/Reuleaux_triangle",["reuleaux triangle","square hole drill","square hole"],"#math #engineering #puzzle #shorts"),
+"s97":("All 5 answers to this SAT question were wrong. Can you solve it? #SAT #math",
+"1982, a real SAT question: a circle rolls around one that's three times as wide. How many times does it turn? 3 was one of the choices, and it's wrong, like the other four.",
+"""from math import pi
+big, small = 3, 1
+way_of_the_middle = 2 * pi * (big + small)      # the middle runs around a bigger circle
+one_turn = 2 * pi * small
+print("turns:", way_of_the_middle / one_turn)
+""","Three turns for the distance, and one more for going around. With two coins of the same size, it's two turns. Try it!\\n\\nAbout 300,000 students took the test. Three of them, Doug Jungreis, Shivan Kartha and Bruce Taub, proved that the right answer was missing.\\n\\nMore: scientificamerican.com/article/the-sat-problem-that-everybody-got-wrong and en.wikipedia.org/wiki/Coin_rotation_paradox",["SAT question","coin rotation paradox","hardest SAT question"],"#SAT #math #puzzle #shorts"),
+"s98":("Can you fix a wobbly table without putting anything under it? #lifehack #math",
+"Just turn it. Somewhere within a quarter turn, all four legs stand on the ground. It's a math theorem, and it works in your garden, too.",
+"""from math import sin, cos, pi
+def ground(a):                       # height of the bumpy ground around the table, in cm
+    return 3 * sin(a + 1) + 2 * cos(2 * a) + sin(3 * a)
+def wobble(turn):                    # legs 1 and 3 against legs 2 and 4
+    h = [ground(turn + k * pi / 2) for k in range(4)]
+    return h[0] + h[2] - h[1] - h[3]
+print("now:", round(wobble(0), 2), "cm, after a quarter turn:", round(wobble(pi / 2), 2), "cm")
+low, high = 0, pi / 2                # it changes its sign, so it must be 0 somewhere
+for _ in range(50):
+    middle = (low + high) / 2
+    product = wobble(low) * wobble(middle)
+    if product == abs(product): low = middle      # same sign
+    else: high = middle
+print("turn it by", round(low * 180 / pi), "degrees, wobble:", abs(round(wobble(low), 6)))
+""","It works for a square or rectangular table with equal legs, on ground without steps and nowhere steeper than 35 degrees. The table stands still, but it may lean a little.\\n\\nMore: scientificamerican.com/article/strange-but-true-turning and arxiv.org/abs/math/0511490",["wobbly table","table theorem","intermediate value theorem"],"#lifehack #math #physics #shorts"),
 }
 if __name__=="__main__":
     for k in sys.argv[1:] or M:
