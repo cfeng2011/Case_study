@@ -1,5 +1,5 @@
 """x11, step 1: the real height of the ground. Reads ETOPO 2022 (NOAA, public domain, 1 arc minute, surface.tif) without any extra library and averages it onto the grid of our globe: work/x11/h_raw.npy (8192 x 16384, meters as float16/int16)
-python3 height11.py TIF"""
+python3 height11.py TIF [OUT]   (surface60.tif -> h_raw.npy, bed60.tif = the ground below the ice -> h_bed.npy)"""
 import sys,os,struct,zlib,numpy as np
 W11=os.environ.get("WORK","/tmp")+"/x11/"; os.makedirs(W11,exist_ok=True)
 def tags(f):
@@ -31,5 +31,5 @@ if __name__=="__main__":
             if k<0: k=0
             k=min(k,len(a)-1); edge[done]=C[k]+fy[done]*r[k]; done+=1
         cy=C[-1:]
-    assert done==H+1,done; h=(edge[1:]-edge[:-1])/ky; np.save(W11+"h_raw.npy",h.astype(np.float32)); print("heights",h.shape,float(h.min()),float(h.max()),"mean",float(h.mean()))
+    assert done==H+1,done; h=(edge[1:]-edge[:-1])/ky; np.save(W11+(sys.argv[2] if len(sys.argv)>2 else "h_raw.npy"),h.astype(np.float32)); print("heights",h.shape,float(h.min()),float(h.max()),"mean",float(h.mean()))
     for n,lo,la in(("Everest",86.925,27.988),("Mont Blanc",6.865,45.833),("Dead Sea",35.5,31.5),("Mariana",142.2,11.35),("Denmark",9.83,55.98)): y,x=int((90-la)/180*H),int((lo+180)/360*W); print(n,round(float(h[y-2:y+3,x-2:x+3].max())),round(float(h[y,x])))
