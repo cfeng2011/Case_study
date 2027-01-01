@@ -21,5 +21,5 @@ class Eat(Sound,Ends,Rounds,Flat):
         print(len(J),"pieces drawn in",round(time.time()-z),"s",flush=True)
         if only=="main": return
         open(s.out+"/l.txt","w").write("".join(f"file c{i:03}.mp4\n" for i in range(K))); s.track(s.out); f=f"{s.d}/{s.name}.mp4"
-        subprocess.check_call(["ffmpeg","-v","error","-y","-f","concat","-i",s.out+"/l.txt","-i",s.out+"/a.wav","-filter_complex","[1:a]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[o]","-map","0:v","-map","[o]","-c:v","copy","-c:a","aac","-b:a","256k","-t",str(n/s.FP),"-movflags","+faststart",f]); print(f,round(n/s.FP,1))
+        subprocess.check_call(["ffmpeg","-v","error","-y","-f","concat","-i",s.out+"/l.txt","-i",s.out+"/a.wav","-filter_complex","[1:a]loudnorm=I=-14:TP=-2:LRA=11,aresample=48000,alimiter=limit=0.79:level=false[o]","-map","0:v","-map","[o]","-c:v","copy","-c:a","aac","-b:a","256k","-t",str(n/s.FP),"-movflags","+faststart",f]); print(f,round(n/s.FP,1))
 if __name__=="__main__": Eat(D).cli()

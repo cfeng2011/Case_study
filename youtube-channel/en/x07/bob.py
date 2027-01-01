@@ -55,7 +55,8 @@ def bob(c,x,y,R,t,look=(0,0),say=0.,gulp=0.,smile=1.,brow=0.,lid=.10,big=1.,tool
     if al<=0: return
     M=R/7.6; w=2*HW*M; h=w*MH_/MW_; z=abs(c.getTotalMatrix().getScaleX()); c.save(); c.translate(x,y); k=1+.012*math.sin(t*2.3); c.scale(k,k); al<1 and c.saveLayerAlpha(skia.Rect.MakeLTRB(-w*.7,-h*.9,w*.7,h*.9),int(255*al))
     im=_ring(t,w*z*.95,hot); rc=skia.Rect.MakeXYWH(-w/2,-h/2,w,h)
-    if glow: c.drawImageRect(im,rc,skia.SamplingOptions(skia.FilterMode.kLinear),skia.Paint(BlendMode=skia.BlendMode.kPlus,Alphaf=.55*glow,ImageFilter=skia.ImageFilters.Blur(R*.16,R*.16)))
+    if glow:      # the soft light around the ring: blurred small, then blown up
+        gw=200; gh=int(gw*MH_/MW_); e_=1.24; q=surf(gw,gh); g=q.getCanvas(); g.clear(skia.ColorTRANSPARENT); sg=R*.16*gw/(w*e_); g.drawImageRect(im,skia.Rect.MakeXYWH(gw*(1-1/e_)/2,gh*(1-1/e_)/2,gw/e_,gh/e_),skia.SamplingOptions(skia.FilterMode.kLinear,skia.MipmapMode.kLinear),skia.Paint(ImageFilter=skia.ImageFilters.Blur(sg,sg))); c.drawImageRect(q.makeImageSnapshot(),skia.Rect.MakeXYWH(-w*e_/2,-h*e_/2,w*e_,h*e_),skia.SamplingOptions(skia.CubicResampler.Mitchell()),skia.Paint(BlendMode=skia.BlendMode.kPlus,Alphaf=.55*glow))
     c.drawOval(skia.Rect.MakeLTRB(-8.1*M,-7.4*M,8.1*M,5.1*M),skia.Paint(AntiAlias=True,Shader=rad(0,-1.6*M,9.*M,(("#1A0718",1,0),("#0A030C",1,.55),("#020104",1,1))),MaskFilter=blur(.35*M))); c.drawImageRect(im,rc,skia.SamplingOptions(skia.FilterMode.kLinear))
     bl=blink if blink is not None else (1. if t%4.3<.12 or 2.05<t%7.1<2.16 else 0.); ey=-3.0*M; er=1.72*M
     for sg in(-1,1):

@@ -92,7 +92,7 @@ class Ends:
                 for q in it: X,Y=x0+(q%125+.5)*d,y0+(q//125+.5)*d; c.drawCircle(X,Y,d*(.42+.9*g*(1+.18*math.sin(t*6+q))),P(GREEN,g)); c.drawCircle(X,Y,d*(.42+1.5*g),P("#FFFFFF",g,2.5))
                 if one>0: c.drawCircle(px,py,d*3.2+6*math.sin(t*7),P(GOLD,one,7)); s.point(c,"the one you saw",px,py,one)
                 y1=912; L=[(i,s._cn[i]) for i in sorted(s._cn,key=lambda i:-s._cn[i])[:5]]; X=x0
-                for i,n in L: tx1=f"{SN[i]} {n:,}"; c.drawCircle(X+12,y1-10,11,P(s._dt[i],z)); text(c,tx1,X+32,y1,30,"#FFFFFF",z,800,"l"); X+=tw(tx1,30,800)+72
+                for i,n in L: tx1=f"{SN[i]} {n:,}"; c.drawCircle(X+12,y1-10,11,P(s._dt[i],z)); text(c,tx1,X+30,y1,27,"#FFFFFF",z,800,"l"); X+=tw(tx1,27,800)+62
                 if g>0: rr(c,x0,y1+34,560,86,24,INK,.8*g); chip(c,I["it"],x0+48,y1+77,28,g); text(c,f"Italy won {len(it)} of 10,000",x0+92,y1+91,40,GREEN,g,900,"l")
             mth(c,235,1060,h+40,t,say=lips(t,"M"),look=(.9,.3),point=1. if t>t2 else 0.,shock=.6 if t<W("k1","I have") else 0.)
             if t>=AT["k3"]-.3: q=float(sm(t,AT["k3"]-.3,.3)); gut(c,1740+400*(1-q),1060,h-60,t,say=lips(t,"G"),mood=-1.,brow=-.9,look=(-.9,.2)); q>=1 and bubble(c,"So... I'm not|a genius?",1640,690,46,side=-1)
@@ -107,7 +107,7 @@ class Ends:
                 if j==0 and g>.5: crown(c,330,y-38,70,g,-6)
             if t>=t6:
                 u=min(1.,(t-t6)/.25); rr(c,560,930,800,120,30,INK,.85*u); q=float(sm(t,AT["k7"]-.05,.25)); chip(c,I["it"],640,990,40,u); text(c,f"{RANK.index(I['it'])+1}.  Italy",706,1008,54,"#FFFFFF",u,900,"l"); text(c,f"{TOT[I['it']]} wins",1320,1008,54,GOLD,u*q,900,"r")
-            gut(c,120,1080,330,t,say=lips(t,"G"),look=(.9,.5),cheer=1. if "k8" in AT and AT["k8"]<=t<Z_("k8")+.3 else 0.,jump=.08*abs(math.sin(t*9)) if AT["k8"]<=t<Z_("k8")+.3 else 0.); mth(c,1810,1080,330,t,say=lips(t,"M"),look=(-.9,.4))
+            gut(c,100,1080,290,t,say=lips(t,"G"),look=(.9,.5),cheer=1. if "k8" in AT and AT["k8"]<=t<Z_("k8")+.3 else 0.,jump=.08*abs(math.sin(t*9)) if AT["k8"]<=t<Z_("k8")+.3 else 0.); mth(c,1810,1080,330,t,say=lips(t,"M"),look=(-.9,.4))
             if talking(t,"G"): bubble(c,LINE[talking(t,"G")][3],190,720,44)
         else:
             s.table(c,t,t9)

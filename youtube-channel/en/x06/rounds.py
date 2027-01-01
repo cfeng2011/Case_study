@@ -56,9 +56,9 @@ class Rounds:
             stat("a1","one in a","1 : 195","your chance",960,330,W("a1","That's like")); k=W("a1","flipping"); e=Z_("a1")+.6
             if k<=t<e:
                 for i in range(8): u=(t-k-.22*i)/.3; g=min(1.,max(0.,u)); w_=abs(math.cos((1-g)*9)); x=960+(i-3.5)*112; a=min(1.,(e-t)/.25)*(1. if i<7 else .45); u>0 and (c.save(),c.translate(x,330-60*math.sin(g*PI)),c.scale(1,max(.08,w_)),c.drawCircle(0,0,47,P("#B8791A",a)),c.drawCircle(0,-3,45,P("#FFC83D",a)),c.drawCircle(0,-3,35,P("#F2A62E",a,3)),text(c,"H",0,16,52,"#7A4B08",a,900),c.restore())
-        if n==2: stat("c3","almost","39%","Russia wins",960,330,W("c5","No")); stat("c5","Russia loses","61%","Russia loses",960,330,Z_("c5")+.3,RED)
+        if n==2: stat("c3","almost","37%","Russia wins",960,330,W("c5","No")); stat("c5","Russia loses","63%","Russia loses",960,330,Z_("c5")+.3,RED)
         if n==3: stat("e1","India and China","35%","of all people: India + China",960,330,Z_("e1")+.5)
-        if n==4: stat("g1","the United","$31 trillion","The USA in one year: more than the 181 poorest together",960,330,Z_("g1")+.5); stat("g3","They win","52%","The USA wins",960,330,Z_("g3")+.3)
+        if n==4: stat("g1","the United","$31 trillion","The USA in one year: more than the 181 poorest together",960,330,Z_("g1")+.5); stat("g3","They win","51%","The USA wins",960,330,Z_("g3")+.3)
         if n==5: stat("i3","three hundred","334 × heavier","Vatican City vs. Italy",960,330,Z_("i3")+.4)
     # ---------------------------------------------------------------- the battle
     def battle(s,c,t,n):

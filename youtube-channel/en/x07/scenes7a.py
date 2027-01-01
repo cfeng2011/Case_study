@@ -27,7 +27,7 @@ class SceneA:
         for i in np.argsort(d):
             if (d[i]>0)!=front or i in skip: continue
             R=(25+12*d[i])*z[i]*k
-            if -60<x[i]<1980 and -60<y[i]<1140: flag(c,flagim(int(i)),float(x[i]),float(y[i]),float(R),roll=.08*math.sin(t+i),yaw=.3*math.sin(t*.8+i),pitch=.14,ex=.62+.38*float((d[i]+1)/2),vn=.8)
+            if -60<x[i]<1980 and -60<y[i]<1140: small(c,int(i),float(x[i]),float(y[i]),float(R),.10*math.sin(t+i),1.,.62+.38*float((d[i]+1)/2))
     def bigbob(s,c,t,x,y,R,g=None,**k): d=dict(look=(.1*math.sin(t*1.1),.05),say=lips(t,"B"),gulp=0. if g is None else g,brow=.35,tools=1.,lid=.06,big=1.05); d.update(k); bob(c,x,y,R,t,**d)
     def do_hungry(s,c,t,a,b,al_): R=250+40*float(sm(t,0,1.5)); s.swirl(c,t+4,False); s.bigbob(c,t,960,470,R); s.swirl(c,t+4,True)
     def do_bites(s,c,t,a,b,al_):
@@ -67,7 +67,7 @@ class SceneA:
             for lo,la,tx,w in((79,21,"INDIA","India"),(66,31,"PAKISTAN","Pakistan"),(117,-6,"INDONESIA","Indonesia"),(-6,57,"UNITED KINGDOM","the United"),(141,38,"JAPAN","Japan")): L(lo,la,tx,W("b4",w),sz=30)
             hem(c,al_); big(c,"MORE THAN 1 IN 3 PEOPLE",729,992,72,t,a+.15,b,GOLD)
         if n==5:
-            L(18.2,42.0,"MONTENEGRO",a+.1,dx=-150,dy=96,t1=AT["e5"]-.05,sz=44); L(25.4,42.7,"BULGARIA|SINCE JANUARY 1, 2026",W("e5","Bulgaria"),dx=90,dy=-20,sz=40,col=GOLD); hem(c,al_,910); big(c,f"{k} EURO COUNTRIES STILL IN THE GAME",729,1012,46,t,a+.2,b,"#FFFFFF")
+            q=WLD.ll(cam,19.3,42.8); u=fade(t,a+.15,AT["e5"]-.05); u>0 and (c.drawCircle(q[0],q[1],34+4*math.sin(t*6),P(GOLD,u,6)),arrow(c,q[0]-190,q[1]+150,q[0]-34,q[1]+30,GOLD,8,u)); L(19.3,42.8,"MONTENEGRO",a+.1,dx=-230,dy=185,t1=AT["e5"]-.05,sz=46,col=GOLD); q=WLD.ll(cam,25.2,42.7); u=fade(t,W("e5","Bulgaria"),b); u>0 and arrow(c,q[0]+170,q[1]-170,q[0]+22,q[1]-22,GOLD,8,u); L(25.2,42.7,"BULGARIA|SINCE JANUARY 1, 2026",W("e5","Bulgaria"),dx=190,dy=-225,sz=42,col=GOLD); hem(c,al_,910); big(c,f"{k} EURO COUNTRIES STILL IN THE GAME",729,1012,46,t,a+.2,b,"#FFFFFF")
         s.frame2(c,al_)
     # --- a whole country changes sides -----------------------------------------------
     def st_road(s,c,t,n,a,b,al_):
@@ -81,7 +81,7 @@ class SceneA:
         nm,day,c0,c1=("SWEDEN","SUNDAY, SEPTEMBER 3, 1967","4:59 AM","5:00 AM") if sw else ("SAMOA","MONDAY, SEPTEMBER 7, 2009","5:59 AM","6:00 AM"); t0=t2 if sw else a; panel(c,60,146,1000,210,al_,26); g=min(1.,(t-t0)/.3); s.ball(c,IX[k],170,250,80*g,t,al_,1,mood=.8 if sw or t<W("b7","And then") else -1.,fear=0. if sw or t<W("b7","And then") else 1.); text(c,nm,280,238,76,"#FFFFFF",al_,900,"l"); text(c,day,282,306,40,GOLD,al_,800,"l"); panel(c,1090,146,310,210,al_,26); ck=c1 if t>=ts else c0; pu=1+.25*math.exp(-6*max(0,t-ts))*(t>=ts); c.save(); c.translate(1245,272); c.scale(pu,pu); text(c,ck,0,0,62,CYAN if t>=ts else "#FFFFFF",al_,900); c.restore()
         side="RIGHT" if (low>0) else "LEFT"; big(c,"DRIVING ON THE "+side,729,930,84,t,max(t0,ts+.45 if t>=ts+.45 else t0),b,GOLD if side=="RIGHT" else ORG)
         if not sw and W("b6","cheaper",-.2)<t<AT["b7"]+2.: big(c,"CHEAPER CARS!",729,440,64,t,W("b6","cheaper",-.2),AT["b7"]+1.6,GREEN)
-        if sw: big(c,"SURVIVES!",800,440,80,t,W("b8","survives",-.05),b,GREEN,rot=-3)
+        if sw: big(c,"SURVIVES!",729,414,76,t,W("b8","survives",-.05),b,GREEN,rot=-2)
         s.frame2(c,al_)
     # --- one head, fifteen crowns ------------------------------------------------------
     def st_crowns(s,c,t,n,a,b,al_):

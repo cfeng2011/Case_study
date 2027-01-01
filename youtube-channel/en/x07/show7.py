@@ -20,6 +20,13 @@ def icon(c,k,x,y,r,a=1.,col="#FFFFFF"):
 def rnd(t):
     """number of the round at second t, 0 before, 10 at the end"""
     s=next((k for k,a in TS.items() if a<=t<TE[k]),"end"); return 0 if s=="open" else 10 if s=="end" else int(s[1])
+_SPR={}
+def small(c,i,x,y,R,roll=0.,a=1.,ex=1.):
+    """a small flag ball: the shader draws it once for every size, then it is only moved and turned (20 times faster)"""
+    r=R*abs(c.getTotalMatrix().getScaleX()); k=max(18,int(math.ceil(math.log(max(8.,r))/math.log(1.13)))); q=_SPR.get((i,k))
+    if q is None: z=1.13**k; n=int(2*z+8); g=surf(n,n); h=g.getCanvas(); h.clear(skia.ColorTRANSPARENT); flag(h,flagim(i),n/2,n/2,z,0.,0.,.14,1.,.8); q=_SPR[i,k]=(g.makeImageSnapshot().withDefaultMipmaps(),z,n)
+    im,z,n=q; m=n/2*R/z; p=skia.Paint(AntiAlias=True,Alphaf=a); ex!=1. and p.setColorFilter(skia.ColorFilters.Blend(skia.Color4f(min(1.,ex),min(1.,ex),min(1.,ex),1.).toColor(),skia.BlendMode.kModulate)); c.save(); c.translate(x,y); c.rotate(math.degrees(roll)); c.drawImageRect(im,skia.Rect.MakeLTRB(-m,-m,m,m),SP,p); c.restore()
+SMALL=56.
 class Show:
     COL=(1683.,262.); BIG=(1330.,505.)
     def setup(s): s.sky=Sky(9); s._bg={}; lips(0,"M")
@@ -38,7 +45,7 @@ class Show:
         if k and t<RG[k-1]+1.25: u=float(sm(t,RG[k-1]+.10+.30*(SURV[k].index(i)/max(1,len(SURV[k])-1)),.72)); x0,y0=POS[k-1][i]; x,y,R,f=x0+(x-x0)*u,y0+(y-y0)*u-60*math.sin(u*PI)*(1-R/200),LAY[k-1][1]+(R-LAY[k-1][1])*u,LAY[k-1][2]+(f-LAY[k-1][2])*u
         return x,y,R,f
     def ball(s,c,i,x,y,R,t,a=1.,face_=0,say=0.,mood=.7,look=(0,0),fear=0.,roll=0.):
-        ph=i*1.7; flag(c,flagim(i),x,y,R,roll=roll+.06*math.sin(t*.9+ph),yaw=.22*math.sin(t*.7+ph),pitch=.14,al=a,vn=.8)
+        ph=i*1.7; rl=roll+.06*math.sin(t*.9+ph); small(c,i,x,y,R,rl,a) if R<=SMALL else flag(c,flagim(i),x,y,R,roll=rl,yaw=.22*math.sin(t*.7+ph)*float(sm(R,SMALL,26.)),pitch=.14,al=a,vn=.8)
         if face_: face(c,x,y,R,look=look,mood=mood-1.9*fear,brow=fear*.9,say=max(say,.55*fear),blink=1. if (t+ph)%3.9<.11 and fear<.3 else 0.,big=1.+.28*fear,al=a)
     def lbl(s,c,i,x,y,R,f,a=1.,w=None,col="#FFFFFF"):
         n=SN[i] if f<24 else NAME[i]; w=w or R*2.25; z=fit(n,f,800,w); text(c,n,x,y+R+f*1.02,z,col,a,800)
@@ -65,7 +72,7 @@ class Show:
             if m<=0: x+=2.4*hot*math.sin(t*47+i*3); y+=1.8*hot*math.cos(t*41+i*5); c.drawCircle(x,y,R*1.13,P(RED,hot*(.75+.25*math.sin(t*9)),max(2.5,R*.11))); s.ball(c,i,x,y,R,t,1.,face_=1,fear=hot,look=(.9,.2)); s.lbl(c,i,x,y,R,LAY[b.n-1][2],.95)
             else: Q.append((w,j,i,x,y,R,st_,th,m))
         for w,j,i,x,y,R,st_,th,m in sorted(Q):
-            c.save(); c.translate(x,y); c.rotate(math.degrees(th)); c.scale(st_,1/st_**.62); c.rotate(-math.degrees(th)); flag(c,flagim(i),0,0,R,roll=.5*w*w+.05*math.sin(t*3+i),yaw=.25*math.sin(t*1.3+i)*(1-w),pitch=.14,vn=.9); face(c,0,0,R,look=(1.,.35),mood=-1.2,brow=.9,say=.35+.65*w,big=1.16+.2*w); c.restore()
+            c.save(); c.translate(x,y); c.rotate(math.degrees(th)); c.scale(st_,1/st_**.62); c.rotate(-math.degrees(th)); flag(c,flagim(i),0,0,R,roll=.5*w*w+.05*math.sin(t*3+i)*m+.06*math.sin(t*.9+i*1.7)*(1-m),yaw=.25*math.sin(t*1.3+i)*(1-w)*m,pitch=.14,vn=.9); face(c,0,0,R,look=(1.,.35),mood=-1.2,brow=.9,say=.35+.65*w,big=1.16+.2*w); c.restore()
             if w<.45:
                 n=NAME[i]; L=[n]
                 if len(n)>17 and " " in n: q=n.split(" "); k=min(range(1,len(q)),key=lambda k:abs(len(" ".join(q[:k]))-len(n)/2)); L=[" ".join(q[:k])," ".join(q[k:])]

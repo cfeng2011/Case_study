@@ -2,7 +2,7 @@
 import json,os; D=os.path.dirname(os.path.abspath(__file__)); L=json.load(open(D+"/lands.json")); st=json.load(open(D+"/stats.json")); T=json.load(open(D+"/times.json")); it=[q["c"] for q in L].index("it")
 S={k:a for k,a,b in T["SHOTS"]}; mm=lambda t: f"{int(t)//60}:{int(t)%60:02}"
 CH=[("open","195 planets, one rule"),("i1","Round 1: everyone is equal"),("i2","Round 2: land"),("i3","Round 3: people (and a black hole)"),("i4","Round 4: money"),("i5","Round 5: upside down"),("end","The truth about that battle, and the odds of all 195")]
-def top(r,n): w=st[r]["wins"]; o=sorted(range(195),key=lambda i:-w[i])[:n]; return ", ".join(f"{L[i]['n']} {100*w[i]/st[r]['n']:.0f}%" for i in o)
+def top(r,n): w=st[r]["wins"]; o=sorted(range(195),key=lambda i:-w[i])[:n]; return ", ".join(f"{L[i]['n']} {100*w[i]/st[r]['n']:.{0 if w[i]*100>=st[r]['n'] else 1}f}%" for i in o)
 w1=st["r1"]["wins"]; n1=st["r1"]["n"]; tot=sorted(range(195),key=lambda i:-st["total"][i])
 d=f"""Every country on Earth becomes a planet. They all pull on each other with real gravity, and the bigger one eats the smaller one until only one is left. Five rounds: all equal, land, people, money, and upside down. Pick your country before the first bite!
 

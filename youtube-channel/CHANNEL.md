@@ -14,7 +14,7 @@ Mission: let people see where their gut goes wrong, and let them check it themse
 
 ## Plan (changed 1 Jan 2027)
 - **Main line: long films of 7 to 12 minutes with all 195 countries, planets and 3D comparisons, above all battles and elimination** ("only one survives"): real physics, a score, real odds, "pick your country". Why: `RESEARCH.md`, 1 Jan: films like that are the only kind that new channels with under 20,000 subscribers regularly bring to 10,000 views and more. Goal: about one a day, up to two. What makes ours different: true numbers, every country named, two commentators who bet against each other, something to learn in every film.
-- Order of release: **x04 every country as its own planet** (7:36, 1 Jan), **x06 the planets eat each other** (10:35), **x05 the same land for every person** (7:11). Then x03 (the fastest things ever against a couch), x02 (one ant doubles every 3 seconds), x01 (12 cutting puzzles). Ideas: escape from the black hole, elimination by rules ("if your country has no sea"), how high could you jump on your country's planet, every US state as a planet.
+- Order of release (16:00 UTC each): **x04 every country as its own planet** (7:36, 1 Jan), **x06 the planets eat each other** (10:28, 2 Jan), **x07 nine rules, one survivor** (10:08, 3 Jan), **x05 the same land for every person** (7:11, 4 Jan). Then x08 (elimination by letters, drawn from a lottery machine), x09 (escape from a black hole, a marble race), x03 (the fastest things ever against a couch), x02 (one ant doubles every 3 seconds), x01 (12 cutting puzzles). More ideas: how high could you jump on your country's planet, every US state as a planet, secret twins, the real age of every country, viewers' own rules.
 - Always the same characters: Gut (orange, bets with the stomach) and Math (a calculator) for the battles; Yellow, Pink, the cat, Anthony the ant and the Earth with a face for the others.
 - Every scene of a film that works alone also becomes a Short with a guess.
 - **Shorts are 3D puzzles you can touch with your eyes**: cut it, fold it, fit it, roll it. A table, three friends with party hats, one object, one question. Research on 31 Dec (see `RESEARCH.md`): cut-and-fit puzzles in 3D are by far the hottest maths format for new channels. No new probability puzzles.
@@ -145,6 +145,13 @@ All paths below `en/`. Folder names: `qNN` quiz, `epNN` single topic, `sNN` Shor
 - `space.py` (planets, trails, mouths, names that never lie on a face), `stage.py` (the camera follows the big ones and turns to the bite that is called), `hud.py` (score, map of all flags, ranking), `birth.py` (how the real planets formed), `ends.py`, `sound.py` (a bite is heard as big as the eaten planet).
 - `film.py video main` draws everything before the ending, `film.py video rest` the ending, the sound and the whole file. The ending needs the final statistics.
 - Two countries in a real conflict are never named together by the voice, even if they meet in the battle.
+
+### Elimination by rules (`en/x07/`, since 1 Jan 2027)
+- `facts.py` collects the facts about all 195 countries, `rules.py` plays the rules and knows who goes when: everything that is said or shown comes from there (`words.py check` compares the numbers in the text with it). `words.py` holds the script for three voices and the clock.
+- Bob is a black hole with a face (`bob.py`). His ring is real: `lens.cpp` follows the light around a black hole. His voice is Kokoro `am_onyx`, 4 semitones lower.
+- `base7.py` (who is eaten at which second), `world7.py` (map made of flags), `show7.py` (grid, belt, rule cards, questions), `scenes7a/b/c.py` (pictures for single facts), `sound7.py` (a run of notes for every meal, slurp, chomp, burp).
+- Small flag balls are drawn once by the shader and then only moved (`small` in `show7.py`): seven times faster than before.
+- Sources for every rule are in the description (`mkmeta.py`).
 
 ### Checks: all must pass before upload
 - `./check.sh NAME …`: about -15 LUFS, peak below -1 dBFS, no black frames, no long silence.

@@ -24,7 +24,7 @@ class SceneC(SceneB):
         env(c,x,y,w,t,o,1.,rot=(1-u)*3); s.base_(c,t); t>AT["k3"]-.1 and big(c,"???",300,330,150,t,AT["k3"],b,ORG,rot=-8)
     def do_shuffle(s,c,t,a,b,al_):
         k="k4"; T0=[W(k,"I shuffle",-.15),W(k,"I shuffle again",-.15)]; R1=[W(k,"Mexico and Egypt",-.02),W(k,"Mexico and Egypt",-.02,1)]; e=W(k,"Every",-.05); R=[(T0[0],R1[0]),(T0[1],R1[1])]+[(e+.52*j,e+.52*j+.40) for j in range(3)]; end=W(k,"So Mexico",-.1); n=sum(q[0]<=t for q in R)-1; cur=np.arange(8) if n<0 else s.perm[n]; old=np.arange(8) if n<1 else s.perm[n-1]; X=lambda j:110+j*176
-        ta,tb=R[n] if n>=0 else (1e9,1e9); sh=min(.55,(tb-ta)*.35); m=float(sm(t,ta,sh)); step=(t-ta-sh)/max(.01,(tb-ta-sh))*8 if n>=0 else -1; st_,ln=s.pl[max(0,n)]
+        ta,tb=R[n] if n>=0 else (1e9,1e9+1); sh=min(.55,(tb-ta)*.35); m=float(sm(t,ta,sh)); step=(t-ta-sh)/max(.01,(tb-ta-sh))*8 if n>=0 else -1; st_,ln=s.pl[max(0,n)]
         panel(c,26,118,1406,232,al_)
         for j in range(8):
             r=int(cur[j]); j0=int(np.where(old==r)[0][0]); x=X(j0)+(X(j)-X(j0))*m; y=205-70*math.sin(m*PI)*(1 if r%2 else -1)*(0<m<1); on=n>=0 and step>=j; rr(c,x-58,y-58,116,116,22,GOLD if on else "#3A4680",al_); icon(c,KEYS_[r],x,y,42,al_,INK if on else "#FFFFFF"); on and text(c,str(ln[j+1]),X(j),326,50,"#FFFFFF" if ln[j+1]>2 else GREEN,al_,900)
@@ -69,7 +69,7 @@ class SceneC(SceneB):
         tb=AT["k13"]-.3; z=float(sm(t,tb,.5)); ts=Z_("k14")+.30; te=ts+.95; g=float(sm(t,ts-.1,.35))*(1-float(sm(t,te-.06,.12))); v=max(0.,min(1.,(t-ts)/(te-ts)))
         x,y,R,_=s.bobat(t); X,Y=x+(700-x)*z,y+(500-y)*z; Rb=R+(300-R)*z; f=1-z
         if f>0:
-            big(c,"YOUR SCORE?",729,250,110,t,W("k12","how many",-.05),tb,"#FFFFFF"); big(c,"? / 9",729,420,190,t,W("k12","nine questions",-.05),tb,GOLD); w=W("k12","which rules",-.05); big(c,"WHICH RULES MAKE",729,640,92,t,w,tb,CYAN); big(c,"YOUR COUNTRY WIN?",729,745,92,t,w+.12,tb,CYAN); q=W("k12","comments",-.1); big(c,"WRITE THEM DOWN!",729,900,84,t,W("k12","Write",-.05),tb,ORG); t>W("k12","Write") and arrow(c,729,960,729,1046+8*math.sin(t*7),ORG,14,f)
+            big(c,"YOUR SCORE?",729,250,110,t,W("k12","how many",-.05),tb,"#FFFFFF"); big(c,"? / 9",729,420,190,t,W("k12","nine questions",-.05),tb,GOLD); w=W("k12","which rules",-.05); big(c,"WHICH RULES MAKE",729,640,92,t,w,tb,CYAN); big(c,"YOUR COUNTRY WIN?",729,745,92,t,w+.12,tb,CYAN); q=W("k12","comments",-.1); big(c,"WRITE THEM DOWN!",729,900,84,t,W("k12","Write",-.05),tb,ORG); W("k12","Write")<t<tb and arrow(c,729,960,729,1046+8*math.sin(t*7),ORG,14,f)
         s.drawbob(c,t,X,Y,Rb,tools=z,look=(-.9+1.75*z,-.35-.25*z),gulp=1.15*g,brow=.5*z,lid=.0 if z>.5 else .1,big=1.1)
         if v<1:
             if v<=0: s.duo(c,t,cards=False)

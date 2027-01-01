@@ -1,3 +1,24 @@
+# Elimination by rules: the hottest topic right now (1 Jan 2027, 08:00 UTC)
+Query "does your country survive elimination rules flag", channels under 20,000 subscribers, longer than 3 minutes: 46 of 50 results come from such channels, middle 15,506 views, 63% over 5,000.
+
+| Film | Channel | Views |
+|---|---|---|
+| [If your flag has this, your country is deleted](https://www.youtube.com/watch?v=flifqE794uw) | Panic Maps, since Oct 2026, 5,920 subscribers | 324,686 |
+| [Flags, same idea](https://www.youtube.com/watch?v=wXtN7xpb6J4) | Flags United | 237,429 |
+| [24 rules, only 1 survives](https://www.youtube.com/watch?v=Oyofrewb_5Y) | Map Royale, 3,500 subscribers, 787 comments | 189,885 |
+| [same idea](https://www.youtube.com/watch?v=hWhhbOUw1F0) | Untaleables | 162,630 |
+| [same idea](https://www.youtube.com/watch?v=MMc5F48z6NI) | SoupapiYet | 159,673 |
+| [same idea](https://www.youtube.com/watch?v=HfP_96j7H6w) | Geo curious map, since Nov 2026, 2,000 subscribers | 137,237 in 3 days |
+| [same channel again](https://www.youtube.com/watch?v=Wbx7TNMoVBs), [and again](https://www.youtube.com/watch?v=JOqJ0EMj9g8) | Geo curious map | 107,473 and 80,498 in 2 days |
+| [Does your country's name have an A?](https://www.youtube.com/watch?v=IBoKTx5J3YU) | Flags United | 86,230 |
+
+- 6 to 16 minutes long. Mostly a map, a text and a voice; no figures, no story, no reason for the rules.
+- Under the films people write in which round their own country died. They complain about forgotten countries, wrong facts, and about rules that were made so that one certain country wins.
+
+**Decided:** x07 answers exactly that complaint. Every rule has a source and its small print, a black hole called Bob eats the losers, Gut picks wrong nine times, and the ending says who really decides the winner: whoever makes the rules. The engine is built for a series (one film per kind of rule, viewers' own lists).
+
+---
+
 # Battles and elimination with countries: the best topic for small channels (1 Jan 2027, morning)
 Same method: official search, channels under 20,000 subscribers, longer than 3 minutes.
 
