@@ -84,7 +84,7 @@ def assets(h,ep,what):
         http("POST",API+"upload/youtube/v3/captions?uploadType=multipart&part=snippet",body,{**h,"Content-Type":"multipart/related; boundary="+x}); done(ep,"captions",i); print("字幕完成",ep,flush=True)
 def upload(h,ep,at=None):
     m=meta(ep); f=open(f"{D}/{ep}/{ep}.mp4","rb").read()
-    b={"snippet":{"title":m["title"],"description":m["description"],"tags":m["tags"],"categoryId":"27","defaultLanguage":"en","defaultAudioLanguage":"en"},"status":{"privacyStatus":"private","selfDeclaredMadeForKids":False,**({"publishAt":at} if at else {})}}
+    b={"snippet":{"title":m["title"],"description":m["description"],"tags":m["tags"],"categoryId":"27","defaultLanguage":"en","defaultAudioLanguage":"en"},"status":{"privacyStatus":"private","selfDeclaredMadeForKids":False,"containsSyntheticMedia":False,**({"publishAt":at} if at else {})}}
     r=http("POST",API+"upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",json.dumps(b).encode(),{**h,"Content-Type":"application/json; charset=UTF-8","X-Upload-Content-Type":"video/mp4"},True)
     i=http("PUT",r.headers["Location"],f,{**h,"Content-Type":"video/mp4"})["id"]; remember(ep,i); print("已私享上传",ep,"https://youtu.be/"+i,"定时 "+at if at else "",flush=True)
     if not ep.startswith("s"): assets(h,ep,["thumb"])
@@ -224,7 +224,7 @@ def main(a):
             v=video(h,ep)
             if v["status"]["privacyStatus"]=="public": print("已经公开，不动",ep); continue
             if v["status"]["uploadStatus"]!="processed": print("还没处理完：",ep,v["status"]["uploadStatus"]); continue
-            s={k:v["status"][k] for k in("license","embeddable","publicStatsViewable","selfDeclaredMadeForKids") if k in v["status"]}; s["privacyStatus"]="public"
+            s={k:v["status"][k] for k in("license","embeddable","publicStatsViewable","selfDeclaredMadeForKids") if k in v["status"]}; s.update(privacyStatus="public",containsSyntheticMedia=False)
             if a[0]=="schedule": s.update(privacyStatus="private",publishAt=a[2+2*q])
             http("PUT",API+"youtube/v3/videos?part=status",json.dumps({"id":v["id"],"status":s}).encode(),{**h,"Content-Type":"application/json"})
             for _ in range(6):   # 刚写进去的时间要过一两秒才读得到
@@ -237,7 +237,7 @@ def main(a):
         look=lambda: {v["id"]:v["status"] for j in range(0,len(L),50) for v in http("GET",API+"youtube/v3/videos?part=status&id="+",".join(L[j:j+50]),None,h)["items"]}
         for i,t in look().items():
             if t["privacyStatus"]!="private": print("已经公开，不动",K[i]); continue
-            if t.get("publishAt"): http("PUT",API+"youtube/v3/videos?part=status",json.dumps({"id":i,"status":{**{k:t[k] for k in("license","embeddable","publicStatsViewable","selfDeclaredMadeForKids") if k in t},"privacyStatus":"private"}}).encode(),J)
+            if t.get("publishAt"): http("PUT",API+"youtube/v3/videos?part=status",json.dumps({"id":i,"status":{**{k:t[k] for k in("license","embeddable","publicStatsViewable","selfDeclaredMadeForKids") if k in t},"privacyStatus":"private","containsSyntheticMedia":False}}).encode(),J)
         for _ in range(6):   # 读回来再确认：PUT 的回答里还会带着旧时间，要过几秒才读得到新的
             time.sleep(2); R=look()
             if not any(t["privacyStatus"]=="private" and t.get("publishAt") for t in R.values()): break
