@@ -14,7 +14,7 @@ Mission: let people see where their gut goes wrong, and let them check it themse
 
 ## Plan (changed 1 Jan 2027)
 - **Main line: long films of 7 to 12 minutes with all 195 countries, planets and 3D comparisons, above all battles and elimination** ("only one survives"): real physics, a score, real odds, "pick your country". Why: `RESEARCH.md`, 1 Jan: films like that are the only kind that new channels with under 20,000 subscribers regularly bring to 10,000 views and more. Goal: about one a day, up to two. What makes ours different: true numbers, every country named, two commentators who bet against each other, something to learn in every film.
-- Order of release (16:00 UTC each): **x04 every country as its own planet** (7:36, 1 Jan), **x06 the planets eat each other** (10:28, 2 Jan), **x07 nine rules, one survivor** (10:08, 3 Jan), **x05 the same land for every person** (7:11, 4 Jan). Then x08 (elimination by letters, drawn from a lottery machine), x09 (escape from a black hole, a marble race), x03 (the fastest things ever against a couch), x02 (one ant doubles every 3 seconds), x01 (12 cutting puzzles). More ideas: how high could you jump on your country's planet, every US state as a planet, secret twins, the real age of every country, viewers' own rules.
+- Order of release: **x04 every country as its own planet** (7:36, 1 Jan 16:00 UTC), **x06 the planets eat each other** (10:28, 2 Jan 16:00), **x07 nine rules, one survivor** (10:08, 2 Jan 20:00), **x08 the letter lottery** (7:49, 3 Jan 16:00), **x05 the same land for every person** (7:11, 4 Jan 16:00), **x09 the laser** (7:56, 4 Jan 20:00). Then x10 (the sea rises until one country is left), x03 (the fastest things ever against a couch), x02 (one ant doubles every 3 seconds), x01 (12 cutting puzzles). More ideas: a marble race on the globe, escape from a black hole, every US state as a planet, secret twins, the real age of every country, viewers' own rules.
 - Always the same characters: Gut (orange, bets with the stomach) and Math (a calculator) for the battles; Yellow, Pink, the cat, Anthony the ant and the Earth with a face for the others.
 - Every scene of a film that works alone also becomes a Short with a guess.
 - **Shorts are 3D puzzles you can touch with your eyes**: cut it, fold it, fit it, roll it. A table, three friends with party hats, one object, one question. Research on 31 Dec (see `RESEARCH.md`): cut-and-fit puzzles in 3D are by far the hottest maths format for new channels. No new probability puzzles.
@@ -59,6 +59,7 @@ Mission: let people see where their gut goes wrong, and let them check it themse
 | 30 Dec, 08:25 UTC | s03 shared birthdays 494 views after 12 h, s05 rope around Earth 323, s01 slow bus 109, quiz q01 none after 20 h, ep01 none. 1 subscriber, no comments. The Shorts are shown to people, the long videos are not yet. "Full quiz on the channel" at the end of a Short sent nobody to the quiz. |
 | 31 Dec, 23:23 UTC | 17 public videos, 6,315 views, 40 likes, 1 subscriber, watch hours about 0. s55 1,378, s06 1,194, s03, s45, s47 about 600 each; long videos 0 to 2. Every Short gets a first batch of 300 to 1,300 plays and then stops. |
 | 31 Dec, retention | s03: 82% still there at 10.8 s, 56% at 15.3 s (the answer), 26% at the end. s05: 79%, 46%, 26%. s01: 94% until 16 s. People leave when they have the answer. |
+| 1 Jan, 08:01 UTC | s70 874 views and 4 likes, s69 464 and 4 after the first hours: the first two 3D puzzles start like the better old Shorts. |
 | 1 Jan, 00:55 UTC | 17 public videos, about 7,000 views, 42 likes, 1 subscriber. Half of all Shorts plays are engaged. |
 
 ### To do
@@ -152,6 +153,15 @@ All paths below `en/`. Folder names: `qNN` quiz, `epNN` single topic, `sNN` Shor
 - `base7.py` (who is eaten at which second), `world7.py` (map made of flags), `show7.py` (grid, belt, rule cards, questions), `scenes7a/b/c.py` (pictures for single facts), `sound7.py` (a run of notes for every meal, slurp, chomp, burp).
 - Small flag balls are drawn once by the shader and then only moved (`small` in `show7.py`): seven times faster than before.
 - Sources for every rule are in the description (`mkmeta.py`).
+
+### The letter lottery (`en/x08/`, since 1 Jan 2027)
+- 26 balls in a lottery machine, real ball physics in `lotto.cpp`. `exact.cpp` computes the exact odds over all 26! orders (it only matters which letters are still inside: 2^26 cases). `abc8.py` answers questions: who is left without these letters, the shortest list for a country, who can never win. Use it to check viewers' lists.
+
+### The laser on the globe (`en/x09/`, since 1 Jan 2027)
+- `globe.cpp` paints the Earth with real borders, every country in its flag, in any direction and size, about 0.1 to 0.4 s a picture. Countries can burn, go dark, be marked or cut out. Borders: Natural Earth 1:10m with the United Nations' view of who belongs to whom (`geo9.py`), flags are laid over each piece (`bake9.py ATLAS`, 2 minutes, needs 4 GB of disk).
+- `lines.cpp` tests which countries a straight line hits: 40 million lines in a few minutes. Chance = rubber band around the country / equator (Crofton); the simulation agrees within 0.1%.
+- `globe9.py` has the camera and the `Line` class, `base9.py` the clock and all cuts, `show9.py` the lettering, lists, Bob's gun, questions; `scenes9a/b/c.py`; `sound9.py`.
+- `opposite.json` holds what is on the other side of the world for every country: use it to answer comments.
 
 ### Checks: all must pass before upload
 - `./check.sh NAME …`: about -15 LUFS, peak below -1 dBFS, no black frames, no long silence.

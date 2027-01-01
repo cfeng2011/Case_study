@@ -1,3 +1,22 @@
+# Lines, letters, rising bars: which elimination works best (1 Jan 2027, 10:00 UTC)
+Official search, channels under 20,000 subscribers, longer than 3 minutes. 50 results per query.
+
+| Query | From small channels | Middle views | Over 5,000 views |
+|---|---|---|---|
+| your country is out if ... | 47 of 50 | 27,712 | 79% |
+| too short, too slow: deleted (a bar that rises) | 46 of 50 | 13,946 | 83% |
+| if a line touches your country | | 6,211 | 54% |
+| how high could you jump on ... | | 30 | 8% |
+| MrBeast's subscribers against countries | | 1,097 | |
+
+- Lines: [If a line touches your country, it's deleted](https://www.youtube.com/watch?v=uwbsAvo2QBA) (Panic Maps) 558,106, [Last Ball Lab](https://www.youtube.com/watch?v=hNVH6Mp4FAY) 181,976, [EvoMaps](https://www.youtube.com/watch?v=R-XjWmkNPUg) 180,744.
+- Rising bar: [tallest building](https://www.youtube.com/watch?v=bua9WCxQwng) 324,677 from Built Big with 1,740 subscribers; the same channel has statues (197,018), fastest car (159,612) and trains (153,067).
+- New in late December: [every country has a missing piece](https://www.youtube.com/watch?v=eiAbmSyAIRU) 138,656, [real age of every country](https://www.youtube.com/watch?v=oe3t7fikj-E) 128,196, [draws the world from memory](https://www.youtube.com/watch?v=h971R-1Giyo) 104,096, [touch the smallest country](https://www.youtube.com/watch?v=6ivJvUpfPPQ) 79,415, [we deleted the alphabet](https://www.youtube.com/watch?v=NZTXG3n-keY) 75,983, [lost its last letter](https://www.youtube.com/watch?v=rfqCBzgLJbY) 63,882, [the water is rising](https://www.youtube.com/watch?v=z82T7SI6v60) 56,424.
+
+**Decided:** x08 (letters from a lottery machine) and x09 (a laser on the real globe) are made. Next: a rising sea over the real globe with real heights (x10), because it joins the rising bar with the map and we already have the globe. Jump heights and MrBeast are dropped.
+
+---
+
 # Elimination by rules: the hottest topic right now (1 Jan 2027, 08:00 UTC)
 Query "does your country survive elimination rules flag", channels under 20,000 subscribers, longer than 3 minutes: 46 of 50 results come from such channels, middle 15,506 views, 63% over 5,000.
 
