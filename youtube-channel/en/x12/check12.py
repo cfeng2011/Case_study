@@ -1,0 +1,14 @@
+"""x12: every number that is said, computed from the data (x07/facts.json: World Bank / United Nations, 2025) and teams.json"""
+import json,os,re; D=os.path.dirname(os.path.abspath(__file__)); F=json.load(open(D+"/../x07/facts.json")); P={f["c"]:f["people"] for f in F}; A={f["c"]:f["area"] for f in F}; N={f["c"]:f["n"] for f in F}; REG={f["c"]:f["reg"] for f in F}; SUB={f["c"]:f["sub"] for f in F}; IND=P["in"]
+ORDER=sorted((c for c in P if c!="in"),key=lambda c:P[c]); CUM=[0]; [CUM.append(CUM[-1]+P[c]) for c in ORDER]; RANK={c:i+1 for i,c in enumerate(ORDER)}
+SA=[c for c in P if SUB[c]=="South America"]; G=lambda r:[c for c in P if REG[c]==r]; EU,AM,AF,OC,AS=map(G,("Europe","Americas","Africa","Oceania","Asia")); NA=[c for c in AM if c not in SA]; PLUS=["cl","bo","ec","py","uy","gy","sr"]; BIG7=sorted(P,key=lambda c:-P[c])[:7]; s=lambda L:sum(P[c] for c in L); TEAMS=json.load(open(D+"/teams.json"))
+if __name__=="__main__":
+    T=sum(P.values()); ok=lambda a,b: print("ok " if a else "WRONG",b)
+    ok(1.455<IND/1e9<1.465,f"India {IND:,}"); ok(CUM[100]<IND*.21,f"100 countries {CUM[100]/IND:.1%}"); ok(P["va"]==880,"Vatican"); ok(abs(23.07e6/525600*20-880)<15,f"babies in 20 minutes {23.07e6/525600*20:.0f}")
+    for c,n in dict(tv=2,nr=3,pw=4,sm=5,**{"is":24},lu=33,si=50,mn=65,ie=76,no=79,by=97,tj=106,kz=132,ma=155,ua=156).items(): ok(RANK[c]==n,f"{N[c]} {RANK[c]}  {CUM[RANK[c]]/IND:.1%}")
+    ok(CUM[97]<P["id"],f"97 {CUM[97]:,} Indonesia {P['id']:,}"); ok(CUM[155]<IND<CUM[156],f"155 {CUM[155]:,} 156 {CUM[156]:,}"); ok(156/195==.8,"four out of five"); ok(all(RANK[c]>132 and RANK[c]<155 for c in "au np pe gh pl".split()),str([RANK[c] for c in "au np pe gh pl".split()]))
+    for n,L,k in(("Europe",EU,45),("America",AM,35),("Africa",AF,54)): ok(len(L)==k,f"{n} {len(L)} {s(L):,} {s(L)/IND:.1%}")
+    L=EU+NA+OC+PLUS; ok(len(L)==89,f"{len(L)} {s(L):,} short {IND-s(L):,}"); ok(56.5e6<IND-P["cn"]<57.5e6,f"gap {IND-P['cn']:,}"); ok(P["kr"]<IND-P["cn"] and P["co"]<IND-P["cn"]<P["ke"],f"Kenya over {P['cn']+P['ke']-IND:,}")
+    ok(8.15e9<T<8.25e9,f"{T:,} odd {T%2}, without the Vatican {T-880:,}"); d=2*s(BIG7)-T; print([N[c] for c in BIG7],f"{d:,}"); d-=2*P["br"]; print(f"Brazil over {d:,}"); d+=2*P["et"]; print(f"Ethiopia here {d:,}"); d-=2*(P["et"]-P["vn"]); ok(5.5e6<d<6.9e6,f"Vietnam instead {d:,}")
+    a,b=TEAMS; ok(len(a)==len(b)==97 and "va" not in a+b,f"{s(a):,} {s(b):,}"); ok(abs(sum(A[c] for c in a)-sum(A[c] for c in b))<.5,f"land {sum(A[c] for c in a):,.2f} {sum(A[c] for c in b):,.2f}"); ok(all((x in a)!=(y in a) for x,y in(("br","ar"),("au","nz"),("es","pt"),("in","us"))),"rivals"); ok(s(a)-s(b)==1,"orange has one more"); print(f"{2**195:,}",len(str(2**195)))
+    import math; need=lambda c: math.floor(IND/P[c])+1; ok([need(c) for c in ("us","de","ca","au","nl")]==[5,18,36,54,81],str([need(c) for c in ("us","de","ca","au","nl")])); ok(3700<need("is")<3800,f"Iceland {need('is')}")

@@ -14,7 +14,7 @@ Mission: let people see where their gut goes wrong, and let them check it themse
 
 ## Plan (changed 1 Jan 2027)
 - **Main line: long films of 7 to 12 minutes with all 195 countries, planets and 3D comparisons, above all battles and elimination** ("only one survives"): real physics, a score, real odds, "pick your country". Why: `RESEARCH.md`, 1 Jan: films like that are the only kind that new channels with under 20,000 subscribers regularly bring to 10,000 views and more. Goal: about one a day, up to two. What makes ours different: true numbers, every country named, two commentators who bet against each other, something to learn in every film.
-- Order of release: **x04 every country as its own planet** (7:36, 1 Jan 16:00 UTC), **x06 the planets eat each other** (10:28, 2 Jan 16:00), **x07 nine rules, one survivor** (10:08, 2 Jan 20:00), **x08 the letter lottery** (7:49, 3 Jan 16:00), **x05 the same land for every person** (7:11, 4 Jan 16:00), **x09 the laser** (7:56, 4 Jan 20:00), **x10 too few neighbors** (chain reaction, 5 Jan 16:00). Then x11 (a rising sea, if we find an idea of our own), x03 (the fastest things ever against a couch), x02 (one ant doubles every 3 seconds), x01 (12 cutting puzzles). More ideas: a marble race on the globe, escape from a black hole, every US state as a planet, secret twins, the real age of every country, viewers' own rules.
+- Order of release: **x04 every country as its own planet** (7:36, 1 Jan 16:00 UTC), **x06 the planets eat each other** (10:28, 2 Jan 16:00), **x07 nine rules, one survivor** (10:08, 2 Jan 20:00), **x08 the letter lottery** (7:49, 3 Jan 16:00), **x05 the same land for every person** (7:11, 4 Jan 16:00), **x09 the laser** (7:56, 4 Jan 20:00), **x10 too few neighbors** (chain reaction, 7:47, 5 Jan 16:00), **x11 the rising sea** (half underwater and you are out, 7:16, 6 Jan 16:00). Then x12 (how many countries does it take to beat India?), x03 (the fastest things ever against a couch), x02 (one ant doubles every 3 seconds), x01 (12 cutting puzzles). More ideas: a marble race on the globe, escape from a black hole, every US state as a planet, secret twins, the real age of every country, viewers' own rules.
 - Always the same characters: Gut (orange, bets with the stomach) and Math (a calculator) for the battles; Yellow, Pink, the cat, Anthony the ant and the Earth with a face for the others.
 - Every scene of a film that works alone also becomes a Short with a guess.
 - **Shorts are 3D puzzles you can touch with your eyes**: cut it, fold it, fit it, roll it. A table, three friends with party hats, one object, one question. Research on 31 Dec (see `RESEARCH.md`): cut-and-fit puzzles in 3D are by far the hottest maths format for new channels. No new probability puzzles.
@@ -168,6 +168,20 @@ All paths below `en/`. Folder names: `qNN` quiz, `epNN` single topic, `sNN` Shor
 - `base10.py` holds the second at which every country goes and the cameras, `show10.py` the numbers, lists, cards and the pieces that jump into Bob's mouth, `scenes10a/b/c.py`, `sound10.py`.
 - `torus.cpp` + `donut.py` paint the donut planet (seven countries, all 21 pairs touch), `balls.py` made-up planets with 32, 100 or very many countries, `net10.py` the small network of friends.
 
+### The rising sea (`en/x11/`, since 1 Jan 2027)
+- A country is out when half of its land is lower than the sea. Heights: ETOPO 2022 of NOAA with 15 arc seconds (460 m, 2.1 billion points), read by `fine11.py`; `levels.json` has the level for every country, `share.npz` how much of it is underwater at every meter.
+- `sea.cpp` paints the globe with mountains, flags and a sea at any height; the water only gets where it finds a way in (`flood11.py`, rivers from `rivers11.py`), with the extra parameter `drain` it paints the empty sea floor. `bake11.py` makes the maps, `patch11.py` the close-ups.
+- `base11.py` clock and cameras, `show11.py` numbers, towers, cards, `scenes11a/b/c.py`, `sound11.py`.
+- Comments "what about my country": look into `levels.json`.
+
+### India against everybody (`en/x12/`, since 1 Jan 2027)
+- Idea: a boxing ring with a giant scale. India (1.46 billion) in the left jar, all others fall into the right jar as balls whose area is their number of people. Four rounds (the small ones; one continent; the copy machine; China and a partner) and a final: split the whole world into two equal teams.
+- The split is real: `split.cpp` compares 2^42 combinations per try by meeting in the middle; the 47th try found two teams of 97 countries with 4,089,076,433 and 4,089,076,432 people and the same land to the square kilometer, old sports rivals apart (`split.py`, list RIV). The number of people is odd, so one person is left over: the viewer. That is the reason to comment (orange or blue).
+- Physics: `scale.cpp` (discs, two hanging jars, a beam that turns with the weights); `sim12.py` describes what falls when; the result is kept in `$WORK/x12/sim_*.npy`. Every impact in `.hits()` becomes a sound in `sound12.py`.
+- `check12.py` computes every number that is spoken. `flat12.py` makes a flat map with true areas (Equal Earth).
+- Order: `split.py`, `flat12.py ATLAS`, `words.py script`, recordings, `words.py times`, `check12.py`, `film.py look | audio | video`, `thumb12.py`, `mkmeta.py`.
+- Lesson: do not give the same letter to all right answers (all three were C at first).
+
 ### Shared kit for films with a script (`en/b3/kit.py`, since x10)
 - The clock (`W(line, "words")` = second at which these words are spoken, `st(scene)`, `ask`), names and flags, cameras (`View`, `Glide`), bubbles, questions with three answers, countries cut out of the globe. A new film starts with `import words; from kit import *`.
 
@@ -175,6 +189,7 @@ All paths below `en/`. Folder names: `qNN` quiz, `epNN` single topic, `sNN` Shor
 - `./check.sh NAME …`: about -15 LUFS, peak below -1 dBFS, no black frames, no long silence.
 - `python3 listen.py NAME …` (`-l` large model): transcribes the finished file and lists every difference from the script. Reword lines that are misheard. `python3 seg.py NAME 30-42 …` lets the large model listen to single passages in doubt.
 - `./sheet.sh NAME 60 10` tiles frames from the finished file itself; look closely at the second after every answer.
+- The first picture must not be black: no fade-in at the start (found in x10 and x11 on 1 Jan).
 - Look at the finished file second by second: overlaps, cut-off text, numbers that disagree with the voice.
 
 ## Publishing (`publish.py`)

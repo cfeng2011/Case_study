@@ -1,3 +1,22 @@
+# The rising sea in detail, and who weighs more (1 Jan 2027, 12:00 UTC)
+Official search, channels under 20,000 subscribers, longer than 3 minutes.
+
+| Query | From small channels | Middle views | Over 5,000 views |
+|---|---|---|---|
+| sea level rises, last country standing, map | 49 of 50 | 271 | 18% |
+| countries tug of war | 39 of 50 | 322 | 21% |
+| how many countries does it take to beat India, population | | 1,508 | 41% |
+
+- Rising sea, the hits: [Until Only One Country Was Left, Part 2, real terrain](https://www.youtube.com/watch?v=aiqU36F-_w8) 251,602 (channel with 1,060 subscribers, 244 comments), [Part 1](https://www.youtube.com/watch?v=fUhD7PAjLjg) 60,278, [all 45 European countries on real terrain](https://www.youtube.com/watch?v=YhgYyRXy0HM) 90,276 (214 subscribers), [Until Only 2 Countries Were Left](https://www.youtube.com/watch?v=p4qNH0mN0Rg) 86,119, [10 Metres Every Day](https://www.youtube.com/watch?v=PcklksXPSjY) 41,409 in four days, [70 Meters](https://www.youtube.com/watch?v=FJoduWEqkWY) 33,304, [All 197 countries](https://www.youtube.com/watch?v=ofNoDbEeXnQ) 9,504. The wide spread says: real terrain and a clear rule win, a plain map that turns blue does not.
+- Nobody has the rule "half underwater". The closest one is [highest point covered](https://www.youtube.com/watch?v=dgYS_RzsWoY) with 1,288 views.
+- Viewers there write at which height their country went under, joke about Dutch dikes, and point out that real ice is only enough for about 70 m.
+- Towers: [tallest building too short](https://www.youtube.com/watch?v=bua9WCxQwng) 325,209, [your country's name is your only tower](https://www.youtube.com/watch?v=z82T7SI6v60) 56,952.
+- Who weighs more: [What If Countries Were Sized By Population?](https://www.youtube.com/watch?v=tcRGg_DsDS4) 310,833, [Most Countries in a Straight Line](https://www.youtube.com/watch?v=nydILw1oTdQ) 194,436, [Nobody Picked USA for Their Team](https://www.youtube.com/watch?v=M8ryNeRMjt8) 188,679, [How Many Colors Does It Take to Paint the World?](https://www.youtube.com/watch?v=lGDCEUEsC9U) 72,617, [Marble Race, 100 countries](https://www.youtube.com/watch?v=pqaLaehsGaA) 49,506, [Stack to Reach the Moon](https://www.youtube.com/watch?v=laTtJnpzh84) 35,383 with 180 comments, [India + China vs Everyone](https://www.youtube.com/watch?v=mcCZyWcyWRY) 27,623, [Fit Inside India](https://www.youtube.com/watch?v=ioVhkKGBDWY) 23,252 in one day.
+
+**Decided:** x11 is the rising sea with the rule "half of your land is underwater", real heights (2.1 billion points), the Eiffel Tower and the Burj Khalifa as rulers, and a question with a surprise: the country with Mount Everest does not win, because the middle counts and not the top. Next (x12): how many small countries does it take to outweigh India, and can the world be split into two equal halves?
+
+---
+
 # Neighbors against a rising sea (1 Jan 2027, 11:00 UTC)
 Official search, channels under 20,000 subscribers, longer than 3 minutes.
 
