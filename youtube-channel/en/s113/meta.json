@@ -1,0 +1,20 @@
+{
+ "title": "Turn the red wheel: does Yellow stay dry? #puzzle #gears #iqtest",
+ "description": "Three gears, one crossed belt, one rope, and a tub of water. Follow the directions in your head before the machine starts.\n\nCheck it yourself (Python):\n\ndirection = \"clockwise\"                    # how the red wheel turns\nflip = {\"clockwise\": \"counterclockwise\", \"counterclockwise\": \"clockwise\"}\nfor part in (\"blue gear\", \"green gear\", \"drum behind the crossed belt\"):\n    direction = flip[direction]\n    print(part, \"turns\", direction)\nprint(\"The rope hangs on the left side, so it goes\", \"down\" if direction == \"counterclockwise\" else \"up\")\n\nTwo rules are enough: gears that touch turn in opposite directions, and a crossed belt turns the direction around, too. A belt that isn't crossed would keep it.\n\nAnimation generated with code. Narration is an AI voice.\n\n#puzzle #gears #iqtest #shorts",
+ "tags": [
+  "math",
+  "math puzzle",
+  "puzzle",
+  "brain teaser",
+  "guess the answer",
+  "geometry",
+  "riddle",
+  "3d animation",
+  "shorts",
+  "gear puzzle",
+  "mechanical reasoning",
+  "which way does it turn",
+  "iq test"
+ ],
+ "chapters": {}
+}

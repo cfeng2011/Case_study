@@ -429,6 +429,23 @@ def time(dip, way=8.0, drop=0.4, n=20000):       # both marbles start with a sma
     return t
 print("level track:", round(time(0), 1), " with a dip:", round(time(1.35), 1))
 ""","Both marbles have the same speed at the end. But the lower one was faster all the way through the dip.\\n\\nThe animation calculates the rolling step by step, without friction losses. If a dip is too steep or friction is high, the marble can lose its lead.",["marble race","double track paradox","which marble wins","marble run"],"#physics #puzzle #marblerun #shorts"),
+"s112":("One block for a round, a square and a triangular hole: possible? #puzzle #geometry",
+"Three holes: a circle, a square and a triangle. One single block passes through all of them and fills each one exactly. Can you picture it before you see it?",
+"""from math import pi
+wide = tall = 2.0            # the block is as tall as it is wide
+print("round hole:", round(pi * (wide / 2) ** 2, 2))
+print("square hole:", wide * tall)
+print("triangular hole:", wide * tall / 2)
+""","Carve one yourself: take a piece of cucumber that is as tall as it is wide. Make two slanted cuts, from the middle line of the top down to the two sides of the bottom. Done.",["shape sorter","one block three holes","spatial puzzle","3d shapes"],"#puzzle #geometry #iqtest #shorts"),
+"s113":("Turn the red wheel: does Yellow stay dry? #puzzle #gears #iqtest",
+"Three gears, one crossed belt, one rope, and a tub of water. Follow the directions in your head before the machine starts.",
+"""direction = "clockwise"                    # how the red wheel turns
+flip = {"clockwise": "counterclockwise", "counterclockwise": "clockwise"}
+for part in ("blue gear", "green gear", "drum behind the crossed belt"):
+    direction = flip[direction]
+    print(part, "turns", direction)
+print("The rope hangs on the left side, so it goes", "down" if direction == "counterclockwise" else "up")
+""","Two rules are enough: gears that touch turn in opposite directions, and a crossed belt turns the direction around, too. A belt that isn't crossed would keep it.",["gear puzzle","mechanical reasoning","which way does it turn","iq test"],"#puzzle #gears #iqtest #shorts"),
 }
 if __name__=="__main__":
     for k in sys.argv[1:] or M:

@@ -57,6 +57,9 @@ def tube(P,r,n=10,closed=False):
     if not closed: F+=[tuple(range(n))[::-1],tuple((k-1)*n+q for q in range(n))]
     return V,F
 def ring(name,R,r,m,n=48,k=14): a=np.arange(n)/n*math.tau; V,F=tube(np.stack([R*np.cos(a),R*np.sin(a),0*a],1),r,k,True); return mesh(name,V,F,m)
+def crisp(o,deg=35):
+    """flat faces stay flat, only edges with small angles are smoothed"""
+    d=o.data; d.polygons.foreach_set("use_smooth",np.full(len(d.polygons),True)); d.set_sharp_from_angle(angle=math.radians(deg)) if hasattr(d,"set_sharp_from_angle") else None; d.update(); return o
 def lathe(name,prof,m,n=64):
     """profile [(radius,z)…] turned around the z axis"""
     p=np.asarray(prof,float); a=np.arange(n)/n*math.tau; V=np.stack([(p[:,0,None]*np.cos(a)).ravel(),(p[:,0,None]*np.sin(a)).ravel(),np.repeat(p[:,1],n)],1); F=[(i*n+q,i*n+(q+1)%n,(i+1)*n+(q+1)%n,(i+1)*n+q) for i in range(len(p)-1) for q in range(n)]; return mesh(name,V,F,m)
