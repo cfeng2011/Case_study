@@ -8,7 +8,7 @@ def block(b):
     if os.path.exists(f): return b
     w=np.full(B,-1,np.int16); far=np.zeros((B,N),np.int8); n=np.zeros((B,7),np.int16)
     for q in range(B):
-        C=chain(b*B+q); w[q]=C[-1].out[0] if C[-1].out else -1
+        k=b*B+q; os.environ.update(EXACT="1") if k==0 else os.environ.pop("EXACT",None); C=chain(k); w[q]=C[-1].out[0] if C[-1].out else -1
         for i,t in enumerate(C): n[q,i]=len(t.out); far[q,t.out]=i+1
     np.savez(OUT+f"t{b}.npz",win=w,far=far,n=n); os.rename(OUT+f"t{b}.npz",f); return b
 def load():

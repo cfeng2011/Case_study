@@ -3,8 +3,8 @@ y points down, pixels and seconds. tr=Track("name"); tr.wall((0,0),(500,80)); tr
 import os,sys,math,hashlib,subprocess,numpy as np
 DR=os.path.dirname(os.path.abspath(__file__)); WR=os.environ.get("WORK","/tmp/claude-0/s/791909806012/scratchpad/work")+"/race/"; os.makedirs(WR,exist_ok=True); FPSR=60
 def _exe():
-    exe,src=WR+"race",DR+"/race.cpp"
-    if not os.path.exists(exe) or os.path.getmtime(exe)<os.path.getmtime(src): subprocess.check_call(["g++","-O3","-march=native","-w","-o",exe+f".{os.getpid()}",src]); os.rename(exe+f".{os.getpid()}",exe)
+    quick=bool(os.environ.get("LAST")) and not os.environ.get("EXACT"); exe,src=WR+("race_fast" if quick else "race"),DR+("/race_fast.cpp" if quick else "/race.cpp"); O=["-fno-math-errno","-fno-trapping-math","-fassociative-math","-freciprocal-math","-fno-signed-zeros","-ffp-contract=fast"] if quick else []
+    if not os.path.exists(exe) or os.path.getmtime(exe)<os.path.getmtime(src): subprocess.check_call(["g++","-O3","-march=native",*O,"-w","-o",exe+f".{os.getpid()}",src]); os.rename(exe+f".{os.getpid()}",exe)
     return exe
 class Track:
     def __init__(s,name,W=1320.,G=2000.,eb=.25): s.name,s.W,s.G,s.eb=name,W,G,eb; s.S=[]; s.P=[]; s.H=[]; s.Z=[]; s.O=[]; s.D=[]; s.K=[]; s.look=[]      # look: what the painter needs (kind, data)
