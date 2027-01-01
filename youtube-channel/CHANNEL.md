@@ -239,6 +239,22 @@ All paths below `en/`. Folder names: `qNN` quiz, `epNN` single topic, `sNN` Shor
 - Steps: `python3 b3/seesaw.py NAME say`, `tts.sh NAME`, `… cut` (prints overlaps), `… look T1,T2 COLS TILE`, `… meta`, then `render.sh seesaw NAME` (one minute per Short with checks). Needs `pip install pymunk`; the run of the physics is kept in `$WORK/saw/NAME.npz`, raise the version number in its key after a change of the physics.
 - More pairs (million people): Bangladesh 177.8 against Russia and Kazakhstan 164.5; Pakistan 259.3 against Russia, UK, Canada 253.8; Nigeria 242.4 against Germany, France, UK 220.3; Mexico 133.0 against Spain, Argentina, Peru 128.8; Brazil 213.6 against the rest of South America 226.6; Southeast Asia 704.8 against the EU 447.9; speakers of Spanish 483.9 against the Arab countries 511.0; Ethiopia 138.9 against Russia 143.4. The same engine can weigh land or money.
 
+### How many countries fit inside ...? (`en/b3/pour.py`, Shorts since 1 Jan 2027)
+- All countries fall into an outline (a country, a state, a continent, an ocean, the Moon, Mars), the smallest first. Real outlines, true size, real physics, nobody gets cut. When nothing fits any more we shake; what bounces off at the end is the joke. Sixteen Shorts s160 to s175.
+- `tiles.py` turns every country into a loose tile (own equal-area map, convex pieces for Chipmunk, flag on top; `HOLY` and `QUIET` lists: no tile with sacred writing upside down, no country at war or under sanctions as the one that is turned away). `lands.py` makes the outlines (`land(name)`, continents joined as a picture). `pour.py` is the physics and the film, `pours.py` has the episodes `PO`, the lines, the texts and `meta`.
+- Steps from `en/`: `python3 b3/pour.py NAME sim` (the run is kept in `$WORK/pour/NAME.npz`), `say`, `tts.sh`, `cut`, `look T1,T2 COLS TILE`, `meta`, `render.sh pour NAME`.
+- **The number is what happened, not a proof.** Write "fit here", never "the most that can fit". The text gives the second number: how many would fit if they could melt (sorted by area).
+- Not yet done: Pluto, California, Florida, Chile, Egypt, France; Texas filled with US states. India never as the outline to be filled.
+
+### Ten boxes (`en/x21/`, long film, since 1 Jan 2027)
+- `boxes21.py` (the ten runs of the physics, who got in where first: `CNT`, `MELT`, `FIRST`, `NEVER`), `world21.py` (the map that lies, the globe, the row of boxes), `scenes21a/b.py`, `deco21.py` (hat, snow, robot, wave, bubbles).
+- `music21.py` is an **arranger for old tunes**: melody as letters plus chords plus a pattern (oom-pah, strum, arpeggio, tremolo) → events; `warp` makes the tune faster while the box fills, and the last note falls on the moment the box is full. Instruments: mandolin, balalaika, celesta, kalimba, marimba, whistle, banjo, sleigh bells, and everything of `noir20.py`. Only tunes in the public domain, checked against thesession.org, mutopiaproject.org or the printed notes.
+- `sound21.py`: every tile that lands plays a soft marimba note of the chord the tune is on.
+
+### What fits really? (`en/x22/`, tools since 1 Jan 2027)
+- `fit22.py CODE …`: does one country fit into another in one piece (exact search with Fourier transforms over all turns)? `giant22.py`: the largest countries one by one. `pack22.py`: greedy packing. `nest22.py OUTLINE N | CODE:COUNT,… [km/px] [minutes] [seed] [start.json]`: lets all tiles overlap first and pushes them apart until nothing overlaps.
+- Results for the mainland of Russia: 122 countries when poured, **132 when packed** (145 when melted); 18 times France, 30 times Germany, 9 times Egypt; the largest country that fits in one piece is India (the 48 states of the USA stick out by half a percent, Canada, China, Brazil and Australia by more).
+
 ### Loudness of single lines
 - `python3 linegain.py NAME` measures every recorded line like LUFS and writes `en/NAME/gain.json`, so that all lines are equally loud; `KEY=dB` lifts a line that is spoken over music.
 

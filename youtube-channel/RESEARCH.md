@@ -1,3 +1,24 @@
+# "How many countries fit inside ...?" works as a long film, too (1 Jan 2027, 21:24 UTC)
+Official search, films of 4 to 20 minutes since October 2026, 50 results: 48 come from channels with fewer than 20,000 subscribers, the middle one has **11,568 views, 58 % have more than 5,000**. That is the best number we ever measured for long films, and only long films bring watch hours.
+
+| Film | Views | Subscribers |
+|---|---|---|
+| [India, by population](https://www.youtube.com/watch?v=WCehiDoozgg) | **497,000** | 2,080 |
+| [Russia, GeoMorph](https://www.youtube.com/watch?v=iboQcft-yL0) | **385,000** | 1,230 |
+| [Russia, Map Truths](https://www.youtube.com/watch?v=QcnM6gUTSSM) | **142,000** | 258 |
+| [USA, Map Snoop](https://www.youtube.com/watch?v=PTxpT2-xQIA) | 112,000 | |
+| [Africa, GeoMorph](https://www.youtube.com/watch?v=DgaYWGtJ3aA) | 97,000 | |
+| [every continent, Mythproof](https://www.youtube.com/watch?v=egC6odiV4BE) | 74,000 | |
+| [Africa in real shapes, Globe Referee](https://www.youtube.com/watch?v=GZQBdMoKxb8) | 57,000 | |
+
+- Most of them only add up areas or cut the countries into hexagons. Real outlines with real physics are rare: that is our difference, next to two characters who bet against each other.
+- What viewers write there: they recognize the old tunes (Ode to Joy, Mountain King, Tetris) and love it, they look for their own country, they ask for continents and the Moon; they like the running counter and seeing which country comes next.
+- Thumbnails: one shape with a frightened face, full of flags, "HOW MANY FIT?" or "STILL ROOM?".
+
+**Decided:** x21 (ten boxes, Italy to the Pacific) goes out on 2 January in the evening, x22 (Russia: poured, packed, melted) next; after that the USA, Africa, continents. Every film with a question of its own, no copies of one template.
+
+---
+
 # Country comparison Shorts explode: the new main line (1 Jan 2027, 20:35 UTC)
 Looked at whole channels, not only at single videos (official API, last uploads and totals of each channel).
 

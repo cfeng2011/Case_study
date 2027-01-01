@@ -1,9 +1,6 @@
 # Things with a date (UTC) — done ones are deleted
 Everything here is for the channel Gut vs Math only. Quota: own limit about 1,000 units a day, reset 08:00 UTC.
 
-## 1 January
-- 21:12 x18: first comment, playlist (reminder is set)
-
 ## 2 January, after 08:00 UTC
 - `publish.py replace x10 2027-01-05T16:00:00Z` (repaired file without the black fade-in; quick `check.sh x10` first), then look whether the thumbnail is there
 - `publish.py channel go` (trailer x04, text from `en/channel.json`)
@@ -15,6 +12,7 @@ Everything here is for the channel Gut vs Math only. Quota: own limit about 1,00
 - Look at the first seesaw Shorts (s152, s157, s153, s154): views after 12 hours against the old ones (about 1,000). If they are clearly better, move the old probability and infinity Shorts out of their slots.
 
 ## 3 January
+- **Look at the three new series of Shorts and stop the weak ones** (promised to the user): "one flag is wrong" s140 to s143, seesaw s150 to s157, "how many fit" s160 to s175. Middle of the views after 24 hours against the old Shorts (about 1,000). After that 4 to 6 Shorts and 1 or 2 long films a day.
 - Look at the numbers of the map Shorts s140 to s143 ("one flag is wrong"): more than 1,000 views each? Then one or two a day, words in `CHANNEL.md`.
 
 ## 3 to 8 January: first comment + playlist, twelve minutes after the film goes public
