@@ -5,11 +5,11 @@
 ],
 [
 "o2",
-"Mmm! The United Plates of America!"
+"Yummy! The United Plates of America!"
 ],
 [
 "o3",
-"States, Bob! Now put Florida back. First, we need rules."
+"States, Bob! And put Florida back. First, we need rules."
 ],
 [
 "o4",
@@ -17,11 +17,11 @@
 ],
 [
 "o5",
-"Fifty states, nine rules. If a rule fits your state, it gets eaten. Only one state survives."
+"Fifty states. Nine rules. If a rule fits your state, it gets eaten. And only one state survives."
 ],
 [
 "o6",
-"Quick! Pick your state, and say it out loud!"
+"Quick! Pick your state, and say it out loud! I say: Texas!"
 ],
 [
 "a1",
@@ -36,12 +36,16 @@
 "But Alaska is the biggest one of all!"
 ],
 [
+"a3b",
+"Yes! Bigger than Texas, California and Montana together."
+],
+[
 "a4",
 "Good! I'm hungry!"
 ],
 [
 "a5",
-"Maine has only one neighbor. But one is enough."
+"Maine has only one neighbor: New Hampshire. But one is enough."
 ],
 [
 "b1",
@@ -65,7 +69,11 @@
 ],
 [
 "b6",
-"Now America has a hole in the middle!"
+"Now America has a big hole!"
+],
+[
+"b7",
+"Like a donut!"
 ],
 [
 "c1",
@@ -85,7 +93,7 @@
 ],
 [
 "c5",
-"Yes. But South Carolina is safe, by just one percent."
+"Yes! But South Carolina is safe, by just one percent."
 ],
 [
 "d1",
@@ -93,23 +101,27 @@
 ],
 [
 "d2",
-"A! Just four. And that works for every flat map in the world. It took one hundred twenty-four years to prove it."
+"A! Just four. And that works for every flat map you can draw. It took one hundred twenty-four years to prove it."
 ],
 [
 "d3",
-"I like the blue ones."
+"To me, they all look delicious."
 ],
 [
 "e1",
-"Rule four! If my syrup touches you!"
+"Rule four! If my chocolate touches you!"
 ],
 [
 "e2",
-"Bob pours it into the Mississippi River. It starts up here in Minnesota, and flows all the way down to the sea."
+"Bob pours it into the Mississippi River. At the top, in Minnesota, it's so small that you can walk across. Then it flows all the way down to the sea."
 ],
 [
 "e3",
-"Ten states get sticky. One of them, Iowa, is already gone."
+"Ten states get chocolate on them. One of them, Iowa, is already gone."
+],
+[
+"e3b",
+"Yum! Mississippi mud pie!"
 ],
 [
 "e4",
@@ -129,7 +141,7 @@
 ],
 [
 "f3",
-"Ha! No building is taller than a mountain!"
+"Easy! No building is taller than a mountain!"
 ],
 [
 "f4",
@@ -144,12 +156,16 @@
 "Sixteen states are lower than this one building. Five of them are still here."
 ],
 [
+"f7",
+"And this time, I'm keeping Florida."
+],
+[
 "g1",
 "Rule six! If you were one of the first thirteen!"
 ],
 [
 "g2",
-"Seventeen seventy-six. These thirteen started the United States. Seven of them are already eaten."
+"In seventeen seventy-six, these thirteen started the United States. Seven of them are already eaten."
 ],
 [
 "g3",
@@ -157,7 +173,7 @@
 ],
 [
 "g4",
-"Mmm! Apple pie!"
+"Yum! Apple pie!"
 ],
 [
 "h1",
@@ -165,15 +181,35 @@
 ],
 [
 "h2",
-"Texas! Everything is bigger in Texas!"
+"Still Texas! Everything is bigger in Texas!"
+],
+[
+"p1",
+"Quick quiz! One letter of the alphabet is in no state's name. Which one? A: J. B: Q. Or C: Z?"
+],
+[
+"p2",
+"B! There is no state with a Q."
+],
+[
+"p3",
+"What about Quebec?"
+],
+[
+"p4",
+"That's in Canada!"
+],
+[
+"p5",
+"Can I eat that, too?"
 ],
 [
 "i1",
-"Rule seven. Bob, open your mouth and say: ah!"
+"Rule seven. Bob, open wide and say: ah!"
 ],
 [
 "i2",
-"Aaaah!"
+"Aah!"
 ],
 [
 "i3",
@@ -181,7 +217,7 @@
 ],
 [
 "i4",
-"Arizona, ah! Nevada, ah! California, ah!"
+"Arizona, aah! Nevada, aah! California, aah!"
 ],
 [
 "i5",
@@ -193,7 +229,7 @@
 ],
 [
 "j2",
-"Route sixty-six just turned one hundred. It runs from Chicago to Los Angeles, through eight states."
+"Route sixty-six just turned one hundred. It goes from Chicago to Los Angeles, through eight states."
 ],
 [
 "j3",
@@ -205,7 +241,7 @@
 ],
 [
 "j5",
-"Everything is bigger in Texas."
+"Ooh. Everything is bigger in Texas."
 ],
 [
 "k1",
@@ -221,7 +257,11 @@
 ],
 [
 "l1",
-"Colorado against Utah. And there are no more rules. So who gets eaten? Look closely!"
+"Colorado against Utah. They meet here, at the only place where four states touch in one point."
+],
+[
+"l1b",
+"But there are no more rules! So who gets eaten? Look closely!"
 ],
 [
 "l2",
@@ -242,6 +282,26 @@
 [
 "l6",
 "It survived because somebody bit it first!"
+],
+[
+"q1",
+"I want a rematch! If we change the order of the rules, Texas wins!"
+],
+[
+"q2",
+"There are three hundred sixty-two thousand, eight hundred eighty different orders. Let's try them all!"
+],
+[
+"q3",
+"Colorado and Utah. Every single time!"
+],
+[
+"q4",
+"What? Why?"
+],
+[
+"q5",
+"Because no rule ever touches them. The order only changes when you get eaten."
 ],
 [
 "m1",
