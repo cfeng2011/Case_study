@@ -83,6 +83,7 @@ def load(codes):
     if miss: os.makedirs(BO.CACHE,exist_ok=True); pickle.dump(_T,open(CF,"wb"))
     return {c:_T[c] for c in codes}
 AIM=dict(ch=(.5,.5,8.2,46.8,.74),cn=(.25,.25,96.5,35.,.62),vn=(.5,.5,105.2,21.6,.40),jp=(.5,.5,138.2,36.1,.155),pk=(.61,.5,72.3,31.,.80),bd=(.45,.5,90.3,24.,.80),la=(.5,.5,102.6,20.,.80),kp=(.36,.5,127.,40.1,.90),kr=(.5,.5,127.8,36.4,.72)); ALT=dict(np="np_t",cl="cl_t"); EDGE=dict(np="#003893")      # see b3/wrong.py
+HOLY=set("sa iq ir af bn".split())      # flags with sacred words stay upright while the tile turns
 class Art:
     """a tile ready to be painted: path and flag at k units per km, the middle of mass at 0,0"""
     def __init__(s,code,k,name=None,T=None):
@@ -92,8 +93,10 @@ class Art:
         one=code in BO.TOGETHER or len(P)==1 or (u[2]-u[0])*(u[3]-u[1])<1.5*(B[0][2]-B[0][0])*(B[0][3]-B[0][1]); q=AIM.get(nm) if nm==code else None
         if q: z=proj(np.array([[q[2],q[3]]]),T["c"])[0]-T["M"]; q=(q[0],q[1],float(z[0])*k,float(z[1])*k,q[4])
         s.paint=[(s.path,skia.Paint(AntiAlias=True,Shader=BO.sheet(im,u,nm,q)))] if one else [(BO.path([g]),skia.Paint(AntiAlias=True,Shader=BO.sheet(im,b,nm,q if j==0 else None))) for j,(g,b) in enumerate(zip(P,B))]; s.edge=EDGE.get(nm)
-    def draw(s,c,lw=1.6,dark=.45,al=1.):
-        for p,a in s.paint: a.setAlphaf(al); c.drawPath(p,a)
+    def draw(s,c,lw=1.6,dark=.45,al=1.,turn=0.):
+        if s.c in HOLY and abs(math.sin(turn/2))>.005: b=s.box; w,h=b[2]-b[0],b[3]-b[1]; x,y=(b[0]+b[2])/2,(b[1]+b[3])/2; c.save(); c.clipPath(s.path,skia.ClipOp.kIntersect,True); c.translate(x,y); c.rotate(-math.degrees(turn)); c.scale(1.12,1.12); c.translate(-x,-y); a=s.paint[0][1]; a.setAlphaf(al); c.drawRect(skia.Rect.MakeLTRB(b[0]-w-h,b[1]-w-h,b[2]+w+h,b[3]+w+h),a); c.restore()
+        else:
+            for p,a in s.paint: a.setAlphaf(al); c.drawPath(p,a)
         if s.edge: c.save(); c.clipPath(s.path,skia.ClipOp.kIntersect,True); c.drawPath(s.path,pen(s.edge,al,11)); c.restore()
         c.drawPath(s.path,pen("#0A1638",dark*al,lw*2.1)); c.drawPath(s.path,pen("#FFFFFF",.97*al,lw))
 def pen(h,a=1.,w=0.):

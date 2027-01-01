@@ -6,6 +6,11 @@ import tiles as TL,board as BO
 FN=BO.CACHE+"lands.pkl"; _L=None
 STATE=dict(texas="TX",alaska="AK",california="CA",florida="FL",montana="MT")
 ROUND=dict(moon=37.94e6,pluto=17.79e6,mars=144.37e6)      # surface in square kilometers, rolled out flat as a disc
+SEAS=dict(      # names in Natural Earth's table of seas, middle of the map
+ pacific=(("North Pacific Ocean","South Pacific Ocean","Philippine Sea","Coral Sea","Tasman Sea","Bering Sea","Gulf of Alaska","Solomon Sea","Bismarck Sea","Bristol Bay","Luzon Strait","Great Barrier Reef","Bay of Plenty","Golfo de Panamá","Shelikhova Gulf","Cook Inlet"),(-160.,0.)),
+ atlantic=(("North Atlantic Ocean","South Atlantic Ocean","Sargasso Sea","Caribbean Sea","Gulf of Mexico","Labrador Sea","Gulf of Guinea","Bay of Biscay","Gulf of Maine","Straits of Florida","Golfo San Jorge","Río de la Plata","Bahía de Campeche","Gulf of Honduras","Bay of Fundy"),(-32.,0.)),
+ mediterranean=(("Mediterranean Sea","Adriatic Sea","Aegean Sea","Balearic Sea","Ionian Sea","Tyrrhenian Sea","Golfe du Lion"),(17.,37.)),
+)
 def outline(M):
     """the outer edge of the largest white area of a picture → ring of corner points"""
     M=np.pad(M,1); N={}; Y,X=np.nonzero(M)
@@ -49,6 +54,9 @@ def make():
     cont("southamerica",R["South America"],(-60.,-15.),gf); cont("africa",R["Africa"],(18.,2.),[p[0] for p in rest["W. Sahara"]])
     g=max(rest["Greenland"],key=lambda p:abs(TL.sarea(TL.proj(np.asarray(p[0],float),(-42.,72.))))); c=TL.middle(np.asarray(g[0],float)); r=TL.proj(np.asarray(g[0],float),c); r-=TL.centroid(r); D["greenland"]=dict(ring=r,km2=abs(TL.sarea(r)))
     g=max(rest["Antarctica"],key=lambda p:len(p[0])); a=np.asarray(g[0],float); a=a[a[:,1]>-89.5]; r=TL.proj(a,(0.,-89.999)); r-=TL.centroid(r); D["antarctica"]=dict(ring=r,km2=abs(TL.sarea(r)))
+    import shp; Q=shp.shapes(BO.S_+"/dl/marine/x/ne_50m_geography_marine_polys")
+    for n,(names,c) in SEAS.items():
+        P=[r for d,R_ in Q if d["name"] in names for r in R_]; miss=set(names)-{d["name"] for d,_ in Q}; assert not miss,miss; r=union(P,c); r-=TL.centroid(r); D[n]=dict(ring=r,km2=abs(TL.sarea(r)))
     for n,a in ROUND.items(): u=np.arange(180)*math.pi/90; q=math.sqrt(a/math.pi); D[n]=dict(ring=np.stack([q*np.cos(u),q*np.sin(u)],1),km2=a)
     return D
 def land(n):
@@ -59,5 +67,5 @@ def land(n):
     return _L[n]
 if __name__=="__main__":
     land("fr"); print({n:round(d["km2"]/1e6,3) for n,d in _L.items() if len(n)>2}); print("lower 48",round(_L["us"]["km2"]/1e6,3)); q=skia.Surface(1500,520); c=q.getCanvas(); c.clear(0xFF0D2B66)
-    for i,n in enumerate(["texas","alaska","california","florida","southamerica","africa","greenland","antarctica","us","au"]): r=_L[n]["ring"]; k=230/max(np.ptp(r[:,0]),np.ptp(r[:,1])); c.save(); c.translate(150+300*(i%5)-k*(r[:,0].max()+r[:,0].min())/2,130+260*(i//5)-k*(r[:,1].max()+r[:,1].min())/2); z=skia.Path(); z.addPoly([skia.Point(float(x*k),float(y*k)) for x,y in r],True); c.drawPath(z,TL.pen("#FFD23F")); c.drawPath(z,TL.pen("#FFFFFF",1,2)); c.restore()
+    for i,n in enumerate(["texas","alaska","california","pacific","southamerica","africa","greenland","antarctica","atlantic","mediterranean"]): r=_L[n]["ring"]; k=230/max(np.ptp(r[:,0]),np.ptp(r[:,1])); c.save(); c.translate(150+300*(i%5)-k*(r[:,0].max()+r[:,0].min())/2,130+260*(i//5)-k*(r[:,1].max()+r[:,1].min())/2); z=skia.Path(); z.addPoly([skia.Point(float(x*k),float(y*k)) for x,y in r],True); c.drawPath(z,TL.pen("#FFD23F")); c.drawPath(z,TL.pen("#FFFFFF",1,2)); c.restore()
     q.makeImageSnapshot().save(BO.WORK+"/pour/lands.png",skia.kPNG)

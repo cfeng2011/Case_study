@@ -1,4 +1,54 @@
-"""The episodes of b3/pour.py: which country is filled, k = units per km, at = where its middle lies"""
+"""The episodes of b3/pour.py: of = what is filled (b3/lands.py), n0 = about how many fit (only for the rhythm), gut = what Gut says (Math always says how many fit by area alone), flag = flag of the outline, V = own words"""
+import json,os,subprocess,sys; HP=os.path.dirname(os.path.abspath(__file__))
 PO=dict(
- s160=dict(of="in",k=.305,at=(520,905),t0=2.2,limit=16.),
+ s160=dict(of="au",name="AUSTRALIA",n0=105,gut=70),
+ s161=dict(of="br",name="BRAZIL",n0=105,gut=100,seed=2,V=dict(m1=(3.6,"By area, {a}. But countries don't melt."),g1=("s+0.1","Shake it, shake it!"),m3=("f+3.25","Did your country make it?"))),
+ s162=dict(of="texas",name="TEXAS",n0=55,gut=30,flag="texas",V=dict(m1=(3.6,"By area, {a}. But nobody gets cut."),g1=("s+0.1","Shake Texas!"),m3=("f+3.25","Is your country in Texas?"))),
+ s163=dict(of="ru",name="RUSSIA",n0=120,gut=194,V=dict(g0=(2.45,"All of them!"),m1=(3.6,"By area, {a}, if nothing is wasted."),g1=("s+0.1","Push! Push!"),m3=("f+3.25","Can you find yours?"))),
+ s164=dict(of="it",name="ITALY",n0=40,gut=20,V=dict(m1=(3.6,"Fill the boot! By area, {a} would fit."),g1=("s+0.1","Shake the boot!"),m3=("f+3.25","Is your country in the boot?"))),
+ s165=dict(of="us",name="THE USA",n0=105,gut=80,V=dict(m1=(3.6,"Without Alaska and Hawaii. By area, {a}."),g1=("s+0.1","Come on, shake it!"),m3=("f+3.25","Is your country in there?"))),
+ s166=dict(of="alaska",name="ALASKA",flag="alaska",n0=60,gut=50,V=dict(m1=(3.6,"Only one state! By area, {a}."),g1=("s+0.1","Shake the ice!"),m3=("f+3.25","Did your country make it?"))),
+ s167=dict(of="southamerica",name="SOUTH AMERICA",n0=125,gut=130,V=dict(m1=(3.6,"Real shapes leave gaps. By area alone, {a}."),g1=("s+0.1","Shake it harder!"),m3=("f+3.25","Can you find yours?"))),
+ s170=dict(of="greenland",name="GREENLAND",flag="gl",n0=75,gut=150,V=dict(g0=(2.45,"One hundred fifty!"),m1=(3.95,"That's the map talking. By area, {a}."),g1=("s+0.1","Shake the ice!"),m3=("f+3.25","Is your country on the ice?"))),
+ s168=dict(of="africa",name="AFRICA",n0=150,gut=54,skin="sand",V=dict(m1=(3.6,"That's how many it has! By area, {a}."),g1=("s+0.1","Shake it, shake it!"),m3=("f+3.25","Did your country move to Africa?"))),
+ s169=dict(of="moon",name="THE MOON",q2="FIT ON THE MOON?",res="FIT ON THE MOON!",n0=155,gut=100,skin="moon",stars=1,sky=("#1D2656","#0B1030","#04061A"),V=dict(m0=(.08,"How many countries fit on the Moon?"),m1=(3.6,"Its whole surface, rolled out flat. By area, {a}."),g1=("s+0.1","Shake the Moon!"),m3=("f+3.25","Did your country land on the Moon?"))),
+ s171=dict(of="pacific",name="THE PACIFIC",q1="DO ALL COUNTRIES",who="ca",vm=700.,n0=185,gut=195,skin="sea",V=dict(m0=(.08,"Do all countries fit inside the Pacific Ocean?"),g0=(2.45,"All of them! Easy!"),m1=(3.6,"By area, yes. But real shapes leave gaps."),g1=("s+0.1","Push! Push!"),m2=("f+0.15","No! Only {n}!"),m3=("f+3.25","Is your country in the water?"))),
+ s172=dict(of="mars",name="MARS",who="us",q2="FIT ON MARS?",res="FIT ON MARS!",vm=700.,n0=185,gut=150,skin="mars",stars=1,sky=("#4A1F33","#1D0D22","#07040F"),V=dict(m0=(.08,"How many countries fit on Mars?"),m1=(3.9,"Mars has more land than all of them together."),g1=("s+0.1","Shake the planet!"),m3=("f+3.25","Is your country on Mars?"))),
+ s173=dict(of="atlantic",name="THE ATLANTIC",vm=700.,n0=175,gut=120,skin="sea",V=dict(m1=(3.9,"By area, {a}. But countries don't melt."),g1=("s+0.1","Shake the ocean!"),m3=("f+3.25","Is your country in the water?"))),
+ s174=dict(of="antarctica",name="ANTARCTICA",vm=700.,n0=115,gut=100,skin="ice",V=dict(m1=(3.7,"The empty continent! By area, {a}."),g1=("s+0.1","Shake the ice!"),m3=("f+3.25","Who is freezing now?"))),
+ s175=dict(of="mediterranean",name="THE MEDITERRANEAN",vm=700.,n0=70,gut=60,skin="sea",V=dict(m1=(3.7,"Without its islands. By area, {a}."),g1=("s+0.1","Make some waves!"),m3=("f+3.25","Is your country taking a bath?"))),
 )
+U_="zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(); Z_="x x twenty thirty forty fifty sixty seventy eighty ninety".split()
+def num(v): return U_[v] if v<20 else Z_[v//10]+("-"+U_[v%10] if v%10 else "") if v<100 else U_[v//100]+" hundred"+(" "+num(v%100) if v%100 else "")
+ART=set("nl ph us gb ae cf cg cd do bs gm km mh mv sb sc".split())
+def the(c,n): return ("the " if c in ART else "")+n
+def title_(e): return e["name"].title().replace("The ","the ").replace("Usa","USA")
+def lines(n,z):
+    """second (or f+ = after nothing fits, s+ = when we shake, o+ = when the floor opens), words"""
+    from march import LD
+    e=PO[n]; N=len(z["code"]); a=int(z["byarea"]); g=e["gut"]; nx=LD[str(z["nxt"])]["l"].replace("|"," "); e["bet"]=(g,a); e["bk"]=("g0","m1"); e["best"]=int(abs(a-N)<abs(g-N)); who=title_(e).replace("USA","U S A"); V=dict(m0=(.08,f"How many countries fit inside {who}?"),g0=(2.45,f"{num(g).capitalize()}!"),m1=(3.6,"By area, {a}. But real shapes leave gaps."),g1=("s+0.1","Shake it!"),m2=("f+0.15",f"{num(N).capitalize()} countries!"),g2=("f+1.9",f"Sorry, {the(str(z['nxt']),nx)}!"),m3=("f+3.25","Is your country in there?")); V.update(e.get("V",{})); return {k:(t,x.replace("{a}",num(a)).replace("{n}",num(N))) for k,(t,x) in V.items()}
+# ---- texts for YouTube: title; remarks; search words
+TX=dict(
+ s160=("How Many Countries Fit Inside Australia? 🇦🇺 Real Shapes, Real Physics #geography #maps","Only the mainland, without Tasmania.",["australia","australia map"]),
+ s161=("How Many Countries Fit Inside Brazil? 🇧🇷 Real Shapes #geography #maps #physics","",["brazil","brasil","brazil map"]),
+ s162=("How Many Countries Fit Inside TEXAS? 🤠 #geography #texas #maps","Texas is larger than every country of the European Union.",["texas","texas size comparison","texas map"]),
+ s163=("How Many Countries Fit Inside Russia? 🇷🇺 #geography #maps #physics","Only the mainland, without the islands and without Kaliningrad.",["russia","russia map"]),
+ s164=("How Many Countries Fit Inside Italy's BOOT? 🇮🇹 #geography #maps","Only the mainland, without Sicily and Sardinia. San Marino and Vatican City lie inside Italy anyway, so they feel at home.",["italy","italia","italy map"]),
+ s165=("How Many Countries Fit Inside the USA? 🇺🇸 (Without Alaska) #geography #maps","Only the 48 states that hang together, without Alaska and Hawaii.",["usa","united states","us map"]),
+ s166=("How Many Countries Fit Inside ALASKA? 🧊 Just ONE State #geography #alaska #maps","Only the mainland, without the islands.",["alaska","alaska size comparison"]),
+ s167=("How Many Countries Fit Inside South America? 🌎 Real Shapes #geography #maps","Its own twelve countries may play too, when they are small enough.",["south america","south america map"]),
+ s170=("How Many Countries Fit Inside Greenland? 🇬🇱 The Map LIES #geography #maps","On most maps Greenland looks as large as Africa. In truth Africa is fourteen times as large.",["greenland","greenland size","mercator"]),
+ s168=("How Many Countries Fit Inside AFRICA? 🌍 Real Shapes, Real Size #geography #africa #maps","Africa is home to 54 countries. Filled with the smallest countries of the world it holds many more. Only the mainland, without Madagascar.",["africa","africa size comparison","true size of africa"]),
+ s169=("How Many Countries Fit on the MOON? 🌕 Real Shapes, Real Size #geography #space #moon","The disc has exactly as much area as the whole surface of the Moon, front and back: 37.94 million km². That is less than Asia.",["moon","size of the moon","space"]),
+ s171=("Do ALL Countries Fit Inside the Pacific Ocean? 🌊 Real Shapes #geography #maps #ocean","The Pacific without the seas along the coast of Asia. Its islands are ignored.",["pacific ocean","pacific ocean size","ocean"]),
+ s172=("How Many Countries Fit on MARS? 🔴 Real Shapes, Real Size #geography #space #mars","The disc has exactly as much area as the whole surface of Mars: 144.37 million km². All the land on Earth, with Antarctica, is about 149 million.",["mars","size of mars","space"]),
+ s173=("How Many Countries Fit Inside the ATLANTIC Ocean? 🌊 Real Shapes #geography #maps #ocean","The Atlantic with the Caribbean Sea and the Gulf of Mexico, without the Arctic and the Mediterranean. Its islands are ignored.",["atlantic ocean","atlantic ocean size","ocean"]),
+ s174=("How Many Countries Fit Inside ANTARCTICA? 🧊 Real Shapes #geography #maps #antarctica","Only the land, without the floating ice shelves.",["antarctica","antarctica size"]),
+ s175=("How Many Countries Fit Inside the MEDITERRANEAN Sea? 🌊 #geography #maps #ocean","With the Adriatic and the Aegean Sea, without the Black Sea. Its islands are ignored.",["mediterranean sea","mediterranean"]),
+)
+def meta(n,z):
+    from march import LD
+    import lands as LA,tiles as TL; e=PO[n]; t,r,tg=TX[n]; C=[str(c) for c in z["code"]]; nm=lambda c: LD[c]["l"].replace("|"," "); N=len(C); a=int(z["byarea"]); land=float(z["land"]); D=TL.load(list(json.load(open(HP+"/../x19/people.json")))); A=sorted(D[c]["km2"] for c in D if c!=e["of"]); cu=[sum(A[:a]),sum(A[:a+1])]; used=float(z["used"]); mi=lambda v: f"{v/1e6:.2f} million" if v>=1e6 else f"{round(v,-3):,.0f}"; who=title_(e); print(n,len(t),N,a,f"{used/land*100:.0f} %")
+    melt=f"If countries could melt, all {a} would fit: together {mi(cu[0])} km², and {who} has {mi(land)} km² here." if a==len(A) else f"If countries could melt, the {a} smallest would fit: together {mi(cu[0])} km², and {who} has {mi(land)} km² here; one more would be {mi(cu[1])} km²."
+    d=f"We drop the countries of the world {"onto" if e["of"] in LA.ROUND else "into"} {who}, the smallest first. Real outlines, true size, real physics, nobody gets cut. When the next one finds no place, we shake. How many fit? Guess first, then check.\n\nSpoiler: {N} countries. Together they cover {used/land*100:.0f} % of {who}, the rest is gaps. {melt}\n\nIs your country in there? In this order: "+", ".join(nm(c) for c in C)+f".\n\n{r+chr(10)*2 if r else ''}Which country should we fill next? Write it in the comments!\n\nRules: the 195 countries (UN members, Vatican City, Palestine). Every country has its own equal-area map, so nothing is stretched. Distant islands and overseas parts are left out. With another shake it can be one or two more or less: {N} is what happened here, not a proof that nobody can do better.\n\nOutlines: Natural Earth"+(" and the US Census Bureau" if len(e['of'])>2 and e['of'] in LA.STATE else "")+".\n\nMore countries: the long videos on my channel, Gut vs Math.\n\nAnimation and physics made with code. Narration is an AI voice.\n\n#geography #maps #countries #physics #shorts"
+    assert len(t)<=100 and len(d.encode())<5000 and "<" not in d and ">" not in d,(len(t),len(d.encode())); json.dump(dict(title=t,description=d,tags=["geography","how many countries fit","country size comparison","real size of countries","countries","map","maps","physics simulation","satisfying","shorts"]+tg,chapters={}),open(f"{HP}/../{n}/meta.json","w"),ensure_ascii=False,indent=1)

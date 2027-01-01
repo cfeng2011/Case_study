@@ -14,7 +14,7 @@ o=ort.SessionOptions(); o.intra_op_num_threads=NT; K=Kokoro.from_session(ort.Inf
 G=en.G2P(trf=False,british=False,fallback=espeak.EspeakFallback(british=False)); A=WhisperModel("small.en",device="cpu",compute_type="int8",cpu_threads=NT)
 norm=lambda w:re.sub(r"[^a-z0-9]","",w.lower())
 os.makedirs(OUT,exist_ok=True)
-SAY={r"\bdives\b":"[dives](/dˈIvz/)",**(json.load(open(ep+"/say.json")) if os.path.exists(ep+"/say.json") else {})}   # words the misaki dictionary gets wrong, for every video ("dives" came out as "DIE-veez")
+SAY={r"\bdives\b":"[dives](/dˈIvz/)",r"\bTürkiye\b":"[Türkiye](/tˈɜɹkijˌɛ/)",**(json.load(open(ep+"/say.json")) if os.path.exists(ep+"/say.json") else {})}   # words the misaki dictionary gets wrong, for every video ("dives" came out as "DIE-veez")
 def sounds(s):
     for a,b in SAY.items(): s=re.sub(a,b,s)
     p=G(s)[0].strip(); assert "❓" not in p,s
