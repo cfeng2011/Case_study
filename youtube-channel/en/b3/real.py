@@ -94,6 +94,21 @@ class Real(Show):
             f=fit(plain(q),sz,800,mx); parts=[(p,j%2) for j,p in enumerate(q.split("*")) if p]; X=540-sum(tw(p,f) for p,_ in parts)/2
             for p,h in parts: text(c,p,X,y+i*sz*gap,f,YEL if h else "#FFFFFF",a,800,"l",out=11); X+=tw(p,f)
         c.restore()
+    def markp(s,c,ok,x,y,a,w=13,z=20):
+        """red cross or green check"""
+        if a<=0: return
+        p=skia.Path()
+        if ok: p.moveTo(x-z,y+2); p.lineTo(x-z*.25,y+z*.75); p.lineTo(x+z,y-z*.8)
+        else: p.moveTo(x-z*.8,y-z*.8); p.lineTo(x+z*.8,y+z*.8); p.moveTo(x+z*.8,y-z*.8); p.lineTo(x-z*.8,y+z*.8)
+        for cc,ww in(("#05080F",w+12),("#35D07F" if ok else "#FF3B4E",w)): c.drawPath(p,skia.Paint(Color4f=C4(cc,a),AntiAlias=True,Style=skia.Paint.kStroke_Style,StrokeWidth=ww,StrokeCap=skia.Paint.kRound_Cap,StrokeJoin=skia.Paint.kRound_Join))
+    def board(s,c,t,L,y=530,size=44,gap=34):
+        """score row for step experiments: L = [(text, when it starts, when the result is there, worked?), ...]; a mark appears next to every try"""
+        W_=[tw(k,size,900)+44+62 for k,*_ in L]; x=(s.W-sum(W_)-gap*(len(L)-1))/2
+        for (k,b,r,ok),w in zip(L,W_):
+            g=pop(t,b,.25)
+            if g>0:
+                a=min(1,g); m=pop(t,r,.22); on=t<r; c.save(); c.translate(x+w/2,y); c.scale(g,g); R_=skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-w/2,-size*.78,w,size*1.56),size*.5,size*.5); c.drawRRect(R_,skia.Paint(Color4f=C4("#0B1226",.86*a),AntiAlias=True)); c.drawRRect(R_,skia.Paint(Color4f=C4(YEL if on else "#35D07F" if ok else "#FF3B4E",a),AntiAlias=True,Style=skia.Paint.kStroke_Style,StrokeWidth=5)); text(c,k,-w/2+22+tw(k,size,900)/2,size*.36,size,"#FFFFFF",a,900); s.markp(c,ok,w/2-36,0,min(1,m),11,17*max(.01,m)); c.restore()
+            x+=w+gap
     def tagp(s,c,s_,x,y,sz,col,g,fg=BG):
         """a label like a sticker, popping up around x,y"""
         if g<=0: return

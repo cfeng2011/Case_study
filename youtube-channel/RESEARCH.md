@@ -1,3 +1,25 @@
+# New 3D channels: what their Shorts really get (1 Jan 2027)
+All uploads of 32 channels that started after 15 Oct 2026, have fewer than 20,000 subscribers and came up in two searches for 3D animation (official YouTube data). The search shows successful channels first, so these numbers are too high for an average newcomer, but they are one to two powers of ten above puzzle Shorts with a narrator.
+
+| Channel (start) | Shorts | Middle views | Subscribers | Per 1,000 views | What they show |
+|---|---|---|---|---|---|
+| Curious Forces (14 Nov) | 15 | 48,000 | 8,590 | 1.0 | one action "at every viscosity"; 1 face against 260,000 faces; 20 to 45 s |
+| Simulated 3D (9 Dec) | 16 | 12,100 | 1,210 | 0.9 | "0% to 100% soft", "which one can hold the ball"; 30 s |
+| INERTIA (17 Dec) | 28 | 27,400 | 3,060 | 0.6 | 300 things fall through a grid; things break and heal; 12 to 18 s |
+| Cara3D (8 Nov) | 30 | 25,300 | 615 | 0.5 | how soft to fit the hole; 1 ball against 10,000; will it make the loop |
+| Physics Playground (2 Nov) | 108 | 49,000 | 4,110 | 0.2 | a gel ball and wire shapes: will it squeeze through; 10 s |
+| KLAKLOOP (24 Dec) | 15 | 38,000 | 1,150 | 0.2 | endless loops, "will the next shape fit"; 7 s |
+| ByMonolith3D (23 Dec) | 7 | 24,400 | 39 | 0.3 | wrong angle, wrong angle, perfect fit; 15 s |
+
+- Over all 32 channels the middle channel has a middle of 2,690 views per Short (31% of the channels are above 10,000). This channel: about 400.
+- One action in steps (0%, 25%, 50% ..., or 1, 10, 100, 10,000) keeps viewers until the last step and brings three to five times as many subscribers per view as pure loops.
+- Small channels with good numbers in ideas made here already: one block for three holes (97,000 and 35,000), a shortest marble track that comes last (31,000), how deep a dip should be (27,000 with 16 subscribers).
+- Weak: gear questions (middle 262), "which glass fills first" (1,107, none over 10,000), shadow quizzes (69).
+
+**Decided:** a second 3D line, **step experiments**: one question in the first second, then the same experiment at growing values (height, softness, number of sides, bounciness) until it works, and the number behind it at the end. Real calculations, own characters, own scenes, few words. First ones on air from 2 Jan; compare with the puzzles on 7 Jan.
+
+---
+
 # Market check: what new maths channels live on (31 Dec 2026)
 Searches with the official API, 16 channels younger than a year, and their videos one by one.
 
