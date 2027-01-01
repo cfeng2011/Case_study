@@ -1,0 +1,330 @@
+[
+[
+"a1",
+"One of these four flags is a fake. Which one?"
+],
+[
+"a2",
+"Mexico! Somebody painted it blue!"
+],
+[
+"a3",
+"Right! The real one is green, white and red."
+],
+[
+"b1",
+"And it's not the only one! Last night, somebody swapped flags in our museum. Nine rooms, and in every room, one flag is a fake."
+],
+[
+"b2",
+"Look! There's a note!"
+],
+[
+"b3",
+"The fakes will tell you who I am."
+],
+[
+"b4",
+"Only three of us were here last night. Gut, the guard."
+],
+[
+"b5",
+"I was asleep!"
+],
+[
+"b6",
+"Bob, the cleaner."
+],
+[
+"b7",
+"I was hungry."
+],
+[
+"b8",
+"And me. So, one of us did it. Find all nine fakes, and you will know who!"
+],
+[
+"b9",
+"Guess first. Then check!"
+],
+[
+"c1",
+"Room two: the suns. Six flags, one fake. Look closely!"
+],
+[
+"c2",
+"Uruguay! A sun with a face? That's a cartoon!"
+],
+[
+"c3",
+"Uruguay is real. Keep looking!"
+],
+[
+"c4",
+"Time is up! It's Argentina. Its sun has lost its face!"
+],
+[
+"c5",
+"On the real flag, the sun looks at you."
+],
+[
+"c6",
+"It looks like my math teacher."
+],
+[
+"d1",
+"Room three: the diagonals. Nine flags."
+],
+[
+"d2",
+"Easy! Brunei! Everybody else goes up, and Brunei goes down!"
+],
+[
+"d3",
+"Brunei is real."
+],
+[
+"d4",
+"It's Trinidad and Tobago! Its stripe should go down, too."
+],
+[
+"d5",
+"So the fake looks normal, and the real one looks wrong?!"
+],
+[
+"e1",
+"Room four: the stars. Twelve flags. You may count!"
+],
+[
+"e2",
+"Forty-eight, forty-nine, fifty! The United States is real!"
+],
+[
+"e3",
+"It's Honduras! Six stars. The real flag has only five."
+],
+[
+"e4",
+"Five stars for five countries that were once one: Guatemala, El Salvador, Honduras, Nicaragua and Costa Rica."
+],
+[
+"e5",
+"Then who is number six?"
+],
+[
+"e6",
+"Me."
+],
+[
+"f1",
+"Four fakes! Mexico, Argentina, Trinidad and Tobago, Honduras. What do they have in common?"
+],
+[
+"f2",
+"No time for questions! Next room!"
+],
+[
+"g1",
+"Room five: the crosses. Twelve flags again."
+],
+[
+"g2",
+"Switzerland! Somebody cut off the sides!"
+],
+[
+"g3",
+"Switzerland is real. It's a square."
+],
+[
+"g4",
+"It's Denmark! The cross is in the middle. The real one sits further to the left."
+],
+[
+"g5",
+"Denmark's flag is the oldest one still in use. And its neighbors liked the idea."
+],
+[
+"g6",
+"They copied it? Call the police!"
+],
+[
+"h1",
+"Room six: the stripes. Twenty flags."
+],
+[
+"h2",
+"Romania and Chad! That's the same flag, twice!"
+],
+[
+"h3",
+"Almost the same. But both are real."
+],
+[
+"h4",
+"Why do I want to dance?"
+],
+[
+"h5",
+"It's Ireland! Green has to come first. Like this, it's the flag of Ivory Coast!"
+],
+[
+"i1",
+"Room seven: the zoo. Twelve flags with animals."
+],
+[
+"i2",
+"Andorra! Who puts cows on a flag?"
+],
+[
+"i3",
+"Andorra does."
+],
+[
+"i4",
+"It's Dominica! The parrot has lost its purple!"
+],
+[
+"i5",
+"Purple is one of the rarest colors on flags."
+],
+[
+"i6",
+"Wait. There was a parrot?!"
+],
+[
+"j1",
+"Two rooms left. So, who did it? A: Gut. B: Math. Or C: Bob. Choose now!"
+],
+[
+"j2",
+"It was Bob! Bob eats everything!"
+],
+[
+"j3",
+"If it was me, there would be no flags left."
+],
+[
+"j4",
+"Good point."
+],
+[
+"k1",
+"Room eight: Europe. Forty-five flags."
+],
+[
+"k2",
+"Cyprus! There's a map on its flag! Who does that?"
+],
+[
+"k3",
+"Cyprus does that."
+],
+[
+"k4",
+"A hint! Two of these flags are exactly the same."
+],
+[
+"k5",
+"Norway is here twice! But one of them says Iceland."
+],
+[
+"k6",
+"The real Iceland is the other way round: a red cross on blue."
+],
+[
+"l1",
+"The last room: the whole world! One hundred ninety-five flags, and one fake. You have thirty seconds!"
+],
+[
+"l2",
+"Nepal! That's not even a rectangle!"
+],
+[
+"l3",
+"Nepal is real. It's the only one."
+],
+[
+"l4",
+"A hint: it's red."
+],
+[
+"l5",
+"One more hint: listen!"
+],
+[
+"l6",
+"I only hear music!"
+],
+[
+"l7",
+"It's Türkiye! The moon should open toward the star."
+],
+[
+"l8",
+"And the music? That was the Turkish March!"
+],
+[
+"m1",
+"All nine fakes! So, who did it? Fakes, talk to me!"
+],
+[
+"m2",
+"Don't ask them. Read them."
+],
+[
+"m3",
+"Math did it?!"
+],
+[
+"m4",
+"Finally! I thought nobody would ever check."
+],
+[
+"m5",
+"But you lied to us!"
+],
+[
+"m6",
+"Never! I said, one of us did it. You just didn't ask me."
+],
+[
+"m7",
+"So remember: guess first, then check. Even when it's me who says it!"
+],
+[
+"m8",
+"And I gave you a hint in every single room. The music!"
+],
+[
+"m9",
+"It was in the music?!"
+],
+[
+"m10",
+"I knew it. Nobody asks me."
+],
+[
+"n1",
+"Okay! All nine flags are real again. Case closed!"
+],
+[
+"n2",
+"And what about that one?"
+],
+[
+"n3",
+"That one? I only made nine!"
+],
+[
+"n4",
+"It has been hanging here the whole time. It's not a fake. It was the real one, for exactly one year."
+],
+[
+"n5",
+"So, what's different? Tell us in the comments!"
+],
+[
+"n6",
+"And subscribe. Or I eat your flag."
+]
+]
