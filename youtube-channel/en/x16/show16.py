@@ -3,10 +3,12 @@ from base16 import *
 from sm16 import *
 SA,SB,SC_=T_["SHOTS"][0][1],TS["two"],TS["three"]; BOBY=334.; BOBR=116.
 NUM=lambda n: f"{int(n):,}"
-def sunburst(c,x,y,t,cols=("#170E45","#1F1459"),n=18,w=.05):
-    c.drawPaint(P(cols[0])); p=skia.Path()
+LOOK=dict(A=("#170E45","#1F1459","#5A3BE0","#2A1A80"),B=("#052A38","#083846","#0FA3A8","#0A4E66"),C=("#33082E","#440D3C","#D0359A","#6A1466"),D=("#0A0F2E","#151C4A","#FFB02E","#8A4A10"))
+def sunburst(c,x,y,t,cols=None,n=18,w=.05):
+    """rays behind everything; every act has its own colour"""
+    cols=cols or LOOK["A" if t<SB else "B" if t<SC_ else "C" if t<TS["last"] else "D"]; c.drawPaint(P(cols[0])); p=skia.Path()
     for i in range(n): a=2*PI*i/n+t*w; b=a+PI/n; p.moveTo(x,y); p.lineTo(x+1600*math.cos(a),y+1600*math.sin(a)); p.lineTo(x+1600*math.cos(b),y+1600*math.sin(b)); p.close()
-    c.drawPath(p,P(cols[1])); c.drawRect(skia.Rect.MakeWH(1920,1080),skia.Paint(Shader=rad(x,y,1250,(("#5A3BE0",.34,0),("#2A1A80",.10,.45),("#05021A",.72,1)))))
+    c.drawPath(p,P(cols[1])); c.drawRect(skia.Rect.MakeWH(1920,1080),skia.Paint(Shader=rad(x,y,1250,((cols[2],.34,0),(cols[3],.10,.45),("#05021A",.72,1)))))
 def bulbs16(c,x0,y0,x1,y1,t,a=1.,n=(15,17),on=True,r=5.2):
     """a frame of little lamps"""
     b=int(t*4); m,k=n; L=[(x0+i*(x1-x0)/m,Y) for Y in(y0,y1) for i in range(m+1)]+[(X,y0+j*(y1-y0)/k) for X in(x0,x1) for j in range(1,k)]
@@ -31,13 +33,15 @@ class Show16(Fab):
         else: s._flock(c,X,t)
     def alive_big(s,X,t): r=max(rnd(t),X.r0+1); r=min(r,X.r1); return len(X.P[r]["ids"])<=34
     def _flock(s,c,X,t): o=X.now(t); ids=o[0]; flock(c,s.m0,X.c[ids],o[1],o[2],o[3],o[4],o[5],o[6])
-    def guests(s,c,X,t,hide=()):
+    def guests(s,c,X,t,hide=(),k_n=1.,crown_=True):
         """not many left: every flag is drawn alive"""
         ids,x,y,w,rot,mood,g,r=X.now(t); mood=np.broadcast_to(mood,(len(ids),)); o=np.argsort(y,kind="stable"); cx=coinat(t)[0]
         for j in o:
             if ids[j] in hide or w[j]<2: continue
             ph=float(X.z[ids[j]]); md=int(mood[j]); fl_=abs(rot[j])>.01; up=md==2; kw=dict(mood=md,t=t,look=(max(-1,min(1,(960-x[j])/420)),max(-1.,min(1.,-(cx-y[j])/420))) if md==0 else ((0,-.3) if md==1 else (0,-.1)),dance=.16 if md==0 else .55 if md==2 else 0.,ph=int(ids[j])%2,blink=True,rot=math.degrees(rot[j]) if fl_ else 0.,sh=not fl_ and w[j]>40)
             guest16(c,CC9[X.c[ids[j]]],float(x[j]),float(y[j]),float(w[j]),**kw)
+            if len(ids)<=16 and not fl_ and k_n>0: i=X.c[ids[j]]; W_=float(w[j]); f=fit(UP9[i],W_*.155,900,W_*1.25); text(c,UP9[i],float(x[j]),float(y[j])+W_*.575+W_*.145,f,"#FFFFFF",k_n,900,out=f*.13)
+            if len(ids)==1 and r>=33 and crown_: crown(c,float(x[j]),float(y[j])-float(w[j])*(.485+.075*kw["dance"]*abs(math.sin(PI*(t+kw["ph"]*BEAT)/BEAT))),float(w[j])*.46)
     # --- the stage ----------------------------------------------------------------------------------------------------------
     def zoneflat(s,g,side,mode):
         """one half of the stage: 0 waiting, 1 right, 2 wrong"""
@@ -46,6 +50,7 @@ class Show16(Fab):
         minicoin(g,x0+46,y0+38,26,side,1. if mode!=2 else .55); text(g,WORD[side],x0+88,y0+57,54,"#FFFFFF",1. if mode!=2 else .55,900,"l")
     def zones(s,c,t,r=None,counts=True,modes=None):
         r=rnd(t) if r is None else r; z=t-FL[r][2] if r else -1
+        if (r==10 and t>=SB) or (r==20 and t>=SC_): modes=dict(H=0,T=0); counts=False      # a new act: everybody gets a place again
         for side in "HT":
             m=0 if r==0 or z<.02 else 1 if COIN[r]==side else 2; m=modes[side] if modes else m; s.put(c,s.flat(("zone",side,m),1920,1080,lambda g: s.zoneflat(g,side,m))); x0,y0,x1,y1=ZONE[side]
             if m==1: bulbs16(c,x0,y0,x1,y1,t)
@@ -66,7 +71,7 @@ class Show16(Fab):
     def host(s,c,t,y=BOBY,R=BOBR,x=960.,look=None,**k):
         """Bob: he watches the coin, then he eats the wrong half"""
         r=rnd(t); cy=coinat(t)[0]; fly=coinat(t)[2]; z=t-FL[r][2] if r else 99.; g=0.
-        if 0<=z and r and TOT[r]<TOT[r-1]: g=1.08*min(1.,max(0.,(z-B0+.22)/.25))*min(1.,max(0.,(B1+.10-z)/.18))
+        if 0<=z and r and TOT[r]<TOT[r-1] and t<END-40: g=1.08*min(1.,max(0.,(z-B0+.22)/.25))*min(1.,max(0.,(B1+.10-z)/.18))
         L=look or ((.25*math.sin(t*1.3),max(-1,min(1,(y-cy)/260.))) if fly else ((-.9 if COIN[r]=="T" else .9) if r and B0-.35<z<B1 else .35*math.sin(t*.9),-.25)); nom=.08*math.sin(t*38)*(g>.5); munch=max(0.,math.sin((z-B1)*19))*.5 if r and B1+.02<z<B1+.60 and TOT[r]<TOT[r-1] else 0.; kw=dict(look=L,say=max(lips(t,"B"),munch),gulp=g+nom*.5,brow=.6 if g>.1 else .25,smile=1.,lid=.06 if g>.1 or fly else .16,big=1.08 if fly else 1.); t<.5 and kw.update(blink=0.); kw.update(k); bob(c,x,y,R*(1+.10*g+.02*hop16(t)),t,**kw); s.bow(c,x,y+R*1.16,R*.50)
     def bow(s,c,x,y,w):
         """a bow tie"""
@@ -86,9 +91,9 @@ class Show16(Fab):
         if r and 0<=t-FL[r][2]<1.25: big(c,WORD[COIN[r]]+"!",960,y,fit(WORD[COIN[r]]+"!",sz,900,430),t,FL[r][2],FL[r][2]+1.25,mixk(SIDE[COIN[r]],"#FFFFFF",.35),900,.18,-4.,out=16)
     def center(s,c,t,who=True,r=None,title=None):
         """ROUND n at the top, people left at the bottom"""
-        r=rnd(t) if r is None else r; z=t-FL[r][2] if r else -1; u=eaten(t,r) if r and z>0 else 0.; n=TOT[0] if r==0 else TOT[r-1]-(TOT[r-1]-TOT[r])*u; nc=LEFT[0] if r==0 else LEFT[r] if u>.7 else LEFT[r-1]; q=1 if r==0 else r; k=1+.25*math.exp(-6*max(0.,t-FL[r][0])) if r>1 and t>=FL[r][0] else 1.; tx=title or f"ROUND {q}"; f=fit(tx,74,900,400); labf(c,tx,960,150,f,GOLD,k)
+        r=rnd(t) if r is None else r; z=t-FL[r][2] if r else -1; u=eaten(t,r) if r and z>0 else 0.; n=TOT[0] if r==0 else TOT[r-1]-(TOT[r-1]-TOT[r])*u; nc=LEFT[0] if r==0 else LEFT[r] if u>.7 else LEFT[r-1]; q=1 if r==0 else r; k=1+.25*math.exp(-6*max(0.,t-FL[r][0])) if r>1 and t>=FL[r][0] else 1.; q=q+1 if (q==10 and t>=SB) or (q==20 and t>=SC_) else q; tx=title or f"ROUND {q}"; f=fit(tx,74,900,400); labf(c,tx,960,150,f,GOLD,k)
         if not who: return
-        x0,x1,y0,y1=738,1182,892,1070; mv=0<u<1; rr(c,x0,y0,x1-x0,y1-y0,26,"#05021A",.90); rr(c,x0,y0,x1-x0,y1-y0,26,"#FF5A6E" if mv else GOLD,.95,4.); tx=NUM(round(n)); f=fit(tx,92,900,408); text(c,tx,960,y0+44+f*.52,f,"#FFFFFF" if not mv else "#FFB3BC",1,900); text(c,"PEOPLE LEFT" if round(n)!=1 else "PERSON LEFT",960,y0+118,27,GOLD,1,900); text(c,f"{nc} COUNTRIES" if nc!=1 else "1 COUNTRY",960,y0+156,31,"#B9B4F0" if nc==195 else "#FFFFFF",1,900)
+        x0,x1,y0,y1=738,1182,892,1070; mv=0<u<1 and TOT[r]<TOT[r-1]; rr(c,x0,y0,x1-x0,y1-y0,26,"#05021A",.90); rr(c,x0,y0,x1-x0,y1-y0,26,"#FF5A6E" if mv else GOLD,.95,4.); tx=NUM(round(n)); f=fit(tx,80,900,408); text(c,tx,960,y0+46+f*.42,f,"#FFFFFF" if not mv else "#FFB3BC",1,900); text(c,"PEOPLE LEFT" if round(n)!=1 else "PERSON LEFT",960,y0+118,27,GOLD,1,900); text(c,f"{nc} COUNTRIES" if nc!=1 else "1 COUNTRY",960,y0+156,31,"#B9B4F0" if nc==195 else "#FFFFFF",1,900)
     def chance(s,c,t,x0=1202.,x1=1700.):
         """bottom right: how lucky the viewer is"""
         r=rnd(t); r=r if r and t>=FL[r][2]+.30 else max(0,r-1)
@@ -119,7 +124,7 @@ class Show16(Fab):
         if q and not q.startswith("f") and q not in("o1","a1","a3","a8","h3"): s.beside(c,t,"B",x,y,(),360.,120.)
     def stage(s,c,t,board=True,strip_=True,hosts=True,chance=True,hide=(),hk={},call=True,zone=True,crowd=True,title=None,legend=True,**k):
         """everything together"""
-        sunburst(c,960,BOBY,t); zone and s.zones(c,t); strip_ and s.strip(c,t); s.center(c,t,title=title); s.podium(c); z=t-FL[rnd(t)][2] if rnd(t) else 9.; fl_=rnd(t)>0 and 0<=z<B1+.1
+        r_=rnd(t); z_=t-FL[r_][2] if r_ else 9.; kz=1+.030*math.exp(-5.5*z_)*min(1.,z_/.05) if 0<=z_<1.5 else 1.; kz!=1. and (c.translate(960,480),c.scale(kz,kz),c.translate(-960,-480)); sunburst(c,960,BOBY,t); zone and s.zones(c,t); strip_ and s.strip(c,t,37 if t>=TS["genius"] else 33); s.center(c,t,title=title); s.podium(c); z=t-FL[rnd(t)][2] if rnd(t) else 9.; fl_=rnd(t)>0 and 0<=z<B1+.1
         board and not fl_ and s.boards(c,t); s.host(c,t,**k); crowd and s.folk(c,t,hide=hide); s.thecoin(c,t); call and s.call(c,t); chance and s.chance(c,t); legend and s.legend(c,t); hosts and s.hosts(c,t,**hk); s.bobsays(c,t)
     # --- the boards on the empty half ----------------------------------------------------------------------------------------
     def boards(s,c,t):
@@ -152,7 +157,7 @@ def b_out(s,c,t,a,b,r=0,foot=None,hi=(),title=None,step=None,big_=None):
     for j,i in enumerate(L):
         x,y,w=G[i]; k=pop(t,a+.10+j*d,.18,.3)
         if k<=0: continue
-        h=CC9[i] in hi; z=k*(1+.06*h*math.sin(t*7)); c.save(); c.translate(x,y); c.scale(z,z); cardf(c,CC9[i],0,0,w,1.,0,.0,GOLD if h else None,max(3.,w*.03)); crs(c,w*.42,-w*.30,max(8.,w*.13)); f=fit(UP9[i],w*.19,900,w*1.14); text(c,UP9[i],0,w*.375+w*.20,f,"#FFFFFF" if not h else GOLD,1,900,out=f*.10); c.restore()
+        h=CC9[i] in hi; z=k*(1+.06*h*math.sin(t*7)); c.save(); c.translate(x,y); c.scale(z,z); cardf(c,CC9[i],0,0,w,1.,0,.0,GOLD if h else None,max(3.,w*.03)); crs(c,w*.42,-w*.30,max(8.,w*.13)); f=fit(UP9[i],w*.19,900,w*1.04); text(c,UP9[i],0,w*.375+w*.20,f,"#FFFFFF" if not h else GOLD,1,900,out=f*.10); c.restore()
     foot and labf(c,foot,0,300,fit(foot,42,900,630),GOLD,pop(t,a+.25+n*d,.2,.3))
 def b_big(s,c,t,a,b,L=(),pic=None,py=0.):
     """some lines: (text, size, colour, y, second)"""
