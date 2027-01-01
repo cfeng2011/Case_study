@@ -1,0 +1,26 @@
+{
+ "title": "What If Countries Were as Big as Their Population? (All 195)",
+ "description": "Every person on Earth gets exactly the same piece of land. Then every country has to be as big as its people need, and the whole map changes: some countries swell, some shrink to a quarter of their width. All 195 are called by name, from the smallest to the biggest. Did yours grow or shrink?\n\n0:00 Canada and India\n0:19 All 195 change their size\n0:35 More than two soccer fields for you\n0:47 The smallest ones, and who grows the most\n1:27 Iceland, Maldives, Malta, Suriname\n2:12 A country that stays the same\n2:28 The most average country, and Mongolia\n3:02 One city against four countries\n3:27 Two equal ones, and a traffic jam\n4:03 The Netherlands, Kazakhstan\n4:28 Australia and Texas\n4:52 Canada, Yemen, Spain\n5:15 France or the United Kingdom?\n5:33 Japan, and the answer: Russia\n5:53 Everybody gets a moon\n6:13 China or India?\n6:35 Seven countries against 188\n6:48 All people on one ball\n\nDid your country grow, or did it shrink? Tell me in the comments.\n\nThe small print, for the curious:\nAll the land of the 195 countries (133.6 million square kilometers) shared among 8.18 billion people: 16,341 square meters each. A soccer field of 105 x 68 meters has 7,140, so that is 2.3 fields.\nEvery ball has exactly as much surface as its people get together. A ball that is d wide has a surface of pi x d x d, so four times the people make a ball that is twice as wide. That is why Monaco is 17.6 times as wide as before: its share of the land would be 310 times as big as the country.\nPeople: World Bank, 2025: https://data.worldbank.org/indicator/SP.POP.TOTL\nVatican City counts 880 residents itself: https://vaticanstate.va/en/state-and-government/general-informations/population.html\nTexas: 31.7 million in July 2025: https://www.census.gov/quickfacts/texas\nIndia passed China in April 2023: https://www.un.org/development/desa/pd/node/4293\nLand: open data set world-countries (ODbL, https://github.com/mledoze/countries) and the World Bank: https://data.worldbank.org/indicator/AG.SRF.TOTL.K2\nThe list: the 193 members of the United Nations plus its 2 observer states, Vatican City and Palestine. That is a counting rule, not an opinion.\nSuriname is about 91 percent forest: https://www.theglobaleconomy.com/rankings/forest_area/\nMoons: https://ssd.jpl.nasa.gov/sats/phys_par/\nLondon is about 58 km wide from west to east and 45 km from north to south. The ball with all people on it: 51 km wide, 160 km around. Two hours by car at 80 km/h.\nWho changes the most in place: Canada from 2nd to 38th, Kazakhstan from 9th to 64th, Mongolia from 18th to 131st. Singapore climbs from 176th to 112th, Bangladesh from 92nd to 8th.\nOn the flags of Saudi Arabia, Iraq, Iran and Afghanistan the holy words are left out, out of respect: here they would be on a ball with a face.\nThe balls in the row are to scale. The planets in the background are not.\n\nCheck it yourself (Python):\n\nfrom math import pi, sqrt\neach = 133.636508e12 / 8178153745  # square meters for one person\ndef ball(people): return sqrt(people * each / pi) / 1000  # width in km\nfor name, people in [(\"Monaco\", 38341), (\"Iceland\", 391884), (\"Singapore\", 6111175), (\"Canada\", 41651653), (\"Russia\", 143513328), (\"India\", 1463865525)]:\n    print(name, round(ball(people), 1), \"km\")\nprint(\"everybody on 1 square meter:\", round(sqrt(8178153745 / pi) / 1000, 1), \"km\")\n\nFlags: flag-icons (MIT license). Animation generated with code. Narration is an AI voice.\n\n#geography #countries #population",
+ "tags": [
+  "country size by population",
+  "countries by population",
+  "population comparison",
+  "if countries were as big as their population",
+  "all 195 countries",
+  "country comparison",
+  "size comparison",
+  "3d comparison",
+  "what if",
+  "geography",
+  "world population",
+  "population by country",
+  "biggest countries",
+  "countries as planets",
+  "country balls",
+  "flags of the world",
+  "india population",
+  "china vs india",
+  "monaco",
+  "math"
+ ]
+}

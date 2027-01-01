@@ -6,3 +6,5 @@ en/**/*.mp4
 en/b3/tex/*.png
 # Flaggen und Umrisse: entstehen mit en/x04/prep.py
 en/x04/art/
+# crowd.png entsteht mit en/x05/crowd.py
+en/x05/art/

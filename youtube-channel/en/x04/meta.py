@@ -16,7 +16,8 @@ The list: the 193 members of the United Nations plus its 2 observer states, Vati
 Areas: with lakes and rivers, without territories overseas. Some borders are disputed, and every source has slightly different numbers. I used the open data set world-countries (ODbL, https://github.com/mledoze/countries) and the World Bank: https://data.worldbank.org/indicator/AG.SRF.TOTL.K2
 Without the lakes: Russia 16.4, China 9.4, United States 9.1, Canada 8.8 million square kilometers of land: https://data.worldbank.org/indicator/AG.LND.TOTL.K2
 Moons: https://ssd.jpl.nasa.gov/sats/phys_par/
-Ceres, Vesta, Pluto: https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html
+Ceres, Pluto: https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html
+Vesta: https://science.nasa.gov/mission/dawn/science/vesta/
 Janus is 178.4 km wide, give or take 1.6 km. South Korea is 178.6 km wide.
 Hyperion, the sponge: https://www.esa.int/media/saturn-s-sponge-like-moon-hyperion
 Enceladus and its hidden ocean: https://science.nasa.gov/saturn/moons/enceladus/

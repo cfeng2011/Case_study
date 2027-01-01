@@ -72,8 +72,10 @@ class Acts(Extras,Ends):
             Acts._cl=q.makeImageSnapshot().withDefaultMipmaps()
         h=w*420/900; p=skia.Paint(AntiAlias=True); p.setAlphaf(a); c.drawImageRect(Acts._cl,skia.Rect.MakeXYWH(x-w/2,y-h/2,w,h),SP,p)
     # ---- the row ----
+    def space(s,t): return sm(t,W("kn","We need",.25),1.7)      # 0: on the Earth, 1: in space
+    def quake(s,t): return 6*math.exp(-max(0,t-AT["ru"]-.62)*5)*math.sin(t*70) if t>AT["ru"]+.6 else 0.
     def row(s,c,t):
-        P_=s.p; by=P_.by; X,px,pan=P_.cam(t); g0=W("kn","We need"); m=sm(t,g0+.25,1.7); sh=6*math.exp(-max(0,t-AT["ru"]-.62)*5)*math.sin(t*70) if t>AT["ru"]+.6 else 0.; c.save(); c.translate(0,sh)
+        P_=s.p; by=P_.by; X,px,pan=P_.cam(t); m=s.space(t); sh=s.quake(t); c.save(); c.translate(0,sh)
         if m<1: s.earth(c,t,pan,px,X)
         if m>0:
             m<1 and c.saveLayerAlpha(None,int(255*m)); col,neb=s.tint(t); s.sky.draw(c,t,pan,col,neb); s.drops(c,t); floor(c,by,col=(F.mixc(col[2],"#8FA2FF",.25),F.mixc(col[1],"#05060F",.25),F.mixc(col[0],"#02030A",.5))); m<1 and c.restore()
