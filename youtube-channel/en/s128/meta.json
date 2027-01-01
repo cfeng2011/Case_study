@@ -1,0 +1,23 @@
+{
+ "title": "Same jump on 5 worlds: where do you NEVER come back down? ☄️ #physics #space #3danimation",
+ "description": "Everybody jumps at the same moment with the same speed, enough for half a meter on Earth. The rest is gravity, shown in real time. Who lands first, who lands last, and who doesn't land at all?\n\nCheck it yourself (Python):\n\nv = (2 * 9.81 * 0.5) ** 0.5            # speed of a jump that is half a meter high on Earth\nfor world, g in ((\"Jupiter\", 24.79), (\"Earth\", 9.81), (\"Moon\", 1.62), (\"Pluto\", 0.62)):\n    print(f\"{world}: {v * v / 2 / g:.1f} m high, {2 * v / g:.1f} seconds in the air\")\nprint(f\"all of them leave the ground at {v:.1f} m/s\")\n\nThe comet is 67P, the one the Rosetta mission landed on: it is so small that about one meter per second is enough to leave it forever. Jupiter has no solid ground, so Orange brought a platform. Gravity values: NASA.\n\nAnimation generated with code. Narration is an AI voice.\n\n#physics #space #satisfying #3danimation #shorts",
+ "tags": [
+  "math",
+  "math puzzle",
+  "puzzle",
+  "brain teaser",
+  "guess the answer",
+  "geometry",
+  "riddle",
+  "3d animation",
+  "shorts",
+  "gravity",
+  "jump on other planets",
+  "comet 67p",
+  "pluto",
+  "3d animation",
+  "satisfying",
+  "physics simulation"
+ ],
+ "chapters": {}
+}

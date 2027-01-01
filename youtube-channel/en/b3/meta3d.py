@@ -568,6 +568,13 @@ R, g = 6_371_000, 9.82              # radius in meters, pull at the ground in me
 print(f"same density everywhere: {pi * sqrt(R / g) / 60:.0f} minutes")
 print(f"same pull all the way down: {2 * sqrt(2 * R / g) / 60:.0f} minutes")
 ""","The first answer, 42 minutes, is the famous one. But the Earth has a heavy iron core, so the pull stays strong for the first 1,800 miles. With the measured density of the real Earth it takes 38 minutes and 11 seconds (Alexander Klotz, 2015), and you pass the center at 22,000 miles an hour. The layers are drawn to scale.",["hole through the earth","gravity tunnel","earth core","what if"],"#physics #space #3danimation #shorts"),
+"s128":("Same jump on 5 worlds: where do you NEVER come back down? ☄️ #physics #space #3danimation",
+"Everybody jumps at the same moment with the same speed, enough for half a meter on Earth. The rest is gravity, shown in real time. Who lands first, who lands last, and who doesn't land at all?",
+"""v = (2 * 9.81 * 0.5) ** 0.5            # speed of a jump that is half a meter high on Earth
+for world, g in (("Jupiter", 24.79), ("Earth", 9.81), ("Moon", 1.62), ("Pluto", 0.62)):
+    print(f"{world}: {v * v / 2 / g:.1f} m high, {2 * v / g:.1f} seconds in the air")
+print(f"all of them leave the ground at {v:.1f} m/s")
+""","The comet is 67P, the one the Rosetta mission landed on: it is so small that about one meter per second is enough to leave it forever. Jupiter has no solid ground, so Orange brought a platform. Gravity values: NASA.",["gravity","jump on other planets","comet 67p","pluto"],"#physics #space #3danimation #shorts"),
 }
 SENT={"s69","s70","s76","s77","s81","s85","s87","s88","s89","s104"}      # uploaded before the market check of 1 Jan: unchanged
 def tags(k,h):
