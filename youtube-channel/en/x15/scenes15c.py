@@ -106,7 +106,7 @@ class SceneC(SceneB):
         h=(b-a)/4; pg=min(3,int((t-a)/h)); L=ALPH9[pg*52:pg*52+52]; p0=a+pg*h; c.drawRect(skia.Rect.MakeWH(1920,1080),P("#0C0728")); text(c,"YOUR FLAG'S CLOSEST RELATIVE",36,70,56,GOLD,1,900,"l"); text(c,f"PAUSE!  PAGE {pg+1} OF 4",1884,68,46,"#FFFFFF" if math.sin(t*6)>-.4 else GOLD,1,900,"r")
         for j,i in enumerate(L):
             q=CC9[i]; d=TWN[q]; k,r=divmod(j,13); x=20+k*472; y=96+r*75.2; u=min(1.,max(0.,(t-p0-.004*j)/.15)); v=PCT[q]; tw_=v>=95; rr(c,x,y,464,69,14,"#4A1236" if tw_ else "#1C1450",u); q=="bn" and c.drawRoundRect(skia.Rect.MakeXYWH(x,y,464,69),14,14,P(GOLD,u,4.))
-            cardf(c,qz(q),x+46,y+34.5,78,u,sh=False); text(c,UP9[i],x+96,y+31,fit(UP9[i],28,800,186),"#FFFFFF",u,800,"l"); text(c,UP9[IX9[d["twin"]]],x+96,y+59,fit(UP9[IX9[d["twin"]]],23,700,186),"#B7A9F5",u,700,"l"); cardf(c,qz(d["twin"]),x+328,y+34.5,78,u,way=d["way"],sh=False); text(c,f"{int(v)}%",x+455,y+47,37,"#FF7FB6" if tw_ else GOLD,u,900,"r")
+            cardf(c,qz(q),x+46,y+34.5,78,u,sh=False); text(c,UP9[i],x+96,y+31,fit(UP9[i],28,800,186),"#FFFFFF",u,800,"l"); text(c,UP9[IX9[d["twin"]]],x+96,y+59,fit(UP9[IX9[d["twin"]]],23,700,186),"#B7A9F5",u,700,"l"); cardf(c,qz(d["twin"]),x+322,y+34.5,74,u,way=d["way"],sh=False); text(c,f"{v:.0f}%",x+456,y+46,34,"#FF7FB6" if tw_ else GOLD,u,900,"r")
     def do_bye(s,c,t,a,b):
         L=[q for q in POPU if q not in("td","ro")]; s.club(c,t); k3=AT["k3"]-.1
         if t<k3: s.ledvis(c,t,1); s.ledtext(c,t,[("WHO IS YOUR",130,"#FFFFFF",-180),("FLAG'S TWIN?",150,GOLD,-20)]+([("TELL US!",130,PINK,150)] if t>=W("k2","Tell us",-.1) else []),a+.05,dark=.45)
