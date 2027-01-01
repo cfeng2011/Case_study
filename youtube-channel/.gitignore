@@ -12,3 +12,5 @@ en/x05/art/
 en/x07/lens.npz
 # Grenzen als Punkte auf der Kugel: entstehen mit en/x09/geo9.py
 en/x09/geo.npz
+# 10,000 races: raw results, computed again with en/x13/many.py
+en/x13/wins/

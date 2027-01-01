@@ -10,7 +10,7 @@ class Nest:
     def __init__(s,name,L,g=12.,seed=0,lim=110,rmin=0.,start=None):
         s.name=name; s.g=g; s.lim=lim; s.b=Box(name,g); s.D=TL.load(sorted(set(L))); s.rg=np.random.default_rng(seed); s.L=sorted(L,key=lambda c:-s.D[c]["km2"]); s.n=len(s.L); o=skia.Path(); o.addPoly([skia.Point(float(x),float(y)) for x,y in s.b.r],True); s.w,s.h=s.b.w,s.b.h
         def f(c): c.clear(skia.ColorWHITE); c.scale(1/g,1/g); c.translate(-float(s.b.lo[0]),-float(s.b.lo[1])); c.drawPath(o,BL)
-        s.out=(pic(s.w,s.h,f)>lim); s.m=[int(2*s.D[c]["R"]/g)+5 for c in s.L]; s.cache={}; s.X=[None]*s.n; s.wt=np.ones((s.n,s.n+1)); s.area=[s.D[c]["km2"]/g/g for c in s.L]; s.M=[None]*s.n
+        s.log=[]; s.out=(pic(s.w,s.h,f)>lim); s.m=[int(2*s.D[c]["R"]/g)+5 for c in s.L]; s.cache={}; s.X=[None]*s.n; s.wt=np.ones((s.n,s.n+1)); s.area=[s.D[c]["km2"]/g/g for c in s.L]; s.M=[None]*s.n
         if start: 
             P=list(start)
             for i,c in enumerate(s.L):
@@ -25,7 +25,7 @@ class Nest:
             if not t.any(): t[m//2,m//2]=True
             s.cache[k]=t
         return s.cache[k]
-    def put(s,i,y,x,d): s.X[i]=(y,x,d); s.M[i]=s.tile(s.L[i],s.m[i],d)
+    def put(s,i,y,x,d): s.X[i]=(y,x,d); s.M[i]=s.tile(s.L[i],s.m[i],d); m=s.m[i]; s.log.append((i,round(float(s.b.lo[0]+(x+m/2)*s.g),1),round(float(s.b.lo[1]+(y+m/2)*s.g),1),round(float(d),2),round(getattr(s,'tot',0)*s.g*s.g)))
     def onto(s,A,i,v=1.):
         y,x,d=s.X[i]; m=s.m[i]; y0,x0=max(0,y),max(0,x); y1,x1=min(A.shape[0],y+m),min(A.shape[1],x+m)
         if y1>y0 and x1>x0: A[y0:y1,x0:x1]+=v*s.M[i][y0-y:y1-y,x0-x:x1-x]
@@ -92,4 +92,4 @@ def codes(name,what):
 if __name__=="__main__":
     name,what=sys.argv[1:3]; g=float(sys.argv[3]) if len(sys.argv)>3 else 12.; mi=float(sys.argv[4]) if len(sys.argv)>4 else 3.; seed=int(sys.argv[5]) if len(sys.argv)>5 else 0; st=json.load(open(sys.argv[6]))["P"] if len(sys.argv)>6 else None
     L=codes(name,what); N=Nest(name,L,g,seed,start=st); print(name,what,len(L),"tiles, area",round(sum(N.area)*g*g/N.b.L["km2"]*100,1),"%",flush=True); ok=N.run(mi); miss=N.rest() if ok else None; f=os.environ["WORK"]+f"/x21/nest_{name}_{what.replace(':','x').replace(',','_')[:60]}_{g:g}.json"
-    print("## ",name,what,"ALL FIT" if ok and not miss else f"NOT YET (overlap {N.tot*g*g/1e3:.0f} thousand km²)" if not ok else f"big ones fit, missing {miss}",flush=True); json.dump(dict(P=N.places(),ok=bool(ok),miss=miss,g=g),open(f,"w")); print(f)
+    print("## ",name,what,"ALL FIT" if ok and not miss else f"NOT YET (overlap {N.tot*g*g/1e3:.0f} thousand km²)" if not ok else f"big ones fit, missing {miss}",flush=True); json.dump(dict(P=N.places(),ok=bool(ok),miss=miss,g=g),open(f,"w")); ok and json.dump(dict(L=N.L,moves=N.log,g=g,seed=seed),open(f.replace('.json','_log.json'),"w")); print(f,len(N.log),'moves')

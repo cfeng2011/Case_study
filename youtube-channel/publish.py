@@ -64,7 +64,7 @@ def meta(ep):
     m=json.load(open(f"{D}/{ep}/meta.json")); 
     if "@CHAPTERS@" in m["description"]: m["description"]=m["description"].replace("@CHAPTERS@",open(f"{D}/{ep}/chapters.txt").read().strip())
     m["description"]=re.sub(r"@([a-z]+\d\d)@",lambda x:"https://youtu.be/"+ids()[x[1]],m["description"])   # @q01@ → 那支视频的链接（还没上传就报错）
-    m["description"]=re.sub(r"Animation (?:and physics )?(?:generated|made) with code\. Narration is an AI voice","Animation, music and sounds are made with my own code for this video. The narration is an AI voice",m["description"])
+    m["description"]=re.sub(r"(?:Simulation and animation|Animation(?: and physics)?) (?:generated|made) with code\. Narration is an AI voice","Animation, music and sounds are made with my own code for this video. The narration is an AI voice",m["description"])
     assert len(m["title"])<=100 and len(m["description"].encode())<=5000 and not set("<>")&set(m["title"]+m["description"]); return m
 def video(h,ep):
     return http("GET",API+"youtube/v3/videos?part=status,processingDetails,contentDetails&id="+ids()[ep],None,h)["items"][0]
