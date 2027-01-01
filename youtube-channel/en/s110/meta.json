@@ -1,0 +1,20 @@
+{
+ "title": "Ball, disk, or ring: which one wins the race? #physics #puzzle #race",
+ "description": "Same size, same weight, same ramp. One of them wins every single time, and it has nothing to do with how heavy or how big it is.\n\nCheck it yourself (Python):\n\nfrom math import sqrt\nwhere_the_weight_sits = {\"ball\": 2/5, \"disk\": 1/2, \"ring\": 1}\nfor name, k in where_the_weight_sits.items():\n    print(name, \"needs\", round(sqrt(1 + k), 2), \"times as long as something that slides without friction\")\n\nEvery solid ball needs the same time, big or small, light or heavy. So does every solid disk, and every thin ring. (As long as they roll and don't slip.)\\n\\nTry it at home: a marble, a coin on its edge, and a roll of tape.\n\nAnimation generated with code. Narration is an AI voice.\n\n#physics #puzzle #marblerace #shorts",
+ "tags": [
+  "math",
+  "math puzzle",
+  "puzzle",
+  "brain teaser",
+  "guess the answer",
+  "geometry",
+  "riddle",
+  "3d animation",
+  "shorts",
+  "rolling race",
+  "moment of inertia",
+  "which one is faster",
+  "marble race"
+ ],
+ "chapters": {}
+}

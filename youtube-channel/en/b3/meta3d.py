@@ -410,6 +410,25 @@ print("air is about", round(air / helium), "times as heavy as helium")
 push, gravity = 5.4, 9.8       # a quick start, in meters per second, every second
 print("the string leans forward by", round(degrees(atan(push / gravity))), "degrees")
 ""","Why: for everything inside, a car that speeds up feels like a car that is tilted backward. The heavy air collects at the back, and the balloon floats the other way, just like it floats up in a quiet room.\\n\\nYou can try it with any helium balloon on a string, as a passenger and with closed windows.",["helium balloon in car","buoyancy","physics puzzle","science experiment"],"#physics #puzzle #science #shorts"),
+"s110":("Ball, disk, or ring: which one wins the race? #physics #puzzle #race",
+"Same size, same weight, same ramp. One of them wins every single time, and it has nothing to do with how heavy or how big it is.",
+"""from math import sqrt
+where_the_weight_sits = {"ball": 2/5, "disk": 1/2, "ring": 1}
+for name, k in where_the_weight_sits.items():
+    print(name, "needs", round(sqrt(1 + k), 2), "times as long as something that slides without friction")
+""","Every solid ball needs the same time, big or small, light or heavy. So does every solid disk, and every thin ring. (As long as they roll and don't slip.)\\n\\nTry it at home: a marble, a coin on its edge, and a roll of tape.",["rolling race","moment of inertia","which one is faster","marble race"],"#physics #puzzle #marblerace #shorts"),
+"s111":("Two tracks, one has a dip: which marble wins? #physics #puzzle #marblerun",
+"Two marbles start at the same height and finish at the same height. One track is level, the other one goes down and up again, so it's longer. Guess before they roll.",
+"""from math import sqrt, cos, pi, hypot
+def time(dip, way=8.0, drop=0.4, n=20000):       # both marbles start with a small drop
+    z = lambda x: -dip * (1 - cos(2 * pi * x / way)) / 2
+    t = 0
+    for i in range(n):
+        a, b = way * i / n, way * (i + 1) / n
+        t += hypot(b - a, z(b) - z(a)) / sqrt(drop - z((a + b) / 2))      # way divided by speed
+    return t
+print("level track:", round(time(0), 1), " with a dip:", round(time(1.35), 1))
+""","Both marbles have the same speed at the end. But the lower one was faster all the way through the dip.\\n\\nThe animation calculates the rolling step by step, without friction losses. If a dip is too steep or friction is high, the marble can lose its lead.",["marble race","double track paradox","which marble wins","marble run"],"#physics #puzzle #marblerun #shorts"),
 }
 if __name__=="__main__":
     for k in sys.argv[1:] or M:

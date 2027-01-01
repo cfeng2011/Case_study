@@ -236,3 +236,19 @@ def wireclip(k,col,d=.2,r=.036):
 def twoside(name,front,back,rough=.6):
     """material with one picture on the front (where the normal points to) and another one on the back"""
     m=mat(name,rough=rough,tex=front,spec=.3); T=m.node_tree; b=T.nodes["Principled BSDF"]; im=[n for n in T.nodes if n.type=="TEX_IMAGE"][0]; i2=T.nodes.new("ShaderNodeTexImage"); i2.image=bpy.data.images.load(TEX+back+".png",check_existing=True); mp=T.nodes.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value=(-1,1,1); mp.inputs["Location"].default_value=(1,0,0); tc=T.nodes.new("ShaderNodeTexCoord"); T.links.new(tc.outputs["UV"],mp.inputs[0]); T.links.new(mp.outputs[0],i2.inputs[0]); g=T.nodes.new("ShaderNodeNewGeometry"); q=T.nodes.new("ShaderNodeMix"); q.data_type="RGBA"; T.links.new(g.outputs["Backfacing"],q.inputs[0]); T.links.new(im.outputs[0],q.inputs[6]); T.links.new(i2.outputs[0],q.inputs[7]); T.links.new(q.outputs[2],b.inputs["Base Color"]); return m
+def turned(name,prof,mats,rule,n=72,closed=False):
+    """profile [(radius, y)] turned around the y axis (a wheel rolling along x); rule(segment, angle 0..1) gives the material"""
+    p=np.array(prof,float); a=np.arange(n)/n*math.tau; m=len(p); V=np.stack([(p[:,0,None]*np.cos(a)).ravel(),np.repeat(p[:,1],n),(p[:,0,None]*np.sin(a)).ravel()],1); F=[];mi=[]
+    for i in range(m if closed else m-1):
+        for q in range(n): F.append((i*n+q,i*n+(q+1)%n,(i+1)%m*n+(q+1)%n,(i+1)%m*n+q)); mi.append(rule(i,(q+.5)/n))
+    o=mesh(name,V,F,mats,mi=mi); bm=bmesh.new(); bm.from_mesh(o.data); bmesh.ops.recalc_face_normals(bm,faces=bm.faces[:]); bm.to_mesh(o.data); bm.free(); o.data.shade_auto_smooth(use_auto_smooth=True,angle=math.radians(35)) if hasattr(o.data,"shade_auto_smooth") else None; return o
+def beachball(name,r,c0="#FFFFFF",c1="#F2404F",c2="#FFC93C",k=6):
+    """a ball with stripes, so that one can see it roll"""
+    ms=[mat("bb"+c,c,.28,coat=.8,spec=.5) for c in(c0,c1,c2)]; return turned(name,[(r*math.sin(q),-r*math.cos(q)) for q in np.linspace(0,math.pi,25)],ms,lambda i,a:2 if i<2 or i>21 else int(a*k)%2)
+class TrafficLight:
+    """red, yellow, green on a pole; pose(None|0|1|2)"""
+    def __init__(s,at,to):
+        x,y,z=at; box("tp",(x,y,(z+1.1)/2),(.10,.10,z+1.1),mat("tpm","#39404F",.5),.02,2); box("tb",(x,y,z+1.85),(.46,.40,1.42),mat("tbm","#1D2436",.5),.10,4); s.L=[]; d=np.array([to[0],to[1],0.]); d/=np.linalg.norm(d)
+        for i,c in enumerate(("#FF3B3B","#FFC93C","#2EE57A")):
+            q=tuple(np.array([x,y,z+2.28-.43*i])+d*.24); a=ball("lon",q,.17,mat("lon%d"%i,c,.3,emit=3.2),24); b=ball("lof",q,.17,mat("lof%d"%i,c,.5),24); b.active_material.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value=tuple(v*.16 for v in lin(c)[:3])+(1,); s.L.append((a,b))
+    def pose(s,k): [(show(a,i==k),show(b,i!=k)) for i,(a,b) in enumerate(s.L)]

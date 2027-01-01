@@ -1,0 +1,20 @@
+{
+ "title": "Two tracks, one has a dip: which marble wins? #physics #puzzle #marblerun",
+ "description": "Two marbles start at the same height and finish at the same height. One track is level, the other one goes down and up again, so it's longer. Guess before they roll.\n\nCheck it yourself (Python):\n\nfrom math import sqrt, cos, pi, hypot\ndef time(dip, way=8.0, drop=0.4, n=20000):       # both marbles start with a small drop\n    z = lambda x: -dip * (1 - cos(2 * pi * x / way)) / 2\n    t = 0\n    for i in range(n):\n        a, b = way * i / n, way * (i + 1) / n\n        t += hypot(b - a, z(b) - z(a)) / sqrt(drop - z((a + b) / 2))      # way divided by speed\n    return t\nprint(\"level track:\", round(time(0), 1), \" with a dip:\", round(time(1.35), 1))\n\nBoth marbles have the same speed at the end. But the lower one was faster all the way through the dip.\\n\\nThe animation calculates the rolling step by step, without friction losses. If a dip is too steep or friction is high, the marble can lose its lead.\n\nAnimation generated with code. Narration is an AI voice.\n\n#physics #puzzle #marblerun #shorts",
+ "tags": [
+  "math",
+  "math puzzle",
+  "puzzle",
+  "brain teaser",
+  "guess the answer",
+  "geometry",
+  "riddle",
+  "3d animation",
+  "shorts",
+  "marble race",
+  "double track paradox",
+  "which marble wins",
+  "marble run"
+ ],
+ "chapters": {}
+}
