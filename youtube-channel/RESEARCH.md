@@ -1,3 +1,21 @@
+# Battles and elimination with countries: the best topic for small channels (1 Jan 2027, morning)
+Same method: official search, channels under 20,000 subscribers, longer than 3 minutes.
+
+| Topic | Middle views | Over 5,000 views |
+|---|---|---|
+| countryballs eat, grow, last country standing | 25,213 | 75% |
+| country marble race, elimination | 13,800 to 16,100 | 89 to 95% |
+| every country battle royale simulation | about 9,000 | |
+
+- Tiny channels do it again and again, not once: Joe's Marble Race 3D has 276 subscribers and every long film got 11,000 to 22,000. Marble World, 589 subscribers, [92,378 in 5 days](https://www.youtube.com/watch?v=GSxuR1pUAiw). Max Marble Race, 1,350 subscribers, [409,501](https://www.youtube.com/watch?v=62F1-LYqfZE). PeaceFlags, 1,210 subscribers, [573,253 in 4 days](https://www.youtube.com/watch?v=MvGaYLgB45E). World Border Line [91,545](https://www.youtube.com/watch?v=p1RY7y9lyY0). Older hits: Flags United [809,439](https://www.youtube.com/watch?v=xZx4-ejuPSA), Fool's Gold [735,097](https://www.youtube.com/watch?v=h3CVJ82uXps).
+- These films are 10 to 16 minutes long. Most have no voice, no explanation and invented "strength" numbers.
+- Subscribers come at only 0.1 to 0.3% of the views: 1,000 subscribers are about 500,000 views. 4,000 hours are about 60,000 views of 4 minutes.
+- Nobody has made "195 country planets eat each other by gravity" yet.
+
+**Decided:** battle and elimination films with true numbers and real physics are the main line now. First: x06. Ours have two commentators who bet against each other, honest odds from thousands of battles, and one thing to learn.
+
+---
+
 # Countries, planets, animals: hits are 8 to 13 minutes long (1 Jan 2027, later the same night)
 Same method as below (official search, channels under 20,000 subscribers, longer than 3 minutes).
 

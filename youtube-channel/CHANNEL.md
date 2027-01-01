@@ -13,7 +13,9 @@ Mission: let people see where their gut goes wrong, and let them check it themse
 - Tokens and secrets stay out of the repository and the chat.
 
 ## Plan (changed 1 Jan 2027)
-- **Main line: long 3D films of 5 to 8 minutes that compare something** (speed, size, weight, height) or let one thing double until it cannot stop. A question at the start with three answers, a running clock or counter, both kinds of units, jokes, and always the same characters: Yellow, Pink, the cat, Anthony the ant, the Earth with a face. Why: `RESEARCH.md`, 1 Jan. Goal: about one a day. First: x02 (one ant doubles every 3 seconds), x03 (the fastest things ever against a couch), x01 (12 cutting puzzles). Before them: **x04, every country as its own planet** (all 195 by name, 7:36). Later: every US state as a planet, every world and its twin on Earth, everything on Earth squeezed into one cube. 7 to 10 minutes where the topic carries it.
+- **Main line: long films of 7 to 12 minutes with all 195 countries, planets and 3D comparisons, above all battles and elimination** ("only one survives"): real physics, a score, real odds, "pick your country". Why: `RESEARCH.md`, 1 Jan: films like that are the only kind that new channels with under 20,000 subscribers regularly bring to 10,000 views and more. Goal: about one a day, up to two. What makes ours different: true numbers, every country named, two commentators who bet against each other, something to learn in every film.
+- Order of release: **x04 every country as its own planet** (7:36, 1 Jan), **x06 the planets eat each other** (10:35), **x05 the same land for every person** (7:11). Then x03 (the fastest things ever against a couch), x02 (one ant doubles every 3 seconds), x01 (12 cutting puzzles). Ideas: escape from the black hole, elimination by rules ("if your country has no sea"), how high could you jump on your country's planet, every US state as a planet.
+- Always the same characters: Gut (orange, bets with the stomach) and Math (a calculator) for the battles; Yellow, Pink, the cat, Anthony the ant and the Earth with a face for the others.
 - Every scene of a film that works alone also becomes a Short with a guess.
 - **Shorts are 3D puzzles you can touch with your eyes**: cut it, fold it, fit it, roll it. A table, three friends with party hats, one object, one question. Research on 31 Dec (see `RESEARCH.md`): cut-and-fit puzzles in 3D are by far the hottest maths format for new channels. No new probability puzzles.
 - **A 3D Short is 18 to 28 seconds**: the question is on screen from the first picture, about 2 seconds to guess, then the answer. Viewers leave right after the answer (see Numbers), so the "why" goes into the long film. In a Short it is cut with `CUT`.
@@ -49,6 +51,7 @@ Mission: let people see where their gut goes wrong, and let them check it themse
 | **What if, with the Earth as a character** (since 1 Jan) | s126 throw a ball until it hits you in the back (Newton's cannon), s127 jump into a hole through the Earth, s128 the same jump on five worlds in real time, s129 the Earth stops spinning, s130 everyone on Earth jumps at once. The Earth has eyes that follow the action; that face is the trademark |
 
 | **Countries as planets** (since 1 Jan) | s131 Europe, s132 Asia, s133 Africa, s134 North America, s135 South America, s136 Oceania: one country lifts off the map and rolls up, a guess, then every name from the smallest to the biggest. Made by `en/b3/march.py` from the recordings of x04 |
+| Planets and maps | s137 every country on Earth in one planet, s138 400 times the land, how many times as wide (Russia and Switzerland), s139 your map is lying to you; all made with the planet engine |
 
 ### Numbers so far
 | When | What |
@@ -56,7 +59,7 @@ Mission: let people see where their gut goes wrong, and let them check it themse
 | 30 Dec, 08:25 UTC | s03 shared birthdays 494 views after 12 h, s05 rope around Earth 323, s01 slow bus 109, quiz q01 none after 20 h, ep01 none. 1 subscriber, no comments. The Shorts are shown to people, the long videos are not yet. "Full quiz on the channel" at the end of a Short sent nobody to the quiz. |
 | 31 Dec, 23:23 UTC | 17 public videos, 6,315 views, 40 likes, 1 subscriber, watch hours about 0. s55 1,378, s06 1,194, s03, s45, s47 about 600 each; long videos 0 to 2. Every Short gets a first batch of 300 to 1,300 plays and then stops. |
 | 31 Dec, retention | s03: 82% still there at 10.8 s, 56% at 15.3 s (the answer), 26% at the end. s05: 79%, 46%, 26%. s01: 94% until 16 s. People leave when they have the answer. |
-| 1 Jan, 00:22 UTC | 6,977 views, 42 likes, 1 subscriber. |
+| 1 Jan, 00:55 UTC | 17 public videos, about 7,000 views, 42 likes, 1 subscriber. Half of all Shorts plays are engaged. |
 
 ### To do
 - Daily: `cleanup`, `stats`, `comments`, `retention` of the newest 3D Shorts; then upload what is finished, keep `en/plan.json` in step.
@@ -135,6 +138,13 @@ All paths below `en/`. Folder names: `qNN` quiz, `epNN` single topic, `sNN` Shor
 - Flags: flag-icons (MIT). Four flags lose their religious words, because a face sits on the ball. Outlines and areas: world-countries (ODbL) and World Bank. No outline of a country whose borders are disputed in big numbers (so Thailand opens the Short about Asia, not India).
 - Names: one recording per country, cut from longer sentences and listened to one by one. Reuse them, they are in `en/x04/audio/`.
 - `KEEP=1` keeps finished pieces, so one scene can be drawn again without the rest.
+
+### Battles (`en/x06/`, since 1 Jan 2027)
+- `sim.cpp` plays a battle in about 0.14 s: 195 planets, every pair pulls on each other, dust brakes them, the bigger one eats the smaller one. `worlds6.py` writes who weighs what, `stats.py` counts 10,000 battles per round, `words.py` holds the script and who is called when.
+- **Pick the shown battle by its story, and say so in the film.** The moral of x06 is exactly that: one picked example proves nothing, so the ending shows all 50,000 battles.
+- `space.py` (planets, trails, mouths, names that never lie on a face), `stage.py` (the camera follows the big ones and turns to the bite that is called), `hud.py` (score, map of all flags, ranking), `birth.py` (how the real planets formed), `ends.py`, `sound.py` (a bite is heard as big as the eaten planet).
+- `film.py video main` draws everything before the ending, `film.py video rest` the ending, the sound and the whole file. The ending needs the final statistics.
+- Two countries in a real conflict are never named together by the voice, even if they meet in the battle.
 
 ### Checks: all must pass before upload
 - `./check.sh NAME …`: about -15 LUFS, peak below -1 dBFS, no black frames, no long silence.

@@ -1,0 +1,1562 @@
+[
+{
+"c": "ru",
+"n": "Russia",
+"area": 17098242,
+"people": 143513328,
+"money": 2561310169359.34,
+"year": "2025"
+},
+{
+"c": "ca",
+"n": "Canada",
+"area": 9984670,
+"people": 41651653,
+"money": 2321181506741.59,
+"year": "2025"
+},
+{
+"c": "us",
+"n": "United States",
+"area": 9831510,
+"people": 341784857,
+"money": 30769700000000,
+"year": "2025"
+},
+{
+"c": "cn",
+"n": "China",
+"area": 9562910,
+"people": 1406585000,
+"money": 19498039388042.6,
+"year": "2025"
+},
+{
+"c": "br",
+"n": "Brazil",
+"area": 8515767,
+"people": 212812405,
+"money": 2279920092492.13,
+"year": "2025"
+},
+{
+"c": "au",
+"n": "Australia",
+"area": 7692024,
+"people": 27611026,
+"money": 1804898443663.63,
+"year": "2025"
+},
+{
+"c": "in",
+"n": "India",
+"area": 3287590,
+"people": 1463865525,
+"money": 3908963178796.46,
+"year": "2025"
+},
+{
+"c": "ar",
+"n": "Argentina",
+"area": 2780400,
+"people": 45851378,
+"money": 685206867644.208,
+"year": "2025"
+},
+{
+"c": "kz",
+"n": "Kazakhstan",
+"area": 2724900,
+"people": 20843754,
+"money": 306329810665.31,
+"year": "2025"
+},
+{
+"c": "dz",
+"n": "Algeria",
+"area": 2381741,
+"people": 47435312,
+"money": 287031225987.736,
+"year": "2025"
+},
+{
+"c": "cd",
+"n": "DR Congo",
+"area": 2344858,
+"people": 112832473,
+"money": 92833570213.0598,
+"year": "2025"
+},
+{
+"c": "sa",
+"n": "Saudi Arabia",
+"area": 2149690,
+"people": 36973555,
+"money": 1273554666666.67,
+"year": "2025"
+},
+{
+"c": "mx",
+"n": "Mexico",
+"area": 1964375,
+"people": 131946900,
+"money": 1835039399229.88,
+"year": "2025"
+},
+{
+"c": "id",
+"n": "Indonesia",
+"area": 1904569,
+"people": 285721236,
+"money": 1445642584144.51,
+"year": "2025"
+},
+{
+"c": "sd",
+"n": "Sudan",
+"area": 1886068,
+"people": 51662147,
+"money": 60162634574.4599,
+"year": "2025"
+},
+{
+"c": "ly",
+"n": "Libya",
+"area": 1759540,
+"people": 7458555,
+"money": 44553798501.5151,
+"year": "2025"
+},
+{
+"c": "ir",
+"n": "Iran",
+"area": 1648195,
+"people": 92417681,
+"money": 443227989277.014,
+"year": "2025"
+},
+{
+"c": "mn",
+"n": "Mongolia",
+"area": 1564110,
+"people": 3572835,
+"money": 25369107325.4549,
+"year": "2025"
+},
+{
+"c": "pe",
+"n": "Peru",
+"area": 1285216,
+"people": 34576665,
+"money": 334854659181.893,
+"year": "2025"
+},
+{
+"c": "td",
+"n": "Chad",
+"area": 1284000,
+"people": 21003705,
+"money": 21465515792.7129,
+"year": "2025"
+},
+{
+"c": "ne",
+"n": "Niger",
+"area": 1267000,
+"people": 27917831,
+"money": 21229612234.7722,
+"year": "2025"
+},
+{
+"c": "ao",
+"n": "Angola",
+"area": 1246700,
+"people": 39040039,
+"money": 121273965486.524,
+"year": "2025"
+},
+{
+"c": "ml",
+"n": "Mali",
+"area": 1240192,
+"people": 25198821,
+"money": 30134169939.2029,
+"year": "2025"
+},
+{
+"c": "za",
+"n": "South Africa",
+"area": 1221037,
+"people": 64747319,
+"money": 449658292723.544,
+"year": "2025"
+},
+{
+"c": "co",
+"n": "Colombia",
+"area": 1141748,
+"people": 53425635,
+"money": 457095462916.268,
+"year": "2025"
+},
+{
+"c": "et",
+"n": "Ethiopia",
+"area": 1104300,
+"people": 135472051,
+"money": 126358758691.674,
+"year": "2025"
+},
+{
+"c": "bo",
+"n": "Bolivia",
+"area": 1098581,
+"people": 12581843,
+"money": 64768947525.3256,
+"year": "2025"
+},
+{
+"c": "mr",
+"n": "Mauritania",
+"area": 1030700,
+"people": 5315065,
+"money": 12358009683.1811,
+"year": "2025"
+},
+{
+"c": "eg",
+"n": "Egypt",
+"area": 1002450,
+"people": 118365995,
+"money": 365254631390.544,
+"year": "2025"
+},
+{
+"c": "tz",
+"n": "Tanzania",
+"area": 945087,
+"people": 70545865,
+"money": 95897488049.9796,
+"year": "2025"
+},
+{
+"c": "ng",
+"n": "Nigeria",
+"area": 923768,
+"people": 237527782,
+"money": 290794361542.112,
+"year": "2025"
+},
+{
+"c": "ve",
+"n": "Venezuela",
+"area": 916445,
+"people": 28516896,
+"money": 99661244155.6306,
+"year": "2025"
+},
+{
+"c": "na",
+"n": "Namibia",
+"area": 825615,
+"people": 3092816,
+"money": 15080340653.5276,
+"year": "2025"
+},
+{
+"c": "mz",
+"n": "Mozambique",
+"area": 801590,
+"people": 35631653,
+"money": 23538139595.9205,
+"year": "2025"
+},
+{
+"c": "pk",
+"n": "Pakistan",
+"area": 796100,
+"people": 255219554,
+"money": 408629049469.252,
+"year": "2025"
+},
+{
+"c": "tr",
+"n": "T\u00fcrkiye",
+"area": 783562,
+"people": 85878556,
+"money": 1602859554620.12,
+"year": "2025"
+},
+{
+"c": "cl",
+"n": "Chile",
+"area": 756102,
+"people": 19859921,
+"money": 357371159574.862,
+"year": "2025"
+},
+{
+"c": "zm",
+"n": "Zambia",
+"area": 752612,
+"people": 21913874,
+"money": 31278084482.3512,
+"year": "2025"
+},
+{
+"c": "mm",
+"n": "Myanmar",
+"area": 676578,
+"people": 54850648,
+"money": 84501873571.4286,
+"year": "2025"
+},
+{
+"c": "af",
+"n": "Afghanistan",
+"area": 652230,
+"people": 43844111,
+"money": 17778508875.7396,
+"year": "2024"
+},
+{
+"c": "so",
+"n": "Somalia",
+"area": 637657,
+"people": 19654739,
+"money": 13234000000,
+"year": "2025"
+},
+{
+"c": "cf",
+"n": "Central African Republic",
+"area": 622984,
+"people": 5513282,
+"money": 4816325530.55948,
+"year": "2025"
+},
+{
+"c": "ss",
+"n": "South Sudan",
+"area": 619745,
+"people": 12188788,
+"money": 11997800760.2242,
+"year": "2015"
+},
+{
+"c": "ua",
+"n": "Ukraine",
+"area": 603500,
+"people": 38980376,
+"money": 214233312784.397,
+"year": "2025"
+},
+{
+"c": "mg",
+"n": "Madagascar",
+"area": 587041,
+"people": 32740678,
+"money": 19478810485.9273,
+"year": "2025"
+},
+{
+"c": "bw",
+"n": "Botswana",
+"area": 582000,
+"people": 2562122,
+"money": 19926211678.7119,
+"year": "2025"
+},
+{
+"c": "ke",
+"n": "Kenya",
+"area": 580367,
+"people": 57532493,
+"money": 135941278878.815,
+"year": "2025"
+},
+{
+"c": "fr",
+"n": "France",
+"area": 551695,
+"people": 68997455,
+"money": 3379842729586.78,
+"year": "2025"
+},
+{
+"c": "ye",
+"n": "Yemen",
+"area": 527968,
+"people": 41773878,
+"money": 21606160663.0318,
+"year": "2018"
+},
+{
+"c": "th",
+"n": "Thailand",
+"area": 513120,
+"people": 71619863,
+"money": 576949980155.284,
+"year": "2025"
+},
+{
+"c": "es",
+"n": "Spain",
+"area": 505992,
+"people": 49359198,
+"money": 1909685061758.43,
+"year": "2025"
+},
+{
+"c": "tm",
+"n": "Turkmenistan",
+"area": 488100,
+"people": 7618847,
+"money": 49828621355.6516,
+"year": "2025"
+},
+{
+"c": "cm",
+"n": "Cameroon",
+"area": 475442,
+"people": 29879337,
+"money": 59240956793.7954,
+"year": "2025"
+},
+{
+"c": "pg",
+"n": "Papua New Guinea",
+"area": 462840,
+"people": 10762817,
+"money": 33105616141.1727,
+"year": "2025"
+},
+{
+"c": "se",
+"n": "Sweden",
+"area": 450295,
+"people": 10596620,
+"money": 676540484618.291,
+"year": "2025"
+},
+{
+"c": "uz",
+"n": "Uzbekistan",
+"area": 447400,
+"people": 37053428,
+"money": 169071621507.608,
+"year": "2025"
+},
+{
+"c": "ma",
+"n": "Morocco",
+"area": 446550,
+"people": 38430770,
+"money": 183972813706.512,
+"year": "2025"
+},
+{
+"c": "iq",
+"n": "Iraq",
+"area": 438317,
+"people": 47020774,
+"money": 229225210891.748,
+"year": "2025"
+},
+{
+"c": "py",
+"n": "Paraguay",
+"area": 406752,
+"people": 7013078,
+"money": 49278227554.3339,
+"year": "2025"
+},
+{
+"c": "zw",
+"n": "Zimbabwe",
+"area": 390757,
+"people": 16950795,
+"money": 48763723498.0328,
+"year": "2025"
+},
+{
+"c": "jp",
+"n": "Japan",
+"area": 377930,
+"people": 123366734,
+"money": 4435162999976.94,
+"year": "2025"
+},
+{
+"c": "de",
+"n": "Germany",
+"area": 357114,
+"people": 83522129,
+"money": 5118495916654.89,
+"year": "2025"
+},
+{
+"c": "cg",
+"n": "Republic of the Congo",
+"area": 342000,
+"people": 6484437,
+"money": 16306633778.765,
+"year": "2025"
+},
+{
+"c": "fi",
+"n": "Finland",
+"area": 338424,
+"people": 5644426,
+"money": 318410038365.098,
+"year": "2025"
+},
+{
+"c": "vn",
+"n": "Vietnam",
+"area": 331212,
+"people": 101598527,
+"money": 514697215171.937,
+"year": "2025"
+},
+{
+"c": "my",
+"n": "Malaysia",
+"area": 330803,
+"people": 35977838,
+"money": 472730756806.516,
+"year": "2025"
+},
+{
+"c": "no",
+"n": "Norway",
+"area": 323802,
+"people": 5610870,
+"money": 530755719438.879,
+"year": "2025"
+},
+{
+"c": "ci",
+"n": "Ivory Coast",
+"area": 322463,
+"people": 32711547,
+"money": 99773555666.1988,
+"year": "2025"
+},
+{
+"c": "pl",
+"n": "Poland",
+"area": 312679,
+"people": 36415130,
+"money": 1041178199053.41,
+"year": "2025"
+},
+{
+"c": "om",
+"n": "Oman",
+"area": 309500,
+"people": 5494691,
+"money": 109726984321.35,
+"year": "2025"
+},
+{
+"c": "it",
+"n": "Italy",
+"area": 301336,
+"people": 58943146,
+"money": 2559414630840.19,
+"year": "2025"
+},
+{
+"c": "ph",
+"n": "Philippines",
+"area": 300000,
+"people": 116786962,
+"money": 487086127339.286,
+"year": "2025"
+},
+{
+"c": "ec",
+"n": "Ecuador",
+"area": 276841,
+"people": 18289896,
+"money": 130320560400,
+"year": "2025"
+},
+{
+"c": "bf",
+"n": "Burkina Faso",
+"area": 272967,
+"people": 24074580,
+"money": 27627297461.3181,
+"year": "2025"
+},
+{
+"c": "nz",
+"n": "New Zealand",
+"area": 270467,
+"people": 5324700,
+"money": 264057413739.965,
+"year": "2025"
+},
+{
+"c": "ga",
+"n": "Gabon",
+"area": 267668,
+"people": 2593130,
+"money": 23752244220.0247,
+"year": "2025"
+},
+{
+"c": "gn",
+"n": "Guinea",
+"area": 245857,
+"people": 15099727,
+"money": 42451085899.5138,
+"year": "2025"
+},
+{
+"c": "gb",
+"n": "United Kingdom",
+"area": 242900,
+"people": 69502000,
+"money": 4008819486936.78,
+"year": "2025"
+},
+{
+"c": "ug",
+"n": "Uganda",
+"area": 241550,
+"people": 51384894,
+"money": 61985829290.0566,
+"year": "2025"
+},
+{
+"c": "gh",
+"n": "Ghana",
+"area": 238533,
+"people": 35064272,
+"money": 114209908310.227,
+"year": "2025"
+},
+{
+"c": "ro",
+"n": "Romania",
+"area": 238391,
+"people": 19042237,
+"money": 431700170005.307,
+"year": "2025"
+},
+{
+"c": "la",
+"n": "Laos",
+"area": 236800,
+"people": 7873046,
+"money": 18302970218.2848,
+"year": "2025"
+},
+{
+"c": "gy",
+"n": "Guyana",
+"area": 214969,
+"people": 835986,
+"money": 26764944844.1247,
+"year": "2025"
+},
+{
+"c": "by",
+"n": "Belarus",
+"area": 207600,
+"people": 9082690,
+"money": 93397215864.198,
+"year": "2025"
+},
+{
+"c": "kg",
+"n": "Kyrgyzstan",
+"area": 199951,
+"people": 7343064,
+"money": 22623752095.4613,
+"year": "2025"
+},
+{
+"c": "sn",
+"n": "Senegal",
+"area": 196722,
+"people": 18931966,
+"money": 42486288397.5256,
+"year": "2025"
+},
+{
+"c": "sy",
+"n": "Syria",
+"area": 185180,
+"people": 25731836,
+"money": 23737634644.3994,
+"year": "2022"
+},
+{
+"c": "kh",
+"n": "Cambodia",
+"area": 181035,
+"people": 17847982,
+"money": 51267065842.9641,
+"year": "2025"
+},
+{
+"c": "uy",
+"n": "Uruguay",
+"area": 181034,
+"people": 3384688,
+"money": 85346772165.8182,
+"year": "2025"
+},
+{
+"c": "sr",
+"n": "Suriname",
+"area": 163820,
+"people": 639850,
+"money": 4745177947.21276,
+"year": "2025"
+},
+{
+"c": "tn",
+"n": "Tunisia",
+"area": 163610,
+"people": 12348573,
+"money": 57278949476.0729,
+"year": "2025"
+},
+{
+"c": "bd",
+"n": "Bangladesh",
+"area": 147570,
+"people": 175686899,
+"money": 456319229255.578,
+"year": "2025"
+},
+{
+"c": "np",
+"n": "Nepal",
+"area": 147181,
+"people": 29618118,
+"money": 45489810283.1132,
+"year": "2025"
+},
+{
+"c": "tj",
+"n": "Tajikistan",
+"area": 143100,
+"people": 10786734,
+"money": 17660626562.4832,
+"year": "2025"
+},
+{
+"c": "gr",
+"n": "Greece",
+"area": 131990,
+"people": 10369461,
+"money": 280635521324.441,
+"year": "2025"
+},
+{
+"c": "ni",
+"n": "Nicaragua",
+"area": 130373,
+"people": 7007502,
+"money": 22237175864.1121,
+"year": "2025"
+},
+{
+"c": "kp",
+"n": "North Korea",
+"area": 120538,
+"people": 26571036,
+"money": null,
+"year": null
+},
+{
+"c": "mw",
+"n": "Malawi",
+"area": 118484,
+"people": 22216120,
+"money": 14139877624.6877,
+"year": "2025"
+},
+{
+"c": "er",
+"n": "Eritrea",
+"area": 117600,
+"people": 3607003,
+"money": 2065001626.01626,
+"year": "2011"
+},
+{
+"c": "bj",
+"n": "Benin",
+"area": 112622,
+"people": 14814460,
+"money": 29088701135.9867,
+"year": "2025"
+},
+{
+"c": "hn",
+"n": "Honduras",
+"area": 112492,
+"people": 11005850,
+"money": 39601409103.3005,
+"year": "2025"
+},
+{
+"c": "lr",
+"n": "Liberia",
+"area": 111369,
+"people": 5731206,
+"money": 5216000000,
+"year": "2025"
+},
+{
+"c": "bg",
+"n": "Bulgaria",
+"area": 110879,
+"people": 6430284,
+"money": 131374927524.045,
+"year": "2025"
+},
+{
+"c": "cu",
+"n": "Cuba",
+"area": 109884,
+"people": 10937203,
+"money": 107352000000,
+"year": "2020"
+},
+{
+"c": "gt",
+"n": "Guatemala",
+"area": 108889,
+"people": 18687881,
+"money": 123306008821.471,
+"year": "2025"
+},
+{
+"c": "is",
+"n": "Iceland",
+"area": 103000,
+"people": 391884,
+"money": 38470520937.5694,
+"year": "2025"
+},
+{
+"c": "kr",
+"n": "South Korea",
+"area": 100210,
+"people": 51684564,
+"money": 1881747723984.24,
+"year": "2025"
+},
+{
+"c": "hu",
+"n": "Hungary",
+"area": 93028,
+"people": 9513965,
+"money": 246490213513.054,
+"year": "2025"
+},
+{
+"c": "pt",
+"n": "Portugal",
+"area": 92090,
+"people": 11405627,
+"money": 348643001618.407,
+"year": "2025"
+},
+{
+"c": "jo",
+"n": "Jordan",
+"area": 89342,
+"people": 11520684,
+"money": 61610052535.2113,
+"year": "2025"
+},
+{
+"c": "rs",
+"n": "Serbia",
+"area": 88361,
+"people": 6549901,
+"money": 101547466035.235,
+"year": "2025"
+},
+{
+"c": "az",
+"n": "Azerbaijan",
+"area": 86600,
+"people": 10243620,
+"money": 75937647058.8235,
+"year": "2025"
+},
+{
+"c": "at",
+"n": "Austria",
+"area": 83871,
+"people": 9206585,
+"money": 585552838971.49,
+"year": "2025"
+},
+{
+"c": "ae",
+"n": "United Arab Emirates",
+"area": 83600,
+"people": 11513149,
+"money": 614398363861.427,
+"year": "2025"
+},
+{
+"c": "cz",
+"n": "Czechia",
+"area": 78865,
+"people": 10912670,
+"money": 391026962800.475,
+"year": "2025"
+},
+{
+"c": "pa",
+"n": "Panama",
+"area": 75417,
+"people": 4571189,
+"money": 90698788152.6334,
+"year": "2025"
+},
+{
+"c": "sl",
+"n": "Sierra Leone",
+"area": 71740,
+"people": 8819794,
+"money": 7464157904.43509,
+"year": "2025"
+},
+{
+"c": "ie",
+"n": "Ireland",
+"area": 70273,
+"people": 5475422,
+"money": 680748080792.328,
+"year": "2025"
+},
+{
+"c": "ge",
+"n": "Georgia",
+"area": 69700,
+"people": 3935766,
+"money": 39536648803.585,
+"year": "2025"
+},
+{
+"c": "lk",
+"n": "Sri Lanka",
+"area": 65610,
+"people": 21756000,
+"money": 108825231840.617,
+"year": "2025"
+},
+{
+"c": "lt",
+"n": "Lithuania",
+"area": 65300,
+"people": 2889128,
+"money": 96175331564.9532,
+"year": "2025"
+},
+{
+"c": "lv",
+"n": "Latvia",
+"area": 64559,
+"people": 1852831,
+"money": 49328176525.3274,
+"year": "2025"
+},
+{
+"c": "tg",
+"n": "Togo",
+"area": 56785,
+"people": 8591626,
+"money": 11889949067.4697,
+"year": "2025"
+},
+{
+"c": "hr",
+"n": "Croatia",
+"area": 56594,
+"people": 3874993,
+"money": 106247911303.786,
+"year": "2025"
+},
+{
+"c": "ba",
+"n": "Bosnia and Herzegovina",
+"area": 51209,
+"people": 3140095,
+"money": 33509972470.0722,
+"year": "2025"
+},
+{
+"c": "cr",
+"n": "Costa Rica",
+"area": 51100,
+"people": 5152950,
+"money": 102904921157.478,
+"year": "2025"
+},
+{
+"c": "sk",
+"n": "Slovakia",
+"area": 49037,
+"people": 5414429,
+"money": 154530066506.895,
+"year": "2025"
+},
+{
+"c": "do",
+"n": "Dominican Republic",
+"area": 48671,
+"people": 11520487,
+"money": 127407463759.043,
+"year": "2025"
+},
+{
+"c": "ee",
+"n": "Estonia",
+"area": 45227,
+"people": 1365370,
+"money": 47317799796.1913,
+"year": "2025"
+},
+{
+"c": "dk",
+"n": "Denmark",
+"area": 43094,
+"people": 6009169,
+"money": 470948359667.358,
+"year": "2025"
+},
+{
+"c": "nl",
+"n": "Netherlands",
+"area": 41850,
+"people": 18087118,
+"money": 1322734530824.7,
+"year": "2025"
+},
+{
+"c": "ch",
+"n": "Switzerland",
+"area": 41284,
+"people": 9087659,
+"money": 1043529899250.92,
+"year": "2025"
+},
+{
+"c": "bt",
+"n": "Bhutan",
+"area": 38394,
+"people": 796682,
+"money": 3654054510.01147,
+"year": "2025"
+},
+{
+"c": "gw",
+"n": "Guinea-Bissau",
+"area": 36125,
+"people": 2249515,
+"money": 2525431818.31308,
+"year": "2025"
+},
+{
+"c": "md",
+"n": "Moldova",
+"area": 33846,
+"people": 2377108,
+"money": 20351796275.2943,
+"year": "2025"
+},
+{
+"c": "be",
+"n": "Belgium",
+"area": 30528,
+"people": 11919402,
+"money": 725466462859.646,
+"year": "2025"
+},
+{
+"c": "ls",
+"n": "Lesotho",
+"area": 30355,
+"people": 2363325,
+"money": 2518975653.19022,
+"year": "2025"
+},
+{
+"c": "am",
+"n": "Armenia",
+"area": 29743,
+"people": 3086600,
+"money": 29308526136.2756,
+"year": "2025"
+},
+{
+"c": "sb",
+"n": "Solomon Islands",
+"area": 28896,
+"people": 838645,
+"money": 1749572442.95016,
+"year": "2025"
+},
+{
+"c": "al",
+"n": "Albania",
+"area": 28748,
+"people": 2349622,
+"money": 30511562038.7526,
+"year": "2025"
+},
+{
+"c": "gq",
+"n": "Equatorial Guinea",
+"area": 28051,
+"people": 1938431,
+"money": 12823210425.9217,
+"year": "2025"
+},
+{
+"c": "bi",
+"n": "Burundi",
+"area": 27834,
+"people": 14390003,
+"money": 3652227649.41631,
+"year": "2025"
+},
+{
+"c": "ht",
+"n": "Haiti",
+"area": 27750,
+"people": 11906095,
+"money": 32077278491.0407,
+"year": "2025"
+},
+{
+"c": "rw",
+"n": "Rwanda",
+"area": 26338,
+"people": 14569341,
+"money": 16372132985.4512,
+"year": "2025"
+},
+{
+"c": "mk",
+"n": "North Macedonia",
+"area": 25713,
+"people": 1820509,
+"money": 20222114609.8816,
+"year": "2025"
+},
+{
+"c": "dj",
+"n": "Djibouti",
+"area": 23200,
+"people": 1184076,
+"money": 4489378395.35001,
+"year": "2025"
+},
+{
+"c": "bz",
+"n": "Belize",
+"area": 22966,
+"people": 422924,
+"money": 3334451637.9765,
+"year": "2025"
+},
+{
+"c": "sv",
+"n": "El Salvador",
+"area": 21041,
+"people": 6365503,
+"money": 36708110000,
+"year": "2025"
+},
+{
+"c": "il",
+"n": "Israel",
+"area": 20770,
+"people": 10122800,
+"money": 616594871568.678,
+"year": "2025"
+},
+{
+"c": "si",
+"n": "Slovenia",
+"area": 20273,
+"people": 2132979,
+"money": 80421666006.9983,
+"year": "2025"
+},
+{
+"c": "fj",
+"n": "Fiji",
+"area": 18272,
+"people": 933154,
+"money": 6175050852.85705,
+"year": "2025"
+},
+{
+"c": "kw",
+"n": "Kuwait",
+"area": 17818,
+"people": 4865298,
+"money": 157209026926.418,
+"year": "2025"
+},
+{
+"c": "sz",
+"n": "Eswatini",
+"area": 17364,
+"people": 1256174,
+"money": 5400996516.22365,
+"year": "2025"
+},
+{
+"c": "tl",
+"n": "Timor-Leste",
+"area": 14874,
+"people": 1418517,
+"money": 2000599600,
+"year": "2025"
+},
+{
+"c": "bs",
+"n": "Bahamas",
+"area": 13943,
+"people": 403033,
+"money": 17218700000,
+"year": "2025"
+},
+{
+"c": "me",
+"n": "Montenegro",
+"area": 13812,
+"people": 623115,
+"money": 9343898473.94732,
+"year": "2025"
+},
+{
+"c": "vu",
+"n": "Vanuatu",
+"area": 12189,
+"people": 335169,
+"money": 1343602742.5722,
+"year": "2025"
+},
+{
+"c": "qa",
+"n": "Qatar",
+"area": 11586,
+"people": 2873401,
+"money": 215559590919.661,
+"year": "2025"
+},
+{
+"c": "jm",
+"n": "Jamaica",
+"area": 10991,
+"people": 2837077,
+"money": 22704903217.5631,
+"year": "2025"
+},
+{
+"c": "gm",
+"n": "Gambia",
+"area": 10689,
+"people": 2822093,
+"money": 2801736134.52412,
+"year": "2025"
+},
+{
+"c": "lb",
+"n": "Lebanon",
+"area": 10452,
+"people": 5849421,
+"money": 36878382491.6201,
+"year": "2025"
+},
+{
+"c": "cy",
+"n": "Cyprus",
+"area": 9251,
+"people": 1370754,
+"money": 43294241719.7725,
+"year": "2025"
+},
+{
+"c": "ps",
+"n": "Palestine",
+"area": 6220,
+"people": 5413596,
+"money": 17167100000,
+"year": "2025"
+},
+{
+"c": "bn",
+"n": "Brunei",
+"area": 5765,
+"people": 466330,
+"money": 14997074782.3294,
+"year": "2025"
+},
+{
+"c": "tt",
+"n": "Trinidad and Tobago",
+"area": 5130,
+"people": 1367764,
+"money": 25925646607.4884,
+"year": "2025"
+},
+{
+"c": "cv",
+"n": "Cape Verde",
+"area": 4033,
+"people": 527326,
+"money": 3056630435.32463,
+"year": "2025"
+},
+{
+"c": "ws",
+"n": "Samoa",
+"area": 2842,
+"people": 219306,
+"money": 1287936621.64619,
+"year": "2025"
+},
+{
+"c": "lu",
+"n": "Luxembourg",
+"area": 2586,
+"people": 686466,
+"money": 101157829491.107,
+"year": "2025"
+},
+{
+"c": "mu",
+"n": "Mauritius",
+"area": 2040,
+"people": 1243741,
+"money": 17616574588.4941,
+"year": "2025"
+},
+{
+"c": "km",
+"n": "Comoros",
+"area": 1862,
+"people": 882847,
+"money": 1795766564.23615,
+"year": "2025"
+},
+{
+"c": "st",
+"n": "S\u00e3o Tom\u00e9 and Pr\u00edncipe",
+"area": 964,
+"people": 240254,
+"money": 971563700.555236,
+"year": "2025"
+},
+{
+"c": "ki",
+"n": "Kiribati",
+"area": 811,
+"people": 136488,
+"money": 382771502.639539,
+"year": "2025"
+},
+{
+"c": "bh",
+"n": "Bahrain",
+"area": 765,
+"people": 1603260,
+"money": 48965725531.9149,
+"year": "2025"
+},
+{
+"c": "dm",
+"n": "Dominica",
+"area": 751,
+"people": 65871,
+"money": 738200000,
+"year": "2025"
+},
+{
+"c": "to",
+"n": "Tonga",
+"area": 747,
+"people": 103742,
+"money": 683971011.823578,
+"year": "2025"
+},
+{
+"c": "sg",
+"n": "Singapore",
+"area": 710,
+"people": 6111175,
+"money": 603869516998.738,
+"year": "2025"
+},
+{
+"c": "fm",
+"n": "Micronesia",
+"area": 702,
+"people": 113683,
+"money": 514520300,
+"year": "2025"
+},
+{
+"c": "lc",
+"n": "Saint Lucia",
+"area": 616,
+"people": 180149,
+"money": 2656448148.14815,
+"year": "2025"
+},
+{
+"c": "ad",
+"n": "Andorra",
+"area": 468,
+"people": 82904,
+"money": 4571685776.70588,
+"year": "2025"
+},
+{
+"c": "pw",
+"n": "Palau",
+"area": 459,
+"people": 17663,
+"money": 351677062.5,
+"year": "2025"
+},
+{
+"c": "sc",
+"n": "Seychelles",
+"area": 452,
+"people": 122730,
+"money": 2387022853.48583,
+"year": "2025"
+},
+{
+"c": "ag",
+"n": "Antigua and Barbuda",
+"area": 442,
+"people": 94209,
+"money": 2249425925.92593,
+"year": "2025"
+},
+{
+"c": "bb",
+"n": "Barbados",
+"area": 430,
+"people": 282623,
+"money": 8016550000,
+"year": "2025"
+},
+{
+"c": "vc",
+"n": "Saint Vincent and the Grenadines",
+"area": 389,
+"people": 99924,
+"money": 1195514814.81481,
+"year": "2025"
+},
+{
+"c": "gd",
+"n": "Grenada",
+"area": 344,
+"people": 117303,
+"money": 1460345625.92593,
+"year": "2025"
+},
+{
+"c": "mt",
+"n": "Malta",
+"area": 316,
+"people": 581252,
+"money": 27898853474.2431,
+"year": "2025"
+},
+{
+"c": "mv",
+"n": "Maldives",
+"area": 300,
+"people": 529676,
+"money": 7742275184.53776,
+"year": "2025"
+},
+{
+"c": "kn",
+"n": "Saint Kitts and Nevis",
+"area": 261,
+"people": 46922,
+"money": 1173518518.51852,
+"year": "2025"
+},
+{
+"c": "mh",
+"n": "Marshall Islands",
+"area": 181,
+"people": 36282,
+"money": 303160600,
+"year": "2025"
+},
+{
+"c": "li",
+"n": "Liechtenstein",
+"area": 160,
+"people": 41057,
+"money": 8905764270.4054,
+"year": "2024"
+},
+{
+"c": "sm",
+"n": "San Marino",
+"area": 61,
+"people": 34109,
+"money": 2027243193.5116,
+"year": "2023"
+},
+{
+"c": "tv",
+"n": "Tuvalu",
+"area": 26,
+"people": 9492,
+"money": 70232049.2681047,
+"year": "2025"
+},
+{
+"c": "nr",
+"n": "Nauru",
+"area": 21,
+"people": 12025,
+"money": 176040043.932346,
+"year": "2025"
+},
+{
+"c": "mc",
+"n": "Monaco",
+"area": 2.02,
+"people": 38341,
+"money": 11974544303.8039,
+"year": "2025"
+},
+{
+"c": "va",
+"n": "Vatican City",
+"area": 0.44,
+"people": 880,
+"money": null,
+"year": null
+}
+]
