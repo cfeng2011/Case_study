@@ -134,7 +134,7 @@ class Sound:
             elif N=="para": at(a,*INFO)
             elif N.startswith("e_"):
                 k=N[2:]; j=ORDER.index(k); t0,t1=EA[j],EB[j]
-                if k=="ketchup": at(a,*STOP); roll.append((t0+.3,AT["j4"]-.1,.9))
+                if k=="ketchup": at(a,*STOP); roll.append((t0+.3,AT["j4"]-.1,1.25))
                 else: d=min(1.1,t0-a+.2); rise.append((max(a-.2,t0-1.),t0,.28)); hits.append((t0,1.)); at(t0,*GAME); at(t1+.75,*(SOFT if k in("meat","star","milk") else INFO))
             elif N=="palau": at(a,*INFO); t=AT["d5"]-.04; at(t,*HUSH); t=W("d5","full moon",-.05); hits.append((t,.8)); at(t,*INFO)
             elif N=="quiz1": at(a,*INFO); q0,q1=ask(sc); at(q0,*ASK_); at(q1,*INFO); at(AT["f5"]-.1,*HUSH)
@@ -157,4 +157,4 @@ class Sound:
             elif N=="save": at(a,*GAME); t=W("n4","Or he",-.05); at(t,*STOP); rise.append((t,JAW,.5)); hits.append((JAW,1.3))
             else: at(a,*INFO)
         for k in LY: z=sorted(lay[k],key=lambda q:q[0]); lay[k]=[p for i,(a,q) in enumerate(z) for p in ([(a-.001,z[i-1][1])] if i else [])+[(a,q)]]
-        x=SWG.band(s.total,dict(lay,skank=skank),[h for h in hits if h[0]<s.total-.05],mode,key,rise,roll)[:n]; x=np.pad(x,((0,max(0,n-len(x))),(0,0))); g_=.062/max(1e-6,float(np.sqrt((x**2).mean()))); return np.tanh(x*g_*2.2)/2.2+s.noises(n)
+        x=SWG.band(s.total,dict(lay,skank=skank),[h for h in hits if h[0]<s.total-.05],mode,key,rise,roll)[:n]; x=np.pad(x,((0,max(0,n-len(x))),(0,0))); g_=.056/max(1e-6,float(np.sqrt((x**2).mean()))); return np.tanh(x*g_*2.2)/2.2+s.noises(n)

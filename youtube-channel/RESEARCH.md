@@ -1,3 +1,29 @@
+# What is on your flag, and marble races (1 Jan 2027, 14:00 UTC)
+Official search, channels under 20,000 subscribers, longer than 3 minutes, published since 1 Oct 2026.
+
+| Query | Middle views | Over 5,000 views |
+|---|---|---|
+| **if your flag has this you are out, countries elimination** | **31,618** | **87%** |
+| marble race, countries, elimination | 14,906 | 82% |
+| 1 marble = 1 million people | 11,237 | 71% |
+| it eats and grows, survival marble race | 8,842 | 62% |
+| countryballs race, only 1 survives | 7,464 | 59% |
+| biggest marble race, population | 4,198 | 42% |
+| 195 countries marble race | 2,292 | 42% |
+| countries escape a black hole, marble race | 2,125 | 42% |
+| I will guess your country | 1,990 | 42% |
+| true size of countries | 136 | |
+| country quiz, easy to impossible | 95 | |
+
+- Flags: [If Your Flag Has THIS, the Floor Opens](https://www.youtube.com/watch?v=xZx4-ejuPSA) 810,752, [If Your Flag Has This, Your Country Is Deleted](https://www.youtube.com/watch?v=flifqE794uw) 324,839 (5,940 subscribers), [Does Your Flag Have YELLOW?](https://www.youtube.com/watch?v=wXtN7xpb6J4) 238,196, [Gets DELETED If Its Flag Has](https://www.youtube.com/watch?v=MMc5F48z6NI) 159,763, [SUN or MOON on Your Flag?](https://www.youtube.com/watch?v=HfP_96j7H6w) 141,909 in three days (2,120 subscribers), [ANIMAL on Your Flag](https://www.youtube.com/watch?v=Wbx7TNMoVBs) 112,360 in two days.
+- Viewers there check every tiny detail and cheer for their own flag. Exact work on the pictures is our advantage.
+- Marbles: [40 Countries Escape The Lava!](https://www.youtube.com/watch?v=62F1-LYqfZE) 410,168, [195 Countryballs Take The HARDEST EXAM](https://www.youtube.com/watch?v=NrDWpKYexhE) 279,001, [If an Indian State Has More People Than Your Country](https://www.youtube.com/watch?v=l5_Kp38eqw4) 252,454, [25 India Vs 25 Countries](https://www.youtube.com/watch?v=acAfMKx4MWk) 240,005, [If the Ball Hits Your Country](https://www.youtube.com/watch?v=hNVH6Mp4FAY) 182,585, [Sized By Its MONEY](https://www.youtube.com/watch?v=_f8c3Ii5vOg) 142,762, [Giant Worm! It Eats And Grows](https://www.youtube.com/watch?v=h9Fj47Z2bT0) 71,716.
+- [How Big Is YOUR Country's Room?](https://www.youtube.com/watch?v=MvGaYLgB45E) 613,519 in a few days with 1,310 subscribers: numbers people know from their own life.
+
+**Decided:** x13 is a marble race of all 195 through seven machines, away from a black hole that grows with every marble it eats, with 10,000 races behind it. x14 is a flag elimination, as early as possible, with a twist nobody has: whoever writes the list of rules picks the winner, and only eight flags can ever be the last one. After that: one marble per million people.
+
+---
+
 # The rising sea in detail, and who weighs more (1 Jan 2027, 12:00 UTC)
 Official search, channels under 20,000 subscribers, longer than 3 minutes.
 

@@ -35,7 +35,7 @@ class SceneC(SceneB):
         on=t>=ta; u=pop(t,ta,.22,.3) if on else 0.
         for sg in(-1,1):      # two small flags of Jamaica
             if u>0: hx,hy=X+sg*h*(.57),Y-h*.88; c.save(); c.translate(hx,hy); c.rotate(sg*14+16*math.sin(t*9+sg)); c.scale(u*z,u*z); rr(c,-7,-250,14,330,7,"#8A5A2A"); c.translate(0,-178); cloth(c,"jm",(128 if sg>0 else -128),0,250,t*1.6+sg,.035,sh=False); c.restore()
-        gut(c,X,Y+(0 if t>a+.2 else 300*(1-ease((t-a)/.2))),h*(1+.02*(G>.05)),t,say=G,mood=1. if on else -.5,brow=0. if on else -1.,look=(0,.1) if on else ((.9,.5) if t%1.1<.55 else (-.9,.5)),arms=1. if on else 0.,cheer=.9*on,shock=.8*(not on)); cap14(c,X,Y,h,t)
+        Y+=0 if t>a+.2 else 300*(1-ease((t-a)/.2)); gut(c,X,Y,h*(1+.02*(G>.05)),t,say=G,mood=1. if on else -.5,brow=0. if on else -1.,look=(0,.1) if on else ((.9,.5) if t%1.1<.55 else (-.9,.5)),arms=1. if on else 0.,cheer=.9*on,shock=.8*(not on)); cap14(c,X,Y,h,t)
         if on:      # a scarf in green, black and yellow
             c.save(); c.translate(X,Y); c.scale(h,h); c.rotate(2.2*math.sin(t*2.6)); [c.drawPath(skia.Path().moveTo(-.335,-.255+dy).quadTo(0,-.095+dy,.335,-.255+dy),P(k,1,.036)) for dy,k in((0,"#009B3A"),(.032,"#FED100"),(.064,"#101010"))]; c.restore()
         else: s.sweat(c,X+230,380,t,2.); s.sweat(c,X-250,420,t+.3,1.7)
