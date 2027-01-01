@@ -8,3 +8,5 @@ en/b3/tex/*.png
 en/x04/art/
 # crowd.png entsteht mit en/x05/crowd.py
 en/x05/art/
+# Lichtwege um das Schwarze Loch: entstehen in 2 s mit en/x07/lens.cpp
+en/x07/lens.npz
