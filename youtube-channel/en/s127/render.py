@@ -16,7 +16,7 @@ class S127(Real):
         g=pop(t,s.fall-.1,.3)*(1-sm(t,s.its_c-.2,.12))
         if g>0: m,v=s.clock(t); m=38 if s.hi-.3<t<s.hi+.6 else m; c.save(); c.translate(540,215); c.scale(g,g); rr(c,-430,-130,860,260,54,"#0B1226",.84); text(c,"time",-382,-22,66,"#A9BEE8",1,800,"l"); text(c,f"{m:.0f} min",382,-14,96,YEL if abs(t-s.hi)<.5 else "#FFFFFF",1,900,"r"); text(c,"speed",-382,92,66,"#A9BEE8",1,800,"l"); text(c,f"{round(v/100)*100:,} mph",382,94,78,YEL if v>21500 else "#FFFFFF",1,900,"r"); c.restore()
         x,y=A("pk"); s.tagp(c,"Hi!",x-95,y-62,60,"#FF9CC8",pop(t,s.hi-.02,.22)*(1-sm(t,s.hi+1.15,.15)))
-        for L,b,z,sz,y in((["It's *C!*"],s.its_c,s.its_c+1.0,200,250),(["Up and down,","*forever!*"],s.its_c+1.05,s.air,106,180),(["But with *air*","in the hole?"],s.air,s.its_a,132,185),(["Then it's *A!*"],s.its_a,1e9,176,250)): g=pop(t,b,.25)*(1-sm(t,z-.13,.11)); s.title(c,L,y,sz,min(1,g),max(.01,g))
+        for L,b,z,sz,y in((["It's *C!*"],s.its_c,s.its_c+1.0,200,250),(["Up and down,","*forever!*"],s.its_c+1.05,s.air,106,180),(["But with *air*","in the hole?"],s.air,s.its_a,106,180),(["Then it's *A!*"],s.its_a,1e9,176,250)): g=pop(t,b,.25)*(1-sm(t,z-.13,.11)); s.title(c,L,y,sz,min(1,g),max(.01,g))
         x,y=A("ye"); s.tagp(c,"A: stuck",540,y+128,56,YEL,pop(t,s.its_a+.25,.25))
     def sounds(s):
         t0=s.fall+.05; t1=s.hi-.02; t2=t1+2.7; o=[(t0-.02,"soft",note(2),.4,0.),(t1,"bell",note(9),.4,0.),(t1+.14,"bell",note(12),.35,0.),(t2,"wood",320.,.45,0.),(t2+.02,"mar",note(7),.35,0.)]

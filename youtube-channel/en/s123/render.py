@@ -2,7 +2,7 @@
 import sys,os; D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D+"/../b3"); sys.path.insert(0,D)
 from real import *
 class S123(Real):
-    THINK=.05; SUBT="k4"; SUBD=1.1; HOLD={"q":.35,"a":.35,"b":.55,"c":1.1,"d":.9,"e":1.0,"w":1.3}
+    THINK=.05; SUBT="k4"; SUBD=1.1; BY=436; HOLD={"q":.35,"a":.35,"b":.55,"c":1.1,"d":.9,"e":1.0,"w":1.3}
     BEATS=dict(big=("q","How big"),k0=("a","One person"),k1=("b","A thousand"),k2=("c","A million"),k3=("d","A billion"),all_=("e","all eight"),k4=("e","One kilo"),times_=("w","A thousand"),ten_=("w","only ten"))
     def draw(s,c,t):
         s.shade(c,0,430,.55); s.shade(c,1920,1330,.45); A=s.an; f=min(1,max(0,t/.01+1))
