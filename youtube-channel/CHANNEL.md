@@ -13,7 +13,7 @@ Mission: let people see where their gut goes wrong, and let them check it themse
 - Tokens and secrets stay out of the repository and the chat.
 
 ## Plan (changed 1 Jan 2027)
-- **Main line: long 3D films of 5 to 8 minutes that compare something** (speed, size, weight, height) or let one thing double until it cannot stop. A question at the start with three answers, a running clock or counter, both kinds of units, jokes, and always the same characters: Yellow, Pink, the cat, Anthony the ant, the Earth with a face. Why: `RESEARCH.md`, 1 Jan. Goal: about one a day. First: x02 (one ant doubles every 3 seconds), x03 (the fastest things ever against a couch), x01 (12 cutting puzzles). Next: x04, everything on Earth squeezed into one cube.
+- **Main line: long 3D films of 5 to 8 minutes that compare something** (speed, size, weight, height) or let one thing double until it cannot stop. A question at the start with three answers, a running clock or counter, both kinds of units, jokes, and always the same characters: Yellow, Pink, the cat, Anthony the ant, the Earth with a face. Why: `RESEARCH.md`, 1 Jan. Goal: about one a day. First: x02 (one ant doubles every 3 seconds), x03 (the fastest things ever against a couch), x01 (12 cutting puzzles). Before them: **x04, every country as its own planet** (all 195 by name, 7:36). Later: every US state as a planet, every world and its twin on Earth, everything on Earth squeezed into one cube. 7 to 10 minutes where the topic carries it.
 - Every scene of a film that works alone also becomes a Short with a guess.
 - **Shorts are 3D puzzles you can touch with your eyes**: cut it, fold it, fit it, roll it. A table, three friends with party hats, one object, one question. Research on 31 Dec (see `RESEARCH.md`): cut-and-fit puzzles in 3D are by far the hottest maths format for new channels. No new probability puzzles.
 - **A 3D Short is 18 to 28 seconds**: the question is on screen from the first picture, about 2 seconds to guess, then the answer. Viewers leave right after the answer (see Numbers), so the "why" goes into the long film. In a Short it is cut with `CUT`.
@@ -47,6 +47,8 @@ Mission: let people see where their gut goes wrong, and let them check it themse
 | Which has more | s119 one, 64 or 4,096 gold balls in equal boxes, melted down to compare (always 52%) |
 | **Everything in ONE box** (since 1 Jan) | s123 everyone on Earth (1 km), s124 all the gold ever mined (22.6 m), s125 all the water in one ball (1,385 km). 1, 1,000, a million ... next to something everybody knows |
 | **What if, with the Earth as a character** (since 1 Jan) | s126 throw a ball until it hits you in the back (Newton's cannon), s127 jump into a hole through the Earth, s128 the same jump on five worlds in real time, s129 the Earth stops spinning, s130 everyone on Earth jumps at once. The Earth has eyes that follow the action; that face is the trademark |
+
+| **Countries as planets** (since 1 Jan) | s131 Europe, s132 Asia, s133 Africa, s134 North America, s135 South America, s136 Oceania: one country lifts off the map and rolls up, a guess, then every name from the smallest to the biggest. Made by `en/b3/march.py` from the recordings of x04 |
 
 ### Numbers so far
 | When | What |
@@ -125,6 +127,14 @@ All paths below `en/`. Folder names: `qNN` quiz, `epNN` single topic, `sNN` Shor
 - Colors: Blender's picture is a bit pale; `vivid()` in `real.py` adds saturation and contrast when the lettering goes on top.
 - Music: `tune.py`, made from sines and noise, layers that come and go with the story. About 7 dB below the voice.
 - x03 characters are in `racers.py` (snail, tortoise, ant, runner, cheetah, cars, falcon, shuttle, jet, sound, bullet, spacecraft, the couch), the track in `track.py`, maps of New York and New England from real coordinates in `geo.py`.
+
+### The planet engine (`en/b3/orbs.py`, since 1 Jan 2027)
+- Balls with a flag or a world on them, light, gloss, air and a face, drawn by shaders in Skia on the processor, without Blender: about a quarter of a second for a picture of 2560×1440, so a 7-minute film at 60 pictures a second is done in 40 to 60 minutes.
+- `orbs.py` (`flag`, `globe`, `face`), `worlds.py` (31 worlds from our own noise and craters, no photos), `parade.py` (a row from small to big, the camera zooms out by itself; base class `Flat` with `look`, `video`, `audio`, `times`, `speed`), `march.py` (the same as Shorts in two climbing columns).
+- x04: `base.py` (clock, drawings), `acts.py` (the row), `extras.py` (what happens next to single countries), `ends.py` (opening, rolling up, finale), `sound.py` (a note for every country), `words.py` (who is called when), `prep.py` (flags, outlines), `lands.py` (areas), `sizes.txt` (all 195 sizes for a first comment).
+- Flags: flag-icons (MIT). Four flags lose their religious words, because a face sits on the ball. Outlines and areas: world-countries (ODbL) and World Bank. No outline of a country whose borders are disputed in big numbers (so Thailand opens the Short about Asia, not India).
+- Names: one recording per country, cut from longer sentences and listened to one by one. Reuse them, they are in `en/x04/audio/`.
+- `KEEP=1` keeps finished pieces, so one scene can be drawn again without the rest.
 
 ### Checks: all must pass before upload
 - `./check.sh NAME …`: about -15 LUFS, peak below -1 dBFS, no black frames, no long silence.

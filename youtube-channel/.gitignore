@@ -4,3 +4,5 @@ __pycache__/
 en/**/*.mp4
 # 3D-Bilder: Stoffe und Hölzer entstehen mit en/b3/tex.py
 en/b3/tex/*.png
+# Flaggen und Umrisse: entstehen mit en/x04/prep.py
+en/x04/art/

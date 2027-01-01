@@ -1,0 +1,20 @@
+{
+ "title": "Every country in AFRICA as a planet 🪐 Where is yours? #geography #planets #africa",
+ "description": "54 countries, each one rolled up into a planet with exactly the same area. One of them is a twin of Enceladus, the moon of Saturn that sprays water into space.\n\nHow wide are they? Seychelles 12.0 km, São Tomé and Príncipe 17.5 km, Comoros 24 km, Mauritius 25 km, Cape Verde 36 km, Gambia 58 km, Eswatini 74 km, Djibouti 86 km, Rwanda 92 km, Burundi 94 km, Equatorial Guinea 94 km, Lesotho 98 km, Guinea-Bissau 107 km, Togo 134 km, Sierra Leone 151 km, Liberia 188 km, Benin 189 km, Eritrea 193 km, Malawi 194 km, Tunisia 228 km, Senegal 250 km, Ghana 276 km, Uganda 277 km, Guinea 280 km, Gabon 292 km, Burkina Faso 295 km, Ivory Coast 320 km, Congo 330 km, Zimbabwe 353 km, Morocco 377 km, Cameroon 389 km, Kenya 430 km, Botswana 430 km, Madagascar 432 km, South Sudan 444 km, Central African Republic 445 km, Somalia 451 km, Zambia 489 km, Enceladus (moon of Saturn) 504 km, Mozambique 505 km, Namibia 513 km, Nigeria 542 km, Tanzania 548 km, Egypt 565 km, Mauritania 573 km, Ethiopia 593 km, South Africa 623 km, Mali 628 km, Angola 630 km, Niger 635 km, Chad 639 km, Libya 748 km, Sudan 775 km, DR Congo 864 km, Algeria 871 km.\n\nCheck it yourself (Python):\n\nfrom math import pi, sqrt\nfor land, name in ((923_768, \"Nigeria\"), (801_590, \"Mozambique\"), (2_381_741, \"Algeria\")):\n    print(name, round(sqrt(land / pi)), \"km wide\")\n\nA ball that is d kilometers wide has a surface of pi x d x d. So four times as much land makes a planet that is twice as wide.\n\nNot on the list of the United Nations, same math: Western Sahara 291 km.\n\nAreas: World Bank and the open data set world-countries, with lakes, without territories overseas. Some borders are disputed, and every source has slightly different numbers.\n\nAll 195 countries in one film: on my channel, Gut vs Math.\n\nAnimation generated with code. Narration is an AI voice.\n\n#geography #africa #planets #shorts",
+ "tags": [
+  "geography",
+  "countries as planets",
+  "country size comparison",
+  "flags",
+  "planets",
+  "size comparison",
+  "every country",
+  "3d animation",
+  "math",
+  "shorts",
+  "africa",
+  "countries of africa",
+  "africa map"
+ ],
+ "chapters": {}
+}

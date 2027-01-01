@@ -1,0 +1,20 @@
+{
+ "title": "Every country in NORTH AMERICA as a planet 🪐 Guess the biggest! #geography #planets #usa",
+ "description": "23 countries, each one rolled up into a planet with exactly the same area. Guess first: which one is the biggest?\n\nHow wide are they? Saint Kitts and Nevis 9.1 km, Grenada 10.5 km, St. Vincent and the Grenadines 11.1 km, Barbados 11.7 km, Antigua and Barbuda 11.9 km, Saint Lucia 14.0 km, Dominica 15.5 km, Trinidad and Tobago 40 km, Jamaica 59 km, Bahamas 67 km, El Salvador 82 km, Belize 86 km, Haiti 94 km, Dominican Republic 124 km, Costa Rica 128 km, Panama 155 km, Guatemala 186 km, Cuba 187 km, Honduras 189 km, Nicaragua 204 km, Mexico 791 km, United States 1,769 km, Canada 1,783 km.\n\nCheck it yourself (Python):\n\nfrom math import pi, sqrt\nfor land, name in ((1_964_375, \"Mexico\"), (9_831_510, \"United States\"), (9_984_670, \"Canada\")):\n    print(name, round(sqrt(land / pi)), \"km wide\")\n\nA ball that is d kilometers wide has a surface of pi x d x d. So four times as much land makes a planet that is twice as wide.\n\nAll areas are with lakes. Without its lakes, Canada would be smaller than the United States. Just for fun: Greenland 830 km, Texas 471 km, California 367 km, Puerto Rico 53 km.\n\nAreas: World Bank and the open data set world-countries, with lakes, without territories overseas. Some borders are disputed, and every source has slightly different numbers.\n\nAll 195 countries in one film: on my channel, Gut vs Math.\n\nAnimation generated with code. Narration is an AI voice.\n\n#geography #usa #canada #planets #shorts",
+ "tags": [
+  "geography",
+  "countries as planets",
+  "country size comparison",
+  "flags",
+  "planets",
+  "size comparison",
+  "every country",
+  "3d animation",
+  "math",
+  "shorts",
+  "north america",
+  "countries of north america",
+  "usa vs canada"
+ ],
+ "chapters": {}
+}

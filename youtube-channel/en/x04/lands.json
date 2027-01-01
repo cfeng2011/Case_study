@@ -1,0 +1,1367 @@
+[
+{
+"n": "Vatican City",
+"l": "Vatican City",
+"c": "va",
+"a": 0.44,
+"d": 0.3742
+},
+{
+"n": "Monaco",
+"l": "Monaco",
+"c": "mc",
+"a": 2.02,
+"d": 0.8019
+},
+{
+"n": "Nauru",
+"l": "Nauru",
+"c": "nr",
+"a": 21,
+"d": 2.5854
+},
+{
+"n": "Tuvalu",
+"l": "Tuvalu",
+"c": "tv",
+"a": 26,
+"d": 2.8768
+},
+{
+"n": "San Marino",
+"l": "San Marino",
+"c": "sm",
+"a": 61,
+"d": 4.4065
+},
+{
+"n": "Liechtenstein",
+"l": "Liechtenstein",
+"c": "li",
+"a": 160,
+"d": 7.1365
+},
+{
+"n": "Marshall Islands",
+"l": "Marshall|Islands",
+"c": "mh",
+"a": 181,
+"d": 7.5904
+},
+{
+"n": "Saint Kitts and Nevis",
+"l": "Saint Kitts|and Nevis",
+"c": "kn",
+"a": 261,
+"d": 9.1148
+},
+{
+"n": "Maldives",
+"l": "Maldives",
+"c": "mv",
+"a": 300,
+"d": 9.7721
+},
+{
+"n": "Malta",
+"l": "Malta",
+"c": "mt",
+"a": 316,
+"d": 10.0293
+},
+{
+"n": "Grenada",
+"l": "Grenada",
+"c": "gd",
+"a": 344,
+"d": 10.4642
+},
+{
+"n": "Saint Vincent and the Grenadines",
+"l": "St. Vincent and|the Grenadines",
+"c": "vc",
+"a": 389,
+"d": 11.1276
+},
+{
+"n": "Barbados",
+"l": "Barbados",
+"c": "bb",
+"a": 430,
+"d": 11.6993
+},
+{
+"n": "Antigua and Barbuda",
+"l": "Antigua and|Barbuda",
+"c": "ag",
+"a": 442,
+"d": 11.8614
+},
+{
+"n": "Seychelles",
+"l": "Seychelles",
+"c": "sc",
+"a": 452,
+"d": 11.9948
+},
+{
+"n": "Palau",
+"l": "Palau",
+"c": "pw",
+"a": 459,
+"d": 12.0874
+},
+{
+"n": "Andorra",
+"l": "Andorra",
+"c": "ad",
+"a": 468,
+"d": 12.2053
+},
+{
+"n": "Saint Lucia",
+"l": "Saint Lucia",
+"c": "lc",
+"a": 616,
+"d": 14.0028
+},
+{
+"n": "Micronesia",
+"l": "Micronesia",
+"c": "fm",
+"a": 702,
+"d": 14.9484
+},
+{
+"n": "Singapore",
+"l": "Singapore",
+"c": "sg",
+"a": 710,
+"d": 15.0333
+},
+{
+"n": "Tonga",
+"l": "Tonga",
+"c": "to",
+"a": 747,
+"d": 15.42
+},
+{
+"n": "Dominica",
+"l": "Dominica",
+"c": "dm",
+"a": 751,
+"d": 15.4613
+},
+{
+"n": "Bahrain",
+"l": "Bahrain",
+"c": "bh",
+"a": 765,
+"d": 15.6047
+},
+{
+"n": "Kiribati",
+"l": "Kiribati",
+"c": "ki",
+"a": 811,
+"d": 16.067
+},
+{
+"n": "São Tomé and Príncipe",
+"l": "São Tomé and|Príncipe",
+"c": "st",
+"a": 964,
+"d": 17.5172
+},
+{
+"n": "Comoros",
+"l": "Comoros",
+"c": "km",
+"a": 1862,
+"d": 24.3453
+},
+{
+"n": "Mauritius",
+"l": "Mauritius",
+"c": "mu",
+"a": 2040,
+"d": 25.4824
+},
+{
+"n": "Luxembourg",
+"l": "Luxembourg",
+"c": "lu",
+"a": 2586,
+"d": 28.6906
+},
+{
+"n": "Samoa",
+"l": "Samoa",
+"c": "ws",
+"a": 2842,
+"d": 30.0772
+},
+{
+"n": "Cape Verde",
+"l": "Cape Verde",
+"c": "cv",
+"a": 4033,
+"d": 35.8294
+},
+{
+"n": "Trinidad and Tobago",
+"l": "Trinidad|and Tobago",
+"c": "tt",
+"a": 5130,
+"d": 40.4095
+},
+{
+"n": "Brunei",
+"l": "Brunei",
+"c": "bn",
+"a": 5765,
+"d": 42.8376
+},
+{
+"n": "Palestine",
+"l": "Palestine",
+"c": "ps",
+"a": 6220,
+"d": 44.4959
+},
+{
+"n": "Cyprus",
+"l": "Cyprus",
+"c": "cy",
+"a": 9251,
+"d": 54.2649
+},
+{
+"n": "Lebanon",
+"l": "Lebanon",
+"c": "lb",
+"a": 10452,
+"d": 57.6799
+},
+{
+"n": "Gambia",
+"l": "Gambia",
+"c": "gm",
+"a": 10689,
+"d": 58.3302
+},
+{
+"n": "Jamaica",
+"l": "Jamaica",
+"c": "jm",
+"a": 10991,
+"d": 59.1485
+},
+{
+"n": "Qatar",
+"l": "Qatar",
+"c": "qa",
+"a": 11586,
+"d": 60.7284
+},
+{
+"n": "Vanuatu",
+"l": "Vanuatu",
+"c": "vu",
+"a": 12189,
+"d": 62.2887
+},
+{
+"n": "Montenegro",
+"l": "Montenegro",
+"c": "me",
+"a": 13812,
+"d": 66.3061
+},
+{
+"n": "Bahamas",
+"l": "Bahamas",
+"c": "bs",
+"a": 13943,
+"d": 66.6198
+},
+{
+"n": "Timor-Leste",
+"l": "Timor-Leste",
+"c": "tl",
+"a": 14874,
+"d": 68.808
+},
+{
+"n": "Eswatini",
+"l": "Eswatini",
+"c": "sz",
+"a": 17364,
+"d": 74.3447
+},
+{
+"n": "Kuwait",
+"l": "Kuwait",
+"c": "kw",
+"a": 17818,
+"d": 75.3103
+},
+{
+"n": "Fiji",
+"l": "Fiji",
+"c": "fj",
+"a": 18272,
+"d": 76.2637
+},
+{
+"n": "Slovenia",
+"l": "Slovenia",
+"c": "si",
+"a": 20273,
+"d": 80.3312
+},
+{
+"n": "Israel",
+"l": "Israel",
+"c": "il",
+"a": 20770,
+"d": 81.3099
+},
+{
+"n": "El Salvador",
+"l": "El Salvador",
+"c": "sv",
+"a": 21041,
+"d": 81.8386
+},
+{
+"n": "Belize",
+"l": "Belize",
+"c": "bz",
+"a": 22966,
+"d": 85.5003
+},
+{
+"n": "Djibouti",
+"l": "Djibouti",
+"c": "dj",
+"a": 23200,
+"d": 85.9348
+},
+{
+"n": "North Macedonia",
+"l": "North|Macedonia",
+"c": "mk",
+"a": 25713,
+"d": 90.4693
+},
+{
+"n": "Rwanda",
+"l": "Rwanda",
+"c": "rw",
+"a": 26338,
+"d": 91.5623
+},
+{
+"n": "Haiti",
+"l": "Haiti",
+"c": "ht",
+"a": 27750,
+"d": 93.9846
+},
+{
+"n": "Burundi",
+"l": "Burundi",
+"c": "bi",
+"a": 27834,
+"d": 94.1267
+},
+{
+"n": "Equatorial Guinea",
+"l": "Equatorial|Guinea",
+"c": "gq",
+"a": 28051,
+"d": 94.4929
+},
+{
+"n": "Albania",
+"l": "Albania",
+"c": "al",
+"a": 28748,
+"d": 95.6597
+},
+{
+"n": "Solomon Islands",
+"l": "Solomon|Islands",
+"c": "sb",
+"a": 28896,
+"d": 95.9056
+},
+{
+"n": "Armenia",
+"l": "Armenia",
+"c": "am",
+"a": 29743,
+"d": 97.301
+},
+{
+"n": "Lesotho",
+"l": "Lesotho",
+"c": "ls",
+"a": 30355,
+"d": 98.297
+},
+{
+"n": "Belgium",
+"l": "Belgium",
+"c": "be",
+"a": 30528,
+"d": 98.5767
+},
+{
+"n": "Moldova",
+"l": "Moldova",
+"c": "md",
+"a": 33846,
+"d": 103.7956
+},
+{
+"n": "Guinea-Bissau",
+"l": "Guinea-Bissau",
+"c": "gw",
+"a": 36125,
+"d": 107.2331
+},
+{
+"n": "Bhutan",
+"l": "Bhutan",
+"c": "bt",
+"a": 38394,
+"d": 110.5495
+},
+{
+"n": "Switzerland",
+"l": "Switzerland",
+"c": "ch",
+"a": 41284,
+"d": 114.6347
+},
+{
+"n": "Netherlands",
+"l": "Netherlands",
+"c": "nl",
+"a": 41850,
+"d": 115.4178
+},
+{
+"n": "Denmark",
+"l": "Denmark",
+"c": "dk",
+"a": 43094,
+"d": 117.1206
+},
+{
+"n": "Estonia",
+"l": "Estonia",
+"c": "ee",
+"a": 45227,
+"d": 119.9842
+},
+{
+"n": "Dominican Republic",
+"l": "Dominican|Republic",
+"c": "do",
+"a": 48671,
+"d": 124.4687
+},
+{
+"n": "Slovakia",
+"l": "Slovakia",
+"c": "sk",
+"a": 49037,
+"d": 124.9358
+},
+{
+"n": "Costa Rica",
+"l": "Costa Rica",
+"c": "cr",
+"a": 51100,
+"d": 127.5368
+},
+{
+"n": "Bosnia and Herzegovina",
+"l": "Bosnia and|Herzegovina",
+"c": "ba",
+"a": 51209,
+"d": 127.6727
+},
+{
+"n": "Croatia",
+"l": "Croatia",
+"c": "hr",
+"a": 56594,
+"d": 134.2178
+},
+{
+"n": "Togo",
+"l": "Togo",
+"c": "tg",
+"a": 56785,
+"d": 134.4441
+},
+{
+"n": "Latvia",
+"l": "Latvia",
+"c": "lv",
+"a": 64559,
+"d": 143.3519
+},
+{
+"n": "Lithuania",
+"l": "Lithuania",
+"c": "lt",
+"a": 65300,
+"d": 144.1722
+},
+{
+"n": "Sri Lanka",
+"l": "Sri Lanka",
+"c": "lk",
+"a": 65610,
+"d": 144.5141
+},
+{
+"n": "Georgia",
+"l": "Georgia",
+"c": "ge",
+"a": 69700,
+"d": 148.9503
+},
+{
+"n": "Ireland",
+"l": "Ireland",
+"c": "ie",
+"a": 70273,
+"d": 149.5613
+},
+{
+"n": "Sierra Leone",
+"l": "Sierra Leone",
+"c": "sl",
+"a": 71740,
+"d": 151.1144
+},
+{
+"n": "Panama",
+"l": "Panama",
+"c": "pa",
+"a": 75417,
+"d": 154.9386
+},
+{
+"n": "Czechia",
+"l": "Czechia",
+"c": "cz",
+"a": 78865,
+"d": 158.4409
+},
+{
+"n": "United Arab Emirates",
+"l": "United Arab|Emirates",
+"c": "ae",
+"a": 83600,
+"d": 163.1279
+},
+{
+"n": "Austria",
+"l": "Austria",
+"c": "at",
+"a": 83871,
+"d": 163.3921
+},
+{
+"n": "Azerbaijan",
+"l": "Azerbaijan",
+"c": "az",
+"a": 86600,
+"d": 166.029
+},
+{
+"n": "Serbia",
+"l": "Serbia",
+"c": "rs",
+"a": 88361,
+"d": 167.7086
+},
+{
+"n": "Jordan",
+"l": "Jordan",
+"c": "jo",
+"a": 89342,
+"d": 168.637
+},
+{
+"n": "Portugal",
+"l": "Portugal",
+"c": "pt",
+"a": 92090,
+"d": 171.2109
+},
+{
+"n": "Hungary",
+"l": "Hungary",
+"c": "hu",
+"a": 93028,
+"d": 172.0806
+},
+{
+"n": "South Korea",
+"l": "South Korea",
+"c": "kr",
+"a": 100210,
+"d": 178.5996
+},
+{
+"n": "Iceland",
+"l": "Iceland",
+"c": "is",
+"a": 103000,
+"d": 181.0688
+},
+{
+"n": "Guatemala",
+"l": "Guatemala",
+"c": "gt",
+"a": 108889,
+"d": 186.1732
+},
+{
+"n": "Cuba",
+"l": "Cuba",
+"c": "cu",
+"a": 109884,
+"d": 187.0218
+},
+{
+"n": "Bulgaria",
+"l": "Bulgaria",
+"c": "bg",
+"a": 110879,
+"d": 187.8667
+},
+{
+"n": "Liberia",
+"l": "Liberia",
+"c": "lr",
+"a": 111369,
+"d": 188.2813
+},
+{
+"n": "Honduras",
+"l": "Honduras",
+"c": "hn",
+"a": 112492,
+"d": 189.2282
+},
+{
+"n": "Benin",
+"l": "Benin",
+"c": "bj",
+"a": 112622,
+"d": 189.3375
+},
+{
+"n": "Eritrea",
+"l": "Eritrea",
+"c": "er",
+"a": 117600,
+"d": 193.4767
+},
+{
+"n": "Malawi",
+"l": "Malawi",
+"c": "mw",
+"a": 118484,
+"d": 194.2025
+},
+{
+"n": "North Korea",
+"l": "North Korea",
+"c": "kp",
+"a": 120538,
+"d": 195.8786
+},
+{
+"n": "Nicaragua",
+"l": "Nicaragua",
+"c": "ni",
+"a": 130373,
+"d": 203.7131
+},
+{
+"n": "Greece",
+"l": "Greece",
+"c": "gr",
+"a": 131990,
+"d": 204.9725
+},
+{
+"n": "Tajikistan",
+"l": "Tajikistan",
+"c": "tj",
+"a": 143100,
+"d": 213.4248
+},
+{
+"n": "Nepal",
+"l": "Nepal",
+"c": "np",
+"a": 147181,
+"d": 216.4467
+},
+{
+"n": "Bangladesh",
+"l": "Bangladesh",
+"c": "bd",
+"a": 147570,
+"d": 216.7325
+},
+{
+"n": "Tunisia",
+"l": "Tunisia",
+"c": "tn",
+"a": 163610,
+"d": 228.2075
+},
+{
+"n": "Suriname",
+"l": "Suriname",
+"c": "sr",
+"a": 163820,
+"d": 228.3539
+},
+{
+"n": "Uruguay",
+"l": "Uruguay",
+"c": "uy",
+"a": 181034,
+"d": 240.0519
+},
+{
+"n": "Cambodia",
+"l": "Cambodia",
+"c": "kh",
+"a": 181035,
+"d": 240.0526
+},
+{
+"n": "Syria",
+"l": "Syria",
+"c": "sy",
+"a": 185180,
+"d": 242.7851
+},
+{
+"n": "Senegal",
+"l": "Senegal",
+"c": "sn",
+"a": 196722,
+"d": 250.237
+},
+{
+"n": "Kyrgyzstan",
+"l": "Kyrgyzstan",
+"c": "kg",
+"a": 199951,
+"d": 252.2823
+},
+{
+"n": "Belarus",
+"l": "Belarus",
+"c": "by",
+"a": 207600,
+"d": 257.0625
+},
+{
+"n": "Guyana",
+"l": "Guyana",
+"c": "gy",
+"a": 214969,
+"d": 261.5851
+},
+{
+"n": "Laos",
+"l": "Laos",
+"c": "la",
+"a": 236800,
+"d": 274.5465
+},
+{
+"n": "Romania",
+"l": "Romania",
+"c": "ro",
+"a": 238391,
+"d": 275.4673
+},
+{
+"n": "Ghana",
+"l": "Ghana",
+"c": "gh",
+"a": 238533,
+"d": 275.5493
+},
+{
+"n": "Uganda",
+"l": "Uganda",
+"c": "ug",
+"a": 241550,
+"d": 277.2864
+},
+{
+"n": "United Kingdom",
+"l": "United|Kingdom",
+"c": "gb",
+"a": 242900,
+"d": 278.0602
+},
+{
+"n": "Guinea",
+"l": "Guinea",
+"c": "gn",
+"a": 245857,
+"d": 279.7476
+},
+{
+"n": "Gabon",
+"l": "Gabon",
+"c": "ga",
+"a": 267668,
+"d": 291.8927
+},
+{
+"n": "New Zealand",
+"l": "New Zealand",
+"c": "nz",
+"a": 270467,
+"d": 293.4149
+},
+{
+"n": "Burkina Faso",
+"l": "Burkina Faso",
+"c": "bf",
+"a": 272967,
+"d": 294.7679
+},
+{
+"n": "Ecuador",
+"l": "Ecuador",
+"c": "ec",
+"a": 276841,
+"d": 296.8522
+},
+{
+"n": "Philippines",
+"l": "Philippines",
+"c": "ph",
+"a": 300000,
+"d": 309.0194
+},
+{
+"n": "Italy",
+"l": "Italy",
+"c": "it",
+"a": 301336,
+"d": 309.7067
+},
+{
+"n": "Oman",
+"l": "Oman",
+"c": "om",
+"a": 309500,
+"d": 313.874
+},
+{
+"n": "Poland",
+"l": "Poland",
+"c": "pl",
+"a": 312679,
+"d": 315.4819
+},
+{
+"n": "Ivory Coast",
+"l": "Ivory Coast",
+"c": "ci",
+"a": 322463,
+"d": 320.3797
+},
+{
+"n": "Norway",
+"l": "Norway",
+"c": "no",
+"a": 323802,
+"d": 321.0442
+},
+{
+"n": "Malaysia",
+"l": "Malaysia",
+"c": "my",
+"a": 330803,
+"d": 324.4963
+},
+{
+"n": "Vietnam",
+"l": "Vietnam",
+"c": "vn",
+"a": 331212,
+"d": 324.6969
+},
+{
+"n": "Finland",
+"l": "Finland",
+"c": "fi",
+"a": 338424,
+"d": 328.2129
+},
+{
+"n": "Republic of the Congo",
+"l": "Congo",
+"c": "cg",
+"a": 342000,
+"d": 329.9424
+},
+{
+"n": "Germany",
+"l": "Germany",
+"c": "de",
+"a": 357114,
+"d": 337.1541
+},
+{
+"n": "Japan",
+"l": "Japan",
+"c": "jp",
+"a": 377930,
+"d": 346.8413
+},
+{
+"n": "Zimbabwe",
+"l": "Zimbabwe",
+"c": "zw",
+"a": 390757,
+"d": 352.6781
+},
+{
+"n": "Paraguay",
+"l": "Paraguay",
+"c": "py",
+"a": 406752,
+"d": 359.8238
+},
+{
+"n": "Iraq",
+"l": "Iraq",
+"c": "iq",
+"a": 438317,
+"d": 373.5246
+},
+{
+"n": "Morocco",
+"l": "Morocco",
+"c": "ma",
+"a": 446550,
+"d": 377.0163
+},
+{
+"n": "Uzbekistan",
+"l": "Uzbekistan",
+"c": "uz",
+"a": 447400,
+"d": 377.3749
+},
+{
+"n": "Sweden",
+"l": "Sweden",
+"c": "se",
+"a": 450295,
+"d": 378.5939
+},
+{
+"n": "Papua New Guinea",
+"l": "Papua New|Guinea",
+"c": "pg",
+"a": 462840,
+"d": 383.8314
+},
+{
+"n": "Cameroon",
+"l": "Cameroon",
+"c": "cm",
+"a": 475442,
+"d": 389.0217
+},
+{
+"n": "Turkmenistan",
+"l": "Turkmenistan",
+"c": "tm",
+"a": 488100,
+"d": 394.1663
+},
+{
+"n": "Spain",
+"l": "Spain",
+"c": "es",
+"a": 505992,
+"d": 401.3256
+},
+{
+"n": "Thailand",
+"l": "Thailand",
+"c": "th",
+"a": 513120,
+"d": 404.1425
+},
+{
+"n": "Yemen",
+"l": "Yemen",
+"c": "ye",
+"a": 527968,
+"d": 409.9481
+},
+{
+"n": "France",
+"l": "France",
+"c": "fr",
+"a": 551695,
+"d": 419.0584
+},
+{
+"n": "Kenya",
+"l": "Kenya",
+"c": "ke",
+"a": 580367,
+"d": 429.8099
+},
+{
+"n": "Botswana",
+"l": "Botswana",
+"c": "bw",
+"a": 582000,
+"d": 430.4142
+},
+{
+"n": "Madagascar",
+"l": "Madagascar",
+"c": "mg",
+"a": 587041,
+"d": 432.2742
+},
+{
+"n": "Ukraine",
+"l": "Ukraine",
+"c": "ua",
+"a": 603500,
+"d": 438.2922
+},
+{
+"n": "South Sudan",
+"l": "South Sudan",
+"c": "ss",
+"a": 619745,
+"d": 444.152
+},
+{
+"n": "Central African Republic",
+"l": "Central African|Republic",
+"c": "cf",
+"a": 622984,
+"d": 445.3111
+},
+{
+"n": "Somalia",
+"l": "Somalia",
+"c": "so",
+"a": 637657,
+"d": 450.5247
+},
+{
+"n": "Afghanistan",
+"l": "Afghanistan",
+"c": "af",
+"a": 652230,
+"d": 455.6438
+},
+{
+"n": "Myanmar",
+"l": "Myanmar",
+"c": "mm",
+"a": 676578,
+"d": 464.0705
+},
+{
+"n": "Zambia",
+"l": "Zambia",
+"c": "zm",
+"a": 752612,
+"d": 489.4526
+},
+{
+"n": "Chile",
+"l": "Chile",
+"c": "cl",
+"a": 756102,
+"d": 490.5861
+},
+{
+"n": "Türkiye",
+"l": "Türkiye",
+"c": "tr",
+"a": 783562,
+"d": 499.4152
+},
+{
+"n": "Pakistan",
+"l": "Pakistan",
+"c": "pk",
+"a": 796100,
+"d": 503.395
+},
+{
+"n": "Mozambique",
+"l": "Mozambique",
+"c": "mz",
+"a": 801590,
+"d": 505.1277
+},
+{
+"n": "Namibia",
+"l": "Namibia",
+"c": "na",
+"a": 825615,
+"d": 512.6416
+},
+{
+"n": "Venezuela",
+"l": "Venezuela",
+"c": "ve",
+"a": 916445,
+"d": 540.1051
+},
+{
+"n": "Nigeria",
+"l": "Nigeria",
+"c": "ng",
+"a": 923768,
+"d": 542.2587
+},
+{
+"n": "Tanzania",
+"l": "Tanzania",
+"c": "tz",
+"a": 945087,
+"d": 548.4802
+},
+{
+"n": "Egypt",
+"l": "Egypt",
+"c": "eg",
+"a": 1002450,
+"d": 564.8803
+},
+{
+"n": "Mauritania",
+"l": "Mauritania",
+"c": "mr",
+"a": 1030700,
+"d": 572.7844
+},
+{
+"n": "Bolivia",
+"l": "Bolivia",
+"c": "bo",
+"a": 1098581,
+"d": 591.3452
+},
+{
+"n": "Ethiopia",
+"l": "Ethiopia",
+"c": "et",
+"a": 1104300,
+"d": 592.8825
+},
+{
+"n": "Colombia",
+"l": "Colombia",
+"c": "co",
+"a": 1141748,
+"d": 602.8513
+},
+{
+"n": "South Africa",
+"l": "South Africa",
+"c": "za",
+"a": 1221037,
+"d": 623.4326
+},
+{
+"n": "Mali",
+"l": "Mali",
+"c": "ml",
+"a": 1240192,
+"d": 628.3036
+},
+{
+"n": "Angola",
+"l": "Angola",
+"c": "ao",
+"a": 1246700,
+"d": 629.9499
+},
+{
+"n": "Niger",
+"l": "Niger",
+"c": "ne",
+"a": 1267000,
+"d": 635.058
+},
+{
+"n": "Chad",
+"l": "Chad",
+"c": "td",
+"a": 1284000,
+"d": 639.3042
+},
+{
+"n": "Peru",
+"l": "Peru",
+"c": "pe",
+"a": 1285216,
+"d": 639.6069
+},
+{
+"n": "Mongolia",
+"l": "Mongolia",
+"c": "mn",
+"a": 1564110,
+"d": 705.6002
+},
+{
+"n": "Iran",
+"l": "Iran",
+"c": "ir",
+"a": 1648195,
+"d": 724.3181
+},
+{
+"n": "Libya",
+"l": "Libya",
+"c": "ly",
+"a": 1759540,
+"d": 748.3842
+},
+{
+"n": "Sudan",
+"l": "Sudan",
+"c": "sd",
+"a": 1886068,
+"d": 774.8252
+},
+{
+"n": "Indonesia",
+"l": "Indonesia",
+"c": "id",
+"a": 1904569,
+"d": 778.6162
+},
+{
+"n": "Mexico",
+"l": "Mexico",
+"c": "mx",
+"a": 1964375,
+"d": 790.7465
+},
+{
+"n": "Saudi Arabia",
+"l": "Saudi Arabia",
+"c": "sa",
+"a": 2149690,
+"d": 827.2047
+},
+{
+"n": "DR Congo",
+"l": "DR Congo",
+"c": "cd",
+"a": 2344858,
+"d": 863.9395
+},
+{
+"n": "Algeria",
+"l": "Algeria",
+"c": "dz",
+"a": 2381741,
+"d": 870.7076
+},
+{
+"n": "Kazakhstan",
+"l": "Kazakhstan",
+"c": "kz",
+"a": 2724900,
+"d": 931.323
+},
+{
+"n": "Argentina",
+"l": "Argentina",
+"c": "ar",
+"a": 2780400,
+"d": 940.7597
+},
+{
+"n": "India",
+"l": "India",
+"c": "in",
+"a": 3287590,
+"d": 1022.9723
+},
+{
+"n": "Australia",
+"l": "Australia",
+"c": "au",
+"a": 7692024,
+"d": 1564.7515
+},
+{
+"n": "Brazil",
+"l": "Brazil",
+"c": "br",
+"a": 8515767,
+"d": 1646.406
+},
+{
+"n": "China",
+"l": "China",
+"c": "cn",
+"a": 9562910,
+"d": 1744.6973
+},
+{
+"n": "United States",
+"l": "United|States",
+"c": "us",
+"a": 9831510,
+"d": 1769.0299
+},
+{
+"n": "Canada",
+"l": "Canada",
+"c": "ca",
+"a": 9984670,
+"d": 1782.7561
+},
+{
+"n": "Russia",
+"l": "Russia",
+"c": "ru",
+"a": 17098242,
+"d": 2332.9251
+}
+]

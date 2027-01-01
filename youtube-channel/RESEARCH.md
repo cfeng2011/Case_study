@@ -1,3 +1,22 @@
+# Countries, planets, animals: hits are 8 to 13 minutes long (1 Jan 2027, later the same night)
+Same method as below (official search, channels under 20,000 subscribers, longer than 3 minutes).
+
+| Topic | Middle views |
+|---|---|
+| volume comparison 3D | 58,856 |
+| animal size comparison 3D | 50,291 |
+| planets against countries | 16,804 (channels started since July: 22,739) |
+| every animal at human size | 16,109 |
+| how many fit inside, planets | 15,756 |
+
+- "Countries as something else" is hot this week: Cartocurio, all 195 countries on the Moon, [327,000 views in 3 days, 10:16 long, 810 subscribers](https://www.youtube.com/watch?v=538jUflh5Ho). Fourium, every country has a secret twin, 816,000 in 10 days, 10:11, and [every country as a race track](https://www.youtube.com/watch?v=J56b8EX2KJ8) 77,000. Scale Check, do all 195 fit on every world, [243,000, 8:06](https://www.youtube.com/watch?v=9c8Nn1ejTAw); the same channel gets 18,000 to 75,000 views with 15-second Shorts "How many countries fit in X?".
+- Under these films almost everybody writes about their own country: where it is, who is next to it, what is missing.
+- The hits are 8 to 13 minutes long, not 5.
+
+**Decided:** x04, every country rolled up into its own planet, all 195 called by name, from the smallest to the biggest, next to real moons of the same size (not found anywhere in this form). Films get 7 to 10 minutes from now on where the topic carries it. From the same recordings: one Short per continent (s131 to s136).
+
+---
+
 # Long videos: 3D comparisons and things that double (1 Jan 2027)
 Official YouTube data (search and channel lists), only channels with fewer than 20,000 subscribers, videos longer than 3 minutes. "Middle" is the middle view count of what the search returned; a search shows successful videos first, so the numbers are too high for an average newcomer, but the distance between the topics is real.
 

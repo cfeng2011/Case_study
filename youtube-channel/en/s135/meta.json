@@ -1,0 +1,20 @@
+{
+ "title": "Every country in SOUTH AMERICA as a planet 🪐 Where is yours? #geography #planets",
+ "description": "12 countries, each one rolled up into a planet with exactly the same area. One of them is a twin of Ceres, the biggest thing in the asteroid belt.\n\nHow wide are they? Suriname 228 km, Uruguay 240 km, Guyana 262 km, Ecuador 297 km, Paraguay 360 km, Chile 491 km, Venezuela 540 km, Bolivia 591 km, Colombia 603 km, Peru 640 km, Ceres (dwarf planet) 939 km, Argentina 941 km, Brazil 1,646 km.\n\nCheck it yourself (Python):\n\nfrom math import pi, sqrt\nfor land, name in ((756_102, \"Chile\"), (2_780_400, \"Argentina\"), (8_515_767, \"Brazil\")):\n    print(name, round(sqrt(land / pi)), \"km wide\")\n\nA ball that is d kilometers wide has a surface of pi x d x d. So four times as much land makes a planet that is twice as wide.\n\nFrench Guiana belongs to France. As a planet it would be 163 km wide.\n\nAreas: World Bank and the open data set world-countries, with lakes, without territories overseas. Some borders are disputed, and every source has slightly different numbers.\n\nAll 195 countries in one film: on my channel, Gut vs Math.\n\nAnimation generated with code. Narration is an AI voice.\n\n#geography #southamerica #planets #shorts",
+ "tags": [
+  "geography",
+  "countries as planets",
+  "country size comparison",
+  "flags",
+  "planets",
+  "size comparison",
+  "every country",
+  "3d animation",
+  "math",
+  "shorts",
+  "south america",
+  "countries of south america",
+  "sudamerica"
+ ],
+ "chapters": {}
+}

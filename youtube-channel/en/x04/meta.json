@@ -1,0 +1,26 @@
+{
+ "title": "What If Every Country Was Its Own Planet? (All 195 Compared)",
+ "description": "All 195 countries, each one rolled up into a planet with exactly the same area. Every country is called by name, from the smallest to the biggest, and real moons of the same size stand in between. Find yours: who is standing right next to it?\n\n0:00 How to turn France into a planet\n0:28 The smallest ones\n0:56 Up into space\n1:10 Andorra and a moon of Mars\n1:42 Jamaica and Usain Bolt\n2:11 Lesotho, Belgium, Switzerland\n2:38 The Netherlands, not flat\n3:13 South Korea has a twin\n3:51 A moon like a sponge\n4:21 Germany or Japan?\n4:39 A moon, and no moon\n5:03 Shh, Texas\n5:21 The moon that sprays water\n5:45 Mongolia, Indonesia, Greenland\n6:11 Argentina, India, Australia\n6:33 The biggest ones, and Pluto\n6:53 The math: 400 times the land\n7:09 All 195 together\n\nWho was next to your country? Tell me in the comments.\n\nThe small print, for the curious:\nA ball that is d kilometers wide has a surface of pi x d x d. So a country with the area A becomes a planet that is the square root of A / pi wide. To be twice as wide, it needs four times the land.\nThe list: the 193 members of the United Nations plus its 2 observer states, Vatican City and Palestine. That is a counting rule, not an opinion. Not on the list, same math: Greenland 830 km, Western Sahara 291 km, Taiwan 107 km, Kosovo 59 km. Just for fun: Texas 471 km, California 367 km, Scotland 157 km.\nAreas: with lakes and rivers, without territories overseas. Some borders are disputed, and every source has slightly different numbers. I used the open data set world-countries (ODbL, https://github.com/mledoze/countries) and the World Bank: https://data.worldbank.org/indicator/AG.SRF.TOTL.K2\nWithout the lakes: Russia 16.4, China 9.4, United States 9.1, Canada 8.8 million square kilometers of land: https://data.worldbank.org/indicator/AG.LND.TOTL.K2\nMoons: https://ssd.jpl.nasa.gov/sats/phys_par/\nCeres, Vesta, Pluto: https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html\nJanus is 178.4 km wide, give or take 1.6 km. South Korea is 178.6 km wide.\nHyperion, the sponge: https://www.esa.int/media/saturn-s-sponge-like-moon-hyperion\nEnceladus and its hidden ocean: https://science.nasa.gov/saturn/moons/enceladus/\nRed Amalthea: https://science.nasa.gov/jupiter/jupiter-moons/amalthea/\nThe asteroid that ended the dinosaurs, about 10 km: https://www.space.com/dinosaur-impactor-origin\nSpace begins at 100 km, that is the most common rule: https://www.space.com/karman-line-where-does-space-begin\nIndonesia counted 17,001 islands in 2024. Mongolia: 3.5 million people on 1.56 million square kilometers.\nOn the flags of Saudi Arabia, Iraq, Iran and Afghanistan the holy words are left out, out of respect: here they would be on a ball with a face.\nThe balls in the row are to scale. The planets in the background are not.\n\nCheck it yourself (Python):\n\nfrom math import pi, sqrt\ndef planet(area): return sqrt(area / pi)  # width in km\nfor name, area in [(\"Vatican City\", 0.44), (\"France\", 551695), (\"Australia\", 7692024), (\"Russia\", 17098242)]:\n    print(name, round(planet(area), 2), \"km\")\nprint(\"Russia / Switzerland:\", round(17098242 / 41284), \"times the land,\", round(planet(17098242) / planet(41284), 1), \"times as wide\")\nprint(\"All 195 together:\", round(planet(133636508)), \"km, Mars: 6779 km\")\n\nFlags: flag-icons (MIT license). Animation generated with code. Narration is an AI voice.\n\n#geography #countries #3danimation",
+ "tags": [
+  "every country as a planet",
+  "countries as planets",
+  "all 195 countries",
+  "country size comparison",
+  "country comparison",
+  "size comparison",
+  "3d size comparison",
+  "planet size comparison",
+  "what if",
+  "geography",
+  "countries",
+  "country balls",
+  "flags of the world",
+  "smallest country",
+  "biggest country",
+  "moons",
+  "pluto",
+  "solar system",
+  "space",
+  "math"
+ ]
+}

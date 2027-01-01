@@ -1,0 +1,858 @@
+[
+[
+"q1",
+"What if every country was its own little planet?"
+],
+[
+"q2",
+"Take France. Lift it off the Earth, and roll it up into a ball."
+],
+[
+"q3",
+"Same land, same area. Bonjour!"
+],
+[
+"q4",
+"I did that with all one hundred and ninety-five countries, from the smallest to the biggest. So yes, yours is coming."
+],
+[
+"q5",
+"Guess first: one of them ends up as big as Pluto. Is it Australia, the United States, or Russia?"
+],
+[
+"va",
+"The smallest planet is Vatican City. It's as high as the Empire State Building, and you could walk around it in fifteen minutes."
+],
+[
+"mc",
+"Next, Monaco. Almost as high as the Burj Khalifa, the tallest building in the world."
+],
+[
+"nr",
+"Nauru."
+],
+[
+"tv",
+"Tuvalu."
+],
+[
+"sm",
+"San Marino."
+],
+[
+"li",
+"Liechtenstein."
+],
+[
+"mh",
+"The Marshall Islands."
+],
+[
+"kn",
+"And Saint Kitts and Nevis is already higher than Mount Everest. We need more room."
+],
+[
+"mv",
+"The Maldives."
+],
+[
+"mt",
+"Malta. That's about as big as the asteroid that ended the dinosaurs. Sorry, Malta."
+],
+[
+"gd",
+"Grenada."
+],
+[
+"vc",
+"Saint Vincent and the Grenadines."
+],
+[
+"bb",
+"Barbados."
+],
+[
+"ag",
+"Antigua and Barbuda."
+],
+[
+"sc",
+"The Seychelles."
+],
+[
+"pw",
+"Palau."
+],
+[
+"ad",
+"Andorra."
+],
+[
+"b2",
+"Andorra has a twin out here. This is Deimos, a moon of Mars. Both are twelve kilometers wide."
+],
+[
+"lc",
+"Saint Lucia."
+],
+[
+"fm",
+"Micronesia."
+],
+[
+"sg",
+"Singapore."
+],
+[
+"to",
+"Tonga."
+],
+[
+"dm",
+"Dominica."
+],
+[
+"bh",
+"Bahrain."
+],
+[
+"ki",
+"Kiribati."
+],
+[
+"st",
+"S\u00e3o Tom\u00e9 and Pr\u00edncipe."
+],
+[
+"b4",
+"And this is Phobos, the other moon of Mars. It looks like a potato. No offense."
+],
+[
+"km",
+"The Comoros."
+],
+[
+"mu",
+"Mauritius."
+],
+[
+"lu",
+"Luxembourg."
+],
+[
+"ws",
+"Samoa."
+],
+[
+"cv",
+"Cape Verde."
+],
+[
+"tt",
+"Trinidad and Tobago."
+],
+[
+"bn",
+"Brunei."
+],
+[
+"ps",
+"Palestine."
+],
+[
+"cy",
+"Cyprus."
+],
+[
+"lb",
+"Lebanon."
+],
+[
+"gm",
+"The Gambia."
+],
+[
+"jm",
+"Jamaica! At top speed, Usain Bolt could run around it in about four hours."
+],
+[
+"qa",
+"Qatar."
+],
+[
+"vu",
+"Vanuatu."
+],
+[
+"me",
+"Montenegro."
+],
+[
+"bs",
+"The Bahamas."
+],
+[
+"tl",
+"Timor-Leste."
+],
+[
+"sz",
+"Eswatini."
+],
+[
+"kw",
+"Kuwait."
+],
+[
+"fj",
+"Fiji."
+],
+[
+"si",
+"Slovenia."
+],
+[
+"il",
+"Israel."
+],
+[
+"sv",
+"El Salvador."
+],
+[
+"bz",
+"Belize."
+],
+[
+"dj",
+"Djibouti."
+],
+[
+"mk",
+"North Macedonia."
+],
+[
+"rw",
+"Rwanda."
+],
+[
+"ht",
+"Haiti."
+],
+[
+"bi",
+"Burundi."
+],
+[
+"gq",
+"Equatorial Guinea."
+],
+[
+"al",
+"Albania."
+],
+[
+"sb",
+"The Solomon Islands."
+],
+[
+"am",
+"Armenia."
+],
+[
+"ls",
+"Lesotho lies completely inside South Africa. Finally, some space of its own!"
+],
+[
+"be",
+"Belgium is ninety-nine kilometers high. Space begins at one hundred. So close!"
+],
+[
+"md",
+"Moldova makes it."
+],
+[
+"gw",
+"Guinea-Bissau."
+],
+[
+"bt",
+"Bhutan."
+],
+[
+"ch",
+"Switzerland has sixteen times as much land as Luxembourg. But its planet is only four times as wide."
+],
+[
+"c3",
+"That's the trick with balls: to be twice as wide, you need four times the land."
+],
+[
+"nl",
+"The Netherlands. For the first time in history, not flat."
+],
+[
+"dk",
+"Denmark."
+],
+[
+"ee",
+"Estonia."
+],
+[
+"do",
+"The Dominican Republic."
+],
+[
+"sk",
+"Slovakia."
+],
+[
+"cr",
+"Costa Rica."
+],
+[
+"ba",
+"Bosnia and Herzegovina."
+],
+[
+"hr",
+"Croatia and Togo. Two hundred meters apart."
+],
+[
+"lv",
+"Latvia."
+],
+[
+"lt",
+"Lithuania."
+],
+[
+"lk",
+"Sri Lanka."
+],
+[
+"ge",
+"Georgia."
+],
+[
+"ie",
+"Ireland."
+],
+[
+"sl",
+"Sierra Leone."
+],
+[
+"pa",
+"Panama."
+],
+[
+"cz",
+"Czechia."
+],
+[
+"ae",
+"The United Arab Emirates."
+],
+[
+"at",
+"Austria."
+],
+[
+"az",
+"Azerbaijan."
+],
+[
+"d0",
+"The red one is Amalthea, a moon of Jupiter."
+],
+[
+"rs",
+"Serbia."
+],
+[
+"jo",
+"Jordan."
+],
+[
+"pt",
+"Portugal."
+],
+[
+"hu",
+"Hungary."
+],
+[
+"kr",
+"South Korea, and Janus, a moon of Saturn. As far as anyone can measure, they are exactly the same size."
+],
+[
+"is",
+"Iceland."
+],
+[
+"gt",
+"Guatemala."
+],
+[
+"cu",
+"Cuba."
+],
+[
+"bg",
+"Bulgaria."
+],
+[
+"lr",
+"Liberia."
+],
+[
+"hn",
+"Honduras."
+],
+[
+"bj",
+"Benin."
+],
+[
+"er",
+"Eritrea."
+],
+[
+"mw",
+"Malawi."
+],
+[
+"kp",
+"North Korea."
+],
+[
+"ni",
+"Nicaragua."
+],
+[
+"gr",
+"Greece."
+],
+[
+"tj",
+"Tajikistan."
+],
+[
+"np",
+"Nepal has the highest mountains in the world. Bangladesh is one of the flattest countries there is. As planets, they are the same size."
+],
+[
+"tn",
+"Tunisia."
+],
+[
+"sr",
+"Suriname."
+],
+[
+"uy",
+"Uruguay."
+],
+[
+"kh",
+"Cambodia."
+],
+[
+"sy",
+"Syria."
+],
+[
+"sn",
+"Senegal."
+],
+[
+"kg",
+"Kyrgyzstan."
+],
+[
+"by",
+"Belarus."
+],
+[
+"gy",
+"Guyana."
+],
+[
+"d3",
+"This one is Hyperion, a moon of Saturn. It looks like a sponge. That's what the astronomers say, not me."
+],
+[
+"la",
+"Laos."
+],
+[
+"ro",
+"Romania."
+],
+[
+"gh",
+"Ghana."
+],
+[
+"ug",
+"Uganda."
+],
+[
+"gb",
+"The United Kingdom."
+],
+[
+"gn",
+"Guinea."
+],
+[
+"ga",
+"Gabon."
+],
+[
+"nz",
+"New Zealand."
+],
+[
+"bf",
+"Burkina Faso."
+],
+[
+"ec",
+"Ecuador."
+],
+[
+"ph",
+"The Philippines and Italy. Almost twins, too."
+],
+[
+"om",
+"Oman."
+],
+[
+"pl",
+"Poland."
+],
+[
+"ci",
+"Ivory Coast."
+],
+[
+"no",
+"Norway."
+],
+[
+"my",
+"Malaysia."
+],
+[
+"vn",
+"Vietnam."
+],
+[
+"fi",
+"Finland."
+],
+[
+"cg",
+"The Republic of the Congo."
+],
+[
+"d4",
+"Guess first: which one is bigger, Germany or Japan?"
+],
+[
+"jp",
+"Japan! By ten kilometers."
+],
+[
+"zw",
+"Zimbabwe."
+],
+[
+"py",
+"Paraguay."
+],
+[
+"iq",
+"Iraq."
+],
+[
+"ma",
+"Morocco."
+],
+[
+"uz",
+"Uzbekistan."
+],
+[
+"se",
+"Sweden."
+],
+[
+"pg",
+"Papua New Guinea."
+],
+[
+"cm",
+"Cameroon."
+],
+[
+"tm",
+"Turkmenistan."
+],
+[
+"es",
+"Now look at these two. This one is a moon: Mimas, of Saturn. And that's no moon. That's Spain."
+],
+[
+"th",
+"Thailand."
+],
+[
+"ye",
+"Yemen."
+],
+[
+"fr",
+"This is Proteus, a moon of Neptune. And right next to it, France again! Bonjour!"
+],
+[
+"ke",
+"Kenya."
+],
+[
+"bw",
+"Botswana."
+],
+[
+"mg",
+"Madagascar."
+],
+[
+"ua",
+"Ukraine."
+],
+[
+"ss",
+"South Sudan."
+],
+[
+"cf",
+"The Central African Republic."
+],
+[
+"so",
+"Somalia."
+],
+[
+"af",
+"Afghanistan."
+],
+[
+"mm",
+"Myanmar."
+],
+[
+"e1",
+"Texas would be right here, as big as Miranda, a moon of Uranus. And yes, I know, Texas is not a country. Please don't tell Texas."
+],
+[
+"zm",
+"Zambia."
+],
+[
+"cl",
+"Chile is more than four thousand kilometers long. Rolled up, it's less than five hundred."
+],
+[
+"tr",
+"Turkey."
+],
+[
+"pk",
+"Pakistan."
+],
+[
+"e2",
+"Enceladus, another moon of Saturn. It sprays water into space, because there's an ocean under its ice."
+],
+[
+"mz",
+"Mozambique."
+],
+[
+"na",
+"Namibia."
+],
+[
+"ve",
+"Venezuela."
+],
+[
+"ng",
+"Nigeria."
+],
+[
+"tz",
+"Tanzania."
+],
+[
+"eg",
+"Egypt."
+],
+[
+"mr",
+"Mauritania."
+],
+[
+"bo",
+"Bolivia."
+],
+[
+"et",
+"Ethiopia."
+],
+[
+"co",
+"Colombia."
+],
+[
+"za",
+"South Africa."
+],
+[
+"ml",
+"Mali."
+],
+[
+"ao",
+"Angola."
+],
+[
+"ne",
+"Niger."
+],
+[
+"td",
+"Chad."
+],
+[
+"pe",
+"Peru."
+],
+[
+"mn",
+"Mongolia has so much land and so few people that everybody gets sixty soccer fields."
+],
+[
+"ir",
+"Iran."
+],
+[
+"ly",
+"Libya."
+],
+[
+"sd",
+"Sudan."
+],
+[
+"id",
+"Indonesia. Seventeen thousand islands, finally in one piece."
+],
+[
+"mx",
+"Mexico."
+],
+[
+"gl",
+"On many maps, Greenland looks as big as Africa. As a planet, it's only as big as Saudi Arabia."
+],
+[
+"cd",
+"The Democratic Republic of the Congo."
+],
+[
+"dz",
+"Algeria."
+],
+[
+"kz",
+"Kazakhstan."
+],
+[
+"ar",
+"Argentina! Its twin is Ceres, the biggest thing in the asteroid belt. They differ by about one kilometer."
+],
+[
+"in",
+"India is the first planet that's more than a thousand kilometers wide."
+],
+[
+"f2",
+"And then comes a gap so big that eight real moons fit into it."
+],
+[
+"au",
+"Australia, and next to it, Titania, the biggest moon of Uranus."
+],
+[
+"br",
+"Brazil."
+],
+[
+"cn",
+"China, the United States, and Canada. Almost a tie. But without its lakes, Canada would drop to fourth place."
+],
+[
+"f5",
+"One country is left. And Pluto is waiting."
+],
+[
+"ru",
+"Russia! Two thousand three hundred and thirty-three kilometers. And Pluto? Just forty-four more."
+],
+[
+"g1",
+"So if you said Russia, your gut was right."
+],
+[
+"g2",
+"Now the math. Russia has four hundred times as much land as Switzerland. How many times as wide is it?"
+],
+[
+"g3",
+"Only twenty. Because twenty times twenty is four hundred."
+],
+[
+"g4",
+"Still, our own Moon is bigger than every country on Earth."
+],
+[
+"h1",
+"Unless they all stick together!"
+],
+[
+"h2",
+"Guess first: how big is that planet? Like the Moon, like Mars, or like the Earth?"
+],
+[
+"h3",
+"Almost as big as Mars."
+],
+[
+"h4",
+"Now just add water."
+],
+[
+"h5",
+"Oh. Hello, Earth."
+],
+[
+"h6",
+"Did you find your country? Tell me who was standing right next to you."
+]
+]
