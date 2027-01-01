@@ -1,0 +1,20 @@
+{
+ "title": "Straight, steep, or curved: which slide is the fastest? #physics #puzzle #race",
+ "description": "Three slides with the same start and the same finish, and nobody gets a push. Pick your slide before the light turns green. The shortest way is not the one you want!\n\nCheck it yourself (Python):\n\nfrom math import pi, sqrt\ng = 9.81                     # meters per second per second\nr = 1.0                      # the slides: 2 m high, 3.14 m long\nheight, length = 2 * r, pi * r\ncurve = pi * sqrt(r / g)\nstraight = sqrt(2 * (height ** 2 + length ** 2) / (g * height))\nsteep = sqrt(2 * height / g) + length / sqrt(2 * g * height)\nfor name, t in ((\"curve\", curve), (\"steep\", steep), (\"straight\", straight)):\n    print(name + \":\", round(t, 2), \"seconds\")\n\nWithout friction. \"Steep\" is a straight drop with a level floor here; a rounded corner saves a little time. The winning shape is a cycloid, the path of a point on a rolling wheel. Johann Bernoulli asked the question in 1696, and Newton answered it, too.\n\nAnimation generated with code. Narration is an AI voice.\n\n#physics #puzzle #race #shorts",
+ "tags": [
+  "math",
+  "math puzzle",
+  "puzzle",
+  "brain teaser",
+  "guess the answer",
+  "geometry",
+  "riddle",
+  "3d animation",
+  "shorts",
+  "brachistochrone",
+  "fastest slide",
+  "cycloid",
+  "physics puzzle"
+ ],
+ "chapters": {}
+}

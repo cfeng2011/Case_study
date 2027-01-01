@@ -446,6 +446,32 @@ for part in ("blue gear", "green gear", "drum behind the crossed belt"):
     print(part, "turns", direction)
 print("The rope hangs on the left side, so it goes", "down" if direction == "counterclockwise" else "up")
 ""","Two rules are enough: gears that touch turn in opposite directions, and a crossed belt turns the direction around, too. A belt that isn't crossed would keep it.",["gear puzzle","mechanical reasoning","which way does it turn","iq test"],"#puzzle #gears #iqtest #shorts"),
+"s114":("Straight, steep, or curved: which slide is the fastest? #physics #puzzle #race",
+"Three slides with the same start and the same finish, and nobody gets a push. Pick your slide before the light turns green. The shortest way is not the one you want!",
+"""from math import pi, sqrt
+g = 9.81                     # meters per second per second
+r = 1.0                      # the slides: 2 m high, 3.14 m long
+height, length = 2 * r, pi * r
+curve = pi * sqrt(r / g)
+straight = sqrt(2 * (height ** 2 + length ** 2) / (g * height))
+steep = sqrt(2 * height / g) + length / sqrt(2 * g * height)
+for name, t in (("curve", curve), ("steep", steep), ("straight", straight)):
+    print(name + ":", round(t, 2), "seconds")
+""","Without friction. \"Steep\" is a straight drop with a level floor here; a rounded corner saves a little time. The winning shape is a cycloid, the path of a point on a rolling wheel. Johann Bernoulli asked the question in 1696, and Newton answered it, too.",["brachistochrone","fastest slide","cycloid","physics puzzle"],"#physics #puzzle #race #shorts"),
+"s115":("Top, middle, or bottom: who gets down the slide first? #physics #puzzle #race",
+"Three identical slides, three different starting heights, and nobody gets a push. Who wins: the one with the steep start, or the one who is almost there already?",
+"""from math import cos, pi, sin, sqrt
+def time_down(start, steps=100000):      # slide on a cycloid, 0 = top, 1 = bottom
+    t, p0 = 0.0, start * pi
+    d = (pi - p0) / steps
+    for i in range(steps):
+        p = p0 + (i + 0.5) * d
+        drop = cos(p0) - cos(p)          # height lost so far
+        t += sqrt(2 - 2 * cos(p)) * d / sqrt(2 * 9.81 * drop)
+    return t
+for start in (0, 0.4, 0.7):
+    print("start at", start, "->", round(time_down(start), 2), "seconds")
+""","Without friction, for a slide 2 meters high. The curve is a cycloid, the path of a point on a rolling wheel. Christiaan Huygens found this in 1659 and used it to build a better pendulum clock.",["tautochrone","same time slide","cycloid","physics puzzle"],"#physics #puzzle #race #shorts"),
 }
 if __name__=="__main__":
     for k in sys.argv[1:] or M:

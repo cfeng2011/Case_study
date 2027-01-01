@@ -39,7 +39,7 @@ Mission: let people see where their gut goes wrong, and let them check it themse
 | Looks impossible | s76 linked bagel, s77 free chocolate, s81 one more can, s87 cube through cube, s88 Möbius ring, s89 square wheels, s91 orange and Earth, s93 donut, s94 paper roll, s96 drill a square hole, s97 SAT circle, s98 wobbly table, s106 paper clips link on a bill |
 | Matches, pegs, glasses | s73 six matches, s74 fish, s78 gold links, s82 half-filled glasses, s83 nine pegs, s101 six glasses |
 | Physics | s100 mirror, s102 finger in the water, s103 falling slinky, s107 anchor overboard, s109 balloon in the car, s113 gears and a crossed belt |
-| Race | s110 ball, disk or ring; s111 level track against a dip. New since 1 Jan: a race keeps viewers until the finish, and everybody can bet on a racer |
+| Race | s110 ball, disk or ring; s111 level track against a dip; s114 straight, steep or curved slide; s115 the same slide from three heights (always a tie). New since 1 Jan: a race keeps viewers until the finish, and everybody can bet on a racer |
 
 ### Numbers so far
 | When | What |
@@ -69,6 +69,7 @@ All paths below `en/`. Folder names: `qNN` quiz, `epNN` single topic, `sNN` Shor
 - `party.garden()` is the lawn for outdoor scenes, `party.Glove` the pointing hand, `squares.cpp` packs squares into the smallest box. The denoiser runs with `DNP=ACCURATE` (4% slower, no speckles on glass).
 - `sheet.cpp` + `sheet.py` (since 1 Jan) compute a sheet of paper that bends but does not stretch, with cuts, holes, folds, threads that pull, and a coin that falls by itself (s104, s105). The constraints must be worked through in the same order in every step, or the paper explodes. Put tuned values into the script as defaults: a run without them overwrote a good result.
 - More props in `party.py`: `Claw` (grabber), `Coin`, `wireclip` (paper clip), `twoside` (one picture on each side of a sheet). `s107/phys.py` shows how a scene gets its heights from a small calculation (boat, anchor, water level). Also `turned` (wheels), `beachball`, `TrafficLight`, and `crisp` in `b3.py` (flat faces stay flat on wheels and drums). `s111/render.py` has `Replay`: the decisive second a second time, at changing speed, so that the picture waits for the words.
+- `slides.py` (ways, rides, film-time maps) and `slidepark.py` (lanes, gates, tower, flags, `ride` = a friend who leans with the slide) are shared by s114 and s115.
 - `s108/soap.py` paints a soap film, `s109/ride.py` and `s110/race.py` compute the motion, `s113/mech.py` computes gears that mesh and a belt that crosses. Motion always comes from a calculation first, then the scene plays it.
 - `$WORK` queue: a list of names, one job after the other; plates first, then the film. A script section must end with a full stop, question mark or exclamation mark, or the voice swallows its end.
 - Everything shown must be counted or computed in the scene itself (the 13 donut pieces are counted by the program, the two cake halves are measured). Snippets and titles are in `b3/meta3d.py`.
