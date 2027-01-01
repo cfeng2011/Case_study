@@ -94,45 +94,45 @@ def abc(tx,key):
         b+=d
     return L,b
 # every tune returns (events, length): event = (second, instrument, arguments, loudness, left…right)
-def hat():
+def hat(e=.162):
     """Mexico: trumpets in thirds, guitars"""
-    e=.162; N,B=abc("d^c|d=B_B=BGF|GD2zB,C|DEFGAB|cA2zcB|cA_A=AF=F|FD2zdc|dedcBA|G2","F"); O=[]; CH="G G G D7 D7 D7 D7 G".split()
+    N,B=abc("d^c|d=B_B=BGF|GD2zB,C|DEFGAB|cA2zcB|cA_A=AF=F|FD2zdc|dedcBA|G2","F"); O=[]; CH="G G G D7 D7 D7 D7 G".split()
     for b,m,d in N: O+=[(b*e,"tpt",(m,d*e*.9),.105,-.15),(b*e,"tpt",(m-(3 if m%12 in(2,9,0,5) else 4),d*e*.9),.045,.35),(b*e,"fid",(m+12,d*e*.9),.022,-.4)]
     for j,k in enumerate(CH):
         r,q=cho(k); R=low(r); a=(2+6*j)*e
         for h,m in((0,R),(3,R+(7 if R<43 else -5))): O+=[(a+h*e,"pizz",(m,.3),.105,0.),(a+h*e,"k",(),.040,0.)] if not(j==7 and h==3) else []
         for h in((1,2,4,5) if j<7 else ()): O+=[(a+h*e+.006*i,"gtr",(near((r+z)%12,62+4*i),.1),.030,(-.3,0.,.3)[i%3]) for i,z in enumerate(q[:3])]; O+=[(a+h*e,"q",(),.016,.3)]
     return O,(2+6*7+2)*e
-def tango():
+def tango(q=.395):
     """Argentina: bandoneon, strings, piano"""
-    q=.395; N,B=run("A4:.5 C5 E5:1 D#5:.5 E5 C5:1 | A4:.5 C5 E5:1 F5:.5 E5 C5:1 | B4:.5 D5 G#5:1 F5:.5 E5 D5:1 | B4:.5 D5 F5:1 E5:.5 D5 B4:1 | D5:.5 F5 A5:1 G5:.5 F5 E5 D5 | C5:.5 E5 A5:1 G5:.5 F5 E5 C5 | B4:.5 C5 D5 E5 F5 E5 D5 B4 | A4:1 E5:.5 - A4:1 -"); CH="Am Am E7 E7 Dm Am E7 Am".split(); O=[]
+    N,B=run("A4:.5 C5 E5:1 D#5:.5 E5 C5:1 | A4:.5 C5 E5:1 F5:.5 E5 C5:1 | B4:.5 D5 G#5:1 F5:.5 E5 D5:1 | B4:.5 D5 F5:1 E5:.5 D5 B4:1 | D5:.5 F5 A5:1 G5:.5 F5 E5 D5 | C5:.5 E5 A5:1 G5:.5 F5 E5 C5 | B4:.5 C5 D5 E5 F5 E5 D5 B4 | A4:1 E5:.5 - A4:1 -"); CH="Am Am E7 E7 Dm Am E7 Am".split(); O=[]
     for b,m,d in N: O+=[(b*q,"bando",(m,d*q*(.92 if d>.6 else .70)),.100,-.12),(b*q,"bando",(m-12,d*q*.7),.030,-.3)]
     for j,k in enumerate(CH):
         r,c=cho(k); R=low(r); a=4*j*q; F=R+(7 if R<43 else -5); last=j==7
         for h in((0,1,2,3) if j not in(4,5,6) else (0,1.5,3)) if not last else (0,1,2): O+=[(a+h*q,"bass",(R if h in(0,2,1.5) else F,.22),.100,0.)]+[(a+h*q,"stac",(near((r+z)%12,(57,62,66)[i%3]),.13),.034,(.35,.1,-.2)[i%3]) for i,z in enumerate(c[:3])]+[(a+h*q,"piano",(near((r+c[1])%12,52),.12),.028,.2)]
         if not last: O+=[(a+3.75*q,"str",(near(r,57)-1,.10),.020,.3),(a+2*q,"str",(near((r+c[2])%12,79),1.9*q),.016,.45)]; O+=[(a+h*q,"cas",(),.018,.35) for h in(1.5,1.75,2,3,3.5)]
     return O,(4*7+2.6)*q
-def calypso():
+def calypso(q=.357):
     """Trinidad and Tobago: steel drums"""
-    q=.357; N,B=run("E5:.5 G5 - G5 A5 G5 E5 C5 | F5:.5 A5 - A5 C6 A5 F5:1 | D5:.5 F5 - F5 G5 F5 D5 B4 | C5:.5 E5 G5:1 E5:.5 D5 C5:1 | G5:.5 G5 - E5 G5 A5 G5:1 | A5:.5 A5 - F5 A5 C6 A5:1 | B5:.5 A5 G5 F5 E5 D5 C5 B4 | C5:.5 E5 G5 C6:1.5 -:1"); CH="C F G7 C C F G7 C".split(); SC=(0,2,4,5,7,9,11); O=[]
+    N,B=run("E5:.5 G5 - G5 A5 G5 E5 C5 | F5:.5 A5 - A5 C6 A5 F5:1 | D5:.5 F5 - F5 G5 F5 D5 B4 | C5:.5 E5 G5:1 E5:.5 D5 C5:1 | G5:.5 G5 - E5 G5 A5 G5:1 | A5:.5 A5 - F5 A5 C6 A5:1 | B5:.5 A5 G5 F5 E5 D5 C5 B4 | C5:.5 E5 G5 C6:1.5 -:1"); CH="C F G7 C C F G7 C".split(); SC=(0,2,4,5,7,9,11); O=[]
     def th(m): k=m%12; return m-((k-SC[(SC.index(k)-2)%7])%12) if k in SC else m-4
     for b,m,d in N:
-        O+=[(b*q,"pan",(m,.7),.125,-.1),(b*q,"pan",(th(m),.7),.055,.25)]
+        O+=[(b*q,"pan",(m,.7),.155,-.1),(b*q,"pan",(th(m),.7),.040,.25)]
         if d>=1: O+=[((b+.5+.25*i)*q*1.,"pan",(m,.7),.040,-.1) for i in range(int(d*4)-3)]
     for j,k in enumerate(CH):
         r,c=cho(k); R=low(r); a=4*j*q
         for h,m in((0,R),(1.5,R+(7 if R<43 else -5)),(3,R)): O+=[(a+h*q,"bass",(m,.3),.105,0.)]
-        for h in(.5,1,2,2.5,3.5): O+=[(a+h*q,"pan",(near((r+z)%12,(60,64,67)[i%3]),.7),.026,(-.4,0.,.4)[i%3]) for i,z in enumerate(c[:3])]
+        for h in(.5,1,2,2.5,3.5): O+=[(a+h*q,"pan",(near((r+z)%12,(55,60,64)[i%3]),.7),.017,(-.4,0.,.4)[i%3]) for i,z in enumerate(c[:3])]
         O+=[(a+h*.5*q,"q",(),.022 if h%2 else .013,.3) for h in range(8)]; O+=[(a+h*q,"tri",(),.012 if h%1 else .018,-.4) for h in(0,.75,1,1.75,2,2.5,3,3.5)]; O+=[(a+h*q,"k",(),.065,0.) for h in(0,2)]; O+=[(a+h*q,g,(),.040,.2) for h,g in((1,"op"),(1.5,"op"),(3,"hi"),(3.5,"op"))]
     return O,(4*7+3)*q
 def punta(L=15.6):
     """Honduras: two drums, rattles and the shell of a sea snail"""
     b=.40; O=[]; n=int(L/b); rg=np.random.default_rng(5); CALL=[(0,57,1.3),(4,57,.5),(5,62,1.5),(8,57,.5),(8.75,57,.5),(9.5,62,2.),(13,64,.5),(13.75,62,.5),(14.5,57,1.8),(18,57,.5),(19,62,1.5),(22,64,.5),(22.75,62,.5),(23.5,57,2.),(27,57,.5),(27.75,57,.5),(28.5,62,2.4),(32,64,.5),(32.75,62,.5),(33.5,57,2.4)]
     for i in range(n):
-        a=i*b; O+=[(a,"lo",(),.105,0.),(a+b*.5,"op",(),.060,-.15),(a+b*.75,"op",(),.050,-.15),(a,"k",(),.045,0.)]; O+=[(a+b*.25*h,"q",(),(.030,.014,.020,.014)[h],(.35,-.35)[h%2]) for h in range(4)]
-        if i>=2: O+=[(a+b*h,("sl" if rg.random()<.4 else "hi"),(),float(rg.uniform(.045,.085)),.28) for h in(1/3,2/3,0,.5) if rg.random()<(.62 if i%4 else .9)]
+        a=i*b; O+=[(a,"lo",(),.080,0.),(a+b*.5,"op",(),.060,-.15),(a+b*.75,"op",(),.050,-.15),(a,"k",(),.030,0.)]; O+=[(a+b*.25*h,"q",(),(.042,.020,.030,.020)[h],(.35,-.35)[h%2]) for h in range(4)]
+        if i>=2: O+=[(a+b*h,("sl" if rg.random()<.4 else "hi"),(),float(rg.uniform(.060,.105)),.28) for h in(1/3,2/3,0,.5) if rg.random()<(.62 if i%4 else .9)]
         if i%8==7: O+=[(a+b*h/6,"hi" if h%2 else "sl",(),.050+.006*h,.28) for h in range(6)]
-    O+=[(x*b,"conch",(m,d*b),.085,-.2) for x,m,d in CALL if x*b<L-.8]; return [z for z in O if z[0]<L-.05],L
+    O+=[(x*b,"conch",(m,d*b),.105,-.2) for x,m,d in CALL if x*b<L-.8]; return [z for z in O if z[0]<L-.05],L
 DK="D4:.5 | A4:1.5 A4:.5 F#4:1 D4:1 | B4:3 -:.5 D4:.5 | D5:1.5 D5:.5 C#5:1 B4:1 | B4:1 A4:1 -:1 A4:1 | C#4:1.5 C#4:.5 D4:1 E4:1 | F#4:1 G#4:1 A4:1 B4:1 | A4:2 G#4:2 | A4:3"
 def auto(N,B,pool,step,first=0.):
     """the chord of every half bar: the one that holds most of the melody"""
@@ -140,16 +140,16 @@ def auto(N,B,pool,step,first=0.):
     while b<B-1e-6:
         W=[(m%12,min(B,x+d,b+step)-max(x,b)) for x,m,d in N if x<b+step and x+d>b]; O.append((b,max(pool,key=lambda k: sum(w for p,w in W if (p-cho(k)[0])%12 in cho(k)[1])-.04*pool.index(k)))); b+=step
     return O
-def dannebrog():
+def dannebrog(q=.445):
     """Denmark: its anthem, brass and strings"""
-    q=.445; N,B=run(DK); O=[]; CH=[(.5,"D"),(4.5,"G"),(8.5,"Bm"),(10.5,"Em"),(12.5,"D"),(16.5,"A7"),(18.5,"D"),(20.5,"D"),(21.5,"E7"),(22.5,"A"),(24.5,"D"),(26.5,"E7"),(28.5,"A")]
+    N,B=run(DK); O=[]; CH=[(.5,"D"),(4.5,"G"),(8.5,"Bm"),(10.5,"Em"),(12.5,"D"),(16.5,"A7"),(18.5,"D"),(20.5,"D"),(21.5,"E7"),(22.5,"A"),(24.5,"D"),(26.5,"E7"),(28.5,"A")]
     for b,m,d in N: O+=[(b*q,"tpt",(m,d*q*.95),.090,-.15),(b*q,"str",(m+12,d*q),.034,.3),(b*q,"str",(m,d*q),.030,-.4)]
-    for (b,k),(e,_) in zip(CH,CH[1:]+[(31.5,"")]): r,c=cho(k); R=low(r); O+=[(b*q,"str",(R,(e-b)*q*.97),.060,0.),(b*q,"bass",(R,.5),.080,0.)]+[(b*q,"tpt",(near((r+z)%12,(55,59,62)[i%3]),(e-b)*q*.95),.022,(.45,-.35,.2)[i%3]) for i,z in enumerate(c[:3])]; O+=[(b*q,"timp",(int(near(r,40)),),.060,.1)]
+    for (b,k),(e,_) in zip(CH,CH[1:]+[(31.5,"")]): r,c=cho(k); R=low(r); O+=[(b*q,"str",(R,(e-b)*q*.97),.040,0.),(b*q,"bass",(R,.5),.060,0.)]+[(b*q,"tpt",(near((r+z)%12,(55,59,62)[i%3]),(e-b)*q*.95),.022,(.45,-.35,.2)[i%3]) for i,z in enumerate(c[:3])]; O+=[(b*q,"timp",(int(near(r,40)),),.060,.1)]
     O+=[((.5+i)*q,"s",(),.018 if i%4 else .028,.2) for i in range(31)]; return O,31.4*q
 JIG="dc|BGGDGG|BGBdcB|cAAEAA|cAcedc|BGGDGG|BGBdcB|cBcAdc|BGGGdc|BGGDGG|BGBBAG|AFFDFF|AFAAGF|EGGDGG|CGGB,GG|cBcAdc|BGGG2"
-def jig():
+def jig(e=.1655):
     """Ireland: The Irish Washerwoman, fiddle, whistle, frame drum"""
-    e=.1655; N,B=abc(JIG,"F"); CH="G G Am D7 G G D7 G G G D7 D7 C G D7 G".split(); O=[]
+    N,B=abc(JIG,"F"); CH="G G Am D7 G G D7 G G G D7 D7 C G D7 G".split(); O=[]
     for b,m,d in N: O+=[(b*e,"fid",(m,d*e*.92),.100 if (b-2)%3==0 else .084,-.12)]; O+=[(b*e,"fife",(m+12,d*e*.85),.040,.3)] if b>=50 else []
     for j,k in enumerate(CH):
         r,c=cho(k); R=low(r); a=(2+6*j)*e
@@ -158,9 +158,9 @@ def jig():
         for h in(2,5): O+=[(a+h*e+.005*i,"gtr",(near((r+z)%12,62+4*i),.1),.020,(-.3,0.,.3)[i%3]) for i,z in enumerate(c[:3])]
         j>=8 and O.extend([(a+h*e,"r",(),.018,.35) for h in(0,2,3,5)])
     return O,B*e
-def jing():
+def jing(q=.495):
     """Dominica: accordion, scraper, the boom pipe and a small drum"""
-    q=.495; N,B=run("E5:.5 G5 E5 C5 | E5:.5 G5 C6:1 | B5:.5 A5 G5 F5 | E5:.5 D5 C5:1 | E5:.5 G5 E5 C5 | F5:.5 A5 C6:1 | B5:.5 G5 A5 B5 | C6:1 -:1 | A5:.5 C6 A5 F5 | G5:.5 C6 G5 E5 | F5:.5 D5 G5 F5 | E5:.5 G5 C5:1 | A5:.5 C6 A5 F5 | G5:.5 C6 G5 E5 | D5:.5 G5 F5 D5 | C5:1 C6:.5 -"); CH="C C G7 C C F G7 C F C G7 C F C G7 C".split(); O=[]
+    N,B=run("E5:.5 G5 E5 C5 | E5:.5 G5 C6:1 | B5:.5 A5 G5 F5 | E5:.5 D5 C5:1 | E5:.5 G5 E5 C5 | F5:.5 A5 C6:1 | B5:.5 G5 A5 B5 | C6:1 -:1 | A5:.5 C6 A5 F5 | G5:.5 C6 G5 E5 | F5:.5 D5 G5 F5 | E5:.5 G5 C5:1 | A5:.5 C6 A5 F5 | G5:.5 C6 G5 E5 | D5:.5 G5 F5 D5 | C5:1 C6:.5 -"); CH="C C G7 C C F G7 C F C G7 C F C G7 C".split(); O=[]
     for b,m,d in N:
         O+=[(b*q,"acc",(m,d*q*.86),.100,-.12),(b*q,"acc",(m-(3 if m%12 in(2,9,11,4) else 4),d*q*.8),.030,.25)]
         if d<=.5 and int(b*2)%4==1: O+=[((b+.25)*q,"acc",(m+2 if m%12 in(0,2,5,7,9) else m+1,.09),.050,-.12)]
@@ -170,9 +170,9 @@ def jing():
         for h in(.5,1.5): O+=[(a+h*q,"acc",(near((r+z)%12,(60,64,67)[i%3]),.11),.018,(.4,.1,-.3)[i%3]) for i,z in enumerate(c[:3])]
     return O,(2*15+1.6)*q
 IS="Bb3:1 | Eb4:1 F4:1 G4:1 -:.5 F4:.5 | Eb4:1 F4:1 D4:1 -:.5 Bb4:.5 | C5:.5 D5:.5 Eb5:.5 Bb4:.5 Ab4:1 G4:.5 Eb4:.5 | G4:.5 F4:.5 Eb4:.5 F4:.5 G4:1 -:.5 Bb4:.5 | Bb4:1 Ab4:.5 G4:.5 G4:1 F4:.5 Eb4:.5 | D4:.5 Eb4:.5 F4:.5 G4:.5 Ab4:.5 -:.5 F5:.5 Eb5:.5 | D5:1 C5:.5 Bb4:.5 F4:1 Bb4:.5 A4:.5 | Bb4:2"
-def island():
+def island(q=.625):
     """Iceland: its anthem, a choir and strings"""
-    q=.625; N,B=run(IS); CH=auto(N,B,["Eb","Bb","Ab","Cm","Fm","Gm"],1.,1.); O=[]
+    N,B=run(IS); CH=auto(N,B,["Eb","Bb","Ab","Cm","Fm","Gm"],1.,1.); O=[]
     for b,m,d in N: O+=[(b*q,"choir",(m,d*q),.095,-.1),(b*q,"str",(m+12,d*q),.040,.3),(b*q,"str",(m,d*q),.030,-.35)]
     O+=[(0,"str",(46,q),.030,0.)]
     for b,k in CH: r,c=cho(k); R=low(r); O+=[(b*q,"str",(R,q*.98),.045,0.),(b*q,"bass",(R,.5),.060,0.)]+[(b*q,"org",(near((r+z)%12,(55,58,62)[i%3]),q*.97),.014,(.4,-.4,.1)[i%3]) for i,z in enumerate(c[:3])]
@@ -180,9 +180,9 @@ def island():
 TA="B4:.25 A4 G#4 A4 | C5:.5 -:.5 D5:.25 C5 B4 C5 | E5:.5 -:.5 F5:.25 E5 D#5 E5 | B5:.25 A5 G#5 A5 B5 A5 G#5 A5 | "
 MARCH=TA+"C6:1 A5:.5 C6:.5 | B5:.5 A5 G5 A5 | B5:.5 A5 G5 A5 | B5:.5 A5 G5 F#5 | E5:1 E5:.5 F5 | G5:.5 G5 A5:.25 G5 F5 E5 | D5:1 E5:.5 F5 | G5:.5 G5 A5:.25 G5 F5 E5 | D5:1 C5:.5 D5 | E5:.5 E5 F5:.25 E5 D5 C5 | B4:1 C5:.5 D5 | E5:.5 E5 F5:.25 E5 D5 C5 | B4:1 "+TA+"C6:1 A5:.5 B5 | C6:.5 B5 A5 G#5 | A5:.5 E5 F5 D5 | C5:1 B4:1 | A4:1 "
 REF="A5:.5 B5 | C#6:1 A5:.5 B5 | C#6:.5 B5 A5 G#5 | F#5:.5 G#5 A5 B5 | G#5:.5 E5 A5 B5 | C#6:1 A5:.5 B5 | C#6:.5 B5 A5 G#5 | F#5:.5 B5 G#5 E5 | A5:1 "
-def march(T=34.4):
+def march(T=34.4,acc=1.52):
     """Turkiye: Mozart's Turkish March, faster and faster, with the big drum and the cymbals of a janissary band at the end"""
-    N,B=run(MARCH+REF+REF+"A5:1"); W=1/np.linspace(1.,1.52,2001); G_=np.concatenate([[0],np.cumsum((W[1:]+W[:-1])/2)]); G_=G_/G_[-1]*T; tm=lambda b: float(np.interp(b/B*2000,np.arange(2001),G_)); O=[]
+    N,B=run(MARCH+REF+REF+"A5:1"); W=1/np.linspace(1.,acc,2001); G_=np.concatenate([[0],np.cumsum((W[1:]+W[:-1])/2)]); G_=G_/G_[-1]*T; tm=lambda b: float(np.interp(b/B*2000,np.arange(2001),G_)); O=[]
     CH=[(1,"Am"),(3,"Am"),(5,"Am"),(7,"Am"),(9,"Am"),(11,"Em"),(13,"Em"),(14,"B7"),(15,"Em"),(17,"C"),(19,"G"),(21,"C"),(23,"G"),(25,"Am"),(27,"E"),(29,"Am"),(31,"E"),(33,"Am"),(35,"Am"),(37,"Am"),(39,"Am"),(41,"Am"),(42,"E7"),(43,"Am"),(44,"Dm"),(45,"Am"),(46,"E7"),(47,"Am")]
     for h in(49,65): CH+=[(h,"A"),(h+2,"A"),(h+3,"E"),(h+4,"D"),(h+6,"E"),(h+8,"A"),(h+10,"A"),(h+11,"E"),(h+12,"D"),(h+13,"E7"),(h+14,"A")]
     at=lambda b: [k for x,k in CH if x<=b+1e-6][-1]
@@ -216,10 +216,31 @@ def noir(T,q=.50,k0=0):
         if h==0: O+=[(a+b*q,"vib",(m+(0 if s<4 else 5),d),.058,.25) for b,m,d in LICK[(s*3+k0)%4] if a+b*q<T]; r,c=((2,(0,3,9)),(2,(0,3,9)),(10,(0,4,9)),(9,(4,7,10)),(7,(0,3,9)),(0,(4,7,10)),(5,(0,4,9)),(9,(4,7,10)))[s]; O+=[(a+b*q,"piano",(near((r+z)%12,(53,57,60)[u]),.14),.020,(.1,.3,.45)[u]) for b in((1.667,) if s%2 else (.667,3.)) for u,z in enumerate(c)]
         i+=1
     return O,T
-def note(t,m): return hz(near((2,5,9)[int(m)%3],m))
+BR=[[(0,62,.3),(.667,65,.25),(1,69,.5),(2.667,68,.25),(3,69,.5)],[(.667,65,.25),(1,69,.3),(1.667,72,.5),(3,69,.3)],[(0,70,.3),(.667,69,.25),(1,67,.3),(1.667,65,.6),(3,62,.4)],[(0,61,.5),(1,64,.3),(1.667,67,.3),(2,70,.3),(2.667,69,.8)]]
+def brass(T,q=.50,k0=0,g=.060):
+    """three horns over the trio"""
+    O=[]
+    for j in range(int(T/q/4)+1):
+        for b,m,d in BR[(k0+j)%4]:
+            a=(4*j+b)*q
+            if a<T-.1: O+=[(a,"tpt",(m+u,d*q*1.6),g*v,p) for u,v,p in((0,1.,-.2),(-5 if (m%12) in(9,2,4) else -3,.55,.35),(-12,.6,.1))]
+    for i in range(int(T/q)): O+=[(i*q,"k",(),.055 if i%2==0 else .030,0.)]+([(i*q,"s",(),.034,.15)] if i%2 else [])
+    return O,T
+def sting(k=0):
+    """da-da-DAAA: brass and timpani"""
+    return [(0.,"tpt",(62,.14),.060,-.2),(0.,"tpt",(50,.14),.060,.2),(.16,"tpt",(62,.14),.060,-.2),(.16,"tpt",(50,.14),.060,.2)]+[(.32,"tpt",(m,1.1),.070,p) for m,p in((50,0.),(57,.3),(62,-.3),(65,.1),(68 if k==0 else 69,-.1))]+[(.32,"timp",(38,),.13,0.),(.32,"cym",(),.030,.2),(.32,"bass",(38,1.),.12,0.)]
+def cut(E,a,b):
+    """the part of a tune between the seconds a and b; long notes end at b"""
+    O=[]
+    for t,i,ar,g,p in E:
+        if a-1e-6<=t<b-.03: O.append((t-a,i,(ar[0],round(min(ar[1],b-t-.02),3)) if i in I20 else ar,g,p))
+    return O
+# the nine tunes again, 1.2 seconds each: (tune with its own tempo, first second)
+def snips(L=1.2):
+    F={1:hat(L/8),2:tango(L/4),3:calypso(L/4),4:punta(8.),5:dannebrog(L/3.5),6:jig(L/8),7:jing(L/4),8:island(L/4),9:march(.30*81,1.)}; return {n:cut(f[0],0.,L) for n,f in F.items()}
 def render(total,lanes):
     """lanes: [(events with absolute seconds, [(second, loudness)…])]: sum with a small room"""
-    n=int(total*SR)+4*SR; X=np.zeros((n,2),np.float32)
+    n=int(total*SR)+2*SR; X=np.zeros((n,2),np.float32)
     for E,V in lanes:
         x=np.zeros((n,2),np.float32)
         for t,ins,a,g,p in E:
