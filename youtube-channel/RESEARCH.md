@@ -1,3 +1,46 @@
+# Country comparison Shorts explode: the new main line (1 Jan 2027, 20:35 UTC)
+Looked at whole channels, not only at single videos (official API, last uploads and totals of each channel).
+
+| Channel | Since | Shorts | Views | Subscribers | Rhythm |
+|---|---|---|---|---|---|
+| Map Contest | 11 Nov 2026 | 290 | **56.5 million** | 9,070 | 5 to 10 a day, 16 seconds each |
+| Balls of the World | 14 Nov 2026 | 120 | **44.7 million** | 18,600 | 1 or 2 a day |
+| Map Duel | | | one Short 1.45 million | 704 | |
+| Heavy Map | | | one Short 818,000 | 712 | |
+
+- **10 million Shorts views in 90 days is the other door to the Partner Program.** Both channels went through it in about seven weeks. Our old Shorts stop at about 1,000 views each.
+- What ran best. Areas: how many countries fit into the [Pacific](https://www.youtube.com/watch?v=fZOMi3fYMPo) 3,625,805, the [Atlantic](https://www.youtube.com/watch?v=mTUwt-vtFPg) 2,149,273, on the [Sun](https://www.youtube.com/watch?v=Vi8ge2_4t4g) 1,876,705, on [Mars](https://www.youtube.com/watch?v=ryDz72wF9TA) 1,531,074, [inside South America](https://www.youtube.com/watch?v=V73_AZm7wcI) 1,422,034, [inside Russia](https://www.youtube.com/watch?v=w7WQxlKYSxg) 542,100, the Pacific again with [real shapes](https://www.youtube.com/watch?v=wxaO2FFhBVM) 343,627. People as balls on a scale: [Asia against the rest](https://www.youtube.com/watch?v=zaVecT3GIrQ) 5,031,804, the [Philippines](https://www.youtube.com/watch?v=yS8jsKAm_Yk) 2,233,809, [India against Africa](https://www.youtube.com/watch?v=DAiS9P-UQss) 1,516,379, [South Asia against Europe and the Americas](https://www.youtube.com/watch?v=IvOiRiE2n18) 1,099,672.
+- **The same question works again and again on different channels**: Asia against the rest also 2,495,456 at [Geography Room](https://www.youtube.com/watch?v=giV91ZeUkmU) and 1,376,170 at [Battle of the Balls](https://www.youtube.com/watch?v=ViHwiCJBNHI), [Southeast Asia against the EU](https://www.youtube.com/watch?v=LI2h-ioxrl8) 939,348.
+- Physics with maps: [195 countries as dominoes](https://www.youtube.com/watch?v=DfJ-Y-Xsi8o) 818,357, [who rolls furthest](https://www.youtube.com/watch?v=Jaj-9TDY2ds) 320,855, [land and sea swapped](https://www.youtube.com/watch?v=7X0nF8o4UII) 313,046.
+- Middles (channels under 20,000 subscribers; share over 5,000 views): country size comparison map 101,393 and 90 %; country population comparison with balls 86,908 and 85 %; two countries swapped places 15,106 and 64 %; country shapes fit together 8,803 and 53 %; countries falling, physics simulation 1,655 and 29 %.
+
+**Decided:** the main line for Shorts is now *countries compared with true numbers, real outlines and real physics*, 13 to 20 seconds, with our own ideas (the loser of the seesaw gets launched, the tiles really fall and pile up), four to six a day. Every one different, no mass-produced copies. Long films keep coming once or more a day: only they bring watch hours.
+
+---
+
+# One flag on the map is wrong: the format for Shorts (1 Jan 2027, 20:10 UTC)
+Official search, channels with fewer than 20,000 subscribers, Shorts since October 2026; middle = half of the videos got more views than this.
+
+| Question to the search | Middle | Over 5,000 views |
+|---|---|---|
+| country size comparison map | **101,104** | **95 %** |
+| two countries swapped places | **93,241** | **79 %** |
+| country population comparison, balls | 86,908 | 85 % |
+| countries eating each other | 73,715 | 78 % |
+| **which flag is wrong** | **23,230** | **76 %** |
+| one country on this map is fake | 9,764 | 57 % |
+| one US state is wrong, map | 5,097 | 51 % |
+| guess the country, hard flag quiz | 1,471 | 27 % |
+| one country is missing | 1,194 | 23 % |
+
+- **Our own Shorts get about 1,000 views each.** Maps with flags bring new channels 20 to 100 times as many. The best proof: CJ Atlas started on 20 December and has 5,500 subscribers and 4.23 million views with 23 Shorts, for example [One Flag In Africa Is WRONG Again](https://www.youtube.com/watch?v=3dzgQo6cFik) 301,926. Others: MapMaxing (2,670 subscribers) [Africa](https://www.youtube.com/watch?v=_-YbGZJXvok) 203,909 with 167 comments, Atlas Then (506) [Europe](https://www.youtube.com/watch?v=H3vf1FbWUrU) 162,443, Flag Thief (167, since 27 December) [Europe](https://www.youtube.com/watch?v=Tajyfl5F03c) 148,640, Plus One Ball (107) [One flag on this map is wrong](https://www.youtube.com/watch?v=fnJ7t5qrBqo) 128,970.
+- Related hits: Map Duel (703) [How Many Countries Fit in the Bermuda Triangle?](https://www.youtube.com/watch?v=fB4Q22jUGoQ) 1,448,360; Map Contest (9,070) [countries on the Sun](https://www.youtube.com/watch?v=Vi8ge2_4t4g) 1,876,117; Balls of the World [Asia against the rest](https://www.youtube.com/watch?v=zaVecT3GIrQ) 5,031,756; [I Cut the World in Half](https://www.youtube.com/watch?v=DjWVLR-zbsc) 401,349 with 4,426 comments (1,150 subscribers); [What If Every Border Was a Zipper?](https://www.youtube.com/watch?v=jWfOcr3lynE) 1,073,684 (322); [Can a TINY Country EAT the Whole World?](https://www.youtube.com/watch?v=rFcEw7dx3Gw) 1,559,860.
+- What 16 of these Shorts have in common (looked at the still pictures): one big question on top during the whole video, a counter or a bar, 13 to 25 seconds, a map or a scale with flags, three levels with a countdown of four seconds, the reason at the answer, and the last one is left for the comments.
+
+**Decided:** maps with flags are the main line for Shorts from 2 January. Our own twist, which none of them has: **the first letters of the wrong countries spell an animal**, so the last one can be solved by thinking, even by somebody who knows no flags (s140 Europe, s141 Asia, s142 Africa, s143 the Americas). First numbers on 3 January; then one or two a day if they beat the old Shorts. Next in the same engine: two countries swapped places, one country is missing, which one is bigger.
+
+---
+
 # Find the fake: one of these flags is wrong (1 Jan 2027, 19:15 UTC)
 Official search, channels with fewer than 20,000 subscribers; middle = half of the videos got more views than this.
 

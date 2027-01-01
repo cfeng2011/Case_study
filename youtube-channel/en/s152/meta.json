@@ -1,0 +1,21 @@
+{
+ "title": "USA vs Russia + Japan + Germany: Who Has More People? 🇺🇸 So CLOSE! #geography #population",
+ "description": "The closest fight so far: the USA on one side, Russia, Japan and Germany on the other. Guess first, then check. The area of every ball is its people, and the loser gets launched.\n\nSpoiler:\nUSA: 349,035,484\nRussia + Japan + Germany: 349,466,444 (Russia 143,394,457, Japan 122,427,730, Germany 83,644,257)\n\nCheck it yourself (Python):\n\nleft, right = 349_035_484, 349_466_444\nprint('USA' if max(left, right) == left else 'Russia + Japan + Germany', 'by', abs(left - right), 'people')\n\nThe difference is smaller than the people of one large city. It is an estimate for July 2026, and the USA is growing while the other three are shrinking, so in a year or two the USA wins.\n\nWho should fight next? Write it in the comments!\n\nNumbers: United Nations, World Population Prospects 2024, middle projection for July 1, 2026. Only the 195 countries count, no territories. Map: Natural Earth, equal-area.\n\nMore countries: the long videos on my channel, Gut vs Math.\n\nAnimation and physics made with code. Narration is an AI voice.\n\n#geography #population #countries #math #shorts",
+ "tags": [
+  "geography",
+  "population",
+  "who has more people",
+  "population comparison",
+  "countries",
+  "countryballs",
+  "country comparison",
+  "math",
+  "guess the answer",
+  "shorts",
+  "usa",
+  "russia",
+  "japan",
+  "germany"
+ ],
+ "chapters": {}
+}
