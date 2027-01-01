@@ -74,7 +74,7 @@ class SceneB(SceneA):
     def do_c10(s,c,t,a,b):
         z=W("n5","They",-.15); z2=W("n6","Wait",-.1); r=s.RUN[9]
         def more(c,t,r,xe,y,R):
-            C,px=r.view(t); w=W("n4","third",-.35); s.facts(c,t,20,214,490,[(w+.16*i,q,tx,nu,k) for i,(q,tx,nu,k) in enumerate((("in","1. INDIA","1,477 M","#FFFFFF"),("cn","2. CHINA","1,413 M","#FFFFFF"),(9,"3. THIS CHANNEL","533 M",GOLD),("us","4. USA","349 M","#FFFFFF")))],W("n5","But",-.05),34)
+            C,px=r.view(t); w=W("n4","third",-.35); s.facts(c,t,20,240,490,[(w+.16*i,q,tx,nu,k) for i,(q,tx,nu,k) in enumerate((("in","1. INDIA","1,477 M","#FFFFFF"),("cn","2. CHINA","1,413 M","#FFFFFF"),(9,"3. THIS CHANNEL","533 M",GOLD),("us","4. USA","349 M","#FFFFFF")))],W("n5","But",-.05),34)
             for q in("cn","in"):
                 x=EX+(r.x[q]-C)*px; Rr=r.r[q]*px; k=pop(t,z-.1,.3,.4)
                 if k>0 and x-Rr<1950: crown(c,min(x,1900.),G-2*Rr-6,170*k,1.,5*math.sin(t*3+(q=="in")))

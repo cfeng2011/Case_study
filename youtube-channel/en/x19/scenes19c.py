@@ -28,6 +28,14 @@ class SceneC(SceneB):
         Rc>4 and (s.king(c,"in",1640,Ri,t,look=(-.9,.35)),s.king(c,"cn",1180,Rc,t,look=(-.9,.4)))
         if u>0: [c.drawCircle(x-70-26*i,G-8-7*math.sin(t*5+i),9+3*(i%3),P("#FFFFFF",.8*(1-.16*i))) for i in range(6)]; c.drawOval(skia.Rect.MakeLTRB(x-.6*R,G-4,x+.6*R,G+8),P("#02040F",.3)); thing(c,10,x,G-R*(1+jolly),R,t,say=lp,look=(.9,-.3) if t>AT["o2"] else (.4,-.1),rot=6*math.sin(t*6)*(1-u))
         big(c,"ROUND 11",880,48,40,t,a+.1,b,GOLD,out=9); big(c,"ONE KITCHEN SPONGE",880,124,88,t,W("o2","An old",-.05),b,"#FFFFFF",out=16); s.medals(c,t,10); s.saynum(c,t,"L",690,x+.62*R,G-2*R-26,50,18); s.dash(c,t,2,[]); s.crew(c,t,gk_=dict(shock=.6,look=(.9,.2)) if t<AT["o2"] else dict(mood=.6))
+    SW={}
+    def swarm(s,k):
+        """a picture full of bacteria that are too small to count"""
+        if k not in s.SW:
+            f=surf(1600,1000); g=f.getCanvas(); g.clear(0); m,r=((5200,8.5),(15000,5.2),(38000,3.1))[k]; x=np.random.default_rng(1950+k).uniform(0,1,(m,4)); CO=[mixk(q,"#0B1030",z) for q in("#7CE08A","#FF9AC2","#8BC8FF","#FFD45E","#C69BFF") for z in(0.,.10)]
+            for j,(u,v,w,z) in enumerate(x): g.save(); g.translate(1600*u,1000*v); g.rotate(360*w); rr_=r*(.75+.5*z); rr(g,-rr_*1.1,-rr_*.6,2.2*rr_,1.2*rr_,rr_*.6,"#5B3608",.55); rr(g,-rr_,-rr_*.5,2*rr_,rr_,rr_*.5,CO[j%10]); k==0 and (g.drawCircle(.15*rr_,0,.17*rr_,P("#12162E")),g.drawCircle(.60*rr_,0,.17*rr_,P("#12162E"))); g.restore()
+            s.SW[k]=f.makeImageSnapshot()
+        return s.SW[k]
     def do_germs(s,c,t,a,b):
         """through the microscope: the bacteria double and double"""
         z0=W("o3","Scientists",-.15); z1=W("o3","In a piece",-.1); z2=W("o3","fifty",-.1); z3=AT["o4"]-.15; dive=ease((t-W("o3","But",-.1))/max(.3,z0-W("o3","But",-.1)))
@@ -35,13 +43,16 @@ class SceneC(SceneB):
             R=74*math.exp(math.log(30)*dive); fx,fy=460-.42*74,G-74+.52*74; xs=fx+(960-fx)*dive+.42*R; ys=fy+(470-fy)*dive-.52*R; draw(c,10,200+t*3,t); s.king(c,"in",1640,186*RK["in"]/RK["cn"],t,look=(-.9,.35)); s.king(c,"cn",1180,186,t,look=(-.9,.4)); thing(c,10,xs,ys,R,t,say=0.,look=(.2,.2)); big(c,"ONE SPONGE",880,124,92,t,AT["o3"]-.1,z0,"#FFFFFF",out=16); big(c,"LOOK CLOSER!",960,470,150,t,W("o3","look",-.1),z0,GOLD,out=22); s.crew(c,t); return
         c.drawRect(skia.Rect.MakeWH(1920,1080),rg_(960,470,1150,"#FFE58A","#E3A92E","#7A4E0E")); q=(t-z0)
         for i,(w,d,r) in enumerate(rnd(1911,46,(0,6.283),(0,1),(.5,1.))): k=((d+q*.035)%1.); D_=120+1250*k*k; rr_=26+150*k*k*r; X,Y=960+D_*math.cos(w),470+D_*.72*math.sin(w); el(c,X,Y,rr_,rr_*.72,"#8E5C12",.55); el(c,X+rr_*.10,Y+rr_*.10,rr_*.80,rr_*.56,"#5B3608",.7)
-        u=(t-z0)/(z2+.15-z0); dbl=10.*min(1.,max(0.,u))**1.15; N=2**dbl; n=min(1024,math.ceil(N-1e-6)); sc=1/math.sqrt(N/1.); rg=(165+440*min(1.,max(0.,u)))*sc
+        u=(t-z0)/(z2+.15-z0); D2=35.652*min(1.,max(0.,u))**2; dbl=min(10.,D2); N=2**dbl; n=min(1024,math.ceil(N-1e-6)); sc=1/math.sqrt(N/1.); rg=(165+440*dbl/10)*sc; far=ease((D2-10)/5.)      # what you see is what the number says, until there are too many to draw
         for i in reversed(range(n)):
-            born=math.log2(i+1) if i else 0.; g=min(1.,(dbl-born)*3+.15) if i else 1.; w=i*2.39996; d=rg*1.62*math.sqrt(i+.0); X,Y=960+1.18*d*math.cos(w)+rg*.10*math.sin(t*5+i),452+.84*d*math.sin(w)+rg*.08*math.cos(t*6+i); r=rg*.80*g
+            born=math.log2(i+1) if i else 0.; g=(min(1.,(dbl-born)*3+.15) if i else 1.)*(1-.45*far); w=i*2.39996; d=rg*1.62*math.sqrt(i+.0); X,Y=960+1.18*d*math.cos(w)+rg*.10*math.sin(t*5+i),452+.84*d*math.sin(w)+rg*.08*math.cos(t*6+i); r=rg*.80*g
             if not(-60<X<1980 and -60<Y<1140) or r<1.2: continue
             if r>13: germ(c,X,Y,r,t,i,1.,(i*47)%360 if r<60 else 20*math.sin(t*2))
             else: col=("#7CE08A","#FF9AC2","#8BC8FF","#FFD45E","#C69BFF")[i%5]; c.save(); c.translate(X,Y); c.rotate((i*47)%360+14*math.sin(t*4+i)); box(c,-r*1.1,-.55*r,2.2*r,1.1*r,mixk(col,"#0B1030",.3),1,r*.55); box(c,-r,-.5*r,2*r,.92*r,col,1,r*.46); c.drawCircle(.15*r,-.05*r,.16*r,P("#12162E")); c.drawCircle(.60*r,-.05*r,.16*r,P("#12162E")); c.restore()
-        cnt=1 if u<=0 else int(round(2**(35.65*min(1.,u)**1.1))) if u<1 else 54000000000; cnt=min(cnt,54000000000); wd=430+27*len(f"{cnt:,}"); 
+        for k_,(a_,w_) in enumerate(((10.,4.),(14.,5.),(19.,6.))):      # thousands, then millions
+            q_=ease((D2-a_)/w_)
+            if q_>0: im=s.swarm(k_); z_=1.25-.25*ease((D2-a_)/(w_+3)); c.save(); c.translate(960,452); c.scale(z_,z_); c.drawImageRect(im,skia.Rect.MakeXYWH(-1200,-750,2400,1500),SM,skia.Paint(Alphaf=q_)); c.restore()
+        cnt=54000000000 if u>=1 else int(2**D2+1e-6); wd=430+27*len(f"{cnt:,}"); 
         if t<z3: rr(c,960-wd/2,30,wd,150,34,"#0A1030",.88); text(c,f"{cnt:,}",960,120,92,GOLD if u>=1 else "#FFFFFF",1,900); text(c,"BACTERIA" if cnt>1 else "BACTERIUM",960,163,36,"#C9F7D2",1,900)
         k=pop(t,z1,.25,.15); 
         if k>0 and t<z3: c.save(); c.translate(330,470); c.scale(k,k); rr(c,-270,-230,540,460,34,"#0A1030",.90); rr(c,-270,-230,540,460,34,"#FFFFFF",.35,3); finger(c,-96,-40,150); cube19(c,98,72,104,t); labf(c,"1 cm³",112,112,50,"#FFFFFF",1.); text(c,"AS SMALL AS YOUR FINGERTIP",0,-176,29,GOLD,1,900); c.restore()
@@ -56,7 +67,12 @@ class SceneC(SceneB):
             draw(c,10,200+t*3,t); xc,xi=EX+(r.x["cn"]-C)*px,EX+(r.x["in"]-C)*px; Rc,Ri=r.r["cn"]*px,r.r["in"]*px; f=ease((t-a-.3)/.5); R=74*math.exp(math.log(340/74)*z); x=460+(EX+(E-C)*px-460)*z
             for q,x0,x1,R0,R1 in(("in",1640,xi,186*RK["in"]/RK["cn"],Ri),("cn",1180,xc,186.,Rc)): RR=math.exp(math.log(R0)+(math.log(R1)-math.log(R0))*z); X=x0+(x1-x0)*z; ball(c,IX9[q],X,G-RR,RR,t,fear=f,mood=1-1.6*f,look=(-.9,-.5*f),say=.6*f); f<.5 and crown(c,X,G-2*RR-4-260*f*f,RR*.98,1-2*f,40*f)
             c.drawOval(skia.Rect.MakeLTRB(x-.6*R,G-4,x+.6*R,G+8),P("#02040F",.3)); thing(c,10,x,G-R,R,t,say=lips(t,"L"),look=(.8,.3),sx=1+.05*math.sin(t*26)*(1-z),sy=1-.05*math.sin(t*26)*(1-z)); xe,y=x,G-R
-        else: xe,y,R=s.stage(c,t,r,area=False,land=10)
+        else:
+            N_,B_=words.knock(); q0=T1-B_; L=[(q0+q,m) for q,m in N_]; lk=[t-q for q,_ in L if 0<=t-q<.5]; e_=math.exp(-9*lk[-1])*math.cos(22*lk[-1]) if lk else 0.
+            xe,y,R=s.stage(c,t,r,area=False,land=10,eater=dict(sx=1+.06*e_,sy=1-.08*e_)); D_=(0.,1.,1.5,2.,3.)
+            for i,(q,m) in enumerate(L):      # "Shave and a Haircut": five notes over the sponge, then two bites
+                g=pop(t,q,.16,.25)*(1-ease((t-T1-.02)/.12))
+                if g>0: k=1+.35*math.exp(-8*(t-q)); X,Y=1100+560*D_[i]/3.,540-24*(m-67); c.save(); c.translate(X,Y); c.scale(1.35*g*k,1.35*g*k); c.rotate(8*math.sin(t*9+i)); z=i in(1,2); [(c.drawOval(skia.Rect.MakeLTRB(-25,-18,25,18),P(col,1,w) if w else P(col)),c.drawLine(22,-4,22,-92,P(col,1,10+w)),z and c.drawLine(22,-90,50,-62,P(col,1,10+w))) for col,w in(("#0A1030",12),(GOLD,0))]; c.restore()
         s.title(c,t,10,a,a+.05,b); s.medals(c,t,10); s.saynum(c,t,"L",1290,xe+.86*R,max(440.,y-.25*R),54,22,x0=980.); s.dash(c,t,2,r.ch); s.crew(c,t,gk_=dict(shock=.8,mood=-.6) if t>a+.5 else {})
     def do_zero(s,c,t,a,b):
         r=s.R11; xe,y,R=s.stage(c,t,r,names=False,area=False,land=10,eater=dict(look=(.5,-.1))); n_=W("o6","Nobody",-.1); big(c,"0 COUNTRIES LEFT",1440,410,90,t,n_,b,RED,out=17,rot=-3); bu=(t-n_-1.15)
