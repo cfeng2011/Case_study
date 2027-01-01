@@ -2,6 +2,7 @@
 import sys,os; D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D+"/../b3")
 from real import *
 class S83(Real):
+    SUBT="alln"
     CUT=(("thick","end"),)
     BEATS=dict(nine=("q","Nine pegs"),one=("q","one string"),can=("q","Can you touch"),stay=("a","Stay inside"),miss=("a","miss one"),dont=("a","So don't"),start=("a","Start here"),past=("a","go past"),down=("a","Then down"),nxt=("a","past the next"),back=("a","Back to"),up=("a","And up"),alln=("w","All nine"),nobody=("w","Nobody"),thick=("x","And because"),three=("x","even three"))
     THINK=2.4; HOLD={"a":.55,"w":.25,"x":1.8}; DISP=[("Nine pegs, one string","9 pegs, 1 string"),("all nine pegs with","all 9 pegs with"),("four straight lines","4 straight lines"),("All nine pegs, four lines","All 9 pegs, 4 lines"),("even three lines","even 3 lines")]

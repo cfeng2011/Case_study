@@ -2,6 +2,7 @@
 import sys,os; D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D+"/../b3")
 from real import *
 class S91(Real):
+    SUBT="neither"
     CUT=(("so","end"),); FY=175
     BEATS=dict(drill=("q","Drill a hole"),tall=("q","so that a ring"),now=("q","Now do the same"),earth=("q","with the whole"),which=("q","Which ring"),neither=("a","Neither"),both=("a","Both rings"),bigger=("w","The bigger"),thinner=("w","but also"),real_=("w","The Earth's"),atom=("w","and thinner"),so=("x","So only"),same=("x","always"))
     HOLD={"a":1.1,"w":1.7,"x":1.4}; DISP=[("a ring two inches high","a ring 2 inches high"),("two inches high:","2 inches high:")]

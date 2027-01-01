@@ -3,6 +3,7 @@ import sys,os; D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D
 from real import *
 ROLL=4.3; CH=("3/2","3","6","9/2","9")
 class S97(Real):
+    SUBT="four"
     CUT=(("why","end"),); FY=-1130
     BEATS=dict(all5=("q","All five"),big=("q","A circle rolls"),turns=("q","How many times"),watch=("a","Let's count"),four=("w","Four turns"),list_=("w","And four"),took=("w","Three hundred"),three_=("w","Three of them"),why=("x","Why four"),color=("x","Every color"),dist=("x","So that's"),going=("x","And just"))
     HOLD={"a":4.15,"w":1.5,"x":1.6}; DISP=[("Three hundred thousand","300,000")]

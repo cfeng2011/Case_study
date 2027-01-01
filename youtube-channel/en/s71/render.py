@@ -2,6 +2,7 @@
 import sys,os; D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D+"/../b3")
 from real import *
 class S71(Real):
+    SUBT="wood"
     CUT=(("wood","dinner"),)
     BEATS=dict(friends=("q","Three friends"),fourth=("q","But a fourth"),turn=("q","Can you turn"),square=("q","a square"),three=("q","with just"),yes=("a","Yes"),long=("a","One long"),short=("a","Two short"),short2=("a","square onto"),hinges=("a","three hinges"),swing=("a","And swing"),wood=("w","Same wood"),four=("w","four pieces"),nothing=("w","nothing left"),only=("w","Could it"),pieces3=("w","only three"),years=("w","over a hundred"),proof=("x","The proof"),y2024=("x","twenty"),no=("x","no",.02),dinner=("x","Dinner"))
     HOLD={"a":1.05,"w":.05,"x":1.9}; DISP=[("just three cuts","just 3 cuts"),("three hinges","3 hinges"),("four pieces","4 pieces"),("only three pieces","only 3 pieces"),("over a hundred years","over 100 years"),("twenty twenty-four","2024")]

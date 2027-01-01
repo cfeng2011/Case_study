@@ -5,6 +5,7 @@ import real
 LV=dict(EASY="#63D471",MEDIUM="#FFD23F",HARD="#FF9A3D",EXTREME="#FF5C5C",IMPOSSIBLE="#C77DFF")
 class Wide:
     """goes before the class of the Short: class P1(Wide,S72)"""
+    SUB=""
     SRC=""; NR=1; OF=12; CUT=(); LEVEL="EASY"; THINK=4.; PW=1440; PH=810; ZOOM=2.12; SX=-.07; SY=.061; TK=.84; LG=(.55,.20)
     def __init__(s,d):
         super().__init__(d); s.W,s.H=1920,1080; lib.W,lib.H=1920,1080; f=os.path.basename(os.path.dirname(d)); s.name=f+"_"+os.path.basename(d); s.out=f"{WD}/{f}/{os.path.basename(d)}"; s.pl=s.out+"/plates"; s.scene=f"{EN}/{s.SRC}/scene.py" if s.SRC else d+"/scene.py"; s.ENV=dict(WIDE=str(s.ZOOM),WIDEX=str(s.SX),WIDEY=str(s.SY)); s._T=[]

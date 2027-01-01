@@ -5,6 +5,7 @@ R=1.86; P0=(.27,.90); A0=math.radians(11)
 def rho(f): b=P0[0]*np.cos(f)+P0[1]*np.sin(f); return -b+np.sqrt(b*b+R*R-P0[0]**2-P0[1]**2)
 def share(i): f=np.linspace(A0+i*math.pi/4,A0+(i+1)*math.pi/4,4001); y=rho(f)**2/2; return float(((y[1:]+y[:-1])/2*np.diff(f)).sum())/(math.pi*R*R)
 class S90(Real):
+    SUBT="yes"
     CUT=(("works","end"),)
     BEATS=dict(cut=("q","Somebody cut"),eight=("q","Eight slices"),two=("q","Can two people"),yes=("a","Yes"),turns=("a","Just take"),you=("a","One for you"),around=("a","all the way"),same=("w","And you both"),cheese=("w","The same amount"),crust=("w","and even"),works=("x","It works"),equal=("x","as long as"))
     HOLD={"a":1.75,"w":1.6,"x":1.5}; DISP=[("Eight slices","8 slices"),("Can two people","Can 2 people")]

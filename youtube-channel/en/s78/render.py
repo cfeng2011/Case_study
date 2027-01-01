@@ -2,6 +2,7 @@
 import sys,os; D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D+"/../b3")
 from real import *
 class S78(Real):
+    SUBT="now"
     CUT=(("two","end"),)
     BEATS=dict(seven=("q","Seven nights"),chain=("q","All you have"),links=("q","seven links"),pay=("q","and you pay"),cutq=("q","But you may"),which=("q","Which one"),third=("a","The third"),now=("a","Now you have"),two2=("a","two links"),four=("a","and four"),n1=("a","Night one"),n2=("a","Night two"),back=("a","and take the"),n3=("w","Night three"),n4=("w","Night four"),back4=("w","and take the"),every=("w","One, two"),upto=("w","up to seven"),two=("x","With two"),stay=("x","you could"))
     HOLD={"a":.25,"w":1.0,"x":1.5}; DISP=[("Seven nights","7 nights"),("seven links","7 links"),("cut just one link","cut just 1 link"),("have one link","have 1 link"),("two links","2 links"),("and four","and 4"),("Night one","Night 1"),("Night two","Night 2"),("Night three","Night 3"),("Night four","Night 4"),("give the four","give the 4"),("One, two, and four","1, 2, and 4"),("up to seven","up to 7"),("two cuts","2 cuts"),("twenty-three nights","23 nights")]

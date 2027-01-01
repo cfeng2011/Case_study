@@ -2,6 +2,7 @@
 import sys,os; D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D+"/../b3")
 from real import *
 class S79(Real):
+    BY=455; SUBT="hexa"
     ENV={"DNP":"ACCURATE"}
     CUT=(("why","full"),)
     BEATS=dict(cutq=("q","Can you cut"),hexq=("q","so that the"),stand=("a","Stand it"),aim=("a","Now aim"),through=("a","and cut"),hexa=("a","A perfect"),why=("w","Why six"),knife=("w","The knife"),all6=("w","all six sides"),leaves=("w","and leaves"),equal=("w","And all six"),full=("x","A cube"),but=("x","But there's"),hiding=("x","hiding"))

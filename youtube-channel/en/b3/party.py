@@ -192,3 +192,13 @@ def garden(hgt,size=9.,n=150,sky="#9CD2FF",seed=3,trees=True,y1=5.5):
         if math.hypot(x,y)<3.0: continue
         z=hgt(x,y); c=pc[i%3]; r=rg.uniform(.07,.11); [ball("pl",(x+r*1.1*math.cos(b),y+r*1.1*math.sin(b),z+.12),r*.75,c,8,(1,1,.35)) for b in np.arange(5)*math.tau/5]; ball("pm",(x,y,z+.14),r*.55,ye,8)
     return z0
+class Glove:
+    """a white cartoon hand that points down; origin at the tip of the finger"""
+    def __init__(s,sleeve="#F2404F",r=.185,long=0.):
+        """long: how much longer the finger is"""
+        w=mat("glove","#FFFFFF",.75,sheen=.3,spec=.25); c=mat("slv"+sleeve,sleeve,.85,sheen=.3); P_=[]
+        def rod(a,b,r_): P_.append(mesh("rod",*tube([a,b],r_,18),w)); P_.extend([ball("rk",a,r_,w,22),ball("rk",b,r_,w,22)])
+        rod((0,0,r-long),(0,0,1.45),r); P_.append(ball("palm",(.40,.03,1.74),.70,w,36,(1.,.62,.84)))
+        for p,q in(((.34,-.16,1.50),(.34,-.34,1.20)),((.64,-.14,1.52),(.64,-.32,1.24)),((.92,-.10,1.60),(.90,-.26,1.34))): rod(p,q,.20)
+        rod((.02,-.30,1.86),(.40,-.50,1.60),.165); P_+=[lathe("wr",[(0,2.05),(.40,2.05),(.42,2.6),(0,2.6)],w,30)]; P_[-1].location=(.40,0,0); k=ring("cuff",.46,.13,w,40,12); k.location=(.40,0,2.38); P_.append(k); l=lathe("slv",[(0,2.5),(.62,2.5),(.66,2.58),(.72,10),(0,10)],c,40); l.location=(.40,0,0); P_.append(l); s.g=group("glove",P_); s.long=long
+    def pose(s,at,rot=(0,0,0),on=True): s.g.location=Vector(at)+Vector((0,0,s.long)); s.g.rotation_euler=rot; [show(o,on) for o in s.g.children]

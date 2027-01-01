@@ -2,6 +2,7 @@
 import sys,os; D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D+"/../b3")
 from real import *
 class S74(Real):
+    SUBT="five"
     CUT=(("two","off"),)
     BEATS=dict(eight=("q","Eight matches"),swim=("q","And it's"),can=("q","Can you"),just=("q","by moving"),m1=("a","This one"),m2=("a","And this"),m3=("a","Now the last"),five=("w","Five matches"),now=("w","But now"),two=("w","Could you"),no=("w","No."),off=("x","And off"),bye=("x","Bye bye"))
     HOLD={"a":.75,"w":.05,"x":1.1}; DISP=[("moving just three matches","moving just 3 matches"),("Eight matches make","8 matches make"),("Five matches never","5 matches never"),("with only two?","with only 2?")]

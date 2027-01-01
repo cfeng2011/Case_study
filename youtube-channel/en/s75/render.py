@@ -2,6 +2,7 @@
 import sys,os; D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D+"/../b3")
 from real import *
 class S75(Real):
+    SUBT="elev"
     CUT=(("why","pieces"),)
     BEATS=dict(four=("q","Four straight"),most=("q","What's the most"),opts=("q","Six, eight"),o2=("q","eight, or"),o3=("q","eleven?"),usual=("a","Eight is"),watch=("a","But watch"),c1=("a","One cut"),c2=("a","Two cuts"),n2=("a","two pieces"),n4=("a","four."),c3=("a","The third"),sev=("a","seven!"),c4=("a","And the fourth"),elev=("a","Eleven!"),why=("w","Why?"),x3=("w","crosses three"),run4=("w","runs through"),split=("w","And it splits"),pieces=("x","Eleven pieces"),three=("x","But three"))
     HOLD={"a":.55,"w":.10,"x":1.6}; DISP=[("Four straight cuts","4 straight cuts"),("Six, eight, or eleven?","6, 8, or 11?"),("One cut, two pieces.","1 cut, 2 pieces."),("Two cuts, four.","2 cuts, 4."),("seven!","7!"),("Eleven!","11!"),("crosses three lines","crosses 3 lines"),("through four pieces","through 4 pieces"),("Eleven pieces for eleven friends","11 pieces for 11 friends")]

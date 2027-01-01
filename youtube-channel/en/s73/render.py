@@ -2,6 +2,7 @@
 import sys,os; D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D+"/../b3")
 from real import *
 class S73(Real):
+    SUBT="n4"
     CUT=(("twice","stuck"),)
     BEATS=dict(six=("q","Six"),four=("q","Four equal"),can=("q","Can you"),flat=("a","Flat on"),nine=("a","nine"),nobody=("a","But nobody"),bottom=("a","Three on"),up=("a","And three"),n1=("a","One,"),n2=("a","two,"),n3=("a","three,"),n4=("a","four!"),twice=("w","Now every"),side=("w","it's the side"),sixm=("w","Six matches"),twelve=("w","twelve sides"),enough=("w","Exactly"),stuck=("x","Stuck on"),godim=("x","Go up"))
     HOLD={"a":.35,"w":.1,"x":1.5}; DISP=[("Six matches. Four equal","6 matches. 4 equal"),("Six matches, twelve sides","6 matches, 12 sides"),("you'd need nine","you'd need 9"),("enough for four","enough for 4")]

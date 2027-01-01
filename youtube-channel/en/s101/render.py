@@ -2,6 +2,7 @@
 import sys,os; D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D+"/../b3")
 from real import *
 class S101(Real):
+    SUBT="done"
     ENV={"DNP":"ACCURATE"}
     BEATS=dict(three_=("q","Three full"),empt=("q","three empty"),alter=("q","Make them"),fe=("q","full, empty, full"),only=("q","But you may"),take=("a","Take the"),into=("a","and pour it"),back=("w","Put it"),done=("w","and that"),count=("w","Full, empty"))
     HOLD={"a":1.1,"w":1.6}; THINK=2.6

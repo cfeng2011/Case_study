@@ -49,6 +49,16 @@ class Real(Show):
         A=[(p,j%2) for j,p in enumerate(s.FOLLOW.split("*")) if p]; f=50; w=sum(tw(p,f) for p,_ in A); c.save(); c.translate(540,s.CAPY+s.FY); c.scale(g,g); rr(c,-w/2-34,-44,w+68,84,42,"#0B142B",.82); X=-w/2
         for p,h in A: text(c,p,X,17,f,YEL if h else "#FFFFFF",1,800,"l"); X+=tw(p,f)
         c.restore()
+    SUB="Guessed right?"; SUBT=""; BY=0; TY=372      # the button after the answer (SUBT: the beat at which the answer is out), at the height of the timer or at BY; SUB="" for none
+    def cutt(s,t):
+        """the time in the finished Short, after the cuts"""
+        from bisect import bisect_left as B
+        return B(s.F,int(t*FPS+1e-6))/FPS
+    def button(s,c,t):
+        """right after the answer, when people know if their guess was right: a subscribe button"""
+        t,t0=s.cutt(t),s.cutt(s.b[s.SUBT]+.35 if s.SUBT else s.go+1.25); g=pop(t,t0,.3)*(1-sm(t,t0+2.85,.2))
+        if g<=0 or not s.SUB: return
+        f=44; w0=tw(s.SUB,f); w1=tw("Subscribe",f-2)+56; w=w0+w1+74; c.save(); c.translate(540,(s.BY or s.TY)+6); c.scale(g,g); rr(c,-w/2,-47,w,94,47,"#0B142B",.88); text(c,s.SUB,-w/2+34,15,f,"#FFFFFF",1,800,"l"); k=1+.10*math.sin(math.pi*min(1,max(0,(t-t0-.85)/.35))); c.translate(w/2-15-w1/2,0); c.scale(k,k); rr(c,-w1/2,-33,w1,66,33,"#E5122B"); text(c,"Subscribe",0,15,f-2,"#FFFFFF",1,800,"c"); c.restore()
     def extra_sound(s): return s.sounds()
     # ---- pictures from Blender
     def beats(s): os.makedirs(s.out,exist_ok=True); json.dump(s.b,open(s.out+"/beats.json","w"),indent=0); return s.out+"/beats.json"
@@ -94,10 +104,10 @@ class Real(Show):
         for cc,ww,aa in(("#05080F",w+15,.8*a),(col,w,a)):
             p=skia.Path(); p.moveTo(x0,y0); p.lineTo(x1-ux*3,y1-uy*3); p.moveTo(x1-ux*h-uy*h*.8,y1-uy*h+ux*h*.8); p.lineTo(x1,y1); p.lineTo(x1-ux*h+uy*h*.8,y1-uy*h-ux*h*.8); c.drawPath(p,P(cc,aa,ww))
     def timer(s,c,t,y,w=560):
-        u=(t-s.cd)/s.THINK
+        s.TY=y; u=(t-s.cd)/s.THINK
         if 0<=u<1: rr(c,540-w/2-6,y-6,w+12,30,15,"#05080F",.7); rr(c,540-w/2,y,w,18,9,"#33467F"); rr(c,540-w/2,y,max(18,w*(1-u)),18,9,YEL if u<.7 else RED)
     def frame(s,c,t):
-        im,s._A=s.plate(t); c.drawImageRect(im,skia.Rect.MakeWH(s.W,s.H),skia.SamplingOptions(skia.CubicResampler.Mitchell())); s.draw(c,s.letter(t)); s.captions(c,t,540,s.CAPY,s.CS); s.follow(c,t)
+        im,s._A=s.plate(t); c.drawImageRect(im,skia.Rect.MakeWH(s.W,s.H),skia.SamplingOptions(skia.CubicResampler.Mitchell())); s.draw(c,s.letter(t)); s.captions(c,t,540,s.CAPY,s.CS); s.button(c,t); s.follow(c,t)
     def draw(s,c,t): pass
     # ---- film
     def chunk(s,i,a,b,out):

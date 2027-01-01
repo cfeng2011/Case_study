@@ -2,6 +2,7 @@
 import sys,os; D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D+"/../b3")
 from real import *
 class S86(Real):
+    SUBT="wins"
     CUT=(("narrow","end"),)
     BEATS=dict(large=("q","One large"),two=("q","or two"),price=("q","Same price"),which=("q","Which deal"),check=("q","You can check"),three=("q","three cuts"),cutt=("a","Cut every"),take=("a","Now take"),put=("a","and put"),tri=("a","so that they"),look=("w","Look at"),wider=("w","It's wider"),wins=("w","So the large"),pyt=("w","That's Pythagoras"),narrow=("x","If the corner"),takem=("x","take the two"),exact=("x","And if it"),same=("x","both deals"))
     THINK=2.0; HOLD={"a":.45,"w":.8,"x":1.6}; DISP=[("One large pizza, or two medium","1 large pizza, or 2 medium"),("just three cuts","just 3 cuts"),("take the two medium","take the 2 medium"),("take one half","take 1 half")]

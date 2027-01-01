@@ -34,10 +34,11 @@ Mission: let people see where their gut goes wrong, and let them check it themse
 ### 3D puzzles
 | Group | Shorts |
 |---|---|
-| Cut and fit | s69 blanket with a hole, s70 two blankets, s71 triangle table, s80 cross, s85 star with one cut, s79 cube to hexagon, s95 brownie |
+| Cut and fit | s69 blanket with a hole, s70 two blankets, s71 triangle table, s80 cross, s85 star with one cut, s79 cube to hexagon, s95 brownie, s99 pack 17 blocks |
 | Share fairly | s72 cake in 8, s75 pizza with 4 cuts, s84 cake for 7, s86 pizza deal, s90 pizza off center, s92 cake with a hole |
-| Looks impossible | s76 linked bagel, s77 free chocolate, s81 one more can, s87 cube through cube, s88 Möbius ring, s89 square wheels, s91 orange and Earth, s93 donut, s94 paper roll |
-| Matches, pegs, glasses | s73 six matches, s74 fish, s78 gold links, s82 half-filled glasses, s83 nine pegs |
+| Looks impossible | s76 linked bagel, s77 free chocolate, s81 one more can, s87 cube through cube, s88 Möbius ring, s89 square wheels, s91 orange and Earth, s93 donut, s94 paper roll, s96 drill a square hole, s97 SAT circle, s98 wobbly table |
+| Matches, pegs, glasses | s73 six matches, s74 fish, s78 gold links, s82 half-filled glasses, s83 nine pegs, s101 six glasses |
+| Physics | s100 mirror, s102 finger in the water |
 
 ### Numbers so far
 | When | What |
@@ -62,6 +63,10 @@ All paths below `en/`. Folder names: `qNN` quiz, `epNN` single topic, `sNN` Shor
 - A Short has `script.json`, `scene.py` (`build()` once, `pose(t)` for every picture, moments from `Q("beat")`) and `render.py` (a class from `real.py`: `BEATS` ties moments to spoken words, `HOLD` adds pauses, `CUT` leaves passages out, `draw` the lettering, `sounds` the noises). `anchor(name, place)` in the scene tells the lettering where things are on screen. A beat must not have the name of a method or attribute of the class.
 - Order of work: `record.sh 1.06 NAME`, `render.py beats`, a few test pictures (`render.py frames …`), look, fix, then `render.py video`. About 20 minutes for a Short on 4 cores: Cycles with 4 samples and a denoiser at 810×1440, `between.py` computes the easy pictures in between, `real.py` adds lettering and sound at 1440×2560.
 - Delete `$WORK/NAME/plates` when a scene has changed.
+- **Look at a finished picture at full size** before a Short goes into the queue, with the eyes on everything that touches: wheels on the road, a hand near a glass, legs on the ground. Small test pictures hide it (s89: the wheels hovered over the flat road; s102: the fist touched the glass it must not touch). Better still, compute the gap and print it.
+- After the answer a small "Guessed right? Subscribe" button pops up for 2.9 seconds (`SUBT` is the beat at which the answer is out, `BY` its height if the title has two lines). Since 1 Jan; compare subscribers per 1,000 views with the Shorts before it.
+- `party.garden()` is the lawn for outdoor scenes, `party.Glove` the pointing hand, `squares.cpp` packs squares into the smallest box. The denoiser runs with `DNP=ACCURATE` (4% slower, no speckles on glass).
+- `$WORK` queue: a list of names, one job after the other; plates first, then the film. A script section must end with a full stop, question mark or exclamation mark, or the voice swallows its end.
 - Everything shown must be counted or computed in the scene itself (the 13 donut pieces are counted by the program, the two cake halves are measured). Snippets and titles are in `b3/meta3d.py`.
 - The film: `x01/film.py` reuses the scenes in wide format (`WIDE=1`), part by part, then `join`. `x01/meta.py`, `x01/thumb.py`.
 

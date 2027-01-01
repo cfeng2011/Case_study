@@ -3,6 +3,7 @@ import sys,os; D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D
 from real import *
 P=json.load(open(D+"/p17.json")); M_=P["messy"]
 class S99(Real):
+    SUBT="looks"
     CUT=(("why","end"),)
     BEATS=dict(sev=("q","Seventeen"),neat=("q","In neat rows"),smaller=("q","Do they fit"),yes=("a","Yes!"),looks=("a","But it looks"),only=("w","only four point"),since=("w","And since"),beat=("w","Can you"),why=("x","Why so"),row5=("x","no row of"),four4=("x","And four rows"),last=("x","So the last"))
     HOLD={"a":1.5,"w":1.7,"x":1.6}; DISP=[("Seventeen blocks.","17 blocks."),("four point six eight wide","4.68 wide"),("five blocks wide","5 blocks wide"),("only sixteen","only 16")]

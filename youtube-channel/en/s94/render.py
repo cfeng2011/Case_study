@@ -2,6 +2,7 @@
 import sys,os; D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D+"/../b3")
 from real import *
 class S94(Real):
+    SUBT="wave_"
     CUT=(("pure","end"),)
     BEATS=dict(cut=("q","Cut a roll"),angle=("q","at an angle"),now=("q","Now unroll"),edge_=("q","What does"),what=("q","the edge look"),wave_=("a","It's a wave"),perf=("a","A perfect"),knife_=("w","The knife"),round_=("w","but the paper"),up=("w","So the edge"),pure=("x","It's the same"))
     HOLD={"a":2.3,"w":1.9,"x":1.6}

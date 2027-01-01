@@ -2,6 +2,7 @@
 import sys,os; D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D+"/../b3")
 from real import *
 class S92(Real):
+    SUBT="both"
     CUT=(("wher","end"),)
     BEATS=dict(some=("q","Somebody"),took=("q","took a piece"),can=("q","Can you split"),cut1=("q","just one"),mid=("a","Find the middle of the whole"),mid2=("a","Find the middle of the missing"),cutt=("a","Now cut"),both=("a","through both"),every=("w","Every line"),lost=("w","So both sides"),keep=("w","and both sides"),wher=("x","It works"))
     HOLD={"a":1.5,"w":1.5,"x":1.4}; DISP=[("just one straight cut","just 1 straight cut")]

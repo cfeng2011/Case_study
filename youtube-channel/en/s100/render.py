@@ -2,6 +2,7 @@
 import sys,os; D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D+"/../b3")
 from real import *
 class S100(Real):
+    SUBT="no"
     CUT=(("why","end"),); FY=-1125
     BEATS=dict(you=("q","You see"),green=("q","down to the"),back=("q","Now you take"),more=("q","Do you see"),no=("a","No!"),still=("w","It's still"),far=("w","no matter"),half=("w","To see all"),tall=("w","half as tall"),try_=("w","Go and"),why=("x","Here's why"),feet=("x","You see your"),stays=("x","And halfway"))
     HOLD={"a":1.2,"w":1.7,"x":1.6}

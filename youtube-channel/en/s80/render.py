@@ -3,6 +3,7 @@ import sys,os; D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D
 from real import *
 import numpy as np
 class S80(Real):
+    BY=455; SUBT="perfect"
     CUT=(("both","little"),)
     BEATS=dict(raining=("q","It's raining"),hole=("q","The hole"),only=("q","but the only"),board=("q","is a cross"),fix=("q","Can you fix"),cut1=("a","Cut from"),cut2=("a","right across"),four=("a","Four pieces"),push=("a","Now push"),perfect=("w","A perfect"),both=("w","Both cuts"),exact=("w","and exactly"),little=("x","Five little"),big=("x","one big"),dry=("x","And everybody"))
     HOLD={"a":.75,"w":.35,"x":1.75}; DISP=[("two straight cuts","2 straight cuts"),("Four pieces","4 pieces"),("Five little squares","5 little squares"),("one big square","1 big square")]

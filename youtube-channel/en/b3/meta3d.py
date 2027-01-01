@@ -346,6 +346,14 @@ for a in range(6):                      # pour glass a into glass b
             g[a], g[b] = 0, 1
             if g == goal: print("pour", a + 1, "into", b + 1)
 ""","There's exactly one way, and it works with 5 full and 5 empty glasses, too: then you have to touch two.",["glass puzzle","bar trick","riddle"],"#puzzle #riddle #math #shorts"),
+"s102":("Dip a finger in the water without touching the glass: does the scale tip? #physics #science",
+"Two glasses of water, perfectly balanced. Nobody touches the glass, and nobody spills a drop. But the scale still tips.",
+"""from math import pi
+finger_radius, depth = 0.8, 5              # centimeters
+volume = pi * finger_radius ** 2 * depth   # water that has to make room
+print("your finger makes room for itself:", round(volume, 1), "cubic centimeters")
+print("the kitchen scale shows", round(volume, 1), "grams more")
+""","Archimedes: the water pushes your finger up with the weight of the water it replaces. And whatever pushes up gets pushed down just as hard. The water also rises a little, so the bottom of the glass feels it.\\n\\nTry it: put a cup of water on a kitchen scale, press tare, dip in a finger.",["buoyancy","archimedes","balance puzzle"],"#physics #science #experiment #shorts"),
 }
 if __name__=="__main__":
     for k in sys.argv[1:] or M:

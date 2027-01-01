@@ -2,6 +2,7 @@
 import sys,os; D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D+"/../b3")
 from real import *
 class S84(Real):
+    SUBT="equal"
     CUT=(("works","end"),)
     BEATS=dict(can=("q","Can you cut"),seven=("q","for seven"),frost=("q","and the same amount"),dont=("a","Don't measure"),meas=("a","Measure the edge"),walk_=("a","Walk once"),split=("a","and split"),cutt=("a","Now cut"),some=("w","Some pieces"),dont2=("w","and some"),equal=("w","But they"),height=("w","Same height"),same=("w","same length"),so=("w","So, same"),works=("x","It works"),five=("x","five"),nine=("x","nine"),tw=("x","twenty-three"),just=("x","Just split"))
     HOLD={"a":1.35,"w":.35,"x":1.5}; DISP=[("fairly for seven people","fairly for 7 people"),("into seven equal parts","into 7 equal parts"),("for five, nine, or twenty-three people","for 5, 9, or 23 people")]

@@ -2,6 +2,7 @@
 import sys,os; D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D+"/../b3")
 from real import *
 class S72(Real):
+    SUBT="eight"
     CUT=(("cuts","end"),)
     BEATS=dict(guests=("q","Eight guests"),can=("q","Can you"),eq=("q","eight equal"),three=("q","just three"),one=("a","One."),two=("a","Two."),four=("a","four pieces"),trick=("a","And now"),side=("a","from the side"),eight=("a","Eight equal"),wait=("w","But wait"),half=("w","Only half"),fair=("w","So, the"),line=("w","Line the"),once=("w","And cut once"),cuts=("x","Three cuts"),b2=("x","Two,"),b4=("x","four,"),b8=("x","eight."),every=("x","Every cut"))
     HOLD={"a":.30,"w":.85,"x":1.4}; DISP=[("eight equal pieces, with","8 equal pieces, with"),("just three straight cuts","just 3 straight cuts"),("four pieces.","4 pieces."),("Three cuts, eight happy","3 cuts, 8 happy")]
