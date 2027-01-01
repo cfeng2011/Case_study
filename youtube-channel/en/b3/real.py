@@ -5,7 +5,11 @@ import sys,os,json,subprocess,math,time,types
 EN=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path[:0]=[EN,EN+"/sim"]
 import enlib,lib; from show import *
 FPS=30; WD=os.environ.get("WORK","/tmp/claude-0/s/791909806012/scratchpad/work"); BLP=os.environ.get("BL","/tmp/claude-0/s/791909806012/scratchpad/bl/bin/python")
+def vivid(sat,con):
+    """color filter: Blender's AgX pictures are a little pale; more color and contrast (sat 1, con 1 = unchanged)"""
+    r,g,b=.2126,.7152,.0722; k=1-sat; M=[[k*r+sat,k*g,k*b],[k*r,k*g+sat,k*b],[k*r,k*g,k*b+sat]]; o=.5*(1-con); return skia.ColorFilters.Matrix([v for q in M for v in(*[x*con for x in q],0,o)]+[0,0,0,1,0])
 class Real(Show):
+    SAT,CON=1.30,1.07
     BEATS={}; HOLD={}; THINK=2.1; DISP=(); PW=810; SPP=4; JOBS=1; CAPY=1510; ASK=""; ASK_Y=250; NIGHT=None; PH=0; ENV={}; LG=(.10,.20); CUT=(); FOLLOW="A new puzzle *every day*"; FY=-128      # CUT: ((beat where something goes out, beat where it goes on or "end"),…)
     def __init__(s,d):
         bad=[k for k in s.BEATS if hasattr(type(s),k)]; assert not bad,f"beat names that are methods already: {bad}"
@@ -124,7 +128,7 @@ class Real(Show):
         s.TY=y; u=(t-s.cd)/s.THINK
         if 0<=u<1: rr(c,540-w/2-6,y-6,w+12,30,15,"#05080F",.7); rr(c,540-w/2,y,w,18,9,"#33467F"); rr(c,540-w/2,y,max(18,w*(1-u)),18,9,YEL if u<.7 else RED)
     def frame(s,c,t):
-        im,s._A=s.plate(t); c.drawImageRect(im,skia.Rect.MakeWH(s.W,s.H),skia.SamplingOptions(skia.CubicResampler.Mitchell())); s.draw(c,s.letter(t)); s.captions(c,t,540,s.CAPY,s.CS); s.button(c,t); s.follow(c,t)
+        im,s._A=s.plate(t); c.drawImageRect(im,skia.Rect.MakeWH(s.W,s.H),skia.SamplingOptions(skia.CubicResampler.Mitchell()),skia.Paint(ColorFilter=vivid(s.SAT,s.CON))); s.draw(c,s.letter(t)); s.captions(c,t,540,s.CAPY,s.CS); s.button(c,t); s.follow(c,t)
     def draw(s,c,t): pass
     # ---- film
     def chunk(s,i,a,b,out):
