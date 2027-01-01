@@ -90,13 +90,13 @@ def band(total,L,place,eats,hits=(),rise=(),roll=(),fan=()):
         for j in range(0,16,2): g=v("pulse",j); g>0 and add(t0+j*S16,get(tri_,int(R),.10),g*(.44 if j%4==0 else .28))
     for nm,a,*g_ in eats:      # the songs: bass, chords behind the beat, drums; the melody belongs to the bites
         bpm,tx=words.TUNE[nm]; N,B=words.run(tx); q=60/bpm; CC=TC[nm]; fast=nm in("r7","r8"); g=g_[0] if g_ else 1.
-        ch=lambda b: [z for z in CC if z[0]<=b+1e-6][-1]
+        ch=lambda b: [z for z in CC if z[0]<=b+1e-6][-1]; oc=12 if sum(m for _,m in N)/len(N)<66.5 else 0      # the whole song goes up, never single notes
         for i in range(int(math.ceil(B))):
             _,r,k=ch(i); R=near(r,41); R=R+12 if R<38 else R; f5=near((r+7)%12,R+5); t=a+i*q; add(t,get(tri_,int(R if i%2==0 else f5),min(.3,q*.8)),.54*g); add(t,get(kick_,),.60*g)
             if i+.5<B: V=[near((r+z)%12,m) for z,m in zip(Q[k],(64,67,71))]; [add(t+q/2,get(pulse_,int(m),.085,.25,.05,.25),.13*g,(-.35,0.,.35)[j]) for j,m in enumerate(V)]; add(t+q/2,get(snare_,i%3),(.26 if fast else .18)*g,.1)
             if fast: [add(t+q*h,get(hat_,),.15*g,.25) for h in(.25,.75)]
         for j,(b,m) in enumerate(N):
-            d=(N[j+1][0]-b if j+1<len(N) else B-b)*q; h=m+12 if m<67 else m; z=min(.5,max(.07,d*.88)); add(a+b*q,get(pulse_,int(h),round(z,2),.25,.16,.5,.6),.34*g,.05); add(a+b*q,get(pulse_,int(h+12),round(z,2),.5,.08,.25),.10*g,-.2); add(a+b*q,get(tri_,int(h-12),round(z,2)),.20*g)
+            d=(N[j+1][0]-b if j+1<len(N) else B-b)*q; h=m+oc; z=min(.5,max(.07,d*.88)); add(a+b*q,get(pulse_,int(h),round(z,2),.25,.16,.5,.6),.34*g,.05); add(a+b*q,get(pulse_,int(h+12),round(z,2),.5,.08,.25),.10*g,-.2); add(a+b*q,get(tri_,int(h-12),round(z,2)),.20*g)
         b,m=N[-1]; add(a+b*q,crash_(),.20*g); add(a+b*q,boom_(),.5*g)
     t=np.arange(n)/SR; low=lp(x,1100).astype(np.float32); op=np.interp(t,[a for a,_ in L.get("open",[(0,1)])],[g for _,g in L.get("open",[(0,1)])]).astype(np.float32)[:,None]; x=(x*op+low*(1-op)*1.10).astype(np.float32)
     for a,z,g in rise: m=int((z-a)*SR); u=np.arange(m)/m; i=int(a*SR); s_=np.sin(math.tau*np.cumsum(220*2**(np.floor(u*24)/12))/SR); s_=np.sign(s_)*.35+s_*.3; x[i:i+m]+=(lp(s_,5200)*u**1.5*g)[:,None].astype(np.float32)

@@ -12,6 +12,12 @@ def box(c,x,y,w,h,col,a=1.,r=0.): c.drawRoundRect(skia.Rect.MakeXYWH(x,y,w,h),r,
 def lg(x0,y0,x1,y1,*cols): return skia.Paint(AntiAlias=True,Shader=skia.GradientShader.MakeLinear([(x0,y0),(x1,y1)],[C4(k) for k in cols]))
 def rg_(x,y,r,*cols): return skia.Paint(AntiAlias=True,Shader=skia.GradientShader.MakeRadial((x,y),r,[C4(k) for k in cols]))
 def at(w,r=100.): return r*math.sin(w*DEG),-r*math.cos(w*DEG)                     # w = degrees from the top, clockwise
+_CJ={}
+def cjk(c,s_,x,y,sz,col,a=1.,w=800):
+    """Chinese and Japanese characters (Poppins has none)"""
+    if w not in _CJ:
+        V=skia.FontArguments.VariationPosition; q=skia.FontArguments(); q.setVariationDesignPosition(V(V.Coordinates([V.Coordinate(int.from_bytes(b"wght","big"),float(w))]))); _CJ[w]=skia.Typeface.MakeFromFile(os.environ.get("SC_FONT") or "/tmp/claude-0/s/791909806012/scratchpad/fonts/sc.ttf").makeClone(q)
+    f=skia.Font(_CJ[w],sz); f.setSubpixel(True); f.setEdging(skia.Font.Edging.kAntiAlias); X=x-f.measureText(s_)/2; c.drawString(s_,X,y,f,P(col,a,sz*.075)); c.drawString(s_,X,y,f,P(col,a))
 _RD={}
 def rnd(k,n,*lohi):
     """n times the same random numbers in every picture"""
@@ -130,7 +136,7 @@ def behind(c,n,t,say=0.):
         for i,(w,h,bw) in enumerate(((-66,54,18),(-52,84,20),(-38,66,16),(-25,112,20),(-10,92,18),(4,126,22),(20,82,18),(34,60,16))):
             x,y=at(w,90); col=("#3A3F8F","#2B2F74","#4B51A8")[i%3]; box(c,x-bw/2,y-h,bw,h+16,col); i in(3,5) and (ln(c,x,y-h,x,y-h-18,"#C9D2FF",2),(t*1.3+i*.3)%1<.5 and c.drawCircle(x,y-h-18,3.2,P("#FF4D5E")))
             for j in range(int(h/10)): [((i*5+j*3+q)%7<5) and box(c,x-bw/2+3+q*(bw-7)/2,y-h+5+10*j,(bw-7)/2-1.6,5,("#FFE08A","#8BE4FF","#FFC04D","#FF9AD2","#FFE08A")[(i+j+q)%5],.95) for q in range(2)]
-        box(c,-112,-58,58,28,"#E8202F",1,6); box(c,-112,-58,58,28,"#FFE08A",1,6) if False else None; text(c,"重庆",-83,-36,22,"#FFF1B8",1,900)
+        [ln(c,-104,y,-84,y+5,"#9AA4C8",4) for y in(-92,-46)]; box(c,-143,-106,40,80,"#FFE08A",1,8); box(c,-140,-103,34,74,"#E8202F",1,6); [cjk(c,q,-123,y,30,"#FFF1B8",1.) for q,y in(("重",-74),("庆",-40))]
     elif n==8: bear(c,-34,-90,86,t); pol(c,[(28,-94),(36,-140),(44,-92)],"#2F7D5B"); pol(c,[(44,-88),(54,-126),(63,-82)],"#3A9A70")
     elif n==9:
         for w,col,s_ in((-60,"#F2C230",1.),(-36,"#3D7BD9",1.1),(38,"#3FAE6A",.9)): c.save(); c.translate(*at(w,94)); c.rotate(w*.55); c.scale(s_,s_); box(c,-15,-26,30,30,col); pol(c,[(-20,-24),(0,-44),(20,-24)],"#3A2F3A"); pol(c,[(-20,-24),(0,-44),(20,-24),(14,-25),(0,-37),(-14,-25)],"#FFFFFF"); box(c,-5,-16,10,10,"#FFF6CC"); c.restore()
