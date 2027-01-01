@@ -6,7 +6,7 @@ B_=json.load(open(os.environ["BEATS"])) if "BEATS" in os.environ else {}; Q=lamb
 q=.74; PER=2*math.asinh(1)*q; WB=3*PER; ZA=math.sqrt(2)*q; V1,V2=1.45,2.75; NB=24; K0,K1=-12,70; HB=.52
 def bump(x): u=(x/PER+.5)%1-.5; return ZA-q*math.cosh(u*PER/q)      # road height, 0 at the notches, axle always at ZA
 def roll(x): k=math.floor(x/PER+.5); return k*math.pi/2+math.atan(math.sinh((x-k*PER)/q))
-def flat(x): k=math.floor(x/(2*q)+.5); u=(x-k*2*q)/q; return k*math.pi/2+math.asin(max(-1,min(1,u/math.sqrt(2)))),q*math.sqrt(2-u*u)      # angle from flat side down, height of the middle; hits the road at u=1
+def flat(x): k=math.floor(x/(2*q)+.5); u=(x-k*2*q)/q; return k*math.pi/2+math.pi/4+math.asin(max(-1,min(1,u/math.sqrt(2)))),q*math.sqrt(2-u*u)      # angle (0: a side is down), height of the middle; tips over the corner at u=0, hits the road at u=1
 def spline_road(u):
     x=XR; h=HV*u; z=h; return x,z
 def build():
@@ -52,7 +52,7 @@ def axle(x,w,j):
     a0,z0=flat(x); a1,z1=roll(x),ZA
     if w<=0: return a0,z0
     if w>=1: return a1,z1
-    d=(a1-a0+math.pi/4)%(math.pi/2)-math.pi/4; return a0+d*w*w*(3-2*w),lerp(z0,z1,w)+j
+    d=(a1-a0+math.pi/2)%math.pi-math.pi/2; return a0+d*w*w*(3-2*w),lerp(z0,z1,w)+j
 def grow(w): return 0 if w<=0 else 1 if w>=1.25 else 1-math.exp(-5.5*w)*math.cos(8*w)
 def pose(t):
     square,ever,noton,change,now,middle,never,drop,hang=[Q(k) for k in("square","ever","noton","change","now","middle","never","drop","hang")]; end=Q("total",24.); X,w,j=way(t); g=grow(w); move(road,RV(HV*g+.0)); s0=t; A=[axle(X+d*WB/2,w,j) for d in(-1,1)]

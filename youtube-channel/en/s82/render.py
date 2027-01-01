@@ -2,6 +2,7 @@
 import sys,os; D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D+"/../b3")
 from real import *
 class S82(Real):
+    ENV={"DNP":"ACCURATE"}
     CUT=(("w1","so"),)
     BEATS=dict(this=("q","This glass"),half=("q","to half"),many=("q","How many"),two=("a","Two?"),mc=("a","Not even"),c1=("a","One."),c2=("a","Two."),c3=("a","Three."),c4=("a","Four."),c5=("a","Five."),c6=("a","Six."),c7=("a","Seven."),c8=("a","Eight!"),w1=("w","Halfway up"),bhigh=("w","half as high"),bwide=("w","half as wide"),bdeep=("w","and half as deep"),mult=("w","And half of"),eighth=("w","is one eighth"),so=("x","So even"),eighty=("x","at eighty"),missing=("x","half of your"))
     HOLD={"a":1.0,"w":.45,"x":1.9}; DISP=[("Two? Let's","2? Let's"),("One. Two.","1. 2."),("Three.","3."),("Four.","4."),("Five.","5."),("Six.","6."),("Seven.","7."),("Eight!","8!"),("one eighth","1/8"),("eighty percent","80%")]

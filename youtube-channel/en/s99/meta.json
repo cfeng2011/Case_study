@@ -1,0 +1,19 @@
+{
+ "title": "The best way to pack 17 blocks looks terrible. Can you beat it? #math #puzzle",
+ "description": "In neat rows, 17 blocks need a box that's 5 blocks wide. The smallest box anybody has ever found is only 4.68 wide, and it looks like an accident.\n\nCheck it yourself (Python):\n\nfrom math import cos, sin, radians\nblocks = [                                  # middle of every block, and its angle\n    (0.51054, 4.17553, 0.000),  (1.52160, 4.13005, -1.367),  (3.11816, 2.56329, 39.815),\n    (3.17553, 4.17553, 0.000),  (4.17553, 4.17553, 0.000),  (0.50001, 3.17552, 0.001),\n    (1.64841, 2.56500, 39.805),  (2.37527, 3.25483, 39.805),  (3.97133, 1.97133, 39.809),\n    (4.17553, 3.17553, 0.000),  (0.50000, 2.06208, 0.000),  (2.32821, 0.50000, 0.000),\n    (2.38690, 1.87868, 39.808),  (3.23950, 1.28748, 39.809),  (4.17553, 0.50000, 0.000),\n    (0.50000, 0.50000, -0.000),  (1.43044, 1.30302, -36.633)]\ndef room(a, b):                             # room between two blocks, measured along the sides of a\n    t = radians(b[2] - a[2]); half = .5 + (abs(cos(t)) + abs(sin(t))) / 2\n    dx, dy, u = b[0] - a[0], b[1] - a[1], radians(a[2])\n    return max(abs(dx * cos(u) + dy * sin(u)), abs(dy * cos(u) - dx * sin(u))) - half\nrooms = [max(room(a, b), room(b, a)) for a in blocks for b in blocks if a != b]\nprint(\"least room between two blocks:\", abs(round(min(rooms), 3)))\nreach = [(abs(cos(radians(t))) + abs(sin(radians(t)))) / 2 for x, y, t in blocks]\nwidth = max(max(x, y) + r for (x, y, t), r in zip(blocks, reach)) - min(min(x, y) - r for (x, y, t), r in zip(blocks, reach))\nprint(\"box:\", round(width, 3), \"wide\")\n\nJohn Bidwell found it in 1998, as a student at the University of Hawaii. Nobody has proven that it can't be beaten. The positions in the video come from our own search program, which ended up at the same box.\\n\\nMore: en.wikipedia.org/wiki/Square_packing\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #puzzle #oddlysatisfying #shorts",
+ "tags": [
+  "math",
+  "math puzzle",
+  "puzzle",
+  "brain teaser",
+  "guess the answer",
+  "geometry",
+  "riddle",
+  "3d animation",
+  "shorts",
+  "square packing",
+  "17 squares",
+  "packing problem"
+ ],
+ "chapters": {}
+}

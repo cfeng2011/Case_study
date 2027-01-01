@@ -305,6 +305,47 @@ for _ in range(50):
     else: high = middle
 print("turn it by", round(low * 180 / pi), "degrees, wobble:", abs(round(wobble(low), 6)))
 ""","It works for a square or rectangular table with equal legs, on ground without steps and nowhere steeper than 35 degrees. The table stands still, but it may lean a little.\\n\\nMore: scientificamerican.com/article/strange-but-true-turning and arxiv.org/abs/math/0511490",["wobbly table","table theorem","intermediate value theorem"],"#lifehack #math #physics #shorts"),
+"s99":("The best way to pack 17 blocks looks terrible. Can you beat it? #math #puzzle",
+"In neat rows, 17 blocks need a box that's 5 blocks wide. The smallest box anybody has ever found is only 4.68 wide, and it looks like an accident.",
+"""from math import cos, sin, radians
+blocks = [                                  # middle of every block, and its angle
+    (0.51054, 4.17553, 0.000),  (1.52160, 4.13005, -1.367),  (3.11816, 2.56329, 39.815),
+    (3.17553, 4.17553, 0.000),  (4.17553, 4.17553, 0.000),  (0.50001, 3.17552, 0.001),
+    (1.64841, 2.56500, 39.805),  (2.37527, 3.25483, 39.805),  (3.97133, 1.97133, 39.809),
+    (4.17553, 3.17553, 0.000),  (0.50000, 2.06208, 0.000),  (2.32821, 0.50000, 0.000),
+    (2.38690, 1.87868, 39.808),  (3.23950, 1.28748, 39.809),  (4.17553, 0.50000, 0.000),
+    (0.50000, 0.50000, -0.000),  (1.43044, 1.30302, -36.633)]
+def room(a, b):                             # room between two blocks, measured along the sides of a
+    t = radians(b[2] - a[2]); half = .5 + (abs(cos(t)) + abs(sin(t))) / 2
+    dx, dy, u = b[0] - a[0], b[1] - a[1], radians(a[2])
+    return max(abs(dx * cos(u) + dy * sin(u)), abs(dy * cos(u) - dx * sin(u))) - half
+rooms = [max(room(a, b), room(b, a)) for a in blocks for b in blocks if a != b]
+print("least room between two blocks:", abs(round(min(rooms), 3)))
+reach = [(abs(cos(radians(t))) + abs(sin(radians(t)))) / 2 for x, y, t in blocks]
+width = max(max(x, y) + r for (x, y, t), r in zip(blocks, reach)) - min(min(x, y) - r for (x, y, t), r in zip(blocks, reach))
+print("box:", round(width, 3), "wide")
+""","John Bidwell found it in 1998, as a student at the University of Hawaii. Nobody has proven that it can't be beaten. The positions in the video come from our own search program, which ended up at the same box.\\n\\nMore: en.wikipedia.org/wiki/Square_packing",["square packing","17 squares","packing problem"],"#math #puzzle #oddlysatisfying #shorts"),
+"s100":("Step back from a mirror: do you see more of yourself? #math #physics #mirror",
+"No, not even a bit. Whatever you can't see from here, you can't see from far away. If you don't believe it, go and try it.",
+"""eye, top, feet = 160, 175, 0            # cm above the floor
+for steps_away in (1, 2, 5, 50):
+    image = 2 * steps_away              # your image stands as far behind the mirror as you in front
+    share = steps_away / image          # the mirror cuts every line of sight here
+    low = eye + (feet - eye) * share
+    high = eye + (top - eye) * share
+    print(steps_away, "steps: mirror from", low, "to", high, "cm, so", high - low, "cm tall")
+""","It works for a flat mirror on a straight wall. To see all of yourself, the mirror has to be half as tall as you, and its lower edge has to hang at half the height of your eyes. The mirror in the video is a real one: the computer followed the rays of light.",["mirror","mirror height","do you see more"],"#math #physics #mirror #shorts"),
+"s101":("3 full, 3 empty: make them alternate, but touch only 1 glass! #puzzle #riddle #math",
+"Full, full, full, empty, empty, empty. Now make it full, empty, full, empty, full, empty. You may pick up just one glass. Once you see it, you can't unsee it.",
+"""glasses = [1, 1, 1, 0, 0, 0]
+goal = [1, 0, 1, 0, 1, 0]
+for a in range(6):                      # pour glass a into glass b
+    for b in range(6):
+        g = glasses[:]
+        if a != b and g[a] and not g[b]:
+            g[a], g[b] = 0, 1
+            if g == goal: print("pour", a + 1, "into", b + 1)
+""","There's exactly one way, and it works with 5 full and 5 empty glasses, too: then you have to touch two.",["glass puzzle","bar trick","riddle"],"#puzzle #riddle #math #shorts"),
 }
 if __name__=="__main__":
     for k in sys.argv[1:] or M:

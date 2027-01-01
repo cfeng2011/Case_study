@@ -3,6 +3,7 @@ import sys,os; D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D
 from real import *
 q=.74; V1=1.45; WB=3*2*math.asinh(1)*q
 class S89(Real):
+    ENV={"DNP":"ACCURATE"}
     CUT=(("hang","end"),)
     BEATS=dict(square=("q","This car"),ever=("q","Can it ever"),noton=("a","Not on this"),change=("a","So let's change"),now=("w","Now every flat"),middle=("w","The middle of"),never=("w","never goes"),drop=("w","Not a drop"),hang=("x","Every bump"),five=("x","Five sides"),three=("x","But not three"))
     HOLD={"a":1.0,"w":1.9,"x":1.5}

@@ -60,6 +60,7 @@ def cuts(x,W,L,n):
 def speak(p): x,_=K.create(p,voice=V,speed=SP,is_phonemes=True); x=np.asarray(x,np.float32); z=np.where(np.abs(x)>.01)[0]; return x[max(0,z[0]-600):z[-1]+1800]
 for k,txt in json.load(open(ep+"/script.json")):
     f=f"{OUT}/{k}"
+    assert txt.rstrip()[-1] in ".?!",f"section {k} has to end with . ? or !"
     if os.path.exists(f+".mp3"): continue
     ss=[(m.start(),m.end()) for m in re.finditer(r"\S.*?[.?!](?=\s|$)",txt)]; ph=[sounds(txt[a:b]) for a,b in ss]
     st=np.zeros(len(txt)); en_=np.zeros(len(txt)); T=0.; out=[]; r=[]; alone=0; todo=bundle(ph)
