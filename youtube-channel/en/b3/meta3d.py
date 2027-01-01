@@ -486,6 +486,13 @@ for height in (0.5, 1.0, 1.15, 1.25):        # where you start; the loop is 1.0 
     print(sides, "sides: over at", 180 / sides, "degrees")
 print("round: at once")
 ""","The board is so sticky that nothing slides. A shape goes over when its middle has passed the front corner. In a regular shape with n sides, that takes a tilt of 180/n degrees.",["polygon wheels","regular polygons","tipping point","physics simulation"],"#math #satisfying #3danimation #shorts"),
+"s118":("How soft do you have to be to fit through the hole? 0% to 100% #satisfying #3danimation #physics",
+"Hard as steel, 25% soft, 50% soft ... which one is the first to squeeze through? Guess before the third one drops. The hats are not coming along.",
+"""ball, hole = 1.0, 0.695              # width of the ball, width of the hole
+print("The hole is", round(100 * (1 - hole / ball)), "percent too small.")
+long = 1 / hole ** 2                 # a tube as wide as the hole, same volume
+print("As a tube, the ball is", round(long * 2 / 3, 2), "times as long as before.")
+""","A real calculation: every ball is an elastic skin around a fixed volume, like a water balloon, with 2,562 points and 1,200 steps per second. Only the stiffness of the skin changes. The percentages are my slider from steel to slime.",["soft body simulation","0 to 100 softness","squeeze through","jelly"],"#satisfying #3danimation #physics #shorts"),
 }
 SENT={"s69","s70","s76","s77","s81","s85","s87","s88","s89","s104"}      # uploaded before the market check of 1 Jan: unchanged
 def tags(k,h):
