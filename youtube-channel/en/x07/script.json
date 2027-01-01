@@ -1,0 +1,506 @@
+[
+[
+"o1",
+"I'm hungry."
+],
+[
+"o2",
+"This is Bob. Bob is a black hole. And Bob has nine rules. You have no sea? Eaten. You drive on the left? Eaten. You have a star on your flag? Eaten!"
+],
+[
+"o3",
+"One hundred ninety-five countries. Nine rules. And only one survives. So find your country. Now!"
+],
+[
+"o4",
+"Switzerland! I'm taking Switzerland! They have chocolate!"
+],
+[
+"o5",
+"That's Gut. He never calculates. I'm Math. And I already know who's going to win. The name is in this envelope."
+],
+[
+"o6",
+"You're bluffing!"
+],
+[
+"a1",
+"Rule number one. You have no sea? I eat you!"
+],
+[
+"a2",
+"No beach, no harbor, no ocean. How many countries have no sea at all? A: fourteen. B: twenty-four. Or C: forty-four?"
+],
+[
+"a3",
+"C! Forty-four! If you got it, that's one point for you."
+],
+[
+"a4",
+"The biggest one is Kazakhstan. And no, the Caspian Sea doesn't count. It's called a sea, but it's the biggest lake in the world."
+],
+[
+"a5",
+"Bolivia has no sea, but it still has a navy. Five thousand sailors, on lakes and rivers."
+],
+[
+"a6",
+"That's my dream job."
+],
+[
+"a7",
+"Dinner time!"
+],
+[
+"a8",
+"Look at how they fall in. Bob pulls harder on the near side than on the far side. So they get longer, and longer, and longer. It's called spaghettification."
+],
+[
+"a9",
+"You made that up!"
+],
+[
+"a10",
+"I did not. That's the real word."
+],
+[
+"a11",
+"Hey! Switzerland! My chocolate!"
+],
+[
+"a12",
+"One hundred fifty-one left. If your country is gone, pick a new one. Like Gut."
+],
+[
+"a13",
+"Japan! I'm taking Japan! They have sushi!"
+],
+[
+"b1",
+"Rule number two. You drive on the left? I eat you!"
+],
+[
+"b2",
+"Nobody drives on the left!"
+],
+[
+"b3",
+"Fifty-four countries do. So how many people live there? A: one in three. B: one in ten. Or C: one in thirty?"
+],
+[
+"b4",
+"A! More than one in three! India, Pakistan, Indonesia, the United Kingdom, and Japan."
+],
+[
+"b5",
+"Not Japan!"
+],
+[
+"b6",
+"Samoa is really unlucky. Samoans used to drive on the right. Until one Monday in 2009. At six in the morning, the whole country switched to the left. Because cars from Australia and New Zealand are cheaper."
+],
+[
+"b7",
+"So they got cheap cars. And then they got eaten."
+],
+[
+"b8",
+"Sweden did the opposite. On a Sunday in 1967, at five in the morning, everybody moved over to the right. So Sweden survives!"
+],
+[
+"b9",
+"Yum!"
+],
+[
+"b10",
+"Bye-bye, sushi."
+],
+[
+"b11",
+"Australia, South Africa, Ireland, Kenya. Forty-five countries, gone!"
+],
+[
+"b12",
+"One hundred six left."
+],
+[
+"b13",
+"Belgium! They have waffles! And fries! And chocolate!"
+],
+[
+"c1",
+"Rule number three. You have a king or a queen? I like fancy food. I eat you!"
+],
+[
+"c2",
+"Sultans, emirs, and princes count, too. Which one of these countries has a king? A: Portugal. B: Canada. Or C: Greece?"
+],
+[
+"c3",
+"B! Canada! Its king is Charles the Third. He's also the king of the United Kingdom, Australia, Jamaica, and eleven more countries. That's fifteen crowns for one head."
+],
+[
+"c4",
+"Good thing Belgium has no king."
+],
+[
+"c5",
+"Belgium has a king."
+],
+[
+"c6",
+"No!"
+],
+[
+"c7",
+"Your Majesty!"
+],
+[
+"c8",
+"Sweden has a king, too. So it survived for exactly one round."
+],
+[
+"c9",
+"By the way, Bob has eaten one hundred seven planets now. If every one of them was as heavy as our Earth, all of them together would make a black hole that's only two meters wide."
+],
+[
+"c10",
+"Two kilometers?"
+],
+[
+"c11",
+"Two meters. He'd fit in your bathroom."
+],
+[
+"c12",
+"I'm not fat. I'm dense."
+],
+[
+"c13",
+"Eighty-eight left."
+],
+[
+"c14",
+"Brazil! They have barbecue!"
+],
+[
+"d1",
+"Rule number four. The equator runs through your country? I like my food hot. I eat you!"
+],
+[
+"d2",
+"True or false? The equator runs through Equatorial Guinea."
+],
+[
+"d3",
+"False! The equator is in its name, but it misses the land. It passes right between the islands. So Equatorial Guinea survives!"
+],
+[
+"d4",
+"Ecuador doesn't. Ecuador is the Spanish word for equator."
+],
+[
+"d5",
+"But Brazil is safe! That's way down south."
+],
+[
+"d6",
+"The equator crosses Brazil at the mouth of the Amazon."
+],
+[
+"d7",
+"Who put that there?"
+],
+[
+"d8",
+"Hot, hot, hot!"
+],
+[
+"d9",
+"Only eight countries this time. Eighty left."
+],
+[
+"d10",
+"Italy! Finally! They have pizza!"
+],
+[
+"e1",
+"Rule number five. You pay with euros? I thought they were made of chocolate. I eat you!"
+],
+[
+"e2",
+"Oh, come on!"
+],
+[
+"e3",
+"Which one of these countries pays with euros, but is not in the European Union? A: Norway. B: Iceland. Or C: Montenegro?"
+],
+[
+"e4",
+"C! Montenegro! Nobody invited it. It just started paying with euros."
+],
+[
+"e5",
+"And Bulgaria had really bad timing. It switched to the euro on January first, 2026."
+],
+[
+"e6",
+"Crunchy!"
+],
+[
+"e7",
+"Arrivederci, pizza."
+],
+[
+"e8",
+"Now look at the European Union. Twenty-seven countries. And only two of them are left: Poland and Romania."
+],
+[
+"e9",
+"Sixty-seven left."
+],
+[
+"e10",
+"The United States! They have burgers!"
+],
+[
+"f1",
+"Rule number six. You have a star on your flag? I eat stars for breakfast. I eat you, too!"
+],
+[
+"f2",
+"How many stars does the American flag have?"
+],
+[
+"f3",
+"Fifty."
+],
+[
+"f4",
+"Oh no."
+],
+[
+"f5",
+"How many flags in the whole world have a star? A: twenty. B: forty. Or C: seventy?"
+],
+[
+"f6",
+"C! About seventy! That's more than one in three."
+],
+[
+"f7",
+"But Argentina is safe! That's not a star. That's the sun!"
+],
+[
+"f8",
+"And what is the sun?"
+],
+[
+"f9",
+"Oh. A star."
+],
+[
+"f10",
+"So Argentina and Uruguay are gone, too."
+],
+[
+"f11",
+"Sunny side up!"
+],
+[
+"f12",
+"China, the United States, Vietnam, Chile, Cuba. Thirty-four countries!"
+],
+[
+"f13",
+"My burgers!"
+],
+[
+"f14",
+"Thirty-three left."
+],
+[
+"f15",
+"South Korea! They have fried chicken!"
+],
+[
+"g1",
+"Rule number seven. There's an A in your name? I'm learning the alphabet. I eat you!"
+],
+[
+"g2",
+"Uh-oh. This one is going to hurt. Of all one hundred ninety-five names, how many have no A at all? A: thirty. B: sixty. Or C: ninety?"
+],
+[
+"g3",
+"A! Only thirty!"
+],
+[
+"g4",
+"South Korea is safe! S, O, U, T, H. K, O, R, E..."
+],
+[
+"g5",
+"A."
+],
+[
+"g6",
+"Oh."
+],
+[
+"g7",
+"And Ivory Coast is really unlucky. In French, it's called Côte d'Ivoire. No A! But Bob only speaks English."
+],
+[
+"g8",
+"Alphabet soup!"
+],
+[
+"g9",
+"Poland: gone. Romania: gone. And that was the European Union."
+],
+[
+"g10",
+"Only five left! Mexico. Egypt. Yemen. Peru. And Benin."
+],
+[
+"g11",
+"Peru! They have the best fish!"
+],
+[
+"h1",
+"Rule number eight. Your flag has only stripes? Boring! I eat you!"
+],
+[
+"h2",
+"Look at the five flags. Only two of them survive. Which two?"
+],
+[
+"h3",
+"Yemen: only stripes. Benin: only stripes. And Peru: only stripes."
+],
+[
+"h4",
+"I'm going to starve."
+],
+[
+"h5",
+"Like candy!"
+],
+[
+"h6",
+"Egypt and Mexico are saved by a bird. Both have an eagle on their flag. And Mexico's eagle sits on a cactus and eats a snake."
+],
+[
+"h7",
+"I like that bird."
+],
+[
+"h8",
+"It's an old legend. The Aztecs were looking for a home. And their god told them: build your city where you see an eagle on a cactus, eating a snake. Today, that place is called Mexico City."
+],
+[
+"h9",
+"Okay. Egypt! I'm taking Egypt!"
+],
+[
+"i1",
+"Last rule. Who has the smaller pyramid? I eat you!"
+],
+[
+"i2",
+"Ha! Egypt! Pyramids! I win! I finally win!"
+],
+[
+"i3",
+"Guess first! Where is the biggest pyramid in the world? In Egypt, or in Mexico?"
+],
+[
+"i4",
+"The Great Pyramid in Egypt is one hundred thirty-eight meters high. And the pyramid of Cholula, in Mexico, is only sixty-six."
+],
+[
+"i5",
+"I told you!"
+],
+[
+"i6",
+"But it's much, much wider. So let's measure how much is inside. Egypt: two and a half million cubic meters. Mexico: almost four and a half million. It's the biggest pyramid in the world!"
+],
+[
+"i7",
+"Then why have I never seen it?"
+],
+[
+"i8",
+"Because it looks like a hill. It's covered with grass, and there's a church on top."
+],
+[
+"i9",
+"That's cheating!"
+],
+[
+"i10",
+"Bye-bye, Egypt!"
+],
+[
+"i11",
+"Mexico! Mexico survives the black hole!"
+],
+[
+"k1",
+"Wait. What's in the envelope?"
+],
+[
+"k2",
+"Mexico."
+],
+[
+"k3",
+"How did you know that?"
+],
+[
+"k4",
+"Because the order doesn't matter. Watch! I shuffle the first eight rules, and I get Mexico and Egypt. I shuffle again: Mexico and Egypt. Every single time. So Mexico had won before the first bite."
+],
+[
+"k5",
+"And now the most important part. I picked the rules. And if you can pick the rules, you can make any country win."
+],
+[
+"k6",
+"You want Nepal? One rule is enough. Your flag is a rectangle? Eaten! You want Qatar? Your name doesn't start with a Q? Eaten!"
+],
+[
+"k7",
+"With only eight yes-or-no questions, you can find any country in the world. Because every question can cut the group in half. Ninety-eight. Forty-nine. Twenty-five. Thirteen. Seven. Four. Two. One."
+],
+[
+"k8",
+"And I was wrong every single time?"
+],
+[
+"k9",
+"Nine out of nine. With random picks, that happens only once in forty-six thousand games."
+],
+[
+"k10",
+"So I'm special!"
+],
+[
+"k11",
+"Yes. You are."
+],
+[
+"k12",
+"So how many of my nine questions did you get right? And which rules would make your country win? Write them down in the comments. The best list becomes a new video!"
+],
+[
+"k13",
+"I'm still hungry."
+],
+[
+"k14",
+"Why is he looking at me?"
+]
+]

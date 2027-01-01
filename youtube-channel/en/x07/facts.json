@@ -1,0 +1,5253 @@
+[
+{
+"c": "ru",
+"n": "Russia",
+"area": 17098242,
+"people": 143513328,
+"sea": true,
+"borders": 14,
+"cap": [
+"Moscow"
+],
+"tld": [
+".ru",
+".su",
+".рф"
+],
+"lang": [
+"Russian"
+],
+"cur": [
+"Russian ruble"
+],
+"sub": "Eastern Europe",
+"reg": "Europe",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "ca",
+"n": "Canada",
+"area": 9984670,
+"people": 41651653,
+"sea": true,
+"borders": 1,
+"cap": [
+"Ottawa"
+],
+"tld": [
+".ca"
+],
+"lang": [
+"English",
+"French"
+],
+"cur": [
+"Canadian dollar"
+],
+"sub": "North America",
+"reg": "Americas",
+"left": false,
+"mon": true,
+"euro": false,
+"eq": false
+},
+{
+"c": "us",
+"n": "United States",
+"area": 9831510,
+"people": 341784857,
+"sea": true,
+"borders": 2,
+"cap": [
+"Washington D.C."
+],
+"tld": [
+".us"
+],
+"lang": [
+"English"
+],
+"cur": [
+"United States dollar"
+],
+"sub": "North America",
+"reg": "Americas",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "cn",
+"n": "China",
+"area": 9562910,
+"people": 1406585000,
+"sea": true,
+"borders": 16,
+"cap": [
+"Beijing"
+],
+"tld": [
+".cn",
+".中国",
+".中國",
+".公司",
+".网络"
+],
+"lang": [
+"Chinese"
+],
+"cur": [
+"Chinese yuan"
+],
+"sub": "Eastern Asia",
+"reg": "Asia",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "br",
+"n": "Brazil",
+"area": 8515767,
+"people": 212812405,
+"sea": true,
+"borders": 10,
+"cap": [
+"Brasília"
+],
+"tld": [
+".br"
+],
+"lang": [
+"Portuguese"
+],
+"cur": [
+"Brazilian real"
+],
+"sub": "South America",
+"reg": "Americas",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": true
+},
+{
+"c": "au",
+"n": "Australia",
+"area": 7692024,
+"people": 27611026,
+"sea": true,
+"borders": 0,
+"cap": [
+"Canberra"
+],
+"tld": [
+".au"
+],
+"lang": [
+"English"
+],
+"cur": [
+"Australian dollar"
+],
+"sub": "Australia and New Zealand",
+"reg": "Oceania",
+"left": true,
+"mon": true,
+"euro": false,
+"eq": false
+},
+{
+"c": "in",
+"n": "India",
+"area": 3287590,
+"people": 1463865525,
+"sea": true,
+"borders": 6,
+"cap": [
+"New Delhi"
+],
+"tld": [
+".in"
+],
+"lang": [
+"English",
+"Hindi",
+"Tamil"
+],
+"cur": [
+"Indian rupee"
+],
+"sub": "Southern Asia",
+"reg": "Asia",
+"left": true,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "ar",
+"n": "Argentina",
+"area": 2780400,
+"people": 45851378,
+"sea": true,
+"borders": 5,
+"cap": [
+"Buenos Aires"
+],
+"tld": [
+".ar"
+],
+"lang": [
+"Guaraní",
+"Spanish"
+],
+"cur": [
+"Argentine peso"
+],
+"sub": "South America",
+"reg": "Americas",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "kz",
+"n": "Kazakhstan",
+"area": 2724900,
+"people": 20843754,
+"sea": false,
+"borders": 5,
+"cap": [
+"Astana"
+],
+"tld": [
+".kz",
+".қаз"
+],
+"lang": [
+"Kazakh",
+"Russian"
+],
+"cur": [
+"Kazakhstani tenge"
+],
+"sub": "Central Asia",
+"reg": "Asia",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "dz",
+"n": "Algeria",
+"area": 2381741,
+"people": 47435312,
+"sea": true,
+"borders": 7,
+"cap": [
+"Algiers"
+],
+"tld": [
+".dz",
+"الجزائر."
+],
+"lang": [
+"Arabic"
+],
+"cur": [
+"Algerian dinar"
+],
+"sub": "Northern Africa",
+"reg": "Africa",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "cd",
+"n": "DR Congo",
+"area": 2344858,
+"people": 112832473,
+"sea": true,
+"borders": 9,
+"cap": [
+"Kinshasa"
+],
+"tld": [
+".cd"
+],
+"lang": [
+"French",
+"Kikongo",
+"Lingala",
+"Tshiluba",
+"Swahili"
+],
+"cur": [
+"Congolese franc"
+],
+"sub": "Middle Africa",
+"reg": "Africa",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": true
+},
+{
+"c": "sa",
+"n": "Saudi Arabia",
+"area": 2149690,
+"people": 36973555,
+"sea": true,
+"borders": 7,
+"cap": [
+"Riyadh"
+],
+"tld": [
+".sa",
+".السعودية"
+],
+"lang": [
+"Arabic"
+],
+"cur": [
+"Saudi riyal"
+],
+"sub": "Western Asia",
+"reg": "Asia",
+"left": false,
+"mon": true,
+"euro": false,
+"eq": false
+},
+{
+"c": "mx",
+"n": "Mexico",
+"area": 1964375,
+"people": 131946900,
+"sea": true,
+"borders": 3,
+"cap": [
+"Mexico City"
+],
+"tld": [
+".mx"
+],
+"lang": [
+"Spanish"
+],
+"cur": [
+"Mexican peso"
+],
+"sub": "North America",
+"reg": "Americas",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "id",
+"n": "Indonesia",
+"area": 1904569,
+"people": 285721236,
+"sea": true,
+"borders": 3,
+"cap": [
+"Jakarta"
+],
+"tld": [
+".id"
+],
+"lang": [
+"Indonesian"
+],
+"cur": [
+"Indonesian rupiah"
+],
+"sub": "South-Eastern Asia",
+"reg": "Asia",
+"left": true,
+"mon": false,
+"euro": false,
+"eq": true
+},
+{
+"c": "sd",
+"n": "Sudan",
+"area": 1886068,
+"people": 51662147,
+"sea": true,
+"borders": 7,
+"cap": [
+"Khartoum"
+],
+"tld": [
+".sd"
+],
+"lang": [
+"Arabic",
+"English"
+],
+"cur": [
+"Sudanese pound"
+],
+"sub": "Northern Africa",
+"reg": "Africa",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "ly",
+"n": "Libya",
+"area": 1759540,
+"people": 7458555,
+"sea": true,
+"borders": 6,
+"cap": [
+"Tripoli"
+],
+"tld": [
+".ly"
+],
+"lang": [
+"Arabic"
+],
+"cur": [
+"Libyan dinar"
+],
+"sub": "Northern Africa",
+"reg": "Africa",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "ir",
+"n": "Iran",
+"area": 1648195,
+"people": 92417681,
+"sea": true,
+"borders": 7,
+"cap": [
+"Tehran"
+],
+"tld": [
+".ir",
+"ایران."
+],
+"lang": [
+"Persian (Farsi)"
+],
+"cur": [
+"Iranian rial"
+],
+"sub": "Southern Asia",
+"reg": "Asia",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "mn",
+"n": "Mongolia",
+"area": 1564110,
+"people": 3572835,
+"sea": false,
+"borders": 2,
+"cap": [
+"Ulan Bator"
+],
+"tld": [
+".mn"
+],
+"lang": [
+"Mongolian"
+],
+"cur": [
+"Mongolian tögrög"
+],
+"sub": "Eastern Asia",
+"reg": "Asia",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "pe",
+"n": "Peru",
+"area": 1285216,
+"people": 34576665,
+"sea": true,
+"borders": 5,
+"cap": [
+"Lima"
+],
+"tld": [
+".pe"
+],
+"lang": [
+"Aymara",
+"Quechua",
+"Spanish"
+],
+"cur": [
+"Peruvian sol"
+],
+"sub": "South America",
+"reg": "Americas",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "td",
+"n": "Chad",
+"area": 1284000,
+"people": 21003705,
+"sea": false,
+"borders": 6,
+"cap": [
+"N'Djamena"
+],
+"tld": [
+".td"
+],
+"lang": [
+"Arabic",
+"French"
+],
+"cur": [
+"Central African CFA franc"
+],
+"sub": "Middle Africa",
+"reg": "Africa",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "ne",
+"n": "Niger",
+"area": 1267000,
+"people": 27917831,
+"sea": false,
+"borders": 7,
+"cap": [
+"Niamey"
+],
+"tld": [
+".ne"
+],
+"lang": [
+"French"
+],
+"cur": [
+"West African CFA franc"
+],
+"sub": "Western Africa",
+"reg": "Africa",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "ao",
+"n": "Angola",
+"area": 1246700,
+"people": 39040039,
+"sea": true,
+"borders": 4,
+"cap": [
+"Luanda"
+],
+"tld": [
+".ao"
+],
+"lang": [
+"Portuguese"
+],
+"cur": [
+"Angolan kwanza"
+],
+"sub": "Middle Africa",
+"reg": "Africa",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "ml",
+"n": "Mali",
+"area": 1240192,
+"people": 25198821,
+"sea": false,
+"borders": 7,
+"cap": [
+"Bamako"
+],
+"tld": [
+".ml"
+],
+"lang": [
+"French"
+],
+"cur": [
+"West African CFA franc"
+],
+"sub": "Western Africa",
+"reg": "Africa",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "za",
+"n": "South Africa",
+"area": 1221037,
+"people": 64747319,
+"sea": true,
+"borders": 6,
+"cap": [
+"Pretoria",
+"Bloemfontein",
+"Cape Town"
+],
+"tld": [
+".za"
+],
+"lang": [
+"Afrikaans",
+"English",
+"Southern Ndebele",
+"Northern Sotho",
+"Southern Sotho",
+"Swazi",
+"Tswana",
+"Tsonga",
+"Venda",
+"Xhosa",
+"Zulu"
+],
+"cur": [
+"South African rand"
+],
+"sub": "Southern Africa",
+"reg": "Africa",
+"left": true,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "co",
+"n": "Colombia",
+"area": 1141748,
+"people": 53425635,
+"sea": true,
+"borders": 5,
+"cap": [
+"Bogotá"
+],
+"tld": [
+".co"
+],
+"lang": [
+"Spanish"
+],
+"cur": [
+"Colombian peso"
+],
+"sub": "South America",
+"reg": "Americas",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": true
+},
+{
+"c": "et",
+"n": "Ethiopia",
+"area": 1104300,
+"people": 135472051,
+"sea": false,
+"borders": 6,
+"cap": [
+"Addis Ababa"
+],
+"tld": [
+".et"
+],
+"lang": [
+"Amharic"
+],
+"cur": [
+"Ethiopian birr"
+],
+"sub": "Eastern Africa",
+"reg": "Africa",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "bo",
+"n": "Bolivia",
+"area": 1098581,
+"people": 12581843,
+"sea": false,
+"borders": 5,
+"cap": [
+"Sucre"
+],
+"tld": [
+".bo"
+],
+"lang": [
+"Aymara",
+"Guaraní",
+"Quechua",
+"Spanish"
+],
+"cur": [
+"Bolivian boliviano"
+],
+"sub": "South America",
+"reg": "Americas",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "mr",
+"n": "Mauritania",
+"area": 1030700,
+"people": 5315065,
+"sea": true,
+"borders": 4,
+"cap": [
+"Nouakchott"
+],
+"tld": [
+".mr"
+],
+"lang": [
+"Arabic"
+],
+"cur": [
+"Mauritanian ouguiya"
+],
+"sub": "Western Africa",
+"reg": "Africa",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "eg",
+"n": "Egypt",
+"area": 1002450,
+"people": 118365995,
+"sea": true,
+"borders": 4,
+"cap": [
+"Cairo"
+],
+"tld": [
+".eg",
+".مصر"
+],
+"lang": [
+"Arabic"
+],
+"cur": [
+"Egyptian pound"
+],
+"sub": "Northern Africa",
+"reg": "Africa",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "tz",
+"n": "Tanzania",
+"area": 945087,
+"people": 70545865,
+"sea": true,
+"borders": 8,
+"cap": [
+"Dodoma"
+],
+"tld": [
+".tz"
+],
+"lang": [
+"English",
+"Swahili"
+],
+"cur": [
+"Tanzanian shilling"
+],
+"sub": "Eastern Africa",
+"reg": "Africa",
+"left": true,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "ng",
+"n": "Nigeria",
+"area": 923768,
+"people": 237527782,
+"sea": true,
+"borders": 4,
+"cap": [
+"Abuja"
+],
+"tld": [
+".ng"
+],
+"lang": [
+"English"
+],
+"cur": [
+"Nigerian naira"
+],
+"sub": "Western Africa",
+"reg": "Africa",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "ve",
+"n": "Venezuela",
+"area": 916445,
+"people": 28516896,
+"sea": true,
+"borders": 3,
+"cap": [
+"Caracas"
+],
+"tld": [
+".ve"
+],
+"lang": [
+"Spanish"
+],
+"cur": [
+"Venezuelan bolívar soberano"
+],
+"sub": "South America",
+"reg": "Americas",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "na",
+"n": "Namibia",
+"area": 825615,
+"people": 3092816,
+"sea": true,
+"borders": 4,
+"cap": [
+"Windhoek"
+],
+"tld": [
+".na"
+],
+"lang": [
+"Afrikaans",
+"German",
+"English",
+"Herero",
+"Khoekhoe",
+"Kwangali",
+"Lozi",
+"Ndonga",
+"Tswana"
+],
+"cur": [
+"Namibian dollar",
+"South African rand"
+],
+"sub": "Southern Africa",
+"reg": "Africa",
+"left": true,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "mz",
+"n": "Mozambique",
+"area": 801590,
+"people": 35631653,
+"sea": true,
+"borders": 6,
+"cap": [
+"Maputo"
+],
+"tld": [
+".mz"
+],
+"lang": [
+"Portuguese"
+],
+"cur": [
+"Mozambican metical"
+],
+"sub": "Eastern Africa",
+"reg": "Africa",
+"left": true,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "pk",
+"n": "Pakistan",
+"area": 796100,
+"people": 255219554,
+"sea": true,
+"borders": 4,
+"cap": [
+"Islamabad"
+],
+"tld": [
+".pk"
+],
+"lang": [
+"English",
+"Urdu"
+],
+"cur": [
+"Pakistani rupee"
+],
+"sub": "Southern Asia",
+"reg": "Asia",
+"left": true,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "tr",
+"n": "Türkiye",
+"area": 783562,
+"people": 85878556,
+"sea": true,
+"borders": 8,
+"cap": [
+"Ankara"
+],
+"tld": [
+".tr"
+],
+"lang": [
+"Turkish"
+],
+"cur": [
+"Turkish lira"
+],
+"sub": "Western Asia",
+"reg": "Asia",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "cl",
+"n": "Chile",
+"area": 756102,
+"people": 19859921,
+"sea": true,
+"borders": 3,
+"cap": [
+"Santiago"
+],
+"tld": [
+".cl"
+],
+"lang": [
+"Spanish"
+],
+"cur": [
+"Chilean peso"
+],
+"sub": "South America",
+"reg": "Americas",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "zm",
+"n": "Zambia",
+"area": 752612,
+"people": 21913874,
+"sea": false,
+"borders": 8,
+"cap": [
+"Lusaka"
+],
+"tld": [
+".zm"
+],
+"lang": [
+"English"
+],
+"cur": [
+"Zambian kwacha"
+],
+"sub": "Eastern Africa",
+"reg": "Africa",
+"left": true,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "mm",
+"n": "Myanmar",
+"area": 676578,
+"people": 54850648,
+"sea": true,
+"borders": 5,
+"cap": [
+"Naypyidaw"
+],
+"tld": [
+".mm"
+],
+"lang": [
+"Burmese"
+],
+"cur": [
+"Burmese kyat"
+],
+"sub": "South-Eastern Asia",
+"reg": "Asia",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "af",
+"n": "Afghanistan",
+"area": 652230,
+"people": 43844111,
+"sea": false,
+"borders": 6,
+"cap": [
+"Kabul"
+],
+"tld": [
+".af"
+],
+"lang": [
+"Dari",
+"Pashto",
+"Turkmen"
+],
+"cur": [
+"Afghan afghani"
+],
+"sub": "Southern Asia",
+"reg": "Asia",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "so",
+"n": "Somalia",
+"area": 637657,
+"people": 19654739,
+"sea": true,
+"borders": 3,
+"cap": [
+"Mogadishu"
+],
+"tld": [
+".so"
+],
+"lang": [
+"Arabic",
+"Somali"
+],
+"cur": [
+"Somali shilling"
+],
+"sub": "Eastern Africa",
+"reg": "Africa",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": true
+},
+{
+"c": "cf",
+"n": "Central African Republic",
+"area": 622984,
+"people": 5513282,
+"sea": false,
+"borders": 6,
+"cap": [
+"Bangui"
+],
+"tld": [
+".cf"
+],
+"lang": [
+"French",
+"Sango"
+],
+"cur": [
+"Central African CFA franc"
+],
+"sub": "Middle Africa",
+"reg": "Africa",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "ss",
+"n": "South Sudan",
+"area": 619745,
+"people": 12188788,
+"sea": false,
+"borders": 6,
+"cap": [
+"Juba"
+],
+"tld": [
+".ss"
+],
+"lang": [
+"English"
+],
+"cur": [
+"South Sudanese pound"
+],
+"sub": "Middle Africa",
+"reg": "Africa",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "ua",
+"n": "Ukraine",
+"area": 603500,
+"people": 38980376,
+"sea": true,
+"borders": 7,
+"cap": [
+"Kyiv"
+],
+"tld": [
+".ua",
+".укр"
+],
+"lang": [
+"Ukrainian"
+],
+"cur": [
+"Ukrainian hryvnia"
+],
+"sub": "Eastern Europe",
+"reg": "Europe",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "mg",
+"n": "Madagascar",
+"area": 587041,
+"people": 32740678,
+"sea": true,
+"borders": 0,
+"cap": [
+"Antananarivo"
+],
+"tld": [
+".mg"
+],
+"lang": [
+"French",
+"Malagasy"
+],
+"cur": [
+"Malagasy ariary"
+],
+"sub": "Eastern Africa",
+"reg": "Africa",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "bw",
+"n": "Botswana",
+"area": 582000,
+"people": 2562122,
+"sea": false,
+"borders": 4,
+"cap": [
+"Gaborone"
+],
+"tld": [
+".bw"
+],
+"lang": [
+"English",
+"Tswana"
+],
+"cur": [
+"Botswana pula"
+],
+"sub": "Southern Africa",
+"reg": "Africa",
+"left": true,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "ke",
+"n": "Kenya",
+"area": 580367,
+"people": 57532493,
+"sea": true,
+"borders": 5,
+"cap": [
+"Nairobi"
+],
+"tld": [
+".ke"
+],
+"lang": [
+"English",
+"Swahili"
+],
+"cur": [
+"Kenyan shilling"
+],
+"sub": "Eastern Africa",
+"reg": "Africa",
+"left": true,
+"mon": false,
+"euro": false,
+"eq": true
+},
+{
+"c": "fr",
+"n": "France",
+"area": 551695,
+"people": 68997455,
+"sea": true,
+"borders": 8,
+"cap": [
+"Paris"
+],
+"tld": [
+".fr"
+],
+"lang": [
+"French"
+],
+"cur": [
+"Euro"
+],
+"sub": "Western Europe",
+"reg": "Europe",
+"left": false,
+"mon": false,
+"euro": true,
+"eq": false
+},
+{
+"c": "ye",
+"n": "Yemen",
+"area": 527968,
+"people": 41773878,
+"sea": true,
+"borders": 2,
+"cap": [
+"Sana'a"
+],
+"tld": [
+".ye"
+],
+"lang": [
+"Arabic"
+],
+"cur": [
+"Yemeni rial"
+],
+"sub": "Western Asia",
+"reg": "Asia",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "th",
+"n": "Thailand",
+"area": 513120,
+"people": 71619863,
+"sea": true,
+"borders": 4,
+"cap": [
+"Bangkok"
+],
+"tld": [
+".th",
+".ไทย"
+],
+"lang": [
+"Thai"
+],
+"cur": [
+"Thai baht"
+],
+"sub": "South-Eastern Asia",
+"reg": "Asia",
+"left": true,
+"mon": true,
+"euro": false,
+"eq": false
+},
+{
+"c": "es",
+"n": "Spain",
+"area": 505992,
+"people": 49359198,
+"sea": true,
+"borders": 5,
+"cap": [
+"Madrid"
+],
+"tld": [
+".es"
+],
+"lang": [
+"Spanish"
+],
+"cur": [
+"Euro"
+],
+"sub": "Southern Europe",
+"reg": "Europe",
+"left": false,
+"mon": true,
+"euro": true,
+"eq": false
+},
+{
+"c": "tm",
+"n": "Turkmenistan",
+"area": 488100,
+"people": 7618847,
+"sea": false,
+"borders": 4,
+"cap": [
+"Ashgabat"
+],
+"tld": [
+".tm"
+],
+"lang": [
+"Russian",
+"Turkmen"
+],
+"cur": [
+"Turkmenistan manat"
+],
+"sub": "Central Asia",
+"reg": "Asia",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "cm",
+"n": "Cameroon",
+"area": 475442,
+"people": 29879337,
+"sea": true,
+"borders": 6,
+"cap": [
+"Yaoundé"
+],
+"tld": [
+".cm"
+],
+"lang": [
+"English",
+"French"
+],
+"cur": [
+"Central African CFA franc"
+],
+"sub": "Middle Africa",
+"reg": "Africa",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "pg",
+"n": "Papua New Guinea",
+"area": 462840,
+"people": 10762817,
+"sea": true,
+"borders": 1,
+"cap": [
+"Port Moresby"
+],
+"tld": [
+".pg"
+],
+"lang": [
+"English",
+"Hiri Motu",
+"Tok Pisin"
+],
+"cur": [
+"Papua New Guinean kina"
+],
+"sub": "Melanesia",
+"reg": "Oceania",
+"left": true,
+"mon": true,
+"euro": false,
+"eq": false
+},
+{
+"c": "se",
+"n": "Sweden",
+"area": 450295,
+"people": 10596620,
+"sea": true,
+"borders": 2,
+"cap": [
+"Stockholm"
+],
+"tld": [
+".se"
+],
+"lang": [
+"Swedish"
+],
+"cur": [
+"Swedish krona"
+],
+"sub": "Northern Europe",
+"reg": "Europe",
+"left": false,
+"mon": true,
+"euro": false,
+"eq": false
+},
+{
+"c": "uz",
+"n": "Uzbekistan",
+"area": 447400,
+"people": 37053428,
+"sea": false,
+"borders": 5,
+"cap": [
+"Tashkent"
+],
+"tld": [
+".uz"
+],
+"lang": [
+"Russian",
+"Uzbek"
+],
+"cur": [
+"Uzbekistani soʻm"
+],
+"sub": "Central Asia",
+"reg": "Asia",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "ma",
+"n": "Morocco",
+"area": 446550,
+"people": 38430770,
+"sea": true,
+"borders": 3,
+"cap": [
+"Rabat"
+],
+"tld": [
+".ma",
+"المغرب."
+],
+"lang": [
+"Arabic",
+"Berber"
+],
+"cur": [
+"Moroccan dirham"
+],
+"sub": "Northern Africa",
+"reg": "Africa",
+"left": false,
+"mon": true,
+"euro": false,
+"eq": false
+},
+{
+"c": "iq",
+"n": "Iraq",
+"area": 438317,
+"people": 47020774,
+"sea": true,
+"borders": 6,
+"cap": [
+"Baghdad"
+],
+"tld": [
+".iq"
+],
+"lang": [
+"Arabic",
+"Aramaic",
+"Sorani"
+],
+"cur": [
+"Iraqi dinar"
+],
+"sub": "Western Asia",
+"reg": "Asia",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "py",
+"n": "Paraguay",
+"area": 406752,
+"people": 7013078,
+"sea": false,
+"borders": 3,
+"cap": [
+"Asunción"
+],
+"tld": [
+".py"
+],
+"lang": [
+"Guaraní",
+"Spanish"
+],
+"cur": [
+"Paraguayan guaraní"
+],
+"sub": "South America",
+"reg": "Americas",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "zw",
+"n": "Zimbabwe",
+"area": 390757,
+"people": 16950795,
+"sea": false,
+"borders": 4,
+"cap": [
+"Harare"
+],
+"tld": [
+".zw"
+],
+"lang": [
+"Chibarwe",
+"English",
+"Kalanga",
+"Khoisan",
+"Ndau",
+"Northern Ndebele",
+"Chewa",
+"Shona",
+"Sotho",
+"Tonga",
+"Tswana",
+"Tsonga",
+"Venda",
+"Xhosa",
+"Zimbabwean Sign Language"
+],
+"cur": [
+"Botswana pula",
+"Chinese yuan",
+"Euro",
+"British pound",
+"Indian rupee",
+"Japanese yen",
+"United States dollar",
+"South African rand",
+"Zimbabwean bonds"
+],
+"sub": "Eastern Africa",
+"reg": "Africa",
+"left": true,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "jp",
+"n": "Japan",
+"area": 377930,
+"people": 123366734,
+"sea": true,
+"borders": 0,
+"cap": [
+"Tokyo"
+],
+"tld": [
+".jp",
+".みんな"
+],
+"lang": [
+"Japanese"
+],
+"cur": [
+"Japanese yen"
+],
+"sub": "Eastern Asia",
+"reg": "Asia",
+"left": true,
+"mon": true,
+"euro": false,
+"eq": false
+},
+{
+"c": "de",
+"n": "Germany",
+"area": 357114,
+"people": 83522129,
+"sea": true,
+"borders": 9,
+"cap": [
+"Berlin"
+],
+"tld": [
+".de"
+],
+"lang": [
+"German"
+],
+"cur": [
+"Euro"
+],
+"sub": "Western Europe",
+"reg": "Europe",
+"left": false,
+"mon": false,
+"euro": true,
+"eq": false
+},
+{
+"c": "cg",
+"n": "Republic of the Congo",
+"area": 342000,
+"people": 6484437,
+"sea": true,
+"borders": 5,
+"cap": [
+"Brazzaville"
+],
+"tld": [
+".cg"
+],
+"lang": [
+"French",
+"Kikongo",
+"Lingala"
+],
+"cur": [
+"Central African CFA franc"
+],
+"sub": "Middle Africa",
+"reg": "Africa",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": true
+},
+{
+"c": "fi",
+"n": "Finland",
+"area": 338424,
+"people": 5644426,
+"sea": true,
+"borders": 3,
+"cap": [
+"Helsinki"
+],
+"tld": [
+".fi"
+],
+"lang": [
+"Finnish",
+"Swedish"
+],
+"cur": [
+"Euro"
+],
+"sub": "Northern Europe",
+"reg": "Europe",
+"left": false,
+"mon": false,
+"euro": true,
+"eq": false
+},
+{
+"c": "vn",
+"n": "Vietnam",
+"area": 331212,
+"people": 101598527,
+"sea": true,
+"borders": 3,
+"cap": [
+"Hanoi"
+],
+"tld": [
+".vn"
+],
+"lang": [
+"Vietnamese"
+],
+"cur": [
+"Vietnamese đồng"
+],
+"sub": "South-Eastern Asia",
+"reg": "Asia",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "my",
+"n": "Malaysia",
+"area": 330803,
+"people": 35977838,
+"sea": true,
+"borders": 3,
+"cap": [
+"Kuala Lumpur"
+],
+"tld": [
+".my"
+],
+"lang": [
+"English",
+"Malay"
+],
+"cur": [
+"Malaysian ringgit"
+],
+"sub": "South-Eastern Asia",
+"reg": "Asia",
+"left": true,
+"mon": true,
+"euro": false,
+"eq": false
+},
+{
+"c": "no",
+"n": "Norway",
+"area": 323802,
+"people": 5610870,
+"sea": true,
+"borders": 3,
+"cap": [
+"Oslo"
+],
+"tld": [
+".no"
+],
+"lang": [
+"Norwegian Nynorsk",
+"Norwegian Bokmål",
+"Sami"
+],
+"cur": [
+"Norwegian krone"
+],
+"sub": "Northern Europe",
+"reg": "Europe",
+"left": false,
+"mon": true,
+"euro": false,
+"eq": false
+},
+{
+"c": "ci",
+"n": "Ivory Coast",
+"area": 322463,
+"people": 32711547,
+"sea": true,
+"borders": 5,
+"cap": [
+"Yamoussoukro"
+],
+"tld": [
+".ci"
+],
+"lang": [
+"French"
+],
+"cur": [
+"West African CFA franc"
+],
+"sub": "Western Africa",
+"reg": "Africa",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "pl",
+"n": "Poland",
+"area": 312679,
+"people": 36415130,
+"sea": true,
+"borders": 7,
+"cap": [
+"Warsaw"
+],
+"tld": [
+".pl"
+],
+"lang": [
+"Polish"
+],
+"cur": [
+"Polish złoty"
+],
+"sub": "Central Europe",
+"reg": "Europe",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "om",
+"n": "Oman",
+"area": 309500,
+"people": 5494691,
+"sea": true,
+"borders": 3,
+"cap": [
+"Muscat"
+],
+"tld": [
+".om"
+],
+"lang": [
+"Arabic"
+],
+"cur": [
+"Omani rial"
+],
+"sub": "Western Asia",
+"reg": "Asia",
+"left": false,
+"mon": true,
+"euro": false,
+"eq": false
+},
+{
+"c": "it",
+"n": "Italy",
+"area": 301336,
+"people": 58943146,
+"sea": true,
+"borders": 6,
+"cap": [
+"Rome"
+],
+"tld": [
+".it"
+],
+"lang": [
+"Italian"
+],
+"cur": [
+"Euro"
+],
+"sub": "Southern Europe",
+"reg": "Europe",
+"left": false,
+"mon": false,
+"euro": true,
+"eq": false
+},
+{
+"c": "ph",
+"n": "Philippines",
+"area": 300000,
+"people": 116786962,
+"sea": true,
+"borders": 0,
+"cap": [
+"Manila"
+],
+"tld": [
+".ph"
+],
+"lang": [
+"English",
+"Filipino"
+],
+"cur": [
+"Philippine peso"
+],
+"sub": "South-Eastern Asia",
+"reg": "Asia",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "ec",
+"n": "Ecuador",
+"area": 276841,
+"people": 18289896,
+"sea": true,
+"borders": 2,
+"cap": [
+"Quito"
+],
+"tld": [
+".ec"
+],
+"lang": [
+"Spanish"
+],
+"cur": [
+"United States dollar"
+],
+"sub": "South America",
+"reg": "Americas",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": true
+},
+{
+"c": "bf",
+"n": "Burkina Faso",
+"area": 272967,
+"people": 24074580,
+"sea": false,
+"borders": 6,
+"cap": [
+"Ouagadougou"
+],
+"tld": [
+".bf"
+],
+"lang": [
+"French"
+],
+"cur": [
+"West African CFA franc"
+],
+"sub": "Western Africa",
+"reg": "Africa",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "nz",
+"n": "New Zealand",
+"area": 270467,
+"people": 5324700,
+"sea": true,
+"borders": 0,
+"cap": [
+"Wellington"
+],
+"tld": [
+".nz"
+],
+"lang": [
+"English",
+"Māori",
+"New Zealand Sign Language"
+],
+"cur": [
+"New Zealand dollar"
+],
+"sub": "Australia and New Zealand",
+"reg": "Oceania",
+"left": true,
+"mon": true,
+"euro": false,
+"eq": false
+},
+{
+"c": "ga",
+"n": "Gabon",
+"area": 267668,
+"people": 2593130,
+"sea": true,
+"borders": 3,
+"cap": [
+"Libreville"
+],
+"tld": [
+".ga"
+],
+"lang": [
+"French"
+],
+"cur": [
+"Central African CFA franc"
+],
+"sub": "Middle Africa",
+"reg": "Africa",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": true
+},
+{
+"c": "gn",
+"n": "Guinea",
+"area": 245857,
+"people": 15099727,
+"sea": true,
+"borders": 6,
+"cap": [
+"Conakry"
+],
+"tld": [
+".gn"
+],
+"lang": [
+"French"
+],
+"cur": [
+"Guinean franc"
+],
+"sub": "Western Africa",
+"reg": "Africa",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "gb",
+"n": "United Kingdom",
+"area": 242900,
+"people": 69502000,
+"sea": true,
+"borders": 1,
+"cap": [
+"London"
+],
+"tld": [
+".uk"
+],
+"lang": [
+"English"
+],
+"cur": [
+"British pound"
+],
+"sub": "Northern Europe",
+"reg": "Europe",
+"left": true,
+"mon": true,
+"euro": false,
+"eq": false
+},
+{
+"c": "ug",
+"n": "Uganda",
+"area": 241550,
+"people": 51384894,
+"sea": false,
+"borders": 5,
+"cap": [
+"Kampala"
+],
+"tld": [
+".ug"
+],
+"lang": [
+"English",
+"Swahili"
+],
+"cur": [
+"Ugandan shilling"
+],
+"sub": "Eastern Africa",
+"reg": "Africa",
+"left": true,
+"mon": false,
+"euro": false,
+"eq": true
+},
+{
+"c": "gh",
+"n": "Ghana",
+"area": 238533,
+"people": 35064272,
+"sea": true,
+"borders": 3,
+"cap": [
+"Accra"
+],
+"tld": [
+".gh"
+],
+"lang": [
+"English"
+],
+"cur": [
+"Ghanaian cedi"
+],
+"sub": "Western Africa",
+"reg": "Africa",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "ro",
+"n": "Romania",
+"area": 238391,
+"people": 19042237,
+"sea": true,
+"borders": 5,
+"cap": [
+"Bucharest"
+],
+"tld": [
+".ro"
+],
+"lang": [
+"Romanian"
+],
+"cur": [
+"Romanian leu"
+],
+"sub": "Southeast Europe",
+"reg": "Europe",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "la",
+"n": "Laos",
+"area": 236800,
+"people": 7873046,
+"sea": false,
+"borders": 5,
+"cap": [
+"Vientiane"
+],
+"tld": [
+".la"
+],
+"lang": [
+"Lao"
+],
+"cur": [
+"Lao kip"
+],
+"sub": "South-Eastern Asia",
+"reg": "Asia",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "gy",
+"n": "Guyana",
+"area": 214969,
+"people": 835986,
+"sea": true,
+"borders": 3,
+"cap": [
+"Georgetown"
+],
+"tld": [
+".gy"
+],
+"lang": [
+"English"
+],
+"cur": [
+"Guyanese dollar"
+],
+"sub": "South America",
+"reg": "Americas",
+"left": true,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "by",
+"n": "Belarus",
+"area": 207600,
+"people": 9082690,
+"sea": false,
+"borders": 5,
+"cap": [
+"Minsk"
+],
+"tld": [
+".by"
+],
+"lang": [
+"Belarusian",
+"Russian"
+],
+"cur": [
+"Belarusian ruble"
+],
+"sub": "Eastern Europe",
+"reg": "Europe",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "kg",
+"n": "Kyrgyzstan",
+"area": 199951,
+"people": 7343064,
+"sea": false,
+"borders": 4,
+"cap": [
+"Bishkek"
+],
+"tld": [
+".kg"
+],
+"lang": [
+"Kyrgyz",
+"Russian"
+],
+"cur": [
+"Kyrgyzstani som"
+],
+"sub": "Central Asia",
+"reg": "Asia",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "sn",
+"n": "Senegal",
+"area": 196722,
+"people": 18931966,
+"sea": true,
+"borders": 5,
+"cap": [
+"Dakar"
+],
+"tld": [
+".sn"
+],
+"lang": [
+"French"
+],
+"cur": [
+"West African CFA franc"
+],
+"sub": "Western Africa",
+"reg": "Africa",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "sy",
+"n": "Syria",
+"area": 185180,
+"people": 25731836,
+"sea": true,
+"borders": 5,
+"cap": [
+"Damascus"
+],
+"tld": [
+".sy",
+"سوريا."
+],
+"lang": [
+"Arabic"
+],
+"cur": [
+"Syrian pound"
+],
+"sub": "Western Asia",
+"reg": "Asia",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "kh",
+"n": "Cambodia",
+"area": 181035,
+"people": 17847982,
+"sea": true,
+"borders": 3,
+"cap": [
+"Phnom Penh"
+],
+"tld": [
+".kh"
+],
+"lang": [
+"Khmer"
+],
+"cur": [
+"Cambodian riel",
+"United States dollar"
+],
+"sub": "South-Eastern Asia",
+"reg": "Asia",
+"left": false,
+"mon": true,
+"euro": false,
+"eq": false
+},
+{
+"c": "uy",
+"n": "Uruguay",
+"area": 181034,
+"people": 3384688,
+"sea": true,
+"borders": 2,
+"cap": [
+"Montevideo"
+],
+"tld": [
+".uy"
+],
+"lang": [
+"Spanish"
+],
+"cur": [
+"Uruguayan peso"
+],
+"sub": "South America",
+"reg": "Americas",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "sr",
+"n": "Suriname",
+"area": 163820,
+"people": 639850,
+"sea": true,
+"borders": 3,
+"cap": [
+"Paramaribo"
+],
+"tld": [
+".sr"
+],
+"lang": [
+"Dutch"
+],
+"cur": [
+"Surinamese dollar"
+],
+"sub": "South America",
+"reg": "Americas",
+"left": true,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "tn",
+"n": "Tunisia",
+"area": 163610,
+"people": 12348573,
+"sea": true,
+"borders": 2,
+"cap": [
+"Tunis"
+],
+"tld": [
+".tn"
+],
+"lang": [
+"Arabic"
+],
+"cur": [
+"Tunisian dinar"
+],
+"sub": "Northern Africa",
+"reg": "Africa",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "bd",
+"n": "Bangladesh",
+"area": 147570,
+"people": 175686899,
+"sea": true,
+"borders": 2,
+"cap": [
+"Dhaka"
+],
+"tld": [
+".bd"
+],
+"lang": [
+"Bengali"
+],
+"cur": [
+"Bangladeshi taka"
+],
+"sub": "Southern Asia",
+"reg": "Asia",
+"left": true,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "np",
+"n": "Nepal",
+"area": 147181,
+"people": 29618118,
+"sea": false,
+"borders": 2,
+"cap": [
+"Kathmandu"
+],
+"tld": [
+".np"
+],
+"lang": [
+"Nepali"
+],
+"cur": [
+"Nepalese rupee"
+],
+"sub": "Southern Asia",
+"reg": "Asia",
+"left": true,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "tj",
+"n": "Tajikistan",
+"area": 143100,
+"people": 10786734,
+"sea": false,
+"borders": 4,
+"cap": [
+"Dushanbe"
+],
+"tld": [
+".tj"
+],
+"lang": [
+"Russian",
+"Tajik"
+],
+"cur": [
+"Tajikistani somoni"
+],
+"sub": "Central Asia",
+"reg": "Asia",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "gr",
+"n": "Greece",
+"area": 131990,
+"people": 10369461,
+"sea": true,
+"borders": 4,
+"cap": [
+"Athens"
+],
+"tld": [
+".gr"
+],
+"lang": [
+"Greek"
+],
+"cur": [
+"Euro"
+],
+"sub": "Southern Europe",
+"reg": "Europe",
+"left": false,
+"mon": false,
+"euro": true,
+"eq": false
+},
+{
+"c": "ni",
+"n": "Nicaragua",
+"area": 130373,
+"people": 7007502,
+"sea": true,
+"borders": 2,
+"cap": [
+"Managua"
+],
+"tld": [
+".ni"
+],
+"lang": [
+"Spanish"
+],
+"cur": [
+"Nicaraguan córdoba"
+],
+"sub": "Central America",
+"reg": "Americas",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "kp",
+"n": "North Korea",
+"area": 120538,
+"people": 26571036,
+"sea": true,
+"borders": 3,
+"cap": [
+"Pyongyang"
+],
+"tld": [
+".kp"
+],
+"lang": [
+"Korean"
+],
+"cur": [
+"North Korean won"
+],
+"sub": "Eastern Asia",
+"reg": "Asia",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "mw",
+"n": "Malawi",
+"area": 118484,
+"people": 22216120,
+"sea": false,
+"borders": 3,
+"cap": [
+"Lilongwe"
+],
+"tld": [
+".mw"
+],
+"lang": [
+"English",
+"Chewa"
+],
+"cur": [
+"Malawian kwacha"
+],
+"sub": "Eastern Africa",
+"reg": "Africa",
+"left": true,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "er",
+"n": "Eritrea",
+"area": 117600,
+"people": 3607003,
+"sea": true,
+"borders": 3,
+"cap": [
+"Asmara"
+],
+"tld": [
+".er"
+],
+"lang": [
+"Arabic",
+"English",
+"Tigrinya"
+],
+"cur": [
+"Eritrean nakfa"
+],
+"sub": "Eastern Africa",
+"reg": "Africa",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "bj",
+"n": "Benin",
+"area": 112622,
+"people": 14814460,
+"sea": true,
+"borders": 4,
+"cap": [
+"Porto-Novo"
+],
+"tld": [
+".bj"
+],
+"lang": [
+"French"
+],
+"cur": [
+"West African CFA franc"
+],
+"sub": "Western Africa",
+"reg": "Africa",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "hn",
+"n": "Honduras",
+"area": 112492,
+"people": 11005850,
+"sea": true,
+"borders": 3,
+"cap": [
+"Tegucigalpa"
+],
+"tld": [
+".hn"
+],
+"lang": [
+"Spanish"
+],
+"cur": [
+"Honduran lempira"
+],
+"sub": "Central America",
+"reg": "Americas",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "lr",
+"n": "Liberia",
+"area": 111369,
+"people": 5731206,
+"sea": true,
+"borders": 3,
+"cap": [
+"Monrovia"
+],
+"tld": [
+".lr"
+],
+"lang": [
+"English"
+],
+"cur": [
+"Liberian dollar"
+],
+"sub": "Western Africa",
+"reg": "Africa",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "bg",
+"n": "Bulgaria",
+"area": 110879,
+"people": 6430284,
+"sea": true,
+"borders": 5,
+"cap": [
+"Sofia"
+],
+"tld": [
+".bg"
+],
+"lang": [
+"Bulgarian"
+],
+"cur": [
+"Bulgarian lev"
+],
+"sub": "Southeast Europe",
+"reg": "Europe",
+"left": false,
+"mon": false,
+"euro": true,
+"eq": false
+},
+{
+"c": "cu",
+"n": "Cuba",
+"area": 109884,
+"people": 10937203,
+"sea": true,
+"borders": 0,
+"cap": [
+"Havana"
+],
+"tld": [
+".cu"
+],
+"lang": [
+"Spanish"
+],
+"cur": [
+"Cuban convertible peso",
+"Cuban peso"
+],
+"sub": "Caribbean",
+"reg": "Americas",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "gt",
+"n": "Guatemala",
+"area": 108889,
+"people": 18687881,
+"sea": true,
+"borders": 4,
+"cap": [
+"Guatemala City"
+],
+"tld": [
+".gt"
+],
+"lang": [
+"Spanish"
+],
+"cur": [
+"Guatemalan quetzal"
+],
+"sub": "Central America",
+"reg": "Americas",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "is",
+"n": "Iceland",
+"area": 103000,
+"people": 391884,
+"sea": true,
+"borders": 0,
+"cap": [
+"Reykjavik"
+],
+"tld": [
+".is"
+],
+"lang": [
+"Icelandic"
+],
+"cur": [
+"Icelandic króna"
+],
+"sub": "Northern Europe",
+"reg": "Europe",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "kr",
+"n": "South Korea",
+"area": 100210,
+"people": 51684564,
+"sea": true,
+"borders": 1,
+"cap": [
+"Seoul"
+],
+"tld": [
+".kr",
+".한국"
+],
+"lang": [
+"Korean"
+],
+"cur": [
+"South Korean won"
+],
+"sub": "Eastern Asia",
+"reg": "Asia",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "hu",
+"n": "Hungary",
+"area": 93028,
+"people": 9513965,
+"sea": false,
+"borders": 7,
+"cap": [
+"Budapest"
+],
+"tld": [
+".hu"
+],
+"lang": [
+"Hungarian"
+],
+"cur": [
+"Hungarian forint"
+],
+"sub": "Central Europe",
+"reg": "Europe",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "pt",
+"n": "Portugal",
+"area": 92090,
+"people": 11405627,
+"sea": true,
+"borders": 1,
+"cap": [
+"Lisbon"
+],
+"tld": [
+".pt"
+],
+"lang": [
+"Portuguese"
+],
+"cur": [
+"Euro"
+],
+"sub": "Southern Europe",
+"reg": "Europe",
+"left": false,
+"mon": false,
+"euro": true,
+"eq": false
+},
+{
+"c": "jo",
+"n": "Jordan",
+"area": 89342,
+"people": 11520684,
+"sea": true,
+"borders": 5,
+"cap": [
+"Amman"
+],
+"tld": [
+".jo",
+"الاردن."
+],
+"lang": [
+"Arabic"
+],
+"cur": [
+"Jordanian dinar"
+],
+"sub": "Western Asia",
+"reg": "Asia",
+"left": false,
+"mon": true,
+"euro": false,
+"eq": false
+},
+{
+"c": "rs",
+"n": "Serbia",
+"area": 88361,
+"people": 6549901,
+"sea": false,
+"borders": 8,
+"cap": [
+"Belgrade"
+],
+"tld": [
+".rs",
+".срб"
+],
+"lang": [
+"Serbian"
+],
+"cur": [
+"Serbian dinar"
+],
+"sub": "Southeast Europe",
+"reg": "Europe",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "az",
+"n": "Azerbaijan",
+"area": 86600,
+"people": 10243620,
+"sea": false,
+"borders": 5,
+"cap": [
+"Baku"
+],
+"tld": [
+".az"
+],
+"lang": [
+"Azerbaijani",
+"Russian"
+],
+"cur": [
+"Azerbaijani manat"
+],
+"sub": "Western Asia",
+"reg": "Asia",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "at",
+"n": "Austria",
+"area": 83871,
+"people": 9206585,
+"sea": false,
+"borders": 8,
+"cap": [
+"Vienna"
+],
+"tld": [
+".at"
+],
+"lang": [
+"Austro-Bavarian German"
+],
+"cur": [
+"Euro"
+],
+"sub": "Central Europe",
+"reg": "Europe",
+"left": false,
+"mon": false,
+"euro": true,
+"eq": false
+},
+{
+"c": "ae",
+"n": "United Arab Emirates",
+"area": 83600,
+"people": 11513149,
+"sea": true,
+"borders": 2,
+"cap": [
+"Abu Dhabi"
+],
+"tld": [
+".ae",
+"امارات."
+],
+"lang": [
+"Arabic"
+],
+"cur": [
+"United Arab Emirates dirham"
+],
+"sub": "Western Asia",
+"reg": "Asia",
+"left": false,
+"mon": true,
+"euro": false,
+"eq": false
+},
+{
+"c": "cz",
+"n": "Czechia",
+"area": 78865,
+"people": 10912670,
+"sea": false,
+"borders": 4,
+"cap": [
+"Prague"
+],
+"tld": [
+".cz"
+],
+"lang": [
+"Czech",
+"Slovak"
+],
+"cur": [
+"Czech koruna"
+],
+"sub": "Central Europe",
+"reg": "Europe",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "pa",
+"n": "Panama",
+"area": 75417,
+"people": 4571189,
+"sea": true,
+"borders": 2,
+"cap": [
+"Panama City"
+],
+"tld": [
+".pa"
+],
+"lang": [
+"Spanish"
+],
+"cur": [
+"Panamanian balboa",
+"United States dollar"
+],
+"sub": "Central America",
+"reg": "Americas",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "sl",
+"n": "Sierra Leone",
+"area": 71740,
+"people": 8819794,
+"sea": true,
+"borders": 2,
+"cap": [
+"Freetown"
+],
+"tld": [
+".sl"
+],
+"lang": [
+"English"
+],
+"cur": [
+"Sierra Leonean leone"
+],
+"sub": "Western Africa",
+"reg": "Africa",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "ie",
+"n": "Ireland",
+"area": 70273,
+"people": 5475422,
+"sea": true,
+"borders": 1,
+"cap": [
+"Dublin"
+],
+"tld": [
+".ie"
+],
+"lang": [
+"English",
+"Irish"
+],
+"cur": [
+"Euro"
+],
+"sub": "Northern Europe",
+"reg": "Europe",
+"left": true,
+"mon": false,
+"euro": true,
+"eq": false
+},
+{
+"c": "ge",
+"n": "Georgia",
+"area": 69700,
+"people": 3935766,
+"sea": true,
+"borders": 4,
+"cap": [
+"Tbilisi"
+],
+"tld": [
+".ge"
+],
+"lang": [
+"Georgian"
+],
+"cur": [
+"lari"
+],
+"sub": "Western Asia",
+"reg": "Asia",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "lk",
+"n": "Sri Lanka",
+"area": 65610,
+"people": 21756000,
+"sea": true,
+"borders": 1,
+"cap": [
+"Colombo"
+],
+"tld": [
+".lk",
+".இலங்கை",
+".ලංකා"
+],
+"lang": [
+"Sinhala",
+"Tamil"
+],
+"cur": [
+"Sri Lankan rupee"
+],
+"sub": "Southern Asia",
+"reg": "Asia",
+"left": true,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "lt",
+"n": "Lithuania",
+"area": 65300,
+"people": 2889128,
+"sea": true,
+"borders": 4,
+"cap": [
+"Vilnius"
+],
+"tld": [
+".lt"
+],
+"lang": [
+"Lithuanian"
+],
+"cur": [
+"Euro"
+],
+"sub": "Northern Europe",
+"reg": "Europe",
+"left": false,
+"mon": false,
+"euro": true,
+"eq": false
+},
+{
+"c": "lv",
+"n": "Latvia",
+"area": 64559,
+"people": 1852831,
+"sea": true,
+"borders": 4,
+"cap": [
+"Riga"
+],
+"tld": [
+".lv"
+],
+"lang": [
+"Latvian"
+],
+"cur": [
+"Euro"
+],
+"sub": "Northern Europe",
+"reg": "Europe",
+"left": false,
+"mon": false,
+"euro": true,
+"eq": false
+},
+{
+"c": "tg",
+"n": "Togo",
+"area": 56785,
+"people": 8591626,
+"sea": true,
+"borders": 3,
+"cap": [
+"Lomé"
+],
+"tld": [
+".tg"
+],
+"lang": [
+"French"
+],
+"cur": [
+"West African CFA franc"
+],
+"sub": "Western Africa",
+"reg": "Africa",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "hr",
+"n": "Croatia",
+"area": 56594,
+"people": 3874993,
+"sea": true,
+"borders": 5,
+"cap": [
+"Zagreb"
+],
+"tld": [
+".hr"
+],
+"lang": [
+"Croatian"
+],
+"cur": [
+"Euro"
+],
+"sub": "Southeast Europe",
+"reg": "Europe",
+"left": false,
+"mon": false,
+"euro": true,
+"eq": false
+},
+{
+"c": "ba",
+"n": "Bosnia and Herzegovina",
+"area": 51209,
+"people": 3140095,
+"sea": true,
+"borders": 3,
+"cap": [
+"Sarajevo"
+],
+"tld": [
+".ba"
+],
+"lang": [
+"Bosnian",
+"Croatian",
+"Serbian"
+],
+"cur": [
+"Bosnia and Herzegovina convertible mark"
+],
+"sub": "Southeast Europe",
+"reg": "Europe",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "cr",
+"n": "Costa Rica",
+"area": 51100,
+"people": 5152950,
+"sea": true,
+"borders": 2,
+"cap": [
+"San José"
+],
+"tld": [
+".cr"
+],
+"lang": [
+"Spanish"
+],
+"cur": [
+"Costa Rican colón"
+],
+"sub": "Central America",
+"reg": "Americas",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "sk",
+"n": "Slovakia",
+"area": 49037,
+"people": 5414429,
+"sea": false,
+"borders": 5,
+"cap": [
+"Bratislava"
+],
+"tld": [
+".sk"
+],
+"lang": [
+"Slovak"
+],
+"cur": [
+"Euro"
+],
+"sub": "Central Europe",
+"reg": "Europe",
+"left": false,
+"mon": false,
+"euro": true,
+"eq": false
+},
+{
+"c": "do",
+"n": "Dominican Republic",
+"area": 48671,
+"people": 11520487,
+"sea": true,
+"borders": 1,
+"cap": [
+"Santo Domingo"
+],
+"tld": [
+".do"
+],
+"lang": [
+"Spanish"
+],
+"cur": [
+"Dominican peso"
+],
+"sub": "Caribbean",
+"reg": "Americas",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "ee",
+"n": "Estonia",
+"area": 45227,
+"people": 1365370,
+"sea": true,
+"borders": 2,
+"cap": [
+"Tallinn"
+],
+"tld": [
+".ee"
+],
+"lang": [
+"Estonian"
+],
+"cur": [
+"Euro"
+],
+"sub": "Northern Europe",
+"reg": "Europe",
+"left": false,
+"mon": false,
+"euro": true,
+"eq": false
+},
+{
+"c": "dk",
+"n": "Denmark",
+"area": 43094,
+"people": 6009169,
+"sea": true,
+"borders": 1,
+"cap": [
+"Copenhagen"
+],
+"tld": [
+".dk"
+],
+"lang": [
+"Danish"
+],
+"cur": [
+"Danish krone"
+],
+"sub": "Northern Europe",
+"reg": "Europe",
+"left": false,
+"mon": true,
+"euro": false,
+"eq": false
+},
+{
+"c": "nl",
+"n": "Netherlands",
+"area": 41850,
+"people": 18087118,
+"sea": true,
+"borders": 2,
+"cap": [
+"Amsterdam"
+],
+"tld": [
+".nl"
+],
+"lang": [
+"Dutch"
+],
+"cur": [
+"Euro"
+],
+"sub": "Western Europe",
+"reg": "Europe",
+"left": false,
+"mon": true,
+"euro": true,
+"eq": false
+},
+{
+"c": "ch",
+"n": "Switzerland",
+"area": 41284,
+"people": 9087659,
+"sea": false,
+"borders": 5,
+"cap": [
+"Bern"
+],
+"tld": [
+".ch"
+],
+"lang": [
+"French",
+"Swiss German",
+"Italian",
+"Romansh"
+],
+"cur": [
+"Swiss franc"
+],
+"sub": "Western Europe",
+"reg": "Europe",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "bt",
+"n": "Bhutan",
+"area": 38394,
+"people": 796682,
+"sea": false,
+"borders": 2,
+"cap": [
+"Thimphu"
+],
+"tld": [
+".bt"
+],
+"lang": [
+"Dzongkha"
+],
+"cur": [
+"Bhutanese ngultrum",
+"Indian rupee"
+],
+"sub": "Southern Asia",
+"reg": "Asia",
+"left": true,
+"mon": true,
+"euro": false,
+"eq": false
+},
+{
+"c": "gw",
+"n": "Guinea-Bissau",
+"area": 36125,
+"people": 2249515,
+"sea": true,
+"borders": 2,
+"cap": [
+"Bissau"
+],
+"tld": [
+".gw"
+],
+"lang": [
+"Portuguese",
+"Upper Guinea Creole"
+],
+"cur": [
+"West African CFA franc"
+],
+"sub": "Western Africa",
+"reg": "Africa",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "md",
+"n": "Moldova",
+"area": 33846,
+"people": 2377108,
+"sea": false,
+"borders": 2,
+"cap": [
+"Chișinău"
+],
+"tld": [
+".md"
+],
+"lang": [
+"Moldavian"
+],
+"cur": [
+"Moldovan leu"
+],
+"sub": "Eastern Europe",
+"reg": "Europe",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "be",
+"n": "Belgium",
+"area": 30528,
+"people": 11919402,
+"sea": true,
+"borders": 4,
+"cap": [
+"Brussels"
+],
+"tld": [
+".be"
+],
+"lang": [
+"German",
+"French",
+"Dutch"
+],
+"cur": [
+"Euro"
+],
+"sub": "Western Europe",
+"reg": "Europe",
+"left": false,
+"mon": true,
+"euro": true,
+"eq": false
+},
+{
+"c": "ls",
+"n": "Lesotho",
+"area": 30355,
+"people": 2363325,
+"sea": false,
+"borders": 1,
+"cap": [
+"Maseru"
+],
+"tld": [
+".ls"
+],
+"lang": [
+"English",
+"Sotho"
+],
+"cur": [
+"Lesotho loti",
+"South African rand"
+],
+"sub": "Southern Africa",
+"reg": "Africa",
+"left": true,
+"mon": true,
+"euro": false,
+"eq": false
+},
+{
+"c": "am",
+"n": "Armenia",
+"area": 29743,
+"people": 3086600,
+"sea": false,
+"borders": 4,
+"cap": [
+"Yerevan"
+],
+"tld": [
+".am"
+],
+"lang": [
+"Armenian"
+],
+"cur": [
+"Armenian dram"
+],
+"sub": "Western Asia",
+"reg": "Asia",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "sb",
+"n": "Solomon Islands",
+"area": 28896,
+"people": 838645,
+"sea": true,
+"borders": 0,
+"cap": [
+"Honiara"
+],
+"tld": [
+".sb"
+],
+"lang": [
+"English"
+],
+"cur": [
+"Solomon Islands dollar"
+],
+"sub": "Melanesia",
+"reg": "Oceania",
+"left": true,
+"mon": true,
+"euro": false,
+"eq": false
+},
+{
+"c": "al",
+"n": "Albania",
+"area": 28748,
+"people": 2349622,
+"sea": true,
+"borders": 4,
+"cap": [
+"Tirana"
+],
+"tld": [
+".al"
+],
+"lang": [
+"Albanian"
+],
+"cur": [
+"Albanian lek"
+],
+"sub": "Southeast Europe",
+"reg": "Europe",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "gq",
+"n": "Equatorial Guinea",
+"area": 28051,
+"people": 1938431,
+"sea": true,
+"borders": 2,
+"cap": [
+"Malabo"
+],
+"tld": [
+".gq"
+],
+"lang": [
+"French",
+"Portuguese",
+"Spanish"
+],
+"cur": [
+"Central African CFA franc"
+],
+"sub": "Middle Africa",
+"reg": "Africa",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "bi",
+"n": "Burundi",
+"area": 27834,
+"people": 14390003,
+"sea": false,
+"borders": 3,
+"cap": [
+"Gitega"
+],
+"tld": [
+".bi"
+],
+"lang": [
+"French",
+"Kirundi"
+],
+"cur": [
+"Burundian franc"
+],
+"sub": "Eastern Africa",
+"reg": "Africa",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "ht",
+"n": "Haiti",
+"area": 27750,
+"people": 11906095,
+"sea": true,
+"borders": 1,
+"cap": [
+"Port-au-Prince"
+],
+"tld": [
+".ht"
+],
+"lang": [
+"French",
+"Haitian Creole"
+],
+"cur": [
+"Haitian gourde"
+],
+"sub": "Caribbean",
+"reg": "Americas",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "rw",
+"n": "Rwanda",
+"area": 26338,
+"people": 14569341,
+"sea": false,
+"borders": 4,
+"cap": [
+"Kigali"
+],
+"tld": [
+".rw"
+],
+"lang": [
+"English",
+"French",
+"Kinyarwanda"
+],
+"cur": [
+"Rwandan franc"
+],
+"sub": "Eastern Africa",
+"reg": "Africa",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "mk",
+"n": "North Macedonia",
+"area": 25713,
+"people": 1820509,
+"sea": false,
+"borders": 5,
+"cap": [
+"Skopje"
+],
+"tld": [
+".mk"
+],
+"lang": [
+"Macedonian"
+],
+"cur": [
+"denar"
+],
+"sub": "Southeast Europe",
+"reg": "Europe",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "dj",
+"n": "Djibouti",
+"area": 23200,
+"people": 1184076,
+"sea": true,
+"borders": 3,
+"cap": [
+"Djibouti"
+],
+"tld": [
+".dj"
+],
+"lang": [
+"Arabic",
+"French"
+],
+"cur": [
+"Djiboutian franc"
+],
+"sub": "Eastern Africa",
+"reg": "Africa",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "bz",
+"n": "Belize",
+"area": 22966,
+"people": 422924,
+"sea": true,
+"borders": 2,
+"cap": [
+"Belmopan"
+],
+"tld": [
+".bz"
+],
+"lang": [
+"Belizean Creole",
+"English",
+"Spanish"
+],
+"cur": [
+"Belize dollar"
+],
+"sub": "Central America",
+"reg": "Americas",
+"left": false,
+"mon": true,
+"euro": false,
+"eq": false
+},
+{
+"c": "sv",
+"n": "El Salvador",
+"area": 21041,
+"people": 6365503,
+"sea": true,
+"borders": 2,
+"cap": [
+"San Salvador"
+],
+"tld": [
+".sv"
+],
+"lang": [
+"Spanish"
+],
+"cur": [
+"United States dollar"
+],
+"sub": "Central America",
+"reg": "Americas",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "il",
+"n": "Israel",
+"area": 20770,
+"people": 10122800,
+"sea": true,
+"borders": 5,
+"cap": [
+"Jerusalem"
+],
+"tld": [
+".il"
+],
+"lang": [
+"Arabic",
+"Hebrew"
+],
+"cur": [
+"Israeli new shekel"
+],
+"sub": "Western Asia",
+"reg": "Asia",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "si",
+"n": "Slovenia",
+"area": 20273,
+"people": 2132979,
+"sea": true,
+"borders": 4,
+"cap": [
+"Ljubljana"
+],
+"tld": [
+".si"
+],
+"lang": [
+"Slovene"
+],
+"cur": [
+"Euro"
+],
+"sub": "Central Europe",
+"reg": "Europe",
+"left": false,
+"mon": false,
+"euro": true,
+"eq": false
+},
+{
+"c": "fj",
+"n": "Fiji",
+"area": 18272,
+"people": 933154,
+"sea": true,
+"borders": 0,
+"cap": [
+"Suva"
+],
+"tld": [
+".fj"
+],
+"lang": [
+"English",
+"Fijian",
+"Fiji Hindi"
+],
+"cur": [
+"Fijian dollar"
+],
+"sub": "Melanesia",
+"reg": "Oceania",
+"left": true,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "kw",
+"n": "Kuwait",
+"area": 17818,
+"people": 4865298,
+"sea": true,
+"borders": 2,
+"cap": [
+"Kuwait City"
+],
+"tld": [
+".kw"
+],
+"lang": [
+"Arabic"
+],
+"cur": [
+"Kuwaiti dinar"
+],
+"sub": "Western Asia",
+"reg": "Asia",
+"left": false,
+"mon": true,
+"euro": false,
+"eq": false
+},
+{
+"c": "sz",
+"n": "Eswatini",
+"area": 17364,
+"people": 1256174,
+"sea": false,
+"borders": 2,
+"cap": [
+"Lobamba"
+],
+"tld": [
+".sz"
+],
+"lang": [
+"English",
+"Swazi"
+],
+"cur": [
+"Swazi lilangeni",
+"South African rand"
+],
+"sub": "Southern Africa",
+"reg": "Africa",
+"left": true,
+"mon": true,
+"euro": false,
+"eq": false
+},
+{
+"c": "tl",
+"n": "Timor-Leste",
+"area": 14874,
+"people": 1418517,
+"sea": true,
+"borders": 1,
+"cap": [
+"Dili"
+],
+"tld": [
+".tl"
+],
+"lang": [
+"Portuguese",
+"Tetum"
+],
+"cur": [
+"United States dollar"
+],
+"sub": "South-Eastern Asia",
+"reg": "Asia",
+"left": true,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "bs",
+"n": "Bahamas",
+"area": 13943,
+"people": 403033,
+"sea": true,
+"borders": 0,
+"cap": [
+"Nassau"
+],
+"tld": [
+".bs"
+],
+"lang": [
+"English"
+],
+"cur": [
+"Bahamian dollar",
+"United States dollar"
+],
+"sub": "Caribbean",
+"reg": "Americas",
+"left": true,
+"mon": true,
+"euro": false,
+"eq": false
+},
+{
+"c": "me",
+"n": "Montenegro",
+"area": 13812,
+"people": 623115,
+"sea": true,
+"borders": 5,
+"cap": [
+"Podgorica"
+],
+"tld": [
+".me"
+],
+"lang": [
+"Montenegrin"
+],
+"cur": [
+"Euro"
+],
+"sub": "Southeast Europe",
+"reg": "Europe",
+"left": false,
+"mon": false,
+"euro": true,
+"eq": false
+},
+{
+"c": "vu",
+"n": "Vanuatu",
+"area": 12189,
+"people": 335169,
+"sea": true,
+"borders": 0,
+"cap": [
+"Port Vila"
+],
+"tld": [
+".vu"
+],
+"lang": [
+"Bislama",
+"English",
+"French"
+],
+"cur": [
+"Vanuatu vatu"
+],
+"sub": "Melanesia",
+"reg": "Oceania",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "qa",
+"n": "Qatar",
+"area": 11586,
+"people": 2873401,
+"sea": true,
+"borders": 1,
+"cap": [
+"Doha"
+],
+"tld": [
+".qa",
+"قطر."
+],
+"lang": [
+"Arabic"
+],
+"cur": [
+"Qatari riyal"
+],
+"sub": "Western Asia",
+"reg": "Asia",
+"left": false,
+"mon": true,
+"euro": false,
+"eq": false
+},
+{
+"c": "jm",
+"n": "Jamaica",
+"area": 10991,
+"people": 2837077,
+"sea": true,
+"borders": 0,
+"cap": [
+"Kingston"
+],
+"tld": [
+".jm"
+],
+"lang": [
+"English",
+"Jamaican Patois"
+],
+"cur": [
+"Jamaican dollar"
+],
+"sub": "Caribbean",
+"reg": "Americas",
+"left": true,
+"mon": true,
+"euro": false,
+"eq": false
+},
+{
+"c": "gm",
+"n": "Gambia",
+"area": 10689,
+"people": 2822093,
+"sea": true,
+"borders": 1,
+"cap": [
+"Banjul"
+],
+"tld": [
+".gm"
+],
+"lang": [
+"English"
+],
+"cur": [
+"dalasi"
+],
+"sub": "Western Africa",
+"reg": "Africa",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "lb",
+"n": "Lebanon",
+"area": 10452,
+"people": 5849421,
+"sea": true,
+"borders": 2,
+"cap": [
+"Beirut"
+],
+"tld": [
+".lb"
+],
+"lang": [
+"Arabic",
+"French"
+],
+"cur": [
+"Lebanese pound"
+],
+"sub": "Western Asia",
+"reg": "Asia",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "cy",
+"n": "Cyprus",
+"area": 9251,
+"people": 1370754,
+"sea": true,
+"borders": 0,
+"cap": [
+"Nicosia"
+],
+"tld": [
+".cy"
+],
+"lang": [
+"Greek",
+"Turkish"
+],
+"cur": [
+"Euro"
+],
+"sub": "Southern Europe",
+"reg": "Europe",
+"left": true,
+"mon": false,
+"euro": true,
+"eq": false
+},
+{
+"c": "ps",
+"n": "Palestine",
+"area": 6220,
+"people": 5413596,
+"sea": true,
+"borders": 3,
+"cap": [
+"Ramallah"
+],
+"tld": [
+".ps",
+"فلسطين."
+],
+"lang": [
+"Arabic"
+],
+"cur": [
+"Egyptian pound",
+"Israeli new shekel",
+"Jordanian dinar"
+],
+"sub": "Western Asia",
+"reg": "Asia",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "bn",
+"n": "Brunei",
+"area": 5765,
+"people": 466330,
+"sea": true,
+"borders": 1,
+"cap": [
+"Bandar Seri Begawan"
+],
+"tld": [
+".bn"
+],
+"lang": [
+"Malay"
+],
+"cur": [
+"Brunei dollar",
+"Singapore dollar"
+],
+"sub": "South-Eastern Asia",
+"reg": "Asia",
+"left": true,
+"mon": true,
+"euro": false,
+"eq": false
+},
+{
+"c": "tt",
+"n": "Trinidad and Tobago",
+"area": 5130,
+"people": 1367764,
+"sea": true,
+"borders": 0,
+"cap": [
+"Port of Spain"
+],
+"tld": [
+".tt"
+],
+"lang": [
+"English"
+],
+"cur": [
+"Trinidad and Tobago dollar"
+],
+"sub": "Caribbean",
+"reg": "Americas",
+"left": true,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "cv",
+"n": "Cape Verde",
+"area": 4033,
+"people": 527326,
+"sea": true,
+"borders": 0,
+"cap": [
+"Praia"
+],
+"tld": [
+".cv"
+],
+"lang": [
+"Portuguese"
+],
+"cur": [
+"Cape Verdean escudo"
+],
+"sub": "Western Africa",
+"reg": "Africa",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "ws",
+"n": "Samoa",
+"area": 2842,
+"people": 219306,
+"sea": true,
+"borders": 0,
+"cap": [
+"Apia"
+],
+"tld": [
+".ws"
+],
+"lang": [
+"English",
+"Samoan"
+],
+"cur": [
+"Samoan tālā"
+],
+"sub": "Polynesia",
+"reg": "Oceania",
+"left": true,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "lu",
+"n": "Luxembourg",
+"area": 2586,
+"people": 686466,
+"sea": false,
+"borders": 3,
+"cap": [
+"Luxembourg"
+],
+"tld": [
+".lu"
+],
+"lang": [
+"German",
+"French",
+"Luxembourgish"
+],
+"cur": [
+"Euro"
+],
+"sub": "Western Europe",
+"reg": "Europe",
+"left": false,
+"mon": true,
+"euro": true,
+"eq": false
+},
+{
+"c": "mu",
+"n": "Mauritius",
+"area": 2040,
+"people": 1243741,
+"sea": true,
+"borders": 0,
+"cap": [
+"Port Louis"
+],
+"tld": [
+".mu"
+],
+"lang": [
+"English",
+"French",
+"Mauritian Creole"
+],
+"cur": [
+"Mauritian rupee"
+],
+"sub": "Eastern Africa",
+"reg": "Africa",
+"left": true,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "km",
+"n": "Comoros",
+"area": 1862,
+"people": 882847,
+"sea": true,
+"borders": 0,
+"cap": [
+"Moroni"
+],
+"tld": [
+".km"
+],
+"lang": [
+"Arabic",
+"French",
+"Comorian"
+],
+"cur": [
+"Comorian franc"
+],
+"sub": "Eastern Africa",
+"reg": "Africa",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "st",
+"n": "São Tomé and Príncipe",
+"area": 964,
+"people": 240254,
+"sea": true,
+"borders": 0,
+"cap": [
+"São Tomé"
+],
+"tld": [
+".st"
+],
+"lang": [
+"Portuguese"
+],
+"cur": [
+"São Tomé and Príncipe dobra"
+],
+"sub": "Middle Africa",
+"reg": "Africa",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": true
+},
+{
+"c": "ki",
+"n": "Kiribati",
+"area": 811,
+"people": 136488,
+"sea": true,
+"borders": 0,
+"cap": [
+"South Tarawa"
+],
+"tld": [
+".ki"
+],
+"lang": [
+"English",
+"Gilbertese"
+],
+"cur": [
+"Australian dollar",
+"Kiribati dollar"
+],
+"sub": "Micronesia",
+"reg": "Oceania",
+"left": true,
+"mon": false,
+"euro": false,
+"eq": true
+},
+{
+"c": "bh",
+"n": "Bahrain",
+"area": 765,
+"people": 1603260,
+"sea": true,
+"borders": 0,
+"cap": [
+"Manama"
+],
+"tld": [
+".bh"
+],
+"lang": [
+"Arabic"
+],
+"cur": [
+"Bahraini dinar"
+],
+"sub": "Western Asia",
+"reg": "Asia",
+"left": false,
+"mon": true,
+"euro": false,
+"eq": false
+},
+{
+"c": "dm",
+"n": "Dominica",
+"area": 751,
+"people": 65871,
+"sea": true,
+"borders": 0,
+"cap": [
+"Roseau"
+],
+"tld": [
+".dm"
+],
+"lang": [
+"English"
+],
+"cur": [
+"Eastern Caribbean dollar"
+],
+"sub": "Caribbean",
+"reg": "Americas",
+"left": true,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "to",
+"n": "Tonga",
+"area": 747,
+"people": 103742,
+"sea": true,
+"borders": 0,
+"cap": [
+"Nuku'alofa"
+],
+"tld": [
+".to"
+],
+"lang": [
+"English",
+"Tongan"
+],
+"cur": [
+"Tongan paʻanga"
+],
+"sub": "Polynesia",
+"reg": "Oceania",
+"left": true,
+"mon": true,
+"euro": false,
+"eq": false
+},
+{
+"c": "sg",
+"n": "Singapore",
+"area": 710,
+"people": 6111175,
+"sea": true,
+"borders": 0,
+"cap": [
+"Singapore"
+],
+"tld": [
+".sg",
+".新加坡",
+".சிங்கப்பூர்"
+],
+"lang": [
+"English",
+"Malay",
+"Tamil",
+"Chinese"
+],
+"cur": [
+"Singapore dollar"
+],
+"sub": "South-Eastern Asia",
+"reg": "Asia",
+"left": true,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "fm",
+"n": "Micronesia",
+"area": 702,
+"people": 113683,
+"sea": true,
+"borders": 0,
+"cap": [
+"Palikir"
+],
+"tld": [
+".fm"
+],
+"lang": [
+"English"
+],
+"cur": [],
+"sub": "Micronesia",
+"reg": "Oceania",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "lc",
+"n": "Saint Lucia",
+"area": 616,
+"people": 180149,
+"sea": true,
+"borders": 0,
+"cap": [
+"Castries"
+],
+"tld": [
+".lc"
+],
+"lang": [
+"English"
+],
+"cur": [
+"Eastern Caribbean dollar"
+],
+"sub": "Caribbean",
+"reg": "Americas",
+"left": true,
+"mon": true,
+"euro": false,
+"eq": false
+},
+{
+"c": "ad",
+"n": "Andorra",
+"area": 468,
+"people": 82904,
+"sea": false,
+"borders": 2,
+"cap": [
+"Andorra la Vella"
+],
+"tld": [
+".ad"
+],
+"lang": [
+"Catalan"
+],
+"cur": [
+"Euro"
+],
+"sub": "Southern Europe",
+"reg": "Europe",
+"left": false,
+"mon": true,
+"euro": true,
+"eq": false
+},
+{
+"c": "pw",
+"n": "Palau",
+"area": 459,
+"people": 17663,
+"sea": true,
+"borders": 0,
+"cap": [
+"Ngerulmud"
+],
+"tld": [
+".pw"
+],
+"lang": [
+"English",
+"Palauan"
+],
+"cur": [
+"United States dollar"
+],
+"sub": "Micronesia",
+"reg": "Oceania",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "sc",
+"n": "Seychelles",
+"area": 452,
+"people": 122730,
+"sea": true,
+"borders": 0,
+"cap": [
+"Victoria"
+],
+"tld": [
+".sc"
+],
+"lang": [
+"Seychellois Creole",
+"English",
+"French"
+],
+"cur": [
+"Seychellois rupee"
+],
+"sub": "Eastern Africa",
+"reg": "Africa",
+"left": true,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "ag",
+"n": "Antigua and Barbuda",
+"area": 442,
+"people": 94209,
+"sea": true,
+"borders": 0,
+"cap": [
+"Saint John's"
+],
+"tld": [
+".ag"
+],
+"lang": [
+"English"
+],
+"cur": [
+"Eastern Caribbean dollar"
+],
+"sub": "Caribbean",
+"reg": "Americas",
+"left": true,
+"mon": true,
+"euro": false,
+"eq": false
+},
+{
+"c": "bb",
+"n": "Barbados",
+"area": 430,
+"people": 282623,
+"sea": true,
+"borders": 0,
+"cap": [
+"Bridgetown"
+],
+"tld": [
+".bb"
+],
+"lang": [
+"English"
+],
+"cur": [
+"Barbadian dollar"
+],
+"sub": "Caribbean",
+"reg": "Americas",
+"left": true,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "vc",
+"n": "Saint Vincent and the Grenadines",
+"area": 389,
+"people": 99924,
+"sea": true,
+"borders": 0,
+"cap": [
+"Kingstown"
+],
+"tld": [
+".vc"
+],
+"lang": [
+"English"
+],
+"cur": [
+"Eastern Caribbean dollar"
+],
+"sub": "Caribbean",
+"reg": "Americas",
+"left": true,
+"mon": true,
+"euro": false,
+"eq": false
+},
+{
+"c": "gd",
+"n": "Grenada",
+"area": 344,
+"people": 117303,
+"sea": true,
+"borders": 0,
+"cap": [
+"St. George's"
+],
+"tld": [
+".gd"
+],
+"lang": [
+"English"
+],
+"cur": [
+"Eastern Caribbean dollar"
+],
+"sub": "Caribbean",
+"reg": "Americas",
+"left": true,
+"mon": true,
+"euro": false,
+"eq": false
+},
+{
+"c": "mt",
+"n": "Malta",
+"area": 316,
+"people": 581252,
+"sea": true,
+"borders": 0,
+"cap": [
+"Valletta"
+],
+"tld": [
+".mt"
+],
+"lang": [
+"English",
+"Maltese"
+],
+"cur": [
+"Euro"
+],
+"sub": "Southern Europe",
+"reg": "Europe",
+"left": true,
+"mon": false,
+"euro": true,
+"eq": false
+},
+{
+"c": "mv",
+"n": "Maldives",
+"area": 300,
+"people": 529676,
+"sea": true,
+"borders": 0,
+"cap": [
+"Malé"
+],
+"tld": [
+".mv"
+],
+"lang": [
+"Maldivian"
+],
+"cur": [
+"Maldivian rufiyaa"
+],
+"sub": "Southern Asia",
+"reg": "Asia",
+"left": true,
+"mon": false,
+"euro": false,
+"eq": true
+},
+{
+"c": "kn",
+"n": "Saint Kitts and Nevis",
+"area": 261,
+"people": 46922,
+"sea": true,
+"borders": 0,
+"cap": [
+"Basseterre"
+],
+"tld": [
+".kn"
+],
+"lang": [
+"English"
+],
+"cur": [
+"Eastern Caribbean dollar"
+],
+"sub": "Caribbean",
+"reg": "Americas",
+"left": true,
+"mon": true,
+"euro": false,
+"eq": false
+},
+{
+"c": "mh",
+"n": "Marshall Islands",
+"area": 181,
+"people": 36282,
+"sea": true,
+"borders": 0,
+"cap": [
+"Majuro"
+],
+"tld": [
+".mh"
+],
+"lang": [
+"English",
+"Marshallese"
+],
+"cur": [
+"United States dollar"
+],
+"sub": "Micronesia",
+"reg": "Oceania",
+"left": false,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "li",
+"n": "Liechtenstein",
+"area": 160,
+"people": 41057,
+"sea": false,
+"borders": 2,
+"cap": [
+"Vaduz"
+],
+"tld": [
+".li"
+],
+"lang": [
+"German"
+],
+"cur": [
+"Swiss franc"
+],
+"sub": "Western Europe",
+"reg": "Europe",
+"left": false,
+"mon": true,
+"euro": false,
+"eq": false
+},
+{
+"c": "sm",
+"n": "San Marino",
+"area": 61,
+"people": 34109,
+"sea": false,
+"borders": 1,
+"cap": [
+"City of San Marino"
+],
+"tld": [
+".sm"
+],
+"lang": [
+"Italian"
+],
+"cur": [
+"Euro"
+],
+"sub": "Southern Europe",
+"reg": "Europe",
+"left": false,
+"mon": false,
+"euro": true,
+"eq": false
+},
+{
+"c": "tv",
+"n": "Tuvalu",
+"area": 26,
+"people": 9492,
+"sea": true,
+"borders": 0,
+"cap": [
+"Funafuti"
+],
+"tld": [
+".tv"
+],
+"lang": [
+"English",
+"Tuvaluan"
+],
+"cur": [
+"Australian dollar",
+"Tuvaluan dollar"
+],
+"sub": "Polynesia",
+"reg": "Oceania",
+"left": true,
+"mon": true,
+"euro": false,
+"eq": false
+},
+{
+"c": "nr",
+"n": "Nauru",
+"area": 21,
+"people": 12025,
+"sea": true,
+"borders": 0,
+"cap": [
+"Yaren"
+],
+"tld": [
+".nr"
+],
+"lang": [
+"English",
+"Nauru"
+],
+"cur": [
+"Australian dollar"
+],
+"sub": "Micronesia",
+"reg": "Oceania",
+"left": true,
+"mon": false,
+"euro": false,
+"eq": false
+},
+{
+"c": "mc",
+"n": "Monaco",
+"area": 2.02,
+"people": 38341,
+"sea": true,
+"borders": 1,
+"cap": [
+"Monaco"
+],
+"tld": [
+".mc"
+],
+"lang": [
+"French"
+],
+"cur": [
+"Euro"
+],
+"sub": "Western Europe",
+"reg": "Europe",
+"left": false,
+"mon": true,
+"euro": true,
+"eq": false
+},
+{
+"c": "va",
+"n": "Vatican City",
+"area": 0.44,
+"people": 880,
+"sea": false,
+"borders": 1,
+"cap": [
+"Vatican City"
+],
+"tld": [
+".va"
+],
+"lang": [
+"Italian",
+"Latin"
+],
+"cur": [
+"Euro"
+],
+"sub": "Southern Europe",
+"reg": "Europe",
+"left": false,
+"mon": true,
+"euro": true,
+"eq": false
+}
+]
