@@ -1,0 +1,23 @@
+{
+ "title": "Jump into a hole through the WHOLE Earth: what happens? 🕳️🌍 #physics #space #3danimation",
+ "description": "From pole to pole, straight through the core, and no air in the hole. Do you get stuck in the middle, fly out the other side, or come back? Pick one before Yellow jumps.\n\nCheck it yourself (Python):\n\nfrom math import pi, sqrt\nR, g = 6_371_000, 9.82              # radius in meters, pull at the ground in meters per second squared\nprint(f\"same density everywhere: {pi * sqrt(R / g) / 60:.0f} minutes\")\nprint(f\"same pull all the way down: {2 * sqrt(2 * R / g) / 60:.0f} minutes\")\n\nThe first answer, 42 minutes, is the famous one. But the Earth has a heavy iron core, so the pull stays strong for the first 1,800 miles. With the measured density of the real Earth it takes 38 minutes and 11 seconds (Alexander Klotz, 2015), and you pass the center at 22,000 miles an hour. The layers are drawn to scale.\n\nAnimation generated with code. Narration is an AI voice.\n\n#physics #space #satisfying #3danimation #shorts",
+ "tags": [
+  "math",
+  "math puzzle",
+  "puzzle",
+  "brain teaser",
+  "guess the answer",
+  "geometry",
+  "riddle",
+  "3d animation",
+  "shorts",
+  "hole through the earth",
+  "gravity tunnel",
+  "earth core",
+  "what if",
+  "3d animation",
+  "satisfying",
+  "physics simulation"
+ ],
+ "chapters": {}
+}

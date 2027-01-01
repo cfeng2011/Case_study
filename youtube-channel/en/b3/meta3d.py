@@ -561,6 +561,13 @@ for speed in (6_000, 12_000, 16_500, 17_000):
     print(f"{speed:,} mph: lowest point {low:,.0f} km, {'lands' if low == -abs(low) else f'back after {lap:.0f} minutes'}")
 print(f"never comes back: {sqrt(2 * GM / start) / mph:,.0f} mph")
 ""","Isaac Newton had this idea more than 300 years ago, with a cannon on a very high mountain. Yellow is the only thing that is not to scale.",["orbit","newtons cannonball","space station","how satellites stay up"],"#physics #space #3danimation #shorts"),
+"s127":("Jump into a hole through the WHOLE Earth: what happens? 🕳️🌍 #physics #space #3danimation",
+"From pole to pole, straight through the core, and no air in the hole. Do you get stuck in the middle, fly out the other side, or come back? Pick one before Yellow jumps.",
+"""from math import pi, sqrt
+R, g = 6_371_000, 9.82              # radius in meters, pull at the ground in meters per second squared
+print(f"same density everywhere: {pi * sqrt(R / g) / 60:.0f} minutes")
+print(f"same pull all the way down: {2 * sqrt(2 * R / g) / 60:.0f} minutes")
+""","The first answer, 42 minutes, is the famous one. But the Earth has a heavy iron core, so the pull stays strong for the first 1,800 miles. With the measured density of the real Earth it takes 38 minutes and 11 seconds (Alexander Klotz, 2015), and you pass the center at 22,000 miles an hour. The layers are drawn to scale.",["hole through the earth","gravity tunnel","earth core","what if"],"#physics #space #3danimation #shorts"),
 }
 SENT={"s69","s70","s76","s77","s81","s85","s87","s88","s89","s104"}      # uploaded before the market check of 1 Jan: unchanged
 def tags(k,h):
