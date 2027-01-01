@@ -46,7 +46,7 @@ Mission: let people see where their gut goes wrong, and let them check it themse
 | **Step experiment** (since 1 Jan) | s116 how high to start for the loop (50% to 125%), s117 how steep until even the triangle rolls (each shape goes over at 180° divided by its corners), s118 how soft to fit through the hole (0% to 100%). One question in the first second, the same experiment at growing values, a row with red crosses and green checks, no countdown, the number behind it at the end. Also s120 ten friends on swings that line up again (a pendulum wave), s121 a ball that bounces back 0% to 110% (bounce 200 reaches the Moon), s122 10 to 6,000 balloons until Yellow flies |
 | Which has more | s119 one, 64 or 4,096 gold balls in equal boxes, melted down to compare (always 52%) |
 | **Everything in ONE box** (since 1 Jan) | s123 everyone on Earth (1 km), s124 all the gold ever mined (22.6 m), s125 all the water in one ball (1,385 km). 1, 1,000, a million ... next to something everybody knows |
-| **What if, with the Earth as a character** (since 1 Jan) | s126 throw a ball until it hits you in the back (Newton's cannon), s127 jump into a hole through the Earth, s128 the same jump on five worlds in real time, s129 the Earth stops spinning, s130 two Earths that are magnets. The Earth has eyes that follow the action; that face is the trademark |
+| **What if, with the Earth as a character** (since 1 Jan) | s126 throw a ball until it hits you in the back (Newton's cannon), s127 jump into a hole through the Earth, s128 the same jump on five worlds in real time, s129 the Earth stops spinning, s130 everyone on Earth jumps at once. The Earth has eyes that follow the action; that face is the trademark |
 
 ### Numbers so far
 | When | What |
