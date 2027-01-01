@@ -129,6 +129,9 @@ def plan(h,cap):
         except SystemExit as x: err=str(x); print("没做完：",ep,at,err,flush=True)
         if ids().get(ep) not in(None,I.get(ep)) and ep in p["replace"]: p["replace"].remove(ep); json.dump(p,open(f,"w"),indent=1)
         if err and "拒绝" not in err: break   # 额度或上传次数用完：停下，下次接着来；只是这一支不能换：跳过它
+def mark(ep,at=None):
+    """把改动记进 en/plan.json：at = 新时间；None = 压下来当储备（reserve）"""
+    f=D+"/plan.json"; p=json.load(open(f)); p["schedule"]=[x for x in p["schedule"] if x[0]!=ep]+([[ep,at]] if at else []); p["schedule"].sort(key=lambda x:x[1]); R=[x for x in p.get("reserve",[]) if x!=ep]; p["reserve"]=R+([] if at else [ep]); json.dump(p,open(f,"w"),indent=1)
 def report(h,metrics,dims="",flt="",sort="",n=200):
     """分析接口（不占上面的额度）；读不到就返回 None"""
     q=dict(ids="channel=="+CID,startDate="2026-12-27",endDate=time.strftime("%Y-%m-%d",time.gmtime()),metrics=metrics)
@@ -216,11 +219,31 @@ def main(a):
     elif a[0]=="retention": retention(a[1])
     elif a[0]=="status": h=H(); guard(h); print(json.dumps(video(h,a[1]),ensure_ascii=False,indent=1))
     elif a[0] in("public","schedule"):
-        h=H(); guard(h); v=video(h,a[1])
-        if v["status"]["uploadStatus"]!="processed": sys.exit("还没处理完："+v["status"]["uploadStatus"])
-        s={k:v["status"][k] for k in("license","embeddable","publicStatsViewable","selfDeclaredMadeForKids") if k in v["status"]}; s["privacyStatus"]="public"
-        if a[0]=="schedule": s.update(privacyStatus="private",publishAt=a[2])
-        r=http("PUT",API+"youtube/v3/videos?part=status",json.dumps({"id":v["id"],"status":s}).encode(),{**h,"Content-Type":"application/json"}); print(r["status"]["privacyStatus"],r["status"].get("publishAt",""),"https://youtu.be/"+v["id"])
+        h=H(); guard(h); N=a[1::2] if a[0]=="schedule" else a[1:2]   # schedule 可以一次改多支：名字 时间 名字 时间 …
+        for q,ep in enumerate(N):
+            v=video(h,ep)
+            if v["status"]["privacyStatus"]=="public": print("已经公开，不动",ep); continue
+            if v["status"]["uploadStatus"]!="processed": print("还没处理完：",ep,v["status"]["uploadStatus"]); continue
+            s={k:v["status"][k] for k in("license","embeddable","publicStatsViewable","selfDeclaredMadeForKids") if k in v["status"]}; s["privacyStatus"]="public"
+            if a[0]=="schedule": s.update(privacyStatus="private",publishAt=a[2+2*q])
+            http("PUT",API+"youtube/v3/videos?part=status",json.dumps({"id":v["id"],"status":s}).encode(),{**h,"Content-Type":"application/json"})
+            for _ in range(6):   # 刚写进去的时间要过一两秒才读得到
+                r=video(h,ep)["status"]; ok=r["privacyStatus"]=="public" if a[0]=="public" else r.get("publishAt","")[:16]==a[2+2*q][:16]
+                if ok: break
+                time.sleep(1.5)
+            print("" if ok else "!! 没改成，请查",ep,r["privacyStatus"],r.get("publishAt",""),"https://youtu.be/"+v["id"],flush=True); ok and a[0]=="schedule" and mark(ep,a[2+2*q])
+    elif a[0]=="hold":   # hold 名字…：还没公开的视频取消定时，先压着当储备；已经公开的不动
+        h=H(); guard(h); K={ids()[e]:e for e in a[1:] if e in ids()}; L=list(K); J={**h,"Content-Type":"application/json"}
+        look=lambda: {v["id"]:v["status"] for j in range(0,len(L),50) for v in http("GET",API+"youtube/v3/videos?part=status&id="+",".join(L[j:j+50]),None,h)["items"]}
+        for i,t in look().items():
+            if t["privacyStatus"]!="private": print("已经公开，不动",K[i]); continue
+            if t.get("publishAt"): http("PUT",API+"youtube/v3/videos?part=status",json.dumps({"id":i,"status":{**{k:t[k] for k in("license","embeddable","publicStatsViewable","selfDeclaredMadeForKids") if k in t},"privacyStatus":"private"}}).encode(),J)
+        for _ in range(6):   # 读回来再确认：PUT 的回答里还会带着旧时间，要过几秒才读得到新的
+            time.sleep(2); R=look()
+            if not any(t["privacyStatus"]=="private" and t.get("publishAt") for t in R.values()): break
+        for i,t in R.items():
+            if t["privacyStatus"]=="private" and not t.get("publishAt"): mark(K[i]); print("已压下",K[i])
+            elif t["privacyStatus"]=="private": print("!! 还有定时，请查",K[i],t["publishAt"])
     elif a[0]=="sync":
         h=H(); guard(h); m=meta(a[1]); b={"id":ids()[a[1]],"snippet":{"title":m["title"],"description":m["description"],"tags":m["tags"],"categoryId":"27","defaultLanguage":"en","defaultAudioLanguage":"en"}}
         http("PUT",API+"youtube/v3/videos?part=snippet",json.dumps(b).encode(),{**h,"Content-Type":"application/json"}); print("已更新",a[1])

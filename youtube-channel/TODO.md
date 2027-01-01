@@ -1,25 +1,25 @@
 # Things with a date (UTC) — done ones are deleted
 Everything here is for the channel Gut vs Math only. Quota: own limit about 1,000 units a day, reset 08:00 UTC.
 
+## The rhythm since 1 January, 22:30 UTC (advice of the owner, checked against ten similar channels)
+**2 Shorts a day at 13:00 and 23:00 UTC, one long film every second day at 17:00 UTC.** Never more than 3 Shorts on one day. Public videos stay public. Compare a video only after 72 hours, decide about a series only when three of its Shorts are that old. New finished videos wait in `reserve` of `en/plan.json` (private, no date).
+
 ## 2 January, after 08:00 UTC
-- `publish.py replace x10 2027-01-05T16:00:00Z` (repaired file without the black fade-in; quick `check.sh x10` first), then look whether the thumbnail is there
+- The rest of the new calendar (about 1,200 units): `publish.py schedule x19 2027-01-06T17:00:00Z x11 2027-01-14T17:00:00Z x06 2027-01-18T17:00:00Z x12 2027-01-20T17:00:00Z x09 2027-01-22T17:00:00Z s142 2027-01-05T13:00:00Z s153 2027-01-05T23:00:00Z s77 2027-01-07T23:00:00Z s165 2027-01-09T13:00:00Z s141 2027-01-09T23:00:00Z s132 2027-01-12T23:00:00Z s173 2027-01-15T13:00:00Z` and `s166 2027-01-16T13:00:00Z s88 2027-01-16T23:00:00Z s160 2027-01-18T13:00:00Z s174 2027-01-19T13:00:00Z s175 2027-01-20T13:00:00Z s138 2027-01-21T13:00:00Z s139 2027-01-22T13:00:00Z s46 2027-01-23T23:00:00Z s60 2027-01-25T13:00:00Z s57 2027-01-25T23:00:00Z s65 2027-01-27T13:00:00Z s68 2027-01-27T23:00:00Z`
+- Hold everything else that still has a date before 17 January (about 2,600 units, the first line first): `publish.py hold q03 x05 x03 x10 x15 x16 ep04 s21 s41 s14 s48 s62 s67 s26 s43 s19 s51 s66 s64 s27 s42 s17 s54` and on 3 January `publish.py hold q04 ep03 ep05 ep06 ep07 s63 s52 s23 s40 s13 s25 s10 s29 s20 s04 s31 s24 s44 s35 s18 s09 s33 s28 s30 s15 s36 s22 s34 s32`
+- Then `publish.py calendar`: no day with more than three videos.
 - `publish.py channel go` (trailer x04, text from `en/channel.json`)
-- `publish.py sync` for x15, x16, ep03, ep04, ep07: chapters shorter than ten seconds were merged on 1 Jan (50 units each)
-- first comment + playlist: x14 (12:12), x20 (16:12), x07 (20:12) (reminders are set)
-- `publish.py assets q07 list`
+- First comment + playlist for x21 (reminder is set), `publish.py assets q07 list`
+- x10 has a repaired file (without the black fade-in): `publish.py replace x10` before it gets a date; `sync` for x15, x16, ep03, ep04, ep07 (chapters merged) before they get a date
 
-## 2 January
-- Look at the first seesaw Shorts (s152, s157, s153, s154): views after 12 hours against the old ones (about 1,000). If they are clearly better, move the old probability and infinity Shorts out of their slots.
+## 5 to 9 January
+- First look at the three new series: "one flag is wrong" (s140, s143, s142), seesaw (s152, s157, s150), "how many fit" (s162, s171, s169), each video after 72 hours, against the old Shorts (about 1,000 views in two days; s76 linked bagel 2,456 and growing). Views, share watched, subscribers, comments. No series is stopped before three of its Shorts are 72 hours old.
 
-## 3 January
-- **Look at the three new series of Shorts and stop the weak ones** (promised to the user): "one flag is wrong" s140 to s143, seesaw s150 to s157, "how many fit" s160 to s175. Middle of the views after 24 hours against the old Shorts (about 1,000). After that 4 to 6 Shorts and 1 or 2 long films a day.
-- Look at the numbers of the map Shorts s140 to s143 ("one flag is wrong"): more than 1,000 views each? Then one or two a day, words in `CHANNEL.md`.
+## First comment + playlist, twelve minutes after the film goes public
+x21 2 Jan 17:00 · x20 4 Jan · x19 6 Jan · x22 8 Jan · x17 10 Jan · x14 12 Jan · x11 14 Jan · x08 16 Jan · x06 18 Jan · x12 20 Jan · x09 22 Jan · x13 24 Jan · x07 26 Jan (all 17:00 UTC)
 
-## 3 to 8 January: first comment + playlist, twelve minutes after the film goes public
-x17 3 Jan 12:00 · x08 3 Jan 16:00 · x13 3 Jan 20:00 · x19 4 Jan 12:00 (reminder) · x05 4 Jan 16:00 · x09 4 Jan 20:00 · x03 5 Jan 12:00 (reminder) · x10 5 Jan 16:00 · x15 5 Jan 20:00 · x11 6 Jan 16:00 · x16 6 Jan 20:00 · x06 7 Jan 12:00 (reminder) · x12 7 Jan 16:00
-
-## If quota is left
-- new titles and texts for infinity Shorts before they go public: s59 3 Jan 01:00, s61 3 Jan 07:00, s65 4 Jan 01:00, s68 4 Jan 07:00, s62 5 Jan 01:00, s67 5 Jan 07:00, s66 6 Jan 01:00, s64 6 Jan 07:00, s63 7 Jan 01:00 (`publish.py sync NAME`, 50 units each)
+## Before an infinity Short gets a date
+- new titles and texts for s59, s61, s65, s68, s62, s67, s66, s64, s63 (`publish.py sync NAME`, 50 units each); s59 26 Jan, s61 26 Jan, s65 and s68 27 Jan have dates
 
 ## 7 January
 - compare the formats (country battles, planets, find the fake, 3D, probability), decide about ep03, ep05, ep07 and the older probability Shorts of 8 to 15 January; stop a format after 12 long films if the average share watched stays below 35 %
