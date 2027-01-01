@@ -1,0 +1,350 @@
+[
+[
+"o1",
+"This black hole eats flags."
+],
+[
+"o2",
+"I'm starving."
+],
+[
+"o3",
+"He orders a dish. And if it's on your flag, even if it's tiny, your flag gets eaten."
+],
+[
+"o4",
+"Quick! Find your flag!"
+],
+[
+"o5",
+"One hundred ninety-five flags are on the table. Only one survives. And watch closely: somebody here is cheating."
+],
+[
+"m1",
+"Welcome to the Black Hole Diner! Here's the menu. Sorry: today there's no cheese, no broccoli, no licorice, and no hot cross buns."
+],
+[
+"m2",
+"No broccoli? Good."
+],
+[
+"a1",
+"I'll start with some animal crackers!"
+],
+[
+"a2",
+"Animal crackers! So every flag with an animal is gone."
+],
+[
+"a3",
+"Mexico: an eagle with a snake."
+],
+[
+"a4",
+"Hey! That's my snack!"
+],
+[
+"a5",
+"Sri Lanka: a lion with a sword. Bhutan: a dragon. Andorra: two cows."
+],
+[
+"a6",
+"Moo!"
+],
+[
+"a7",
+"That's twenty-two flags. But two more have a hidden animal. Can you find them?"
+],
+[
+"a8",
+"Malta! Zoom in on the little cross. A horse! And under it, a dragon."
+],
+[
+"a9",
+"And Paraguay. Turn it around: there's a lion on the back!"
+],
+[
+"a10",
+"On the back? That's so unfair!"
+],
+[
+"a11",
+"Crunchy."
+],
+[
+"b1",
+"Now a salad!"
+],
+[
+"b2",
+"Trees, leaves, and branches."
+],
+[
+"b3",
+"Canada! Not the maple leaf!"
+],
+[
+"b4",
+"Lebanon has a whole tree. Cyprus has two olive branches. And on Grenada's flag, that's a nutmeg."
+],
+[
+"b5",
+"I like it spicy."
+],
+[
+"b6",
+"Look at Vanuatu: that's only a pig's tooth. But inside, there are two leaves!"
+],
+[
+"c1",
+"Where are my knife and fork?"
+],
+[
+"c2",
+"Barbados has a fork!"
+],
+[
+"c3",
+"Angola has a machete. Kenya has two spears. Oman has a dagger and two swords."
+],
+[
+"c4",
+"And Mozambique has a rifle."
+],
+[
+"c5",
+"I can't eat soup with that."
+],
+[
+"d1",
+"Croissants, please!"
+],
+[
+"d2",
+"Croissants? There are no croissants on flags!"
+],
+[
+"d3",
+"He means the moons! Türkiye. Tunisia. Pakistan. Malaysia. Algeria."
+],
+[
+"d4",
+"Palau is safe! That's the sun!"
+],
+[
+"d5",
+"No. On Palau's flag, that's the full moon."
+],
+[
+"d6",
+"Oh."
+],
+[
+"d7",
+"And Nepal has the only flag with five corners. With a moon and a sun."
+],
+[
+"e1",
+"And fried eggs. Sunny side up!"
+],
+[
+"e2",
+"Japan! It really looks like an egg!"
+],
+[
+"e3",
+"Eleven more flags have a sun. North Macedonia. Bangladesh. The Philippines."
+],
+[
+"e4",
+"And on Argentina's flag, the sun has a face."
+],
+[
+"e5",
+"My egg is looking at me."
+],
+[
+"f1",
+"Dessert! With lots of sprinkles!"
+],
+[
+"f2",
+"Sprinkles are stars! This is going to be a big bite."
+],
+[
+"f3",
+"The USA has the most stars: fifty. But who comes second? A: China. B: Brazil. Or C: Australia?"
+],
+[
+"f4",
+"B! Brazil has twenty-seven stars: one for every state, and one for the capital."
+],
+[
+"f5",
+"Not Brazil! Not the USA!"
+],
+[
+"f6",
+"Forty-five flags in one bite!"
+],
+[
+"g1",
+"Now something healthy. An orange!"
+],
+[
+"g2",
+"Ireland. Ivory Coast. Armenia."
+],
+[
+"g3",
+"And India!"
+],
+[
+"g4",
+"And now some cheese!"
+],
+[
+"g5",
+"Uh... no cheese today!"
+],
+[
+"g6",
+"Hmm. That's strange."
+],
+[
+"h1",
+"Fine. Then a big glass of milk."
+],
+[
+"h2",
+"Oh no. Everything white!"
+],
+[
+"h3",
+"The UK. France. Italy. Russia. Indonesia. South Korea."
+],
+[
+"h4",
+"Wait! That's almost everybody!"
+],
+[
+"i1",
+"Nineteen flags are left. Which one survives? Make your guess!"
+],
+[
+"i2",
+"Blueberries!"
+],
+[
+"i3",
+"Ukraine. Sweden. Colombia. And the twins, Romania and Chad."
+],
+[
+"j1",
+"Eight flags left: Belgium, Germany, Lithuania, Guinea, Mali, Benin, the Republic of the Congo, and Jamaica."
+],
+[
+"j2",
+"I'm almost full. Just a little ketchup."
+],
+[
+"j3",
+"Red! Seven of them have red!"
+],
+[
+"j4",
+"And the last flag on the table is Jamaica!"
+],
+[
+"j5",
+"Check, please."
+],
+[
+"k1",
+"Not so fast! I said somebody is cheating. Look at the menu again: no cheese, no broccoli, no licorice, no hot cross buns."
+],
+[
+"k2",
+"Yellow, green, black, and a cross. That's exactly what's on the flag of Jamaica!"
+],
+[
+"k3",
+"Gut! Who wrote this menu?"
+],
+[
+"k4",
+"Jamaica is my favorite flag!"
+],
+[
+"k5",
+"And that's the secret of every game like this one: whoever writes the menu picks the winner."
+],
+[
+"k6",
+"You don't even need ten dishes. Three are enough. Red! White! And blue! Jamaica is the only country without any of them."
+],
+[
+"l1",
+"So I can make any flag win!"
+],
+[
+"l2",
+"Can you? With these fourteen dishes, how many of the one hundred ninety-five flags could win? A: all of them. B: about half. Or C: only eight?"
+],
+[
+"l3",
+"C! I tried all sixteen thousand three hundred eighty-four menus. Only eight flags can ever win! Jamaica, Ukraine, Nigeria, Morocco, Bangladesh, Albania, Armenia, and Bhutan."
+],
+[
+"l3b",
+"Okay. Then I want Albania to win!"
+],
+[
+"l3c",
+"Easy. Serve an orange. Then milk. Then cheese. And broccoli. Done!"
+],
+[
+"l4",
+"Only eight? Why can't the USA win?"
+],
+[
+"l5",
+"Because of Poland."
+],
+[
+"l6",
+"Poland?"
+],
+[
+"l7",
+"Poland has red and white, and nothing else. The USA has red and white, too, plus blue and stars. So every dish that eats Poland also eats the USA. As long as the USA is on the table, Poland is there, too."
+],
+[
+"l8",
+"So Poland wins!"
+],
+[
+"l9",
+"No. Because of Indonesia. And Monaco. And Austria. And Peru. They all have just red and white."
+],
+[
+"l10",
+"For a black hole, some flags taste exactly the same. Finland and Greece. Estonia and Botswana. The USA and North Korea."
+],
+[
+"n1",
+"Here's your flag. Green can win. And if yours can't, you see who's in the way."
+],
+[
+"n2",
+"Can you save your flag? Invent a new dish, and write it in the comments!"
+],
+[
+"n3",
+"Something sweet, please."
+],
+[
+"n4",
+"Subscribe! Or he comes to your table."
+]
+]
