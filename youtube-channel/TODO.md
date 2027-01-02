@@ -9,13 +9,9 @@ Why: the linked bagel (s76, a cut in 3D) is the only Short that grew on after it
 
 | long film, 17:00 | |
 |---|---|
-| 3 Jan | x03 (is set) |
-| 7 Jan | **x01** 12 cutting puzzles (instead of q03) |
-| 11 Jan | **x23** 12 physics puzzles (instead of ep04) |
-| 15 Jan | **x02** the doubling ant (instead of q04) |
-| 19 Jan | **x24** 12 puzzles that look impossible (words, scenes, picture, texts done; else q04) |
-| 23 Jan | **x25** 14 physics puzzles that look like magic (words, scenes, picture, texts done; else q03 or ep06) |
-| 27 Jan | **x26** 14 kitchen puzzles (words, scenes, picture, texts done; else ep04 or ep05) |
+| 3 Jan | **x01** 12 cutting puzzles, if it is on YouTube in time (then `schedule x03 2027-01-07T17:00:00Z` first); else x03 stays |
+| 7 Jan | **x27** one cut through a bagel, if the bagel knot of 4 January does well (x03 moves on to the 11th); else x03 |
+| then | x03 if not shown yet · x23 12 physics puzzles · x02 the doubling ant · x24 12 puzzles that look impossible · x25 14 physics puzzles like magic · x26 14 kitchen puzzles, one every four days; the older flat ones (q03 ep04 q04 ep06) only if one of these is not ready |
 
 Shorts, 14:00 (new ones take their day with `upload`, which costs nothing; an older one that loses or changes its day costs 50 units). **Changed on 2 January, 04:25: a "cut it or fit it" puzzle about every other day, physics in between**, because the linked bagel (s76) is the only Short that keeps growing (3,527 views after 14 hours, all others stop at 900 to 1,450). Five new ones written for it: s203 to s207. Bold = not rendered yet; "up" = on YouTube with this day; "replace" = on YouTube in the old version:
 2 s88 ring cut (replace) · 3 s183 Mona Lisa on 2 nails (replace) · 4 s203 bagel into a knot (uploaded) · 5 s184 holes in a straw (replace) · 6 s104 jump through a postcard (replace) · 7 s178 2 rings cut (replace) · 8 s198 scale (replace) · 9 **s220** bagel star, 1 to 3½ turns of the knife · 10 **s217** which rope makes a knot · 11 **s209** cake that never dries out · 12 **s211** 6 glasses, which fills first · 13 **s219** bend a spaghetti, how many pieces · 14 **s221** bagel: two cuts, four rings · 15 **s194** mouse holds a car · 16 **s212** paper roll half as wide · 17 **s197** falling bottle · 18 **s93** donut, 3 cuts · 19 **s86** 1 large pizza or 2 medium · 20 **s214** ice on steel or wood · 21 s77 free chocolate forever (replace) · 22 **s207** tilted donut cut · 23 **s213** squares on a waffle · 24 **s204** 3 houses on a donut · 25 **s215** the greedy cup · 26 **s210** orange peel laid flat · 27 **s216** six glasses, level 2 · 28 s103 slinky (replace) · 29 **s201** wheel on a rope · 30 **s79** cheese cube · 31 **s187** 2 balls
@@ -23,7 +19,7 @@ February: 1 s97 SAT question · 2 s206 crust of a round loaf · 3 s200 boat on a
 
 ## 2 January, after 08:00, before anything else (about 3,100 units, asked for by the owner; on 1 January the quota was used up)
 - **First of all, before 14:00: today's Short:** `publish.py replace s88 2027-01-02T14:00:00Z` (the upload costs nothing, deleting the unpublished old version 50). Then, one after the other: `replace s183 2027-01-03T14:00:00Z` · `replace s184 2027-01-05T14:00:00Z` · `replace s104 2027-01-06T14:00:00Z` · `replace s191 2027-02-13T14:00:00Z` (its old version stands on 6 January) · `replace s178 2027-01-07T14:00:00Z` · `replace s198 2027-01-08T14:00:00Z` (all with big words, card and spoken line; `check.sh` must be ok)
-- Only when the new one for that day is on YouTube, so that no day stays empty: s203 for 4 January (uploaded on 2 January, 05:09), so `replace s103 2027-01-28T14:00:00Z`; s220 for 9 January, then `schedule s182 2027-02-04T14:00:00Z`; s93 for 15 January, then `replace s177 2027-02-15T14:00:00Z`
+- Only when the new one for that day is on YouTube, so that no day stays empty: s203 for 4 January (uploaded on 2 January, 05:09), so `replace s103 2027-01-28T14:00:00Z`; s220 for 9 January, then `schedule s182 2027-02-04T14:00:00Z`; s194 for 15 January, then `replace s177 2027-02-15T14:00:00Z` (first `recard.sh s177`, it still has the old end)
 - The rest of the old dates away (55 videos, read from YouTube on 2 January; `publish.py live` shows the real dates, `calendar` only the local plan): `publish.py hold s38 s65 s109 s26 s125 ep03 s20 s68 s04 s31 s156 s24 s44 x17 s35 s87 s18 s41 s09 s33 s151 s28 x14 s30 ep05 s15 s62 s36 s126 s22 s34 s155 s32 s131 ep07 s52 x08 s43 s107 s89 s133 s42 s48 s134 s50 s135 s40 s136 x13 s53 s59 s13 x07 s61 s10`
 - The others get their day by `upload NAME TIME` when they are rendered (free)
 - q03, ep04, q04, ep06 lose their dates when the film that takes their place is on YouTube with a date (not earlier, so that no film day stays empty)
