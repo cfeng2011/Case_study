@@ -15,7 +15,7 @@ Why: the linked bagel (s76, a cut in 3D) is the only Short that grew on after it
 | 15 Jan | **x02** the doubling ant (instead of q04) |
 | 19 Jan | **x24** 12 puzzles that look impossible (words, scenes, picture, texts done; else q04) |
 | 23 Jan | **x25** 14 physics puzzles that look like magic (words, scenes, picture, texts done; else q03 or ep06) |
-| 27 Jan | ep04 or ep05 |
+| 27 Jan | **x26** 14 kitchen puzzles (words, scenes, picture, texts done; else ep04 or ep05) |
 
 Shorts, 14:00 (new ones take their day with `upload`, which costs nothing; an older one that loses or changes its day costs 50 units). **Changed on 2 January, 04:25: a "cut it or fit it" puzzle about every other day, physics in between**, because the linked bagel (s76) is the only Short that keeps growing (3,527 views after 14 hours, all others stop at 900 to 1,450). Five new ones written for it: s203 to s207. Bold = not rendered yet; "up" = on YouTube with this day; "replace" = on YouTube in the old version:
 2 s88 ring cut (replace) · 3 s183 Mona Lisa on 2 nails (replace) · 4 s203 bagel into a knot (uploaded) · 5 s184 holes in a straw (replace) · 6 s104 jump through a postcard (replace) · 7 s178 2 rings cut (replace) · 8 s198 scale (replace) · 9 **s93** donut, 3 cuts · 10 **s217** which rope makes a knot · 11 **s209** cake that never dries out · 12 **s211** 6 glasses, which fills first · 13 **s219** bend a spaghetti, how many pieces · 14 **s218** which gear machine is stuck · 15 **s194** mouse holds a car · 16 **s212** paper roll half as wide · 17 **s197** falling bottle · 18 **s86** 1 large pizza or 2 medium · 19 **s214** ice on steel or wood · 20 s77 free chocolate forever (replace) · 21 **s207** tilted donut cut · 22 **s213** squares on a waffle · 23 **s204** 3 houses on a donut · 24 **s215** the greedy cup · 25 **s210** orange peel laid flat · 26 **s216** six glasses, level 2 · 27 s103 slinky (replace) · 28 **s201** wheel on a rope · 29 **s79** cheese cube · 30 **s187** 2 balls · 31 **s97** SAT question
@@ -35,10 +35,11 @@ February: 1 s206 crust of a round loaf · 2 s200 boat on a bucket · 3 s95 brown
 - **s87 before 6 February: `sync`** (the description on YouTube shows \n instead of a new line; repaired here on 1 January; s103 and s104 get the right one with `replace`)
 - The older flat ones in the reserve (s65 s68 s62 s52) have new titles here; `publish.py sync NAME` (50 each) before they are ever used
 - First comments (`comment.txt`) are ready for all long films up to 27 January
+- all long films get the Shorts' stronger colours since 2 January (`wide.py` plate): x01/p12 was put together before that, so run `film.py part p12` once more before `join`
 - x01 rendered, checked and uploaded before 7 January, x23 before 11 January, x02 before 15 January (17:00); each needs `assets NAME thumb,list,captions` (about 500 units)
 
 ## First comment + playlist, twelve minutes after the film goes public (reminders are set; they move with the films)
-x03 3 Jan · x01 7 Jan · x23 11 Jan · x02 15 Jan · 19, 23 and 27 Jan
+x03 3 Jan · x01 7 Jan · x23 11 Jan · x02 15 Jan · x24 19 Jan · x25 23 Jan · x26 27 Jan
 
 ## 7 January
 - compare the formats of the original line (3D puzzles, 3D experiments, physics races, simulations, infinity, numbers): share of engaged views, share watched, subscribers per 1,000 views
