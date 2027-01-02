@@ -49,7 +49,7 @@ def pose(t):
         sc_.pose(at,(math.pi/2,-rot,0),op_)
     b_=(1.3,4.1,8.4,12.2,15.9,19.4,23.1)
     for i,q in enumerate(fr):
-        u=(t-J[i])/DUR; pr=sm(t,J[i]-.30,.25)*(1-sm(t,J[i]-.05,.06)); q.p=place(i,t,J); s2=hop(t,Q("big")+.12*i,.42,.5)+hop(t,end-1.35+.1*i,.42,.55)*(u>1)+hop(t,end-.8+.1*i,.42,.45)*(u>1); q.pose(t,None,(0,-.15) if u>1.1 else q.see((0,0,CZ)),((1. if t<.27 else -.7 if t<1.25 else .15) if i==0 else 1. if t<.3 else .2) if t<Q("hole") or t>pull+.8 else .15,s2-.10*pr,[b+.5*i for b in b_],turn=0. if u>.05 else (0,.14,-.14)[i])
+        u=(t-J[i])/DUR; pr=sm(t,J[i]-.30,.25)*(1-sm(t,J[i]-.05,.06)); q.p=place(i,t,J); s2=hop(t,Q("big")+.12*i,.42,.5)+hop(t,end-1.35+.1*i,.42,.55)*(u>1)+hop(t,end-.8+.1*i,.42,.45)*(u>1); q.pose(t,None,(0,-.15) if u>1.1 else q.see((0,0,CZ)),((1. if t<.27 else -.7 if t<1.25 else .15) if i==0 else 1. if t<.3 else .2) if t<Q("hole") else 1. if t>pull+.8 else .15,s2-.10*pr,[b+.5*i for b in b_],turn=0. if u>.05 else (0,.14,-.14)[i])
     camera((.35*math.sin(t*.2),-19.,5.9),(0,0,3.28),7.55-.3*sm(t,0,4)); anchor("c",(0,-.05,CZ))
     if t<pull:
         for k in range(1,N): X=-W/2+k*w; lo,hi=(-H/2+w,H/2-w) if k%2 else (-H/2,-w); anchor(f"l{k}",(X,-.03,CZ+lo)); anchor(f"h{k}",(X,-.03,CZ+hi)); anchor(f"m{k}",(X,-.03,CZ+w)); anchor(f"t{k}",(X,-.03,CZ+H/2))

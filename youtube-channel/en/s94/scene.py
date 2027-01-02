@@ -40,5 +40,8 @@ def pose(t):
     if on: i=np.linspace(0,w,400); s=np.interp(i,np.linspace(0,1,NS+1),np.arange(NS+1)[::-1]); q=np.stack([np.interp(s,np.arange(NS+1),E_[:,k]) for k in range(3)],1); move(wave,tube(q,.055,8)[0])
     b_=(1.5,4.2,7.4,10.6,13.8,17.1,20.6); 
     for i,f in enumerate(fr): jy=hop(t,wave_+.5+.1*i,.42,.6)+hop(t,perf+.6+.1*i,.42,.6); f.pose(t,None,f.see((0,yy,1.) if t<wave_ else (0,-3,0)),1.,jy,[b+.4*i for b in b_],turn=(.15,0,-.15)[i])
-    camera((.3*math.sin(t*.25),-12.6,20.8),(0,1.1-.5*u,0.),lerp(7.6-.3*sm(t,0,4),9.6,sm(t,wave_-.4,1.2)-.55*sm(t,knife_,1.4)+.55*sm(t,up-.1,1.4))); anchor("roll",(0,1.6,2*RO+.5)); anchor("e0",tuple(E_[-1])); anchor("em",(E_[NS//2][0]+1.4,E_[NS//2][1],.2))
+    if WIDE>1:      # the film: the camera swings to the side, so that the paper unrolls across the wide picture
+        v=sm(t,wave_-.45,1.4); a=-math.pi/2*v; to=np.array([.25*v,1.1-4.3*v,0.]); d=np.array([.3*math.sin(t*.25),-13.7+1.5*v]); camera((to[0]+d[0]*math.cos(a)-d[1]*math.sin(a),to[1]+d[0]*math.sin(a)+d[1]*math.cos(a),20.8),tuple(to),lerp(7.6-.3*sm(t,0,4),7.9,v))
+    else: camera((.3*math.sin(t*.25),-12.6,20.8),(0,1.1-.5*u,0.),lerp(7.6-.3*sm(t,0,4),9.6,sm(t,wave_-.4,1.2)-.55*sm(t,knife_,1.4)+.55*sm(t,up-.1,1.4)))
+    anchor("roll",(0,1.6,2*RO+.5)); anchor("e0",tuple(E_[-1])); anchor("em",(E_[NS//2][0]+1.4,E_[NS//2][1],.2))
 if __name__=="__main__": build(); run(pose)

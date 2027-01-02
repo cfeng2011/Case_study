@@ -2,7 +2,7 @@
 import sys,os; D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D+"/../b3")
 from real import *
 class S179(Real):
-    SUBT="fits"; SUBD=1.3; HOLD={"a":1.5,"w":.75,"x":1.5}
+    SUBT="fits"; SUBD=1.3; QT=1e9; HOLD={"a":1.5,"w":.75,"x":1.5}
     BEATS=dict(hole=("q","The hole"),six6=("q","six by six"),yours=("q","Your board"),nine4=("q","nine by four"),how=("q","How do you"),stairs=("a","staircase"),slide=("a","Then slide"),fits=("a","And it fits"),why=("w","Nine times"),t36=("w","thirty-six"),six=("w","And six"),s36=("w","thirty-six, too"),screen=("x","Now cut"),square=("x","into a square"),doit=("x","How do you"))
     def draw(s,c,t):
         s.shade(c,0,430,.62); s.shade(c,1920,1330,.50); A=s.an
@@ -13,7 +13,7 @@ class S179(Real):
         T(["Now cut a *16 × 9* screen","into a square!"],185,98,s.screen-.1,s.total+1)
         g1=pop(t,s.six6-.05,.25)*(1-sm(t,s.fits-.35,.15)); g2=pop(t,s.nine4-.05,.25)*(1-sm(t,s.go-.1,.15)); tag=lambda w,k,dx,dy,g,col=YEL: s.tagp(c,w,A(k)[0]+dx,A(k)[1]+dy,60,col,g)
         tag("6","h6a",0,-44,g1); tag("6","h6b",52,0,g1); tag("9","b9",0,40,g2,"#FFFFFF"); tag("4","b4",52,0,g2,"#FFFFFF")
-        g3=pop(t,s.screen+.45,.25); tag("16","t16",0,-46,g3,"#FFFFFF"); tag("9","t9",52,0,g3,"#FFFFFF"); g4=pop(t,s.square+.1,.25); tag("?","hole",0,0,g4)
+        g3=pop(t,s.screen+.45,.25)*(1-sm(t,s.QT,.15)); tag("16","t16",0,-46,g3,"#FFFFFF"); tag("9","t9",52,0,g3,"#FFFFFF"); g4=pop(t,s.square+.1,.25)*(1-sm(t,s.QT,.15)); tag("?","hole",0,0,g4)
     def sounds(s):
         r=np.random.default_rng(3); o=[(t0+float(u),"soft",float(f),.16,float(p)) for t0,u,f,p in zip(np.arange(.1,s.fits,.42),r.uniform(0,.3,99),r.uniform(90,170,99),r.uniform(-.4,.4,99))]      # bubbles
         o+=[(.60,"thud",85.,.8,0.)]+[(.62+.035*i,"soft",700.*2**(-i/7),.20,.05*(-1)**i) for i in range(12)]

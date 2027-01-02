@@ -7,7 +7,7 @@ class Low(Wide):
     """tags that stand at a fixed place at the bottom of the upright picture move to the same place of the wide one"""
     ROW=1000
     def tagp(s,c,s_,x,y,sz,*a):
-        if y in(1385,1400): x=s.free(x,0)[0]; y=s.ROW
+        if y in(1385,1400): x=s.upr(x,0)[0]; y=s.ROW
         super().tagp(c,s_,x,y,sz,*a)
 class P01(Wide,S110): SRC="s110"; NR=1; LEVEL="EASY"; HOLD={**S110.HOLD,"w":.9}
 class P02(Low,S102):
@@ -19,7 +19,7 @@ class P04(Low,S103): SRC="s103"; NR=4; LEVEL="MEDIUM"; SLOWAT=(1500,620)
 class P05(Low,S109):
     SRC="s109"; NR=5; LEVEL="MEDIUM"; ROW=1015
     def arrow(s,c,x0,y0,x1,y1,*a):
-        if y0==y1==1300: x0,x1=s.free(x0,0)[0],s.free(x1,0)[0]; y0=y1=935
+        if y0==y1==1300: x0,x1=s.upr(x0,0)[0],s.upr(x1,0)[0]; y0=y1=935
         super().arrow(c,x0,y0,x1,y1,*a)
 class P06(Wide,S116):
     SRC="s116"; NR=6; LEVEL="MEDIUM"; HOLD={**S116.HOLD,"q":4.15}
@@ -34,7 +34,7 @@ class P10(Wide,S129): SRC="s129"; NR=10; LEVEL="EXTREME"
 class P11(Wide,S127):
     SRC="s127"; NR=11; LEVEL="EXTREME"; PANEL=(322,400,.62)
     def tagp(s,c,s_,x,y,sz,*a):
-        x=s.free(540,0)[0] if x==540 else x
+        x=s.upr(540,0)[0] if x==540 else x
         if y>1000: x+=215; y=1000      # the lower end of the hole is close to the edge of the wide picture
         super().tagp(c,s_,x,y,sz,*a)
 class P12(Wide,S177):

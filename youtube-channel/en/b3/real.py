@@ -56,13 +56,13 @@ class Real(Show):
         for p,h in A: text(c,p,X,17,f,YEL if h else "#FFFFFF",1,800,"l"); X+=tw(p,f)
         c.restore()
     SUB="Guessed right?"; SUBT=""; SUBD=.35; BY=0; TY=372      # the button after the answer (SUBT: the beat at which the answer is out, SUBD seconds later), at the height of the timer or at BY; SUB="" for none
-    def cutt(s,t):
+    def afterq(s,t):
         """the time in the finished Short, after the cuts"""
         from bisect import bisect_left as B
         return B(s.F,int(t*FPS+1e-6))/FPS
     def button(s,c,t):
         """right after the answer, when people know if their guess was right: a subscribe button"""
-        t,t0=s.cutt(t),s.cutt(s.b[s.SUBT]+s.SUBD if s.SUBT else s.go+1.25); g=pop(t,t0,.3)*(1-sm(t,t0+2.85,.2))
+        t,t0=s.afterq(t),s.afterq(s.b[s.SUBT]+s.SUBD if s.SUBT else s.go+1.25); g=pop(t,t0,.3)*(1-sm(t,t0+2.85,.2))
         if g<=0 or not s.SUB: return
         f=44; w0=tw(s.SUB,f); w1=tw("Subscribe",f-2)+56; w=w0+w1+74; c.save(); c.translate(540,(s.BY or s.TY)+6); c.scale(g,g); rr(c,-w/2,-47,w,94,47,"#0B142B",.88); text(c,s.SUB,-w/2+34,15,f,"#FFFFFF",1,800,"l"); k=1+.10*math.sin(math.pi*min(1,max(0,(t-t0-.85)/.35))); c.translate(w/2-15-w1/2,0); c.scale(k,k); rr(c,-w1/2,-33,w1,66,33,"#E5122B"); text(c,"Subscribe",0,15,f-2,"#FFFFFF",1,800,"c"); c.restore()
     def extra_sound(s): return s.sounds()

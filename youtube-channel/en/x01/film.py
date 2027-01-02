@@ -21,7 +21,7 @@ class P02(Wide,S75):
     def also(s,c,t): a=e(t,s.five,.25); s.lines(c,["5 cuts: *16 pieces*"],s.Y0+260,76,a)
 class P03(Wide,S69):
     SRC="s69"; NR=3; LEVEL="EASY"; LOW=95
-    def tagp(s,c,s_,x,y,sz,*a): super().tagp(c,s_,s.free(540,0)[0] if x==540 else x,y,sz,*a)
+    def tagp(s,c,s_,x,y,sz,*a): super().tagp(c,s_,s.upr(540,0)[0] if x==540 else x,y,sz,*a)
 class P04(Wide,S78):
     SRC="s78"; NR=4; LEVEL="MEDIUM"
     def title(s,c,L,*a,**k): super().title(c,[L[0].split(":")[0]+":",L[0].split(":  ")[1]] if L[0][:6]=="Night " else L,*a,**k)
@@ -35,7 +35,7 @@ class P08(Wide,S85): SRC="s85"; NR=8; LEVEL="HARD"; SY=.025
 class P09(Wide,S79):
     SRC="s79"; NR=9; LEVEL="HARD"
     def tagp(s,c,s_,x,y,sz,*a):
-        if y==1240: x,y=s.free(x,y)
+        if y==1240: x,y=s.upr(x,y)
         super().tagp(c,s_,x,y,sz,*a)
 class P10(Wide,S71): SRC="s71"; NR=10; LEVEL="EXTREME"
 class P11(Wide,S76):

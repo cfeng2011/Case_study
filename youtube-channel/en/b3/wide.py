@@ -11,7 +11,7 @@ class Wide:
         super().__init__(d); s.W,s.H=1920,1080; lib.W,lib.H=1920,1080; f=os.path.basename(os.path.dirname(d)); s.name=f+"_"+os.path.basename(d); s.out=f"{WD}/{f}/{os.path.basename(d)}"; s.pl=s.out+"/plates"; s.scene=f"{EN}/{s.SRC}/scene.py" if s.SRC else d+"/scene.py"; s.ENV=dict(WIDE=str(s.ZOOM),WIDEX=str(s.SX),WIDEY=str(s.SY)); s._T=[]
         s.UI=[u for u in s.UI if u[1]!="tick"]+[(s.b["cd"]+j,"tick") for j in range(int(s.THINK))]
     def an(s,k): x,y=s._A[k]; return x*16/9,y*16/9
-    def free(s,x,y): k=16/9/s.ZOOM; return 960-s.SX*1920+(x-540)*k,540+s.SY*1920+(y-960)*k      # the place of an upright picture's point in the wide one
+    def upr(s,x,y): k=16/9/s.ZOOM; return 960-s.SX*1920+(x-540)*k,540+s.SY*1920+(y-960)*k      # the place of an upright picture's point in the wide one
     def shade(s,*a): pass
     def captions(s,*a): pass
     def timer(s,c,t,y,w=0): pass
@@ -35,7 +35,7 @@ class Wide:
         return L
     LOW=0
     def lines(s,c,L,y,sz,a=1.,z=1.):
-        G=[]; R=[]
+        G=[]; R=[]; L=[p.replace(" ...","...") for p in L]      # three dots never stand alone
         for p in L: G[-1:]=[G[-1]+" "+p] if G and p.lstrip("*")[0] not in "=+" and G[-1].rstrip("*")[-1] not in ":!." and not(p.lstrip("*")[0].isupper() and len(plain(p).split())>1) else [*G[-1:],p]      # one sentence, broken again
         for p in G: k=max(tw(plain(w),sz) for w in p.split()); q=min(sz,sz*s.MX/k); R+=[(r,q) for r in s.breaks(p,q)]
         if a>0:

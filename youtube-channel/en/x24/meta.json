@@ -1,0 +1,23 @@
+{
+ "title": "12 Puzzles That Look IMPOSSIBLE (But All of Them Work)",
+ "description": "A postcard that you can jump through. A cube that goes through a cube of the same size. Two linked rings that come apart without a single cut. A few seconds to guess, then you see how it works. No formulas. How many of the 12 does your gut get right?\n\n0:00 Can your gut solve all 12?\n0:16 1. Holes in a straw\n0:52 2. Two clips and a dollar\n1:27 3. The cut roll\n1:59 4. The ring with half a twist\n2:32 5. A quarter through a dime\n3:07 6. Jump through a postcard\n3:39 7. The floor is lava\n4:12 8. Two glued rings\n4:45 9. Three rings, no two linked\n5:18 10. A cube through a cube\n5:53 11. The Mona Lisa on two nails\n6:32 12. Unlink the rubber rings\n7:09 How many did you get?\n\nHow many did you get? Tell me in the comments, and tell me which one fooled you!\n\nThe small print, for the curious:\n1: Mathematicians count the holes of a surface by squeezing and stretching it. A straw becomes a ring, a T-shirt a disk with three holes, and pants a disk with two.\n2: Fold the bill like an S. One clip holds the front two layers, the other one the back two, with both clips on the same long edge. Hold both ends and pull quickly.\n3: A plane cuts a cylinder in an ellipse, and when you unroll it, the height of the edge is radius times the slope times the sine of the way around. On a thick roll every wave is a little longer than the one before.\n4: The half twist makes it a Möbius strip. After the first cut the long ring has four half twists. That's why the second cut gives two rings that are linked.\n5: A dime is 0.705 inches wide and a quarter 0.955. Half the edge of a dime-sized hole is 0.705 × π / 2 = 1.107 inches. The paper bends, but nothing is stretched.\n6: A postcard of 4 by 6 inches, with a cut every quarter inch. Thinner strips make the loop even longer.\n7: A rectangle can be changed like this whenever the steps fit: 9 × 4 has steps of 3 by 2, and 16 × 9 has steps of 4 by 3.\n8: Two untwisted rings give a square, as long as both rings are equally long. With half a twist in each ring, one to the left and one to the right, you get two linked hearts.\n9: These are the Borromean rings. Links of any number of loops that all come apart when one is cut are called Brunnian links: https://en.wikipedia.org/wiki/Brunnian_link\n10: Prince Rupert won the bet in the 17th century, and John Wallis wrote it down. Pieter Nieuwland found the biggest cube that fits: 6.07% bigger. https://en.wikipedia.org/wiki/Prince_Rupert%27s_cube\n11: The picture is the Mona Lisa by Leonardo da Vinci (public domain). How to hang a picture on any number of nails: Erik Demaine and others, \"Picture-Hanging Puzzles\", https://arxiv.org/abs/1203.3602\n12: It only works with something soft that can be stretched as much as you like. Mathematicians call it an isotopy.\n\nA few lines of Python for puzzle 11 (small letter: around the nail one way, capital: the other way):\n\n# 11: take away any nail, and nothing is left of the string\ndef undo(turns):\n    left = []\n    for t in turns:\n        if left and left[-1] == t.swapcase():\n            left.pop()          # one way and straight back again\n        else:\n            left.append(t)\n    return \"\".join(left)\n\nfor name, turns in ((\"2 nails\", \"rbRB\"), (\"3 nails\", \"ryRYbyrYRB\")):\n    for nail in sorted(set(turns.lower())):\n        rest = \"\".join(t for t in turns if t.lower() != nail)\n        print(name, \"without\", nail + \":\", undo(rest) or \"nothing, it falls\")\n\nAnimation and simulations made with my own code. Narration is an AI voice.\n\n#puzzle #math #brainteaser",
+ "tags": [
+  "impossible puzzles",
+  "puzzles",
+  "math puzzles",
+  "brain teaser",
+  "can you solve",
+  "topology",
+  "mobius strip",
+  "borromean rings",
+  "prince rupert's cube",
+  "picture hanging puzzle",
+  "mona lisa puzzle",
+  "walk through a postcard",
+  "paper clip trick",
+  "how many holes does a straw have",
+  "riddles",
+  "visual puzzles",
+  "math"
+ ]
+}
