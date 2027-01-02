@@ -1,0 +1,20 @@
+{
+ "title": "Half a roll of toilet paper left? Do the math! 🧻 #math #puzzle",
+ "description": "This roll is half as wide as a new one. So half of the paper is left, right? Not even close!\n\nA new roll is about 12 cm across, and the tube inside is 4 cm. From the side, the paper is a ring, and its area grows with the square of the width: 12 x 12 - 4 x 4 = 128 for the new roll, 6 x 6 - 4 x 4 = 20 for this one. That's just 16 percent.\n\nCheck it yourself (Python):\n\nfrom math import pi\ntube, new, old = 4, 12, 6                   # cm across\ndef area(d): return d**2 - tube**2          # the paper ring (times pi/4)\nleft = area(old) / area(new)\nprint(left, \"of the paper,\", 200 * left, \"of 200 sheets\")\n# the same, turn by turn: paper 0.025 cm thick, so every turn makes the roll 0.05 cm wider\ndef length(d): return sum(pi * (tube + 0.05 * i) for i in range(round((d - tube) / 0.05)))\nprint(length(old) / length(new))\nprint(\"one turn outside =\", new / tube, \"turns inside\")\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #puzzle #toiletpaper #shorts",
+ "tags": [
+  "math",
+  "math puzzle",
+  "puzzle",
+  "brain teaser",
+  "guess the answer",
+  "geometry",
+  "toilet paper",
+  "area of a ring",
+  "percent",
+  "everyday math",
+  "3d animation",
+  "shorts",
+  "riddle"
+ ],
+ "chapters": {}
+}
