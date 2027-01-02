@@ -1,0 +1,18 @@
+{
+ "title": "Cut just 1 rubber band: how many of the 20 come off? ✂️ #math #puzzle",
+ "description": "Twenty rubber bands, woven into a bracelet. Cut just one of them. How many come off: one, two, or all twenty? Take a guess before the scissors snap!\n\nWhy all of them come off: in a steel chain, every link goes through the next one, so you would lose just the one that you cut. In this bracelet, no two bands are linked. Each band is folded over, and it just holds the two loose ends of the band before it. As soon as one band is gone, nothing holds the next one, and so on, all the way around.\n\nMathematicians call this a Brunnian chain: take away any one piece, and everything comes apart. It works with any number of bands.\n\nYour tights are made the same way. Every loop of the fabric is held by the loop that is pulled through it. When one loop breaks, its neighbors in the same column slip out one after the other, up and down the leg. That's a run.\n\nTry it with loom bands: weave a chain, close it, cut one band, and pull gently. Real rubber sticks a little, so you have to help it along.\n\nSources: Brunnian links and rubber band bracelets: https://en.wikipedia.org/wiki/Brunnian_link\nHow a run goes up and down a knitted fabric: https://patents.google.com/patent/US2022157\n\nAnimation made with my own code. Narration is an AI voice.\n\n#math #puzzle #topology #rainbowloom #3danimation #shorts",
+ "tags": [
+  "rubber band bracelet",
+  "loom bands",
+  "brunnian link",
+  "topology",
+  "math puzzle",
+  "cut one band",
+  "brain teaser",
+  "chain reaction",
+  "satisfying",
+  "why tights run",
+  "3d animation",
+  "shorts"
+ ]
+}

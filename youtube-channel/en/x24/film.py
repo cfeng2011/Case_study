@@ -87,7 +87,7 @@ class P09(More,S182):
     def draw(s,c,t):
         if t<s.four-.3: return super().draw(c,t)
         s.big(c,t,["Works with *100 loops*,","too!"],s.four,s.brac-.1,z=112); s.big(c,t,["Rubber band *bracelet*"],s.brac,s.cut1-.1,z=112); s.big(c,t,["Cut *just 1* ..."],s.cut1,s.apart-.15,z=116); s.big(c,t,["*ALL 20* come apart!"],s.apart-.05,z=116)
-    def sounds(s): b=s.just+.12; return super().sounds()+[(s.four+.5,"soft",240.,.5,0.),(b,"clack",1100.,.7,.4),(b+.02,"bell",1250.,.35,.4)]+[(b+.02+.075*d,"mar",note(3+d),.30,(-1)**d*.05*d) for d in range(11)]+[(b+.75+.09*j,"soft",330.+35*(j%5),.24,-.5+.05*j) for j in range(18)]
+    def sounds(s): b=s.just+.12; return super().sounds()+[(s.four+.5,"soft",240.,.5,0.),(b,"clack",1100.,.7,.4),(b+.02,"bell",1250.,.35,.4)]+[(b+.02+.045*d,"mar",note(3+(2*d)//3),.28,-.45*math.sin(d*.33)) for d in range(20)]+[(b+.75+.05*j,"soft",330.+35*(j%5),.20,-.5+.05*j) for j in range(20)]
 class P10(Wide,S87): SRC="s87"; NR=10; LEVEL="EXTREME"
 RGY=dict(r="#F0384A",b="#2F86FF",y="#FFC22E")
 class P11(More,S183):

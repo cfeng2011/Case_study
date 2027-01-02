@@ -13,22 +13,22 @@ Why: the linked bagel (s76, a cut in 3D) is the only Short that grew on after it
 | 7 Jan | **x01** 12 cutting puzzles (instead of q03) |
 | 11 Jan | **x23** 12 physics puzzles (instead of ep04) |
 | 15 Jan | **x02** the doubling ant (instead of q04) |
-| 19 Jan | x24 12 puzzles with rings, knots and holes, if it is ready, else q04 |
+| 19 Jan | **x24** 12 puzzles that look impossible (words, scenes, picture, texts done; else q04) |
 | 23 Jan | q03 or ep06 |
 | 27 Jan | ep04 or ep05 |
 
-Shorts, 14:00 (new ones take their day with `upload`, which costs nothing; an older one that loses or changes its day costs 50 units): 2 s88 · 3 **s183** · 4 s103 · 5 **s184** · 6 s109 · 7 **s178** · 8 s125 · 9 **s182** · 10 s107 · 11 s177 · 12 s104 · 13 **s180** · 14 s126 · 15 **s179** · 16 s106 · 17 s127 · 18 s105 · 19 s77 · 20 s87 · 21 s129 · 22 s98 · 23 s94 · 24 s123 · 25 s101 · 26 s89 · 27 s102 · 28 s96 · 29 s114 · 30 s110 · 31 s112. (Changed on 2 January, 01:00: the new ring, string and cut puzzles go first; the older flat ones s38 s65 s26 s68 s62 s52 step back into the reserve.)
+Shorts, 14:00 (new ones take their day with `upload`, which costs nothing; an older one that loses or changes its day costs 50 units): 2 s88 · 3 **s183** · 4 s103 · 5 **s184** · 6 s109 · 7 s178 (uploaded) · 8 s125 · 9 **s182** · 10 **s185** · 11 s177 · 12 s107 · 13 **s180** · 14 **s186** · 15 **s179** · 16 s104 · 17 s126 · 18 s106 · 19 s105 · 20 s77 · 21 s127 · 22 s87 · 23 s129 · 24 s98 · 25 s94 · 26 s123 · 27 s101 · 28 s89 · 29 s102 · 30 s96 · 31 s114 · 1 Feb s110 · 2 Feb s112. (Changed on 2 January, 01:00: the new ring, string and cut puzzles go first; the older flat ones s38 s65 s26 s68 s62 s52 step back into the reserve. 01:45: new are s185, the rubber band bracelet, and s186, the two linked paper hearts; s186 answers the last question of s178 and comes one month before Valentine's Day.)
 
 ## 2 January, after 08:00, before anything else (about 2,600 units, asked for by the owner; on 1 January the quota was used up)
-- **First of all, before 14:00: today's Short with its new start:** `publish.py replace s88 2027-01-02T14:00:00Z` (the upload costs nothing, deleting the unpublished old version 50). Then the same for the others whose first second was still: `replace s103 2027-01-04T14:00:00Z`, `s109 2027-01-06T14:00:00Z`, `s125 2027-01-08T14:00:00Z`, `s107 2027-01-10T14:00:00Z`, `s104 2027-01-12T14:00:00Z` (only if `en/NAME/NAME.mp4` is newer than 2 January 01:00 and checked)
+- **First of all, before 14:00: today's Short with its new start:** `publish.py replace s88 2027-01-02T14:00:00Z` (the upload costs nothing, deleting the unpublished old version 50). Then the same for the others whose first second was still: `replace s103 2027-01-04T14:00:00Z`, `s109 2027-01-06T14:00:00Z`, `s125 2027-01-08T14:00:00Z`, `s107 2027-01-12T14:00:00Z`, `s104 2027-01-16T14:00:00Z` (only if `en/NAME/NAME.mp4` is newer than 2 January 01:00 and checked)
 - The rest of the old dates (9 to 26 January) away: `publish.py hold ep03 s20 s04 s31 s156 s24 s44 x17 s35 s18 s09 s33 s151 s28 x14 s15 s36 s22 s34 s155 s32 s131 ep07 x08 s133 s134 s135 s136 x13 s53 s59 x07 s41 s43 s42 s48 s40 s13 s10 s38 s65 s26 s68 s62 s52`
-- The plan above: `publish.py schedule s177 2027-01-11T14:00:00Z s87 2027-01-20T14:00:00Z s126 2027-01-14T14:00:00Z s77 2027-01-19T14:00:00Z`; the others by `upload NAME TIME` when they are rendered
+- The plan above: `publish.py schedule s177 2027-01-11T14:00:00Z s126 2027-01-17T14:00:00Z s77 2027-01-20T14:00:00Z s87 2027-01-22T14:00:00Z`; the others by `upload NAME TIME` when they are rendered
 - q03, ep04, q04, ep06 lose their dates when the film that takes their place is on YouTube with a date (not earlier, so that no film day stays empty)
 - Then `publish.py calendar`: one Short every day, a long film on 3, 7, 11, 15, 19, 23, 27 January, nothing else
 - `publish.py assets q07 list` (50), and the closing sentence on own music and sounds for the public long films: `publish.py sync` q01 q02 q05 q06 q07 ep01 ep02 (350)
 
 ## Before they go public
-- **s87 before 20 January: `sync`** (the description on YouTube shows \n instead of a new line; repaired here on 1 January; s103 and s104 get the right one with `replace`)
+- **s87 before 22 January: `sync`** (the description on YouTube shows \n instead of a new line; repaired here on 1 January; s103 and s104 get the right one with `replace`)
 - The older flat ones in the reserve (s65 s68 s62 s52) have new titles here; `publish.py sync NAME` (50 each) before they are ever used
 - First comments (`comment.txt`) are ready for all long films up to 27 January
 - x01 rendered, checked and uploaded before 7 January, x23 before 11 January, x02 before 15 January (17:00); each needs `assets NAME thumb,list,captions` (about 500 units)

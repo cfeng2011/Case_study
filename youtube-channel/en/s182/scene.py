@@ -32,7 +32,7 @@ def bracelet(t):
     """points of every band"""
     u=t-FOUR-.10; C=np.array([0,-.35,ZC-.05+.05*math.sin(1.3*t)])+np.array([0,0,7.*(1-min(1,max(0,u/.42)))**2+ (0 if u<.42 else .30*math.sin(15*(u-.42))*math.exp(-5*(u-.42)))]); turn=.34*math.sin(.9*(t-FOUR)); O=[]
     for j in range(NB):
-        P=onring(BP_,j,C,turn); d=min((j-JC)%NB,(JC-j)%NB); t0=SB+.02+.075*d; v=t-t0
+        P=onring(BP_,j,C,turn); d=(JC-j)%NB; t0=SB+.02+.045*d; v=t-t0
         if v>0:
             c0=P.mean(0); k=sm(v,0,.16); a=np.linspace(0,math.tau,len(P),endpoint=False); f=(j*PB+.2)/RB_; R0=.52*(1+.20*math.cos(24*v)*math.exp(-6*v)); wob=1+.35*math.sin(30*v)*math.exp(-6*v); ring=np.stack([R0*np.cos(a)*wob,0*a,R0*np.sin(a)/wob],1); g=np.array([LAND[j][0],LAND[j][1],rb_+.02+.0*j]); T_=.62+.10*((j*7)%5)/4; w=min(1,v/T_); tl=math.pi/2*sm(w,.05,.9); yy=ring[:,2]; flat=np.stack([ring[:,0],-yy*math.sin(tl)+ring[:,1],yy*math.cos(tl)],1); p=c0*(1-w)+g*w; top=c0[2]+1.3; p[2]=c0[2]*(1-w)**2+2*top*w*(1-w)+g[2]*w*w
             if w>=1: p[2]+=bounce(v-T_,.30,.34)
