@@ -14,14 +14,32 @@ class Real(Show):
     BEATS={}; HOLD={}; THINK=2.1; DISP=(); PW=810; SPP=4; JOBS=1; CAPY=1510; ASK=""; ASK_Y=250; NIGHT=None; PH=0; ENV={}; LG=(.10,.20); CUT=(); FOLLOW="A new puzzle *every day*"; FY=-128      # CUT: ((beat where something goes out, beat where it goes on or "end"),…)
     def __init__(s,d):
         bad=[k for k in s.BEATS if hasattr(type(s),k)]; assert not bad,f"beat names that are methods already: {bad}"
-        s.v=True; s.scene=d+"/scene.py"; s.R=[types.SimpleNamespace(disp=list(s.DISP))]; s.W,s.H=1080,1920; s.Z=4/3; lib.W,lib.H,lib.FPS=1080,1920,FPS; s.CHAP=False; s.LEAD,s.GAP=s.LG; s.PAUSE={"q":s.THINK+.15,**s.HOLD}; lib.Episode.__init__(s,d); s.SFX=[]; s.UI=[]
+        s.v=True; s.scene=d+"/scene.py"; s.R=[types.SimpleNamespace(disp=list(s.DISP))]; s.W,s.H=1080,1920; s.Z=4/3; lib.W,lib.H,lib.FPS=1080,1920,FPS; s.CHAP=False; s.LEAD,s.GAP=s.LG; s.PAUSE={"q":s.THINK+.15,**s.HOLD}; lib.Episode.__init__(s,d); s.roomfor(d); s.SFX=[]; s.UI=[]
         s.b={k:s.t0[v[0]]+s.at(v[0],v[1])+(v[2] if len(v)>2 else 0) for k,v in s.BEATS.items()}; s.b["cd"]=s.t0["q"]+s.al["q"][1][-1]+.08; s.b["go"]=s.b["cd"]+s.THINK; s.b["total"]=s.total; s.chunks(); s.R=[]; s.out=f"{WD}/{s.name}"; s.pl=s.out+"/plates"; s._im={}
         s.holes=[(s.b[a]-.06,s.total if b=="end" else s.b[b]-.13) for a,b in s.CUT]; s.F=[f for f in range(int(s.total*FPS)) if not any(a<=f/FPS<b for a,b in s.holes)]      # the pictures that stay
-        s.UI+=[(s.b["cd"]+j*s.THINK/3,"tick") for j in range(3)]
+        s.UI+=[(s.b["cd"]+j*s.THINK/3,"tick") for j in range(3)]; s.tz=None
+        if s.te: s.lw=s.lastword(); e0=s.afterq(s.lw); s.tz=e0+min(.5,max(.27,len(s.F)/FPS-e0-s.te[1]-.25)); s.caps=[(a,min(b,s.lw+.15),g) if a<s.lw else (a,b,g) for a,b,g in s.caps]
     def __getattr__(s,k):
         b=s.__dict__.get("b",{}); 
         if k in b: return b[k]
         raise AttributeError(k)
+    def lastword(s):
+        """when the last word is over (the last one before the final cut, if the end is cut off)"""
+        k=s.sc[-1][0]
+        if not s.CUT or s.CUT[-1][1]!="end": return s.t0[k]+s.al[k][1][-1]
+        k,p=s.BEATS[s.CUT[-1][0]][:2]; i=s.txt[k].index(p); L=[q for q,_ in s.sc]; h=s.t0[k]+s.al[k][0][i]
+        return max(s.t0[q]+b for q in L[:L.index(k)+1] for a,b in zip(*s.al[q]) if s.t0[q]+a<h-1e-6)
+    def roomfor(s,d):
+        """the spoken line about the next puzzle needs its time after the last word: make the last pause longer if it is too short"""
+        s.te=nextup.tease(s.name)
+        if not s.te: return
+        L=[q for q,_ in s.sc]; k,end=L[-1],s.total
+        if s.CUT and s.CUT[-1][1]=="end":
+            B=s.BEATS[s.CUT[-1][0]]; end=s.t0[B[0]]+s.at(B[0],B[1])+(B[2] if len(B)>2 else 0)-.06; k=L[L.index(B[0])-1] if s.txt[B[0]].index(B[1])==0 else None
+        m=.27+s.te[1]+.09-(end-s.lastword())
+        if m<=.01: return
+        if k is None: print(s.name,"no room for the spoken line"); s.te=None; return
+        s.PAUSE[k]=s.PAUSE.get(k,0)+m; lib.Episode.__init__(s,d)
     def sounds(s): return []
     def track(s,out):
         """the whole sound, then the cut stretches taken out, with 60 ms of overlap at every joint"""
@@ -37,6 +55,9 @@ class Real(Show):
                 if i: j=R[i-1][1]*q; y[:L]=y[:L]*u+x[j:j+L]*(1-u)
                 Y.append(y)
             y=np.concatenate(Y); y[-L:]*=1-u; wav(out+"/a.wav",y)
+        if s.te:      # the spoken line, as loud as the voice before it; everything else goes down a little
+            g=lambda f,c:np.frombuffer(subprocess.check_output(["ffmpeg","-v","error","-i",f,"-f","f32le","-ac",str(c),"-ar",str(SR),"-"]),np.float32); x=g(out+"/a.wav",2).reshape(-1,2).copy(); v=g(s.te[0],1).copy(); i=int(s.tz*SR); v=v[:len(x)-i]; L=min(len(v),int(.05*SR)); v[-L:]*=np.linspace(1,0,L,dtype=np.float32); l=np.abs(v)>.02; v*=.16/math.sqrt((v[l]**2).mean())
+            t=np.arange(len(x))/SR; k=1-.55*np.clip(np.minimum((t-s.tz+.08)/.10,(s.tz+s.te[1]+.10-t)/.10),0,1); x*=k[:,None].astype(np.float32); x[i:i+len(v)]+=v[:,None]; wav(out+"/a.wav",x/max(1,np.abs(x).max()/.95))
         return ev
     def said(s):
         """the words that are still heard"""
@@ -49,12 +70,13 @@ class Real(Show):
             elif b<=t<b+.32: t=b+.32
         return t
     def follow(s,c,t):
-        left=(len(s.F)-(int(t*FPS+1e-6)-sum(1 for f in range(int(s.total*FPS)) if f<=t*FPS and any(a<=f/FPS<b for a,b in s.holes))))/FPS; u=2.3-left
+        left=(len(s.F)-(int(t*FPS+1e-6)-sum(1 for f in range(int(s.total*FPS)) if f<=t*FPS and any(a<=f/FPS<b for a,b in s.holes))))/FPS; u=len(s.F)/FPS-left-s.tz+.10 if s.te else 2.3-left
         N=nextup.after(s.name)
-        if (abs(s.FY)<80 or N and not s.cutend()) and s.caps: u=min(u,t-s.caps[-1][1]-.03)      # at the height of the captions: wait for the last one to go
+        if s.te: u=min(u,t-s.lw-.17)
+        elif (abs(s.FY)<80 or N and not s.cutend()) and s.caps: u=min(u,t-s.caps[-1][1]-.03)      # at the height of the captions: wait for the last one to go
         g=pop(u,0,.3) if u>0 else 0
         if g<=0 or not s.FOLLOW: return
-        if N: return s.nextcard(c,g,*N,1345 if s.cutend() else 1478)
+        if N: return s.nextcard(c,g,*N,1345 if s.cutend() and not s.te else 1478)
         A=[(p,j%2) for j,p in enumerate(s.FOLLOW.split("*")) if p]; f=50; w=sum(tw(p,f) for p,_ in A); c.save(); c.translate(540,s.CAPY+s.FY); c.scale(g,g); rr(c,-w/2-34,-44,w+68,84,42,"#0B142B",.82); X=-w/2
         for p,h in A: text(c,p,X,17,f,YEL if h else "#FFFFFF",1,800,"l"); X+=tw(p,f)
         c.restore()
@@ -66,7 +88,7 @@ class Real(Show):
             if pic not in s._im: s._im[pic]=skia.Image.MakeFromEncoded(skia.Data.MakeWithCopy(open(pic,"rb").read()))
             c.drawImageRect(s._im[pic],q.rect(),skia.SamplingOptions(skia.CubicResampler.Mitchell()),skia.Paint(ColorFilter=vivid(1.25,1.05)))
         else: c.drawRRect(q,P("#2F4FB0")); [(c.drawCircle(-W/2+H/2+(j-1)*52,0,24,P(k)),text(c,str(j+1),-W/2+H/2+(j-1)*52,13,36,"#0B142B",1,800,"c")) for j,k in enumerate(("#8FD0FF","#FFC93C","#FF9AD5"))]
-        c.restore(); X=-W/2+H+14; [text(c,q_,X,(-6,54)[j]+f*.10,f,"#FFFFFF",1,800,"l") for j,q_ in enumerate(L)]; w=tw("NEXT",34)+36; rr(c,X,-H/2-22,w,46,23,YEL); text(c,"NEXT",X+18,-H/2+13,34,"#0B142B",1,800,"l"); c.restore()
+        c.restore(); X=-W/2+H+14; [text(c,q_,X,(-6,54)[j]+f*.10,f,"#FFFFFF",1,800,"l") for j,q_ in enumerate(L)]; z="TOMORROW" if s.te else "NEXT"; w=tw(z,34)+36; rr(c,X,-H/2-22,w,46,23,YEL); text(c,z,X+18,-H/2+13,34,"#0B142B",1,800,"l"); c.restore()
     SUB="Guessed right?"; SUBT=""; SUBD=.35; BY=0; TY=372      # the button after the answer (SUBT: the beat at which the answer is out, SUBD seconds later), at the height of the timer or at BY; SUB="" for none
     def afterq(s,t):
         """the time in the finished Short, after the cuts"""
@@ -82,6 +104,7 @@ class Real(Show):
     def cardsound(s):
         """two quiet notes when the card with the next puzzle comes"""
         if not nextup.after(s.name) or not s.caps: return []
+        if s.te: t=(s.holes[-1][0] if s.cutend() else s.total)-len(s.F)/FPS+s.tz-.12; return [(t,"mar",note(7),.22,0.),(t+.10,"mar",note(9),.22,0.)]
         t=s.holes[-1][0]-2.3 if s.cutend() else max(s.total-2.3,s.caps[-1][1]+.03); return [(t+.03,"mar",note(7),.26,0.),(t+.15,"mar",note(9),.26,0.)]
     # ---- pictures from Blender
     def beats(s): os.makedirs(s.out,exist_ok=True); json.dump(s.b,open(s.out+"/beats.json","w"),indent=0); return s.out+"/beats.json"
@@ -168,7 +191,7 @@ class Real(Show):
         p.stdin.close(); assert p.wait()==0
     def video(s,only=""):
         from multiprocessing import get_context
-        import show; n=len(s.F); miss=[f for f in s.F if not os.path.exists(f"{s.pl}/p{f:05}.jpg")]; s.holes and open(s.d+"/said.txt","w").write(s.said()); assert not miss,(len(miss),"pictures missing, first",miss[0]); K=12; b=[n*i//K for i in range(K+1)]; show._S=s
+        import show; n=len(s.F); miss=[f for f in s.F if not os.path.exists(f"{s.pl}/p{f:05}.jpg")]; (s.holes or s.te) and open(s.d+"/said.txt","w").write(s.said()+(" "+s.te[2] if s.te else "")); assert not miss,(len(miss),"pictures missing, first",miss[0]); K=12; b=[n*i//K for i in range(K+1)]; show._S=s
         with get_context("fork").Pool(4) as p: p.starmap(show._go,[(i,b[i],b[i+1],s.out) for i in range(K)],chunksize=1)
         open(s.out+"/l.txt","w").write("".join(f"file c{i:03}.mp4\n" for i in range(K))); s.track(s.out); f=f"{s.d}/{s.name}.mp4"
         subprocess.check_call(["ffmpeg","-v","error","-y","-f","concat","-i",s.out+"/l.txt","-i",s.out+"/a.wav","-filter_complex","[1:a]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[o]","-map","0:v","-map","[o]","-c:v","copy","-c:a","aac","-b:a","256k","-t",str(n/FPS),"-movflags","+faststart",f]); print(f,round(n/FPS,1))

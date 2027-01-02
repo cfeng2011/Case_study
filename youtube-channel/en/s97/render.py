@@ -11,7 +11,7 @@ class S97(Real):
         if a<=0: return
         w=178; x0=540-2*w
         for i,k in enumerate(CH):
-            g=pop(t,.05+.10*i,.3); x=x0+i*w; c.save(); c.translate(x,y); c.scale(max(.01,g),max(.01,g)); rr(c,-78,-46,156,92,26,"#FFFFFF",a*.96); text(c,k,0,20,58,"#1B2C57",a,800,"c"); u=e(t,.95+.12*i,.2)
+            g=pop(t,1.27+.06*i,.25); x=x0+i*w; c.save(); c.translate(x,y); c.scale(max(.01,g),max(.01,g)); rr(c,-78,-46,156,92,26,"#FFFFFF",a*.96); text(c,k,0,20,58,"#1B2C57",a,800,"c"); u=e(t,1.80+.12*i,.2)
             if u>0:
                 c.save(); c.translate(66,-38); c.scale(u,u); c.drawCircle(0,0,27,skia.Paint(AntiAlias=True,Color=skia.Color(226,38,58,int(255*a)))); P_=skia.Paint(AntiAlias=True,Color=skia.Color(255,255,255,int(255*a)),Style=skia.Paint.kStroke_Style,StrokeWidth=8,StrokeCap=skia.Paint.kRound_Cap); c.drawLine(-10,-10,10,10,P_); c.drawLine(-10,10,10,-10,P_); c.restore()
             c.restore()
@@ -28,7 +28,7 @@ class S97(Real):
         for j in range(3): x,y=A(f"c{j}"); s.tagp(c,f"+1",x,y,70,("#F2404F","#FFC21F","#3FD07A")[j],pop(t,s.color+1.25+1.1*j,.28)*(1-sm(t,s.going-.1,.15)),"#FFFFFF" if j==0 else BG)
         a=e(t,s.going,.25); s.title(c,["Just going around: *1 more*"]+(["*3 + 1 = 4*"] if t>s.going+2.6 else []),180,86,a)
     def sounds(s):
-        o=[(.05+.10*i,"wood",300.+40*i,.35,-.4+.2*i) for i in range(5)]+[(.97+.12*i,"clack",520.-40*i,.42,-.4+.2*i) for i in range(5)]; w=s.watch+.55
+        o=[(1.27+.06*i,"wood",300.+40*i,.35,-.4+.2*i) for i in range(5)]+[(1.82+.12*i,"clack",520.-40*i,.42,-.4+.2*i) for i in range(5)]; w=s.watch+.55
         o+=[(w+ROLL*j/24,"tick",190.+(j%2)*26,.20,.5*math.sin(math.tau*j/24)) for j in range(24)]+[(w+ROLL*k/4,"mar",note((5,7,9,12)[k-1]),.6,(.4,0.,-.4,0.)[k-1]) for k in range(1,5)]
         o+=[(s.three_+.1+.13*i,"mar",note(7+2*i),.36,-.4+.4*i) for i in range(3)]+[(s.color+1.25+1.1*j,"mar",note(5+2*j),.5,0.) for j in range(3)]+[(s.going+.15+.24*j,"tick",210.,.16,.5*math.sin(math.tau*j/12)) for j in range(12)]
         return o

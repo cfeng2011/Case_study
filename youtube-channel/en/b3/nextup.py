@@ -1,9 +1,10 @@
 """The card at the end of a Short: a picture and the question of the next puzzle, in place of 'A new puzzle every day'.
 AFTER: which puzzle follows which one (the plan in TODO.md); TEXT: its question in two short lines; CROP: what the picture shows, left, top and size in the 1080 x 1920 picture.
+tease/: one spoken line per puzzle ("Tomorrow: …"), heard at the end of the Short before it (python3 tts_local.py en/b3/tease af_heart 1.12).
 python3 b3/nextup.py build DIR : cuts the pictures (b3/next/NAME.jpg) out of stills DIR/NAME.jpg"""
-import os,sys
+import os,sys,json
 D=os.path.dirname(os.path.abspath(__file__))
-CHAIN="s88 s183 s203 s184 s191 s178 s198 s93 s194 s79 s197 s204 s201 s205 s195 s209 s103 s207 s202 s206 s200 s210 s189 s95 s192 s99 s177 s71 s187 s97 s188 s91 s196 s182 s199 s90 s193 s92 s190 s75 s109 s180 s107 s186 s84 s179 s72 s126 s86 s105 s185 s104 s125 s106".split(); AFTER=dict(zip(CHAIN,CHAIN[1:]))
+CHAIN="s88 s183 s203 s184 s191 s178 s198 s93 s194 s209 s197 s204 s201 s205 s195 s79 s103 s207 s202 s206 s200 s210 s189 s95 s192 s99 s177 s71 s187 s97 s188 s91 s196 s182 s199 s90 s193 s92 s190 s75 s109 s180 s107 s186 s84 s179 s72 s126 s86 s105 s185 s104 s125 s106".split(); AFTER=dict(zip(CHAIN,CHAIN[1:]))
 TEXT=dict(s209=("Your cake dries out?","You cut it wrong!"),s210=("Peel an orange, lay it","flat: which shape?"),s204=("3 houses, 9 lines,","not one crossing?"),s205=("The ladder slips: which","path does the cat take?"),s206=("5 slices of bread: which","has the most crust?"),s207=("Tilt the knife: what","shape is the cut?"),s203=("Can you cut a bagel","into a KNOT?"),s97=("This SAT question had no","right answer. Solve it!"),s99=("17 blocks: what is the","smallest box?"),s90=("Pizza cut off center:","can it still be fair?"),s91=("Orange ring or Earth ring:","which has more volume?"),s95=("Cut it into 4 pieces,","all exactly the same!"),s93=("Donut, 3 straight cuts:","how many pieces?"),
     s92=("Share this cake fairly","with just 1 cut!"),s86=("1 large pizza or","2 medium ones?"),s84=("A square cake,","fair for 7 people?"),s72=("3 cuts: can you get","8 equal pieces?"),s75=("Pizza, 4 straight cuts:","how many pieces?"),s79=("1 cut through a cube:","a perfect hexagon?"),s71=("Triangle into square","with just 3 cuts?"),
     s80=("Fix the roof with","just 2 cuts!"),s82=("How many half glasses","fill 1 full glass?"),s78=("7 nights, 7 gold links,","only 1 cut!"),s83=("9 pegs, 4 straight","lines: can you?"),s73=("6 matches: can you","make 4 triangles?"),s74=("Save the fish: move","just 3 matches!"),
@@ -22,6 +23,9 @@ CROP=dict(s209=(110,520,860),s210=(215,505,650),s204=(50,530,980),s205=(130,530,
 def after(name):
     """(picture file or None, two lines) of the puzzle after this one, or None"""
     n=AFTER.get(name); return (f"{D}/next/{n}.jpg" if os.path.exists(f"{D}/next/{n}.jpg") else None,TEXT[n]) if n else None
+def tease(name):
+    """(sound file, seconds until the last word ends, text) of the line about the puzzle after this one, or None"""
+    n=AFTER.get(name); f=f"{D}/tease/audio/{n}"; return (f+".mp3",json.load(open(f+".json"))["character_end_times_seconds"][-1],dict(json.load(open(D+"/tease/script.json")))[n]) if n and os.path.exists(f+".json") and os.path.exists(f+".mp3") and not os.environ.get("NOTEASE") else None
 if __name__=="__main__" and sys.argv[1]=="build":
     from PIL import Image
     os.makedirs(D+"/next",exist_ok=True)
