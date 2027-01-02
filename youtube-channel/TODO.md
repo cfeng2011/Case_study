@@ -28,6 +28,7 @@ February: 1 s206 crust of a round loaf · 2 s200 boat on a bucket · 3 s95 brown
 - The others get their day by `upload NAME TIME` when they are rendered (free)
 - q03, ep04, q04, ep06 lose their dates when the film that takes their place is on YouTube with a date (not earlier, so that no film day stays empty)
 - Then `publish.py live`: one Short every day, a long film on 3, 7, 11, 15, 19, 23, 27 January, nothing else
+- **The new channel page** (150): `publish.py banner en/brand/banner.png` (3D, "A new puzzle every day!"; the command has never been used: look at the page's settings afterwards), then `publish.py channel go` (new description and keywords in `en/channel.json`)
 - `publish.py assets q07 list` (50), and the closing sentence on own music and sounds for the public long films: `publish.py sync` q01 q02 q05 q06 q07 ep01 ep02 (350; may wait a day)
 
 ## Before they go public
