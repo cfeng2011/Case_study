@@ -1,0 +1,22 @@
+{
+ "title": "Why is the hook on your tape measure loose? 📏 #math #puzzle",
+ "description": "The metal hook at the end of a tape measure wobbles. It looks broken, but it's made that way: it slides exactly as far as it is thick.\n\nHook it over the edge of a board and pull: the hook slides out, and the inside of the hook is zero. Push it against a wall: the hook slides in, and now the outside of the hook is zero. So the thickness of the hook never ends up in your result.\n\nCheck it yourself (Python):\n\nhook = 1        # thickness of the hook in millimeters, and exactly as far as it slides\nfor tape, slide in ((\"loose\", hook), (\"hammered tight\", 0)):\n    edge = 0                  # hooked over an edge: the inside of the hook sits on zero\n    wall = slide - hook       # pushed against a wall: how far the outside is away from zero\n    print(tape, \"| error at an edge:\", edge, \"mm | error at a wall:\", wall, \"mm\")\n\nIn the animation the hook is drawn much thicker than it is, so that you can see it slide. Source: This Old House, \"What makes it wiggle?\" https://www.thisoldhouse.com/tools/21015038/what-makes-it-wiggle\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #physics #puzzle #shorts",
+ "tags": [
+  "tape measure",
+  "why is the tape measure hook loose",
+  "tape measure hook",
+  "math",
+  "physics",
+  "puzzle",
+  "everyday things explained",
+  "how it works",
+  "how things work",
+  "3d animation",
+  "guess the answer",
+  "did you know",
+  "engineering",
+  "measuring",
+  "shorts"
+ ],
+ "chapters": {}
+}

@@ -1,0 +1,22 @@
+{
+ "title": "Jump into a hole through the Earth: how long until the other side? 🌍 #physics #puzzle",
+ "description": "A hole goes straight through the middle of the Earth, and you jump in. You fall faster and faster, and in the middle you're doing about 22,000 miles per hour (35,700 km/h). From there on, the bigger part of the Earth is behind you and pulls you back. So you get slower and slower, and reach the other side with no speed left, after 38 minutes.\n\nA straight tunnel between any two places takes almost as long, between 38 and 42 minutes. The shorter tunnels are less steep, so you're slower. London to New York: 42 minutes, without an engine.\n\nOf course it only works without air in the tunnel and without friction at the walls. And the long hole has to go from pole to pole, or the spinning Earth pushes you against the wall.\n\nCheck it yourself (Python):\n\nR, core = 6371e3, 3480e3      # Earth and its core, radius in meters\nx, v, t, dt = R, 0.0, 0.0, 0.1\nwhile t == 0 or min(v, 0):\n    g = 10.2 * min(1, abs(x) / core)      # almost the same pull down to the core, then less and less\n    v -= g * dt * x / abs(x)\n    x += v * dt\n    t += dt\nprint(round(t / 60), \"minutes\")\n\nThe animation uses the measured density of the Earth (the PREM model): 38 minutes and 11 seconds. Source: Alexander Klotz, \"The Gravity Tunnel in a Non-Uniform Earth\", https://arxiv.org/abs/1308.1342\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #physics #puzzle #shorts",
+ "tags": [
+  "hole through the earth",
+  "fall through the earth",
+  "gravity tunnel",
+  "gravity train",
+  "what if",
+  "physics",
+  "math",
+  "puzzle",
+  "gravity",
+  "earth",
+  "earth core",
+  "guess the answer",
+  "did you know",
+  "science",
+  "shorts"
+ ],
+ "chapters": {}
+}
