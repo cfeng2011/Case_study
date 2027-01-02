@@ -1,0 +1,18 @@
+{
+ "title": "Which part of a train always moves BACKWARD? 🚂 #physics #puzzle",
+ "description": "The train is going forward. But at every moment, one part of it is moving backward. Which part is it? Take a guess first!\n\nIt's the very bottom of its wheels.\n\nWhy: a rolling wheel stands still for a moment where it touches the rail. Everything above that point moves forward. But a train wheel has an edge, called the flange, that keeps the train on the track. It hangs down a little below the top of the rail. So the lowest part of the flange is below the point that stands still, and it swings backward. The faster the train, the faster it goes backward.\n\nThe path of a point on that edge is called a prolate cycloid. It makes a little loop below the rail at every turn of the wheel.\n\n(In the animation, the edge is drawn much bigger than in real life, so that you can see the loop.)\n\nSource: https://thatsmaths.com/2015/09/17/the-ubiquitous-cycloid/\n\nAnimation made with my own code. Narration is an AI voice.\n\n#physics #puzzle #train #geometry #3danimation #shorts",
+ "tags": [
+  "part of a train that moves backward",
+  "train wheel flange",
+  "cycloid",
+  "prolate cycloid",
+  "physics puzzle",
+  "math puzzle",
+  "train",
+  "counterintuitive",
+  "brain teaser",
+  "rolling wheel",
+  "3d animation",
+  "shorts"
+ ]
+}
