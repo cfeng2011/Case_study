@@ -21,7 +21,7 @@ class S225(Real):
         s.title(c,["The rope","*stops …*"],196,112,e(t,s.stop_,.25)*off(s.wedg-.05)); s.title(c,["… and pulls","two *wedges* in"],196,106,e(t,s.wedg,.25)*off(s.brak-.1)); s.title(c,["Your own fall","*is the brake!*"],196,106,e(t,s.brak,.25)*off(s.hold-.1))
         s.title(c,["Cables hold,","brake fails?"],196,112,e(t,s.hold,.25)*off(s.ups-.1)); s.title(c,["It falls","*UP!*"],196,136,e(t,s.ups,.2),.7+.3*pop(t,s.ups,.3))
         g=e(t,s.thin-.1,.25)*off(s.spin+.1); x,y=A("rp"); g>0 and s.arrow(c,x-150,y-70,x-30,y-10,YEL,g,20)
-        g=pop(t,s.ups+.55,.3); x,y=A("cw"); g>0 and s.tagp(c,"heavier!",min(900,x-30),y-10,50,YEL,g)
+        g=pop(t,s.ups+.55,.3); x,y=A("cw"); g>0 and s.tagp(c,"heavier!",min(s.W-180,x-30),y-10,50,YEL,g)
         g=e(t,s.ups+.1,.3); x,y=A("car"); g>0 and s.arrow(c,x-330,y+90,x-330,y+90-230*g-14*math.sin(t*9),YEL,g,26)
     def ping(s,c,t,T,x,y,i,z=1.):
         """a cable snaps: flash and short rays"""

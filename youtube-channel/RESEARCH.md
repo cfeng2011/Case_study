@@ -442,3 +442,13 @@ From the channels already recorded (no new searches): 63 airplane Shorts, most o
 - Plane on a conveyor belt: takes off, MythBusters 2008, a real plane ([Wikipedia](https://en.wikipedia.org/wiki/MythBusters_(2008_season))). Birds flying in a truck: the scale does not change, 2007.
 - Comet: the crack began at a square cut-out for an antenna, not at a window ([Wikipedia](https://en.wikipedia.org/wiki/De_Havilland_Comet)); so never say "the square windows did it".
 - Wings bend: Boeing 787, 25 feet up at 150 % load ([Boeing](https://boeing.mediaroom.com/2010-03-28-Boeing-Completes-Ultimate-Load-Wing-Test-on-787?asPDF=1)).
+
+# Which everyday things work best on small channels (2 January 2027, no new searches)
+From `topicdb.json`: 90 channels, 2,159 of their last videos. "x" = views divided by the middle of the same channel, so a big channel does not count more than a small one.
+- **Zip tie: 6 of 6 above x3** (179,442 views with 838 subscribers; 42,483 with 117; 35,386 with 33; 32,234 with 120; 26,432 with 379). Nothing else is this steady. → s259
+- **Lock and key: 6 of 17** (40,969 with 120; 38,364 with 31; 32,510 with 379). → s258
+- **Pens: 9 of 22** (stops writing although it is full 269,422 with 1,180; why it does not leak 31,372 with 451; one turn of the ball 30,857 with 120; hole in the body 29,272 with 301; hole in the cap 24,564 with 283; the same click out and in 13,760 with 16; scribbling brings it back 45,574 with 721).
+- **"What is this hole for": 28 of 66** (bandage 670,853; the hole through the Earth 10.2 M, 3.8 M, 2.2 M).
+- **Single hits, one or two videos each:** slipping screwdriver 857,049 with 721 (x40); stripped screw 76,101 with 367 (x58); gift with too little paper 173,760 with 1,880 (x38, and it is a maths puzzle); how the bowling ball comes back 463,802 with 838 (x27); fake coin in a vending machine 252,936 with 299 (x283) and 91,995 with 838 (x5), but five others only x1; bicycle that keeps rolling 172,019 with 379 (x133); mechanical watch 430,277 with 819 (x300); zipper 46,380 (3 of 12).
+- **Weak, don't build:** golf ball, kettle, microwave, fridge, stapler, soda can, lighter and match, light switch, door click.
+- **Decided:** lock and zip tie into January at once; then gift paper, pen with two holes, click pen, coin, bowling ball, screwdriver. Strongest ones together as the film x30 "11 secrets of everyday things" on 15 January.

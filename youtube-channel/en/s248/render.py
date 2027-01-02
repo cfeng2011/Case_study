@@ -16,7 +16,7 @@ class S248(Real):
         if 1.36<t<s.howt-.02: g=1+.22*max(0.,1-(t-T1[k-1])/.22); s.title(c,["Fold *%d*"%k],236,128,e(t,1.36,.2)*off(s.howt-.16),g)
         for i,(q,x,y,col) in enumerate((("a house?",250,1210,"#FFFFFF"),("a skyscraper?",806,930,"#FFFFFF"),("Mount Everest?",270,640,"#FFFFFF"))):
             g=pop(t,s.howt+.55+.42*i,.3)*off(s.a_-.12,.1)
-            if g>0: s.tagp(c,q,x,y,(58,58,52)[i],col,min(1,g),DARK)
+            if g>0: s.tagp(c,q,*s.upr(x,y),(58,58,52)[i],col,min(1,g),DARK)
         g=pop(t,s.pas-.05,.25)*off(s.dbl-.2); s.title(c,["Past","*the Moon!*"],168,112,min(1,g),.8+.2*g)
         s.title(c,["Every fold","*doubles* it"],168,112,e(t,s.dbl,.2)*off(CL-.10,.1))
         for i,T_ in enumerate((s.dbl-.02,s.dbl+.40,s.dbl+.76)):

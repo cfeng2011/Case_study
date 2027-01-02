@@ -54,7 +54,7 @@ def build():
     so,la,pl=sofa(),lamp(),plant(); dust=mat("dust","#F6EAD0",.95,alpha=.75); puffs=[ball("pu",(0,0,0),.2,dust,16) for _ in range(28)]
     fr=[Friend("pink",-RM-.16,.9,.62+.50,.52),Friend("green",RM+.16,1.9,.62+.50,.52,lean=-.25)]
 def pose(t):
-    narr,just,can_,a_,stai,ever,four,slid,shor,wide_,perf,nine,twel,also=[Q(k) for k in("narr","just","can_","a_","stai","ever","four","slid","shor","wide_","perf","nine","twel","also")]; bl=[1.2,3.9,6.5,9.7,13.1,16.3,19.4,22.6,25.7,28.8]
+    narr,just,can_,a_,stai,ever,four,slid,shor,wide_,perf,nine,twel,alsq=[Q(k) for k in("narr","just","can_","a_","stai","ever","four","slid","shor","wide_","perf","nine","twel","alsq")]; bl=[1.2,3.9,6.5,9.7,13.1,16.3,19.4,22.6,25.7,28.8]
     p=2.2+13.8*sm(t,-.25,1.55)*.999+.02; up=sm(t,a_-.06,.62); Zf=2.0; cs0=stai+.02; cd=(ever-cs0)*1.02; d=TOT*max(0.,min(1.,(t-cs0)/cd)); done=sm(t,cs0+cd,.3)
     sl=sm(t,slid+.55,1.15); dn=drop(t,perf-.10,Zf,.30); fall=t>=perf-.10; z=(Zf*up if not fall else dn); lift=.42*(sm(t,slid+.25,.3)-sm(t,slid+1.55,.35)); gap=.62*done*(1-sl); cx=4.5+1.5*sl; cy=8-2*sl; w=.012*up*(0 if fall else 1)
     for o,P,k in((A,PA,0),(B,PB,1)):
@@ -81,7 +81,7 @@ def pose(t):
     for i,o in enumerate(puffs):
         a=i*math.tau/28; v=0<=u<1; show(o,v)
         if v: r=RM*.93+.9*u**.5; o.location=(np.clip(math.cos(a)*1.45,-1,1)*(RM-.1+.5*u),np.clip(math.sin(a)*1.45,-1,1)*(RM-.1+.5*u)-.1,.10+.35*u); o.scale=(.55+1.3*u*(1-u)*2,)*3
-    T_=perf+.20; J=lambda e:sum(hop(t,x+e,.36,.5) for x in(a_+.15,a_+.55,T_+1.0,T_+1.4,also,also+.4)); fear=sm(t,can_,.3)*(1-sm(t,a_,.2)); fo=np.array([(q[0]-cx)*K,(q[1]-cy)*K,z]) if a_<t<slid else np.array([0,0,z if up else .2])
+    T_=perf+.20; J=lambda e:sum(hop(t,x+e,.36,.5) for x in(a_+.15,a_+.55,T_+1.0,T_+1.4,alsq,alsq+.4)); fear=sm(t,can_,.3)*(1-sm(t,a_,.2)); fo=np.array([(q[0]-cx)*K,(q[1]-cy)*K,z]) if a_<t<slid else np.array([0,0,z if up else .2])
     for i,f in enumerate(fr):
         s_=-1 if i==0 else 1; j=sm(t,T_+.35+.15*i,.45); hp=1.2*4*j*(1-j); base=np.array([s_*(RM+.16),.9+i*1.0,1.12]); goal=np.array([s_*1.25,.35-.5*i,.52+TH*K]); P_=base*(1-j)+goal*j; f.pose(t,tuple(P_),f.see(fo) if j<.5 else (.3*s_,-.3),1.-1.5*fear,hp+J(.1*i),[b+.5*i for b in bl])
     # camera
