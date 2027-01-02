@@ -21,6 +21,8 @@ B=dict(
       "Glass 2! Its pipe is the lowest way out of glass 1, so all the water takes that way. Now glasses 3, 4, 5 and 6 stay dry."),
  s212=("Bonus question: how wide is the roll when exactly HALF of the paper is gone? (New: 12 cm wide, tube: 4 cm) 🧻"+T,
       "About 9 cm! (The square root of 80 is 8.94.) Half of all the paper sits in the outer 1.5 cm of a new roll."),
+ s213=("Bonus question: somebody ate a corner! How many squares are left on the waffle now? 🧇"+T,
+      "26! Every size loses exactly one square, the one in the eaten corner: 15 + 8 + 3 + 0."),
  s178=("What do you get if you twist both rings before you glue them: one to the left, one to the right? ✂️"+T,
       "Two hearts, and they are linked! 💕 You can see it here on February 14."),
  s198=("Bonus question: a rope can hold 150 lb. You pull on one end with 100 lb, and your friend pulls on the other end with 100 lb. Does it break? 🪢"+T,

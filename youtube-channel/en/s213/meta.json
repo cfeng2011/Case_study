@@ -1,0 +1,19 @@
+{
+ "title": "How many squares are on this waffle? (Not 16!) 🧇 #math #puzzle",
+ "description": "Sixteen? Look again! Two little squares by two little squares is a square, too, and so is three by three. And the whole waffle. That makes 16 + 9 + 4 + 1 = 30.\n\nCheck it yourself (Python):\n\nn = 4\ncells = {(r, c) for r in range(n) for c in range(n)}\ndef block(r, c, k): return {(r + i, c + j) for i in range(k) for j in range(k)}\ntotal = 0\nfor k in range(1, n + 1):\n    found = sum(block(r, c, k).issubset(cells) for r, c in cells)\n    total += found\n    print(k, \"x\", k, \":\", found)\nprint(\"all together:\", total)\n# now try it without a corner: cells.remove((0, 3))\n\nAnd if somebody eats a corner? Write your answer in the comments!\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #puzzle #waffle #shorts",
+ "tags": [
+  "math",
+  "math puzzle",
+  "how many squares",
+  "puzzle",
+  "brain teaser",
+  "guess the answer",
+  "counting puzzle",
+  "riddle",
+  "waffle",
+  "everyday math",
+  "3d animation",
+  "shorts"
+ ],
+ "chapters": {}
+}
