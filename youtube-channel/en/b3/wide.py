@@ -10,6 +10,11 @@ class Wide:
     def __init__(s,d):
         super().__init__(d); s.W,s.H=1920,1080; lib.W,lib.H=1920,1080; f=os.path.basename(os.path.dirname(d)); s.name=f+"_"+os.path.basename(d); s.out=f"{WD}/{f}/{os.path.basename(d)}"; s.pl=s.out+"/plates"; s.scene=f"{EN}/{s.SRC}/scene.py" if s.SRC else d+"/scene.py"; s.ENV=dict(WIDE=str(s.ZOOM),WIDEX=str(s.SX),WIDEY=str(s.SY)); s._T=[]
         s.UI=[u for u in s.UI if u[1]!="tick"]+[(s.b["cd"]+j,"tick") for j in range(int(s.THINK))]
+    def plate(s,t):
+        """the picture with more color, like the Shorts (Blender's own pictures are a little pale)"""
+        r=super().plate(t); im=r[0]; v=s.__dict__.setdefault("_vi",{})
+        if id(im) not in v: len(v)>4 and v.clear(); f=skia.Surface(im.width(),im.height()); f.getCanvas().drawImage(im,0,0,skia.SamplingOptions(),skia.Paint(ColorFilter=vivid(s.SAT,s.CON))); v[id(im)]=(im,f.makeImageSnapshot())
+        return (v[id(im)][1],*r[1:])
     def an(s,k): x,y=s._A[k]; return x*16/9,y*16/9
     def upr(s,x,y): k=16/9/s.ZOOM; return 960-s.SX*1920+(x-540)*k,540+s.SY*1920+(y-960)*k      # the place of an upright picture's point in the wide one
     def shade(s,*a): pass

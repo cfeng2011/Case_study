@@ -11,7 +11,7 @@ def shape(k):
 class S210(Real):
     LAND=((.30,105.,.5),)
     BEATS=dict(strip_=("q","one long strip"),round_=("q","round and"),lay=("q","Now lay"),which=("q","Which shape"),isb=("a","It is"),dbl=("a","the double"),top_=("w","At the top"),left_=("w","to the left"),mid_=("w","Around the"),bot_=("w","And at the"),eng=("x","Engineers"),roads=("x","roads and"),tryit=("x","Try it"))
-    HOLD={"a":1.25,"w":.25,"x":1.7}; SUBT="dbl"; SUBD=.75
+    HOLD={"a":1.25,"w":.25,"x":1.7}; SUBT="dbl"; SUBD=.75; CARDS=((195,490,785),1235,1.)
     def draw(s,c,t):
         s.shade(c,0,430,.62); s.shade(c,1920,1330,.50); A=s.an
         a=e(t,-1,.25)*(1-sm(t,s.lay-.05,.2)); s.title(c,["Peel it in","*one long strip*"],200,108,a,1+.05*pop(t,s.strip_,.3))
@@ -19,7 +19,7 @@ class S210(Real):
         for k in range(3):
             g=pop(t,s.which+.15+.22*k,.35)*(1-sm(t,s.isb-.30+(0 if k!=1 else .25),.18))
             if g<=0: continue
-            x=(195,490,785)[k]; c.save(); c.translate(x,1235); c.scale(g,g); rr(c,-128+6,-178+10,256,356,34,"#000000",.35); rr(c,-128,-178,256,356,34,"#FFFFFF"); c.save(); c.translate(0,18); pa=skia.Path(); L=shape(k); pa.moveTo(*L[0]); [pa.lineTo(*q) for q in L[1:]]
+            c.save(); c.translate(s.CARDS[0][k],s.CARDS[1]); c.scale(g*s.CARDS[2],g*s.CARDS[2]); rr(c,-128+6,-178+10,256,356,34,"#000000",.35); rr(c,-128,-178,256,356,34,"#FFFFFF"); c.save(); c.translate(0,18); pa=skia.Path(); L=shape(k); pa.moveTo(*L[0]); [pa.lineTo(*q) for q in L[1:]]
             for w,col in((21,"#B85400"),(14,"#FF8A1E")): p=skia.Paint(Color4f=C4(col,1.),AntiAlias=True,Style=skia.Paint.kStroke_Style,StrokeWidth=w,StrokeCap=skia.Paint.kRound_Cap,StrokeJoin=skia.Paint.kRound_Join); c.drawPath(pa,p)
             c.restore(); c.drawCircle(-92,-146,40,P("#0B142B")); text(c,"ABC"[k],-92,-126,56,YEL,1,900,"c"); c.restore()
         g=pop(t,s.isb,.35)*(1-sm(t,s.top_-.12,.2)); s.title(c,["*B:* a double spiral!"],250,96,min(1,g),max(.01,g))

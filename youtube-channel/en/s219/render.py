@@ -2,8 +2,8 @@
 import sys,os; D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D+"/../b3")
 from real import *
 class S219(Real):
-    LAND=((.10,140.,.40),)
-    BEATS=dict(breaks=("q","until"),howmany=("q","How many"),two_=("q","Two"),nope=("a","Nope"),three=("a","three"),four=("a","Or four"),never=("a","But almost"),look_=("w","Look at"),once=("w","It breaks"),halves=("w","and both"),waves=("w","But that"),more=("x","And the wave"),again=("x","So it"),try_=("x","Try it"))
+    LAND=((.10,140.,.40),); LEG=(330,1096,420)
+    BEATS=dict(till=("q","until"),howmany=("q","How many"),two_=("q","Two"),nope=("a","Nope"),three=("a","three"),four=("a","Or four"),never=("a","But almost"),look_=("w","Look at"),once=("w","It breaks"),halves=("w","and both"),waves=("w","But that"),more=("x","And the wave"),again=("x","So it"),try_=("x","Try it"))
     HOLD={"q":2.95,"a":.55,"w":.20,"x":1.75}; SUBT="again"; SUBD=.75
     def cracks(s): return s.three-.10,s.once+.12,s.again+.24,s.try_+.45
     def draw(s,c,t):
@@ -26,7 +26,7 @@ class S219(Real):
         if g>.15: x,y=A("hot"); X,Y=A("hotn"); s.arrow(c,X,Y,x+(X-x)*.24,y+(Y-y)*.24,"#FFFFFF",min(1,g),13); s.tagp(c,"wave" if t<s.more+.75 else "+43%",X+30,Y-26,62,"#FF3B4E",g*(1+.10*pop(t,s.more+.75,.25)*(1-sm(t,s.more+1.1,.3))),"#FFFFFF")
         g=e(t,s.look_+.55,.3)*(1-sm(t,T3+.2,.3)); 
         if g>0:      # what the colours mean
-            X,Y,w=330,1096,420; P_=skia.Paint(AntiAlias=True); P_.setShader(skia.GradientShader.MakeLinear([(X,0),(X+w,0)],[C4("#FFF0A0",g),C4("#FF8A12",g),C4("#E60012",g)],[0.,.5,1.])); rr(c,X-8,Y-8,w+16,44,22,"#05080F",.75*g); c.drawRoundRect(skia.Rect.MakeXYWH(X,Y,w,28),14,14,P_); text(c,"straight",X-4,Y+78,40,"#FFFFFF",g,800,"l",out=8); text(c,"bent hard",X+w+4,Y+78,40,"#FFFFFF",g,800,"r",out=8)
+            X,Y,w=s.LEG; P_=skia.Paint(AntiAlias=True); P_.setShader(skia.GradientShader.MakeLinear([(X,0),(X+w,0)],[C4("#FFF0A0",g),C4("#FF8A12",g),C4("#E60012",g)],[0.,.5,1.])); rr(c,X-8,Y-8,w+16,44,22,"#05080F",.75*g); c.drawRoundRect(skia.Rect.MakeXYWH(X,Y,w,28),14,14,P_); text(c,"straight",X-4,Y+78,40,"#FFFFFF",g,800,"l",out=8); text(c,"bent hard",X+w+4,Y+78,40,"#FFFFFF",g,800,"r",out=8)
     def sounds(s):
         T1,T2,T3,T4=s.cracks(); o=[]; x=.35; i=0
         while x<T1-.15: o.append((x,"tick",[620.,540.,700.][i%3],.20+.02*min(6,i/3),(-.25,.25)[i%2])); i+=1; x+=max(.10,.34-.012*i)+(.35 if s.cd-.1<x<s.go else 0)

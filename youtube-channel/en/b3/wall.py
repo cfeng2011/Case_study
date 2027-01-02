@@ -9,6 +9,13 @@ class More(Wide):
         u=s.total; s.total=b-1.1
         try: super().draw(c,t)
         finally: s.total=u
+    _calm=0
+    def title(s,c,*a,**k): s._calm or super().title(c,*a,**k)
+    def calm(s,c,t,**k):
+        """the Short's own drawing without its titles; k: cues that get another time for this picture"""
+        o={q:getattr(s,q) for q in k}; [setattr(s,q,v) for q,v in k.items()]; s._calm=1
+        try: super().draw(c,t)
+        finally: s._calm=0; [setattr(s,q,v) for q,v in o.items()]
 class Wall(Wide,Real):
     THINK=.1; NR=0; PARTS={}; DIR=""; COLS=4; GRID=(52,212,436,245,24,26)      # left, top, width, height, gaps
     def __init__(s,d): super().__init__(d); s.UI=[u for u in s.UI if u[1]!="tick"]; s._p={k:P_(f"{s.DIR}/{k}") for k,P_ in s.PARTS.items() if P_.NR}; s._s={}; os.environ.get("STILLS") and [setattr(p,"pl",p.out+"/stills") for p in s._p.values()]

@@ -1,0 +1,24 @@
+{
+ "title": "14 Kitchen Puzzles Your Gut Gets Wrong, From Easy to IMPOSSIBLE",
+ "description": "One cut turns a bagel into a knot. A cup empties itself when you're greedy. And a spaghetti just won't break in two. A few seconds to guess, then you see what really happens, and why. No formulas. How many of the 14 does your gut get right?\n\n0:00 Can your gut solve all 14?\n0:15 1. Squares on a waffle\n0:43 2. Six glasses\n1:12 3. Ice on steel or wood\n1:44 4. The cake that never dries out\n2:16 5. One large or two medium\n2:58 6. The greedy cup\n3:32 7. Break a spaghetti\n4:04 8. The pizza cut off center\n4:36 9. Six glasses, level 2\n5:06 10. The slice with the most crust\n5:38 11. The peel of an orange\n6:12 12. The tilted knife\n6:42 13. Three cuts, one donut\n7:08 14. A bagel in a knot\n7:44 How many did you get?\n\nHow many did you get? Tell me in the comments, and tell me which one fooled you!\n\nThe small print, for the curious:\n1: 16 + 9 + 4 + 1 = 30. The corner belongs to exactly one square of every size, so 26 are left.\n2 and 9: Nothing overflows, as long as the pipe can carry away what the tap brings in.\n3: With 20 °C all around. In ten minutes, a thick block of steel melts about 25 mm of ice, and oak about 1 mm.\n4: Francis Galton, Cutting a Round Cake on Scientific Principles. Nature, 20 December 1906.\n5: 18 × 18 = 324, and 12 × 12 + 12 × 12 = 288. The corner has 97 degrees.\n6: The cup of Pythagoras, a siphon. He may not have invented it himself, but the cup is really old. https://en.wikipedia.org/wiki/Pythagorean_cup\n7: Audoly and Neukirch, Physical Review Letters 95, 095505 (2005). How to get two pieces: MIT, 2018. https://news.mit.edu/2018/mit-mathematicians-solve-age-old-spaghetti-mystery-0813\n8: The cuts need one common point and equal angles. https://en.wikipedia.org/wiki/Pizza_theorem\n10: For a loaf that is a perfect ball. Archimedes, On the Sphere and Cylinder.\n11: The thinner the strip, the closer it comes to the Euler spiral. Bartholdi and Henriques, Orange Peels and Fresnel Integrals. https://arxiv.org/abs/1202.3033\n12: Villarceau circles. https://en.wikipedia.org/wiki/Villarceau_circles\n13: Crumbs count. https://mathworld.wolfram.com/TorusCutting.html\n14: The knot is called a trefoil. With two full turns, you get two rings that are linked twice. https://en.wikipedia.org/wiki/Trefoil_knot\n\nA few lines of Python for puzzle 8:\n\n# 8: one point, four straight cuts, equal angles - is it fair?\nfrom math import cos, sin, pi, sqrt\noff, n, share = 0.45, 20000, [0, 0]       # how far off center (1 = crust)\nfor k in range(8):\n    for i in range(n):\n        a = 0.3 + (k + (i + 0.5) / n) * pi / 4\n        r = sqrt(1 - (off * sin(a)) ** 2) - off * cos(a)\n        share[k % 2] += r * r / 2 * pi / 4 / n\nprint([round(100 * s / pi, 3) for s in share], \"percent\")\n\nAnimation and simulations made with my own code. Narration is an AI voice.\n\n#math #puzzle #food",
+ "tags": [
+  "math puzzles",
+  "kitchen puzzles",
+  "food puzzles",
+  "brain teaser",
+  "can you solve",
+  "riddles",
+  "math",
+  "pizza theorem",
+  "donut puzzle",
+  "bagel knot",
+  "spaghetti puzzle",
+  "greedy cup",
+  "pythagorean cup",
+  "siphon",
+  "which glass fills first",
+  "cutting puzzles",
+  "physics puzzles",
+  "science"
+ ]
+}
