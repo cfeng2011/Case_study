@@ -52,6 +52,7 @@ x27 3 Jan (set) · x01 7 Jan · x28 11 Jan · x30 15 Jan · x29 19 Jan · x03 23
 - ask the owner once, as an extra: switch on the "YouTube Reporting API" in the same Google project (one tap: console.developers.google.com/apis/api/youtubereporting.googleapis.com/overview?project=930605307958). Its daily files have what the normal interface lacks: how often the covers of the long films were shown and how often they were tapped (report `channel_reach_basic_a1`). Since December the traffic source SHORTS_CONTENT_LINKS counts taps on a "related video"
 - ask the owner (Studio on the phone): x01 as "related video" of the linked bagel s76 and the other cutting Shorts; links in Shorts descriptions and comments cannot be tapped
 
-## Second channel, Countries vs Gravity (`CH=cvg`; the name may become Countries and Gravity: `cvg/name.txt`)
-- Waiting for the owner: channel created, authorization link opened. Then `CH=cvg python3 publish.py exchange 'URL'`, `check`, name into `cvg/name.txt`, ID into `publish.py`, `cvg/make.py`, `cvg/make.py plan DAY`, banner in the right name, upload the first week with its dates, and after 08:00 UTC `channel go` and the banner (100 units)
+## Second channel, "Countries" (`CH=cvg`, @countriesgravity, manual `cvg/CHANNEL.md`)
+- Running since 2 January 2027: authorized 14:31 UTC, text and banner set, s171 public 2 January 18:00 UTC, then every day at 12:00 UTC (`cvg/plan.json`). Uploaded up to 7 January; keep the next five to seven days uploaded (uploads are free), x21 for 6 January 16:00, x05 for 9 January 16:00
+- The name stays "Countries": YouTube refused every name with "gravity" when the owner created the channel (2 January), and the API cannot rename. The profile picture (`cvg/brand/avatar.png`) has to be set by the owner on the phone: sent 2 January
 - 15 January: which kinds work? Plan the 27 in reserve, or stop

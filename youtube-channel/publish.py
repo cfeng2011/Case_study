@@ -23,7 +23,7 @@
 额度：整个 Google 项目每天 10,000 单位，与主人的老频道共用，08:00 UTC 重置。改视频/列表/封面各 50，字幕 400，
 查询 1；上传另有每天 100 次的单独额度。本频道每天尽量不超过 1,000。短视频画面里已有大字幕，不再传字幕文件。
 client_secret 不经过本脚本：由运行环境的代理附加到 accounts.google.com。"""
-import re,sys,os,fcntl,json,base64,hashlib,secrets,time,calendar,csv,urllib.parse as U,urllib.request as R,urllib.error
+import re,sys,os,fcntl,json,base64,hashlib,secrets,time,calendar,csv,urllib.parse,urllib.parse as U,urllib.request as R,urllib.error
 # 两个频道，用环境变量 CH 选；目录、令牌、排期、账本完全分开。不写 CH = Gut vs Math（en/）；CH=cvg = Countries vs Gravity（cvg/，国家和地图）
 # CID=None：频道还没核对过，除了 auth-url、exchange、check 以外全部拒绝
 KANAL={"gut":("Gut vs Math","UCh9LSitt9MMANiQwdHPRsOQ","PLG0laYoqEM-Q","en","gutvsmath-youtube",True),      # @gutvsmathlab；播放列表 Episodes
@@ -189,9 +189,9 @@ def main(a):
     if a[0]=="auth-url":
         v=secrets.token_urlsafe(64); st=secrets.token_urlsafe(16); rd=a[2] if len(a)>2 else "http://localhost"
         save("pending.json",{"v":v,"state":st,"redirect":rd,"client_id":a[1]})
-        print("https://accounts.google.com/o/oauth2/v2/auth?"+U.urlencode(dict(client_id=a[1],redirect_uri=rd,response_type="code",scope="https://www.googleapis.com/auth/youtube.force-ssl https://www.googleapis.com/auth/yt-analytics.readonly",access_type="offline",prompt="consent select_account",state=st,code_challenge_method="S256",code_challenge=base64.urlsafe_b64encode(hashlib.sha256(v.encode()).digest()).rstrip(b"=").decode())))
+        print("https://accounts.google.com/o/oauth2/v2/auth?"+urllib.parse.urlencode(dict(client_id=a[1],redirect_uri=rd,response_type="code",scope="https://www.googleapis.com/auth/youtube.force-ssl https://www.googleapis.com/auth/yt-analytics.readonly",access_type="offline",prompt="consent select_account",state=st,code_challenge_method="S256",code_challenge=base64.urlsafe_b64encode(hashlib.sha256(v.encode()).digest()).rstrip(b"=").decode())))
     elif a[0]=="exchange":
-        q=U.parse_qs(U.urlparse(a[1]).query); p=load("pending.json")
+        q=urllib.parse.parse_qs(urllib.parse.urlparse(a[1]).query); p=load("pending.json")
         if q.get("state")!=[p["state"]]: sys.exit("state 不匹配，请重新生成链接")
         t=token(grant_type="authorization_code",code=q["code"][0],redirect_uri=p["redirect"],code_verifier=p["v"])
         if "youtube.force-ssl" not in t.get("scope",""): sys.exit("没有勾选“管理 YouTube”的权限；旧授权保留，未改动")
