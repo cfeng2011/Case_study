@@ -76,6 +76,7 @@ class Real(Show):
         elif (abs(s.FY)<80 or N and not s.cutend()) and s.caps: u=min(u,t-s.caps[-1][1]-.03)      # at the height of the captions: wait for the last one to go
         g=pop(u,0,.3) if u>0 else 0
         if g<=0 or not s.FOLLOW: return
+        s._u=u
         if N: return s.nextcard(c,g,*N,1345 if s.cutend() and not s.te else 1478)
         A=[(p,j%2) for j,p in enumerate(s.FOLLOW.split("*")) if p]; f=50; w=sum(tw(p,f) for p,_ in A); c.save(); c.translate(540,s.CAPY+s.FY); c.scale(g,g); rr(c,-w/2-34,-44,w+68,84,42,"#0B142B",.82); X=-w/2
         for p,h in A: text(c,p,X,17,f,YEL if h else "#FFFFFF",1,800,"l"); X+=tw(p,f)
@@ -88,7 +89,10 @@ class Real(Show):
             if pic not in s._im: s._im[pic]=skia.Image.MakeFromEncoded(skia.Data.MakeWithCopy(open(pic,"rb").read()))
             c.drawImageRect(s._im[pic],q.rect(),skia.SamplingOptions(skia.CubicResampler.Mitchell()),skia.Paint(ColorFilter=vivid(1.25,1.05)))
         else: c.drawRRect(q,P("#2F4FB0")); [(c.drawCircle(-W/2+H/2+(j-1)*52,0,24,P(k)),text(c,str(j+1),-W/2+H/2+(j-1)*52,13,36,"#0B142B",1,800,"c")) for j,k in enumerate(("#8FD0FF","#FFC93C","#FF9AD5"))]
-        c.restore(); X=-W/2+H+14; [text(c,q_,X,(-6,54)[j]+f*.10,f,"#FFFFFF",1,800,"l") for j,q_ in enumerate(L)]; z="TOMORROW" if s.te else "NEXT"; w=tw(z,34)+36; rr(c,X,-H/2-22,w,46,23,YEL); text(c,z,X+18,-H/2+13,34,"#0B142B",1,800,"l"); c.restore()
+        c.restore(); X=-W/2+H+14; [text(c,q_,X,(-6,54)[j]+f*.10,f,"#FFFFFF",1,800,"l") for j,q_ in enumerate(L)]; z="TOMORROW" if s.te else "NEXT"; w=tw(z,34)+36; rr(c,X,-H/2-22,w,46,23,YEL); text(c,z,X+18,-H/2+13,34,"#0B142B",1,800,"l")
+        if s.te and s.te[2].startswith("Subscribe"):      # a red button while the voice says it
+            u=getattr(s,"_u",9.); k=max(.01,pop(u,.12,.28))*(1+.11*math.sin(math.pi*min(1,max(0,(u-1.15)/.35)))); b=tw("Subscribe",36)+48; c.translate(W/2-22-b/2,-H/2+1); c.scale(k,k); rr(c,-b/2,-29,b,58,29,"#E5122B"); text(c,"Subscribe",0,13,36,"#FFFFFF",1,800,"c")
+        c.restore()
     SUB="Guessed right?"; SUBT=""; SUBD=.35; BY=0; TY=372      # the button after the answer (SUBT: the beat at which the answer is out, SUBD seconds later), at the height of the timer or at BY; SUB="" for none
     def afterq(s,t):
         """the time in the finished Short, after the cuts"""
