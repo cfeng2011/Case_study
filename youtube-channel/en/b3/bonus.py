@@ -7,6 +7,8 @@ B=dict(
       "Two rings, and they are linked! One is as long as the paper ring, the other one is twice as long. Try it, it takes two minutes."),
  s183=("Can you do it with THREE nails, so that it falls no matter which one you pull out? 🖼️"+T,
       "Yes! Call the whole path around the two nails P. Now wind: P, then around nail three, then P backward, then back around nail three. Pull out nail three, and P and P backward cancel. Pull out one of the others, and P was nothing to begin with. It works the same way for 4, 5 or 100 nails."),
+ s239=("Mud flies off a spinning bicycle wheel. Does it fly straight away from the middle of the wheel, or along the edge?"+T,
+      "Along the edge! Each bit of mud just keeps the direction it had at the moment it let go, and that's along the tire, not away from the middle."),
  s238=("Does it matter whether you turn the pencil or the sharpener?"+T,
       "No! The blade only feels how the pencil turns against it. Turn the pencil to the right, or the sharpener to the left: the cut is exactly the same."),
  s237=("Your flashlight takes two batteries. One is empty, the other one is still half full. Is it enough to replace the empty one?"+T,
