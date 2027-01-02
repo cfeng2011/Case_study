@@ -7,6 +7,8 @@ B=dict(
       "Two rings, and they are linked! One is as long as the paper ring, the other one is twice as long. Try it, it takes two minutes."),
  s183=("Can you do it with THREE nails, so that it falls no matter which one you pull out? 🖼️"+T,
       "Yes! Call the whole path around the two nails P. Now wind: P, then around nail three, then P backward, then back around nail three. Pull out nail three, and P and P backward cancel. Pull out one of the others, and P was nothing to begin with. It works the same way for 4, 5 or 100 nails."),
+ s221=("And how many of the four rings do you have to cut open until nothing is linked anymore?"+T,
+      "Three. As long as two whole rings are left, those two still hold each other. And three cuts through the bagel? Six rings, and every one goes through the other five."),
  s220=("And what do you get with 4½ turns of the knife? And with 5?"+T,
       "4½ turns: one piece, a star with 9 points. 5 turns: two rings again, and they cross 10 times."),
  s219=("Bonus question: is there a trick to make a spaghetti break into exactly 2 pieces? 🍝"+T,
