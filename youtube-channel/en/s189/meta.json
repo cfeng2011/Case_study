@@ -1,0 +1,18 @@
+{
+ "title": "Spin this handle in space and let go: what does it do next? 🧑‍🚀 #physics #space",
+ "description": "In space, an astronaut spins a T-shaped handle and lets go. There is no air, no floor, and nothing touches it. Does it keep spinning like that forever? Take a guess before the time runs out!\n\nIt flips over, all by itself. And a moment later, it flips back. Again and again.\n\nWhy: everything can spin around three main axes. For the same push, the first one gives the fastest spin, the third one gives the slowest spin, and both of them are stable. But the spin around the one in the middle never lasts: the tiniest wobble grows and grows until the whole thing tips over. Then it's calm for a while, and the next wobble turns it back.\n\nThis is called the tennis racket theorem. Louis Poinsot described it in 1834. In 1985, the cosmonaut Vladimir Dzhanibekov saw a wing nut do it in space, so it's also known as the Dzhanibekov effect.\n\nYour phone does it, too: hold it with the screen toward you and flip it end over end, one full turn. When you catch it, you will most likely see the back. Please do it over your bed!\n\nI didn't draw these flips by hand. The handle and the phone follow Euler's equations for a free spin, with the weight and the shape that you see here. Only the speed is changed, so that you have time to guess.\n\nSource: https://en.wikipedia.org/wiki/Tennis_racket_theorem\n\nAnimation made with my own code. Narration is an AI voice.\n\n#physics #space #puzzle #astronaut #3danimation #shorts",
+ "tags": [
+  "dzhanibekov effect",
+  "tennis racket theorem",
+  "intermediate axis theorem",
+  "t handle in space",
+  "spinning in space",
+  "physics puzzle",
+  "zero gravity",
+  "astronaut experiment",
+  "science at home",
+  "brain teaser",
+  "3d animation",
+  "shorts"
+ ]
+}
