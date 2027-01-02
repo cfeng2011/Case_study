@@ -1,0 +1,22 @@
+{
+ "title": "Every elevator cable snaps: how far do you fall? 🏢 #physics #puzzle",
+ "description": "In the movies, an elevator with snapped cables falls all the way down. A real one falls about one meter, a few feet, because it has a brake that needs no electricity and no computer:\n\n1. A thin extra rope is fastened to the elevator and runs over a small wheel at the top, the governor.\n2. If the elevator gets too fast, two weights on this wheel swing out and lock it.\n3. The rope stops, but the elevator is still falling. So the rope pulls wedges between the elevator and its rails, and the fall itself presses them tight.\n\nElisha Otis showed such a brake in New York in 1854: he stood on a platform high above the crowd and had its rope cut.\n\nHow far exactly? Check it yourself (Python), for an elevator built for 350 feet per minute:\n\ntrip = 452 * 0.3048 / 60              # m/s, at this speed at the latest the wheel has to lock\nfall = trip**2 / (2 * 9.81)           # the free fall until then\nprint(\"free fall:\", round(fall, 2), \"m\")\nprint(\"with braking:\", round(fall + 0.25, 1), \"to\", round(fall + 1.02, 1), \"m\")\n\nAnd why does an empty elevator fall up? On the other end of the cables hangs a counterweight. It weighs as much as the elevator plus almost half of the people it can carry. So if only the brake fails, an almost empty elevator is the lighter side.\n\nIn the animation the wheel makes more turns than a real one, so that you can see the weights swing out. Limits: California Code of Regulations, Title 8, sections 3035 and 3036, https://www.dir.ca.gov/Title8/3036.html\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #physics #puzzle #shorts",
+ "tags": [
+  "elevator",
+  "elevator cable snaps",
+  "falling elevator",
+  "how elevators work",
+  "elevator safety brake",
+  "overspeed governor",
+  "counterweight",
+  "physics",
+  "puzzle",
+  "everyday things explained",
+  "how things work",
+  "3d animation",
+  "guess the answer",
+  "engineering",
+  "shorts"
+ ],
+ "chapters": {}
+}
