@@ -7,6 +7,8 @@ B=dict(
       "Two rings, and they are linked! One is as long as the paper ring, the other one is twice as long. Try it, it takes two minutes."),
  s183=("Can you do it with THREE nails, so that it falls no matter which one you pull out? 🖼️"+T,
       "Yes! Call the whole path around the two nails P. Now wind: P, then around nail three, then P backward, then back around nail three. Pull out nail three, and P and P backward cancel. Pull out one of the others, and P was nothing to begin with. It works the same way for 4, 5 or 100 nails."),
+ s263=("One of the two pedals on your bike is screwed in the wrong way around, on purpose. Left or right?"+T,
+      "The left one! With a normal thread, pedaling would slowly unscrew it."),
  s262=("What if the ball of cheese were only as big as a basketball, floating in space? How long would a crumb need to fall to the middle?"+T,
       "Also 48 minutes! The size doesn't matter at all, only how dense the cheese is."),
  s261=("The ball in your pen is 1 millimeter wide. How many times does it turn while you draw a line 1 meter long (about 3 feet)?"+T,
