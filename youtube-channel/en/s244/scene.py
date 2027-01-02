@@ -15,10 +15,10 @@ def build():
     wl=mat("hull","#E8EDF6",.55,coat=.2); dk=mat("seam","#8D9AB5",.6); pn=mat("panel","#C6D0E2",.5); n=96      # the wall with the round window
     V=[];F=[]
     for k in range(n+1):
-        a=k*TAU/n; c,s=math.cos(a),math.sin(a); q=min(9.5/max(1e-6,abs(c)),13./max(1e-6,abs(s))); V+=[(WR*c,YW,WZ+WR*s),(q*c,YW,WZ+q*s)]
+        a=k*TAU/n; c,s=math.cos(a),math.sin(a); q=min(19./max(1e-6,abs(c)),13./max(1e-6,abs(s))); V+=[(WR*c,YW,WZ+WR*s),(q*c,YW,WZ+q*s)]
     F=[(2*k,2*k+1,2*k+3,2*k+2) for k in range(n)]; mesh("hullw",V,F,wl); V=[(WR*math.cos(k*TAU/n),y,WZ+WR*math.sin(k*TAU/n)) for y in(YW,YW+.7) for k in range(n)]; mesh("tun",V,[(k,(k+1)%n,n+(k+1)%n,n+k) for k in range(n)],pn)
     r=ring("wr",WR+.16,.20,mat("wrm","#F2A33A",.35,coat=.6),96,14); r.rotation_euler=(math.pi/2,0,0); r.location=(0,YW-.05,WZ); [ball("bolt",((WR+.16)*math.cos(a),YW-.26,WZ+(WR+.16)*math.sin(a)),.075,dk,14) for a in np.arange(12)/12*TAU+.13]
-    [box("seamv",(x,YW-.02,-6),(.06,.06,9.5),dk,0) for x in(-2.9,2.9)]; [box("seamh",(0,YW-.02,z),(20,.06,.06),dk,0) for z in(-2.3,7.0)]
+    [box("seamv",(x,YW-.02,-6),(.06,.06,9.5),dk,0) for x in(-11.6,-7.25,-2.9,2.9,7.25,11.6)]; [box("seamh",(0,YW-.02,z),(37,.06,.06),dk,0) for z in(-2.3,7.0)]
     con=mat("cons","#4B5A80",.5,coat=.2); box("desk",(0,YW-1.1,-5.6),(9.6,2.4,2.2),con,.18); cols=["#FF4D5E","#FFC93C","#38D39F","#4DA3FF","#FF7BC0","#FFFFFF"]; rg=np.random.default_rng(8)
     for i in range(44): c=cols[int(rg.integers(6))]; x=-4.2+(i%11)*.84; z=-4.95-.42*(i//11); box("btn",(x,YW-2.36,z),(.46,.16,.24),mat("btn"+c,c,.35,coat=.5,emit=.85 if rg.random()<.55 else .12),.05)
     earth=globe(6.2,mat("earthm","#FFFFFF",.5,"earth",spec=.3,coat=.3,emit=.16)); earth.location=(1.3,YW+15,-3.6); stars(150,y=YW+24,w=11,h=13)
