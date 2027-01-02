@@ -14,7 +14,7 @@ def cell(name,x,y,m,cuts=(),h=1.):
     d.materials.append(m); d.polygons.foreach_set("use_smooth",np.full(len(d.polygons),True)); d.shade_auto_smooth(use_auto_smooth=True,angle=math.radians(35)) if hasattr(d,"shade_auto_smooth") else None; q=np.zeros(len(d.vertices)*3,np.float32); d.vertices.foreach_get("co",q); q=q.reshape(-1,3); q[:,0]+=x; q[:,1]+=y; q[:,:2]*=K; o=put(bpy.data.objects.new(name,d)); move(o,q); return o
 def build():
     global fr,key,fill,P,kn,ln,strip,edge,bars,bits
-    room(wall=11.2); key,fill=lights(3000,820,size=5); board(9.8,12.4); box("mat",(0,-.3,.0),(7.9,10.6,.04),mat("mint","#A9DDD2",.95,sheen=.15),.012); ch=mat("choc","#6B3518",.30,spec=.5,coat=.35); li=LN[0]; rl=(li[1],li[0])
+    room(wall=11.2); key,fill=lights(3000,820,size=5); board(9.8,12.4); box("mat",(0,-.3,.0),(7.9,10.6,.04),mat("mint","#A9DDD2",.95,sheen=.15),.012); ch=mat("choc","#6F4630",.30,spec=.5,coat=.45); li=LN[0]; rl=(li[1],li[0])
     low=[cell("lo",i,j,ch) for i in range(4) for j in range(3)]+[cell("lo3",i,3,ch,[rl]) for i in range(4)]
     u1=[cell("u1",0,3,ch,[li]),cell("u1",0,4,ch)]; fre=[cell("fr",0,5,ch)]; u2=[cell("u2",i,3,ch,[li]) for i in(1,2,3)]+[cell("u2",i,j,ch) for i in(1,2,3) for j in(4,5)]
     P={k:group("G"+k,[o for o in v if o]) for k,v in dict(low=low,u1=u1,free=fre,u2=u2).items()}

@@ -40,6 +40,8 @@ B=dict(
  s207=("Bonus question: cut the donut straight down again, but not through the middle. The knife just touches the edge of the hole. What shape do you see? 🍩"+T,
       "A figure eight! And if the hole is exactly as wide as the dough is thick, it is the famous infinity sign ∞ (mathematicians call it a lemniscate)."),
  s202=("How many did you get: 0, 1, 2 or all 3? Be honest 😄👇",None),
+ s77=("Bonus question: this bar has 24 squares. How many times do you have to break it until you have 24 single squares? (No stacking!) 🍫"+T,
+      "23, no matter how clever you are! Every break turns one piece into two, so you get exactly one piece more each time: from 1 piece to 24 pieces takes 23 breaks."),
  s209=("Bonus question: the next day you take out a second piece, exactly as wide as the first one. Is it bigger, smaller or the same? 🎂"+T,
       "Smaller! The middle of the cake is already gone. It is missing exactly one square, as wide as the piece itself."),
  s210=("Bonus question: an orange is 8 cm (3 in) across, and you peel it in one strip, 1 cm wide. How long is the strip: 50 cm, 1 m or 2 m? 🍊"+T,
