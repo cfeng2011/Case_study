@@ -135,7 +135,7 @@ class Real(Show):
     def title(s,c,L,y=250,sz=92,a=1.,z=1.,mx=970,gap=1.12):
         """big lines at the top; *words* in yellow"""
         if s._hk is not None and y<300: k=sm(s._hk,hooks.HT,.16); a*=k; z*=.9+.1*k      # the big words of the first second are still there
-        if a<=0: return
+        if a<=0 or z<.12: return      # no specks while it pops up
         c.save(); c.translate(540,y); c.scale(z,z); c.translate(-540,-y)
         for i,q in enumerate(L):
             f=fit(plain(q),sz,800,mx); parts=[(p,j%2) for j,p in enumerate(q.split("*")) if p]; X=540-sum(tw(p,f) for p,_ in parts)/2

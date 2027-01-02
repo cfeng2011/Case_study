@@ -25,6 +25,8 @@ B=dict(
       "26! Every size loses exactly one square, the one in the eaten corner: 15 + 8 + 3 + 0."),
  s214=("Bonus question: your ice cream has to stay cold on the way home. Wrap it in a warm wool sweater, or better not? 🍦"+T,
       "Wrap it! A sweater doesn't make heat, it only slows heat down. It keeps the heat out of the ice cream just like it keeps it inside you."),
+ s216=("Bonus question: now pull the cork out of the pipe to glass 5. Which glass is full first? 🚰"+T,
+      "Glass 5! Look closely: its pipe leaves glass 4 a little lower than the pipe to glass 6. So 5 gets everything and 6 stays dry."),
  s215=("Bonus question: the same trick works in many homes every day. Where? 🏠"+T,
       "In the toilet (most American ones): flushing pushes the water over a bend, and the siphon pulls everything along. And in the softener drawer of a washing machine!"),
  s178=("What do you get if you twist both rings before you glue them: one to the left, one to the right? ✂️"+T,

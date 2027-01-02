@@ -1,0 +1,19 @@
+{
+ "title": "Level 2: Which glass fills up first? 🚰 One of them cheats!",
+ "description": "Level two of the glass puzzle. Six glasses, five pipes, one tap. Which glass is full first?\n\nGlass 2 gets nothing, because its pipe starts higher than the one to glass 3. Glass 3 gets almost full, but once the water is over the bend of its pipe, the siphon pulls everything out. Glass 4 runs off at half height, and the pipe to glass 5 has a cork in it. So glass 6 is full first.\n\nCheck it yourself (Python):\n\nlevel = dict.fromkeys(range(1, 7), 0)     # 0 = empty, 100 = full\nsiphon = False\nwhile 100 not in level.values():\n    level[1] += 1                         # the tap\n    if level[1] == 51:                    # the lower pipe goes to 3\n        level[1] -= 1; level[3] += 1\n    if level[3] == 85: siphon = True      # over the bend: it starts\n    if level[3] == 0: siphon = False      # air gets in: it stops\n    for _ in range(3 * siphon):           # the siphon is fast\n        if level[3]: level[3] -= 1; level[4] += 1\n        if level[4] == 51:                # pipe to 6, at half height\n            level[4] -= 1; level[6] += 1\n        if level[6] == 100: break\nprint(level)\n\nAnimation generated with code. Narration is an AI voice.\n\n#puzzle #physics #brainteaser #shorts",
+ "tags": [
+  "puzzle",
+  "which glass fills first",
+  "which cup fills first",
+  "brain teaser",
+  "siphon",
+  "physics puzzle",
+  "logic puzzle",
+  "iq test",
+  "level 2",
+  "pipes puzzle",
+  "3d animation",
+  "shorts"
+ ],
+ "chapters": {}
+}
