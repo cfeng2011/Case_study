@@ -77,6 +77,8 @@ class Bagels(Saga):
         L(b["so1"],b["onecut"]-.02,"1 bagel"); L(b["onecut"],b["onefull"]-.02,"1 bagel, 1 cut"); L(b["onefull"],b["rings2"]-.05,"1 bagel, 1 cut, *1 full turn*"); L(b["rings2"],h["j2"]-.1,"*2 rings*, forever together"); L(b["howm"],b["there"]-.1,"How many did *your gut* get right?"); L(b["there"],s.total+1,"A *new puzzle* every day",y=880)
         g=pop(t,b["there"]+.9,.35)
         if g>0: c.save(); c.translate(960,985); z=g*(1+.05*max(0,math.sin((t-b["there"]-1.4)*5))*(t<b["there"]+3.5)); c.scale(z,z); rr(c,-200,-54,400,108,54,"#E5122B"); text(c,"Subscribe",0,22,64,"#FFFFFF",1,800,"c"); c.restore()
+        for a_,z_,L_ in((b["y2013"]+.1,SH["sI"][1]-.2,"Rings of spinning water, made visible with tiny air bubbles. Kleckner & Irvine, University of Chicago, 2013"),(b["copy"],SH["sJ"][1]-.2,"Simplified picture. The real scissors are an enzyme, topoisomerase IV.")):
+            g=sm(t,a_,.3)*(1-sm(t,z_-.3,.3)); g>0 and text(c,L_,960,1052,27,"#FFFFFF",.92*g,600,"c",out=5)
         s.more(c,t); s.hud(c,t); s.think(c,t)
     def more(s,c,t):
         b=s.b
@@ -89,10 +91,23 @@ class Bagels(Saga):
                 for j,(x,y) in enumerate(sorted(P_,key=lambda p:(math.atan2(p[0]-cx,-(p[1]-cy))+.42)%math.tau)):
                     g=pop(t,a+.11*j,.22)*(1-sm(t,z-.15,.15))
                     if g>0: c.drawCircle(x,y,40*g,P("#0B142B")); c.drawCircle(x,y,33*g,P(YEL)); text(c,str(j+1),x,y+15*g,44*g+.1,"#0B142B",1,900,"c")
+        if b["doesnt"]-.05<t<SH["sH"][1]:
+            for k,ok,dy in(("dn",True,300),("f9",False,300)):
+                g=pop(t,b["doesnt"]+(.05 if ok else .45),.3)
+                if g>0: x,y=s.an(k); s.verdict(c,x,y-dy if False else y,g,ok)
+        if b["many2"]<t<b["skin"]-.4:
+            for i in range(8):
+                g=pop(t,b["nev2"]-.15+.07*i,.25)*(1-sm(t,b["skin"]-.55,.15))
+                if g>0: x,y=s.an(f"o{i}"); s.verdict(c,x,y,g*.62,False)
         if b["four"]<t<b["three"]:
             for j,col in enumerate(("#FFE14A","#FF8CC6","#7FD3FF","#8BEA8B")):
                 g=pop(t,b["four"]+.35+.17*j,.25)*(1-sm(t,b["three"]-.3,.2))
                 if g>0: x,y=s.an(f"n{j}"); c.drawCircle(x,y,40*g,P("#0B142B")); c.drawCircle(x,y,33*g,P(col)); text(c,str(j+1),x,y+15*g,44*g+.1,"#0B142B",1,900,"c")
+    def verdict(s,c,x,y,g,ok):
+        """a green tick or a red cross in a round badge"""
+        c.save(); c.translate(x,y); c.scale(max(.01,g),max(.01,g)); c.drawCircle(4,6,72,P("#000000",.25)); c.drawCircle(0,0,72,P("#16A34A" if ok else "#E5122B")); q=skia.Paint(Color=C4("#FFFFFF"),AntiAlias=True,Style=skia.Paint.kStroke_Style,StrokeWidth=19,StrokeCap=skia.Paint.kRound_Cap,StrokeJoin=skia.Paint.kRound_Join); p=skia.Path()
+        for L in (([(-33,4),(-9,28),(34,-25)],) if ok else ([(-27,-27),(27,27)],[(27,-27),(-27,27)])): p.moveTo(*L[0]); [p.lineTo(*z) for z in L[1:]]
+        c.drawPath(p,q); c.restore()
     # ---- sound
     def sounds(s):
         b=s.b; E=[]
