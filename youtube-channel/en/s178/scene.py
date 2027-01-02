@@ -20,7 +20,7 @@ def twisted(t):
             x,y,C,w,ph=(-e3,-e2,top,-e1,f) if up else (e1,e2,z0,e3,-f); P=C+a[:,None]*x+b[:,None]*y; n=-tg[:,1:]*x+tg[:,:1]*y; q=np.cos(ph)[:,None]*w+np.sin(ph)[:,None]*n; m=np.cross(q,tg[:,:1]*x+tg[:,1:]*y); m*=np.sign((m[0]@e2))*(1 if up else -1); o.append(P[:,None]+sg*.86*G.uu[None,:,None]*q[:,None]+.02*m[:,None]*np.cos(ph)[:,None,None])
     return o
 # ---- the film only: the twisted rings are cut, too, and become two linked hearts (hearts.py)
-TE=Q("tell",BIG); T1=(TE-.05,TE+.55); T2=(TE+.60,TE+1.20); O3=TE+1.22
+TE=Q("tell",BIG) if FILM else BIG; T1=(TE-.05,TE+.55); T2=(TE+.60,TE+1.20); O3=TE+1.22
 def hearts(t):
     import hearts as E
     Y=E.final(-1,.35,.20,1.5,.60,-1); a=.16*math.sin(1.1*(t-O3)); c,s=math.cos(a),math.sin(a); u=spr(t,O3,6.2,3.6); X=twisted(O3); o=[]

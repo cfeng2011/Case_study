@@ -1,0 +1,18 @@
+{
+ "title": "Drop a tennis ball on a basketball: how high does it fly? 🏀🎾 #physics #puzzle",
+ "description": "Put a tennis ball on a basketball and drop both together. How high does the tennis ball fly: lower than before, just as high, or much higher? Take a guess before they hit the floor!\n\nWhy it flies so high: the basketball hits the floor first and comes back up. At this moment, the tennis ball is still on its way down. The two crash into each other, and because the basketball is ten times as heavy, the tennis ball gets thrown up at almost twice the speed of its fall. The basketball hardly bounces at all: its energy is now in the small ball.\n\nHow I got \"more than three times\": a basketball keeps about 77% of its speed when it bounces (the rules say that it must come back to 1.035 to 1.085 m after a drop from 1.80 m), and a tennis ball about 75%. With these numbers, the tennis ball goes up 3.3 times as high as it fell. On its own, it gets back only a bit more than half of its height.\n\nPerfect balls would lose nothing. Then it's 9 times for two balls and 49 times for three, if each ball is much heavier than the one on top of it.\n\nTry it outside, and keep your face away from the balls!\n\nSources: https://en.wikipedia.org/wiki/Galilean_cannon\nhttps://en.wikipedia.org/wiki/Coefficient_of_restitution\nhttps://en.wikipedia.org/wiki/Tennis_ball\n\nAnimation made with my own code. Narration is an AI voice.\n\n#physics #puzzle #basketball #tennis #3danimation #shorts",
+ "tags": [
+  "stacked ball drop",
+  "basketball tennis ball",
+  "galilean cannon",
+  "physics trick",
+  "physics puzzle",
+  "bounce",
+  "collision",
+  "science experiment",
+  "brain teaser",
+  "satisfying",
+  "3d animation",
+  "shorts"
+ ]
+}
