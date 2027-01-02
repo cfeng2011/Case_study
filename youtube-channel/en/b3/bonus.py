@@ -17,6 +17,8 @@ B=dict(
       "In theory, yes! The thinner the strips, the longer the loop, and there is no limit. Half as wide means twice as long. You only need very, very good scissors."),
  s86=("Bonus question: which one is more pizza: one 18 inch, or two 12 inch? 🍕"+T,
       "One 18 inch! 18 x 18 is 324, but two times 12 x 12 is only 288. So the single big one is 12 percent more pizza, and it has less crust."),
+ s211=("Bonus question: pull both corks out and open the tap again. Which glass is full first now? 🚰"+T,
+      "Glass 2! Its pipe is the lowest way out of glass 1, so all the water takes that way. Now glasses 3, 4, 5 and 6 stay dry."),
  s178=("What do you get if you twist both rings before you glue them: one to the left, one to the right? ✂️"+T,
       "Two hearts, and they are linked! 💕 You can see it here on February 14."),
  s198=("Bonus question: a rope can hold 150 lb. You pull on one end with 100 lb, and your friend pulls on the other end with 100 lb. Does it break? 🪢"+T,

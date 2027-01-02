@@ -1,0 +1,20 @@
+{
+ "title": "Which glass fills up first? Look twice! 🚰 #puzzle #physics",
+ "description": "Open the tap. Six glasses, five pipes: which glass gets full first? Two pipes have a cork in them. Glass 1 and glass 3 lose their water before it reaches the rim. And the pipe out of glass 4 climbs higher than the rim of the glass, so nothing ever gets through to glass 6.\n\nCheck it yourself (Python):\n\n# pipe: from glass, to glass, how high the water must stand (mm) to get through; 0 = blocked\npipes = [(1, 2, 0), (1, 3, 59), (3, 5, 0), (3, 4, 26), (4, 6, 129)]\nrim = 115\nlevel = {g: 0 for g in range(1, 7)}\nwhile rim not in level.values():\n    g = 1                                  # the tap runs into glass 1\n    while True:\n        out = [(h, b) for a, b, h in pipes if a == g and h and level[g] // h]\n        if not out: break\n        g = min(out)[1]                    # it runs off through the lowest open pipe\n    level[g] += 1\nprint(\"full first: glass\", max(level, key=level.get), level)\n\nAnimation generated with code. Narration is an AI voice.\n\n#puzzle #physics #water #shorts",
+ "tags": [
+  "physics",
+  "puzzle",
+  "brain teaser",
+  "which fills first",
+  "which tank fills first",
+  "guess the answer",
+  "water puzzle",
+  "riddle",
+  "logic puzzle",
+  "3d animation",
+  "shorts",
+  "pipes",
+  "communicating vessels"
+ ],
+ "chapters": {}
+}
