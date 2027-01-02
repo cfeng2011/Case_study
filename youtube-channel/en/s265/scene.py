@@ -24,7 +24,7 @@ class Speaker:
         if s.f: s.f.pose((s.x,s.y0+.66*s.er,s.ez),s.er,look,1.,cl(t,.15*abs(s.x)),on,-.06); show(s.f.m,False); show(s.f.o,False)
 def holes(name,nx,nz,sp,r,d,mf,mw,n=32):
     """a wall with round holes; every second row moved by half a step; returns the object and the middles of the holes"""
-    a=(np.arange(n)+.5)/n*TAU-math.pi; u=np.stack([np.cos(a),np.sin(a)],1); s_=u/np.abs(u).max(1)[:,None]*sp/2; V=[];F=[];mi=[];C=[]
+    a=np.arange(n)/n*TAU; u=np.stack([np.cos(a),np.sin(a)],1); s_=u/np.abs(u).max(1)[:,None]*sp/2; V=[];F=[];mi=[];C=[]
     for j in range(-nz,nz+1):
         for i in range(-nx,nx+1):
             c=np.array([i*sp+(sp/2 if j%2 else 0),j*sp]); C.append(c); b=len(V)
@@ -50,7 +50,7 @@ def build():
     for i in range(46): a=rg.uniform(0,TAU); r=.47*math.sqrt(rg.uniform(0,1)); p=(1.28+r*math.cos(a),-7.62+r*math.sin(a),.62+h+.02+.22*(1-(r/.5)**2)+rg.uniform(-.03,.05)); pop_.append((ball("pc",p,rg.uniform(.085,.125),pm[i%3],12,(1,1.1,.85)),p,rg.uniform(.5,1.2),rg.uniform(-.5,.5)))
     rm=[mat("rw%d"%i,c,.4,emit=.9) for i,c in enumerate(COL)]; rings=[mesh("rg%d"%i,*tube(circ(1.),.05,8,True),rm[i%3]) for i in range(9)]
     # the close-up: a wall with holes
-    pk=mat("skinw","#F58FC6",.55,emit=.16,coat=.1); plate_,CC=holes("plate",6,8,1.9,.42,.5,pk,mat("skind","#B65A92",.7)); plate_.location=(X2,0,0); dark2=box("dk2",(X2,1.6,0),(60,.2,60),mat("dk2","#070816",1.,spec=.02),0); wal2=box("wal2",(X2,1.5,0),(60,.2,60),mat("wal2","#4B5FE0",.6,emit=.25),0); area("k2",(X2-7,-12,10),(X2,0,0),6,1900,"#FFF0DA"); area("f2",(X2+9,-10,-4),(X2,0,0),7,700,"#D5E2FF"); lamp=area("bl2",(X2,-2.,6),(X2,1.4,0),4,60,"#FFFFFF")
+    pk=mat("skinw","#F58FC6",.55,emit=.16,coat=.1); plate_,CC=holes("plate",6,8,1.9,.42,.5,pk,mat("skind","#B65A92",.7)); plate_.location=(X2,0,0); dark2=box("dk2",(X2,1.6,0),(60,.2,60),mat("dk2","#070816",1.,spec=.02),0); wal2=box("wal2",(X2,1.5,0),(60,.2,60),mat("wal2","#2C3BA6",.7,emit=.10),0); area("k2",(X2-7,-12,10),(X2,0,0),6,1900,"#FFF0DA"); area("f2",(X2+9,-10,-4),(X2,0,0),7,700,"#D5E2FF"); lamp=area("bl2",(X2,-2.,6),(X2,1.4,0),4,60,"#FFFFFF")
     ew=mat("eyew","#FFFFFF",.25,coat=.5); pu=mat("pupil","#0B1020",.2,coat=.6); eyes2=[(ball("e2",(0,0,-60),.50,ew,40),ball("p2",(0,0,-60),.27,pu,28)) for _ in(0,1)]; notes=[mesh("nt%d"%i,*tube(circ(1.,28),.12,8,True),rm[i%3]) for i in range(34)]
 def circ(R,n=56): a=np.arange(n)/n*TAU; return np.stack([R*np.cos(a),0*a,R*np.sin(a)],1)
 def pose(t):
@@ -83,7 +83,7 @@ def pose(t):
     C=[c for c in CC if abs(c[0])<5 and abs(c[1])<9 and not(abs(c[1]-1.9)<.1 and abs(c[0])<1.)]
     for i,o in enumerate(notes):
         q=(t-H2+.5-((i*.618)%1)*1.2)/1.2; n_=int(q) if q>0 else 0; c_=q%1 if q>0 else -1; ok=m2 and c_>0; show(o,ok)
-        if ok: h=C[(i*17+n_*29)%len(C)]; s_=.16+.52*c_; move(o,tube(circ(s_,28),.075*(1-c_)**.7+.004,8,True)[0]); o.location=(X2+h[0],.35-4.2*c_,h[1])
+        if ok: h=C[(i*17+n_*29)%len(C)]; s_=.16+.52*c_; move(o,tube(circ(s_,28),.125*(1-c_)**.7+.006,8,True)[0]); o.location=(X2+h[0],.35-4.2*c_,h[1])
     # ---- the camera
     el,yw=rad(10),0.
     if hall:
@@ -91,9 +91,9 @@ def pose(t):
             z_=max(0.,min(1.,(t-ZA)/.32))**2.2; w=9.6*(1-.02*t)*(.05)**z_; c=np.array([.9*z_*1.,0,2.85+(4.0-2.85)*min(1,z_*3)]); el=rad(10*(1-.6*z_))
         elif t<a_-.02: k=sm(t,M2,.45); w=10.4-.9*k-.15*sm(t,cd,2.); c=np.array([0,0,2.85])
         elif t<H2:
-            k=sm(t,a_-.02,.4); k2=sm(t,hid-.15,.75)*(1-sm(t,voi-.45,.6)); k3=sm(t,voi-.3,.6); w=9.5-.9*k+.3*k2-.9*k3; c=np.array([.25*k2,lerp(0,-.6,k2),2.85+1.15*k+.35*k3-.35*k2]); yw=-rad(50)*k2; el=rad(10+10*k2)
+            k=sm(t,a_-.02,.4); k2=sm(t,hid-.15,.75)*(1-sm(t,voi-.45,.6)); k3=sm(t,voi-.3,.6); w=9.5-.9*k+.1*k2-.1*k3; c=np.array([.25*k2,lerp(0,-.6,k2),2.85+.35*k+.55*k2+.05*k3]); yw=-rad(50)*k2; el=rad(10+10*k2)
         elif t<nxt-.1: w=9.6-.2*sm(t,M3,1.5); c=np.array([0,0,2.85])
-        else: k=sm(t,nxt+.25,1.0); k2=sm(t,big-.05,.5); w=9.4-2.3*k-.5*k2; c=np.array([-.45*k,0,2.85+.85*k])
+        else: k=sm(t,nxt+.25,1.0); k2=sm(t,big-.05,.5); w=9.4-1.3*k-.4*k2; c=np.array([-.45*k,0,2.85+.35*k])
     else:
         el=0.
         if m1: u=t-M1; w=7.4+8.5*math.exp(-u/.13)*1.-.35*u; c=np.array([X2+.25*u,0,.25*math.sin(u)]); yw=.10*math.sin(1.1*u+.2)

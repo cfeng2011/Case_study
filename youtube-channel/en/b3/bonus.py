@@ -7,6 +7,8 @@ B=dict(
       "Two rings, and they are linked! One is as long as the paper ring, the other one is twice as long. Try it, it takes two minutes."),
  s183=("Can you do it with THREE nails, so that it falls no matter which one you pull out? 🖼️"+T,
       "Yes! Call the whole path around the two nails P. Now wind: P, then around nail three, then P backward, then back around nail three. Pull out nail three, and P and P backward cancel. Pull out one of the others, and P was nothing to begin with. It works the same way for 4, 5 or 100 nails."),
+ s265=("The holes in a movie screen: how much of the screen is just open air? 4, 14 or 24 percent?"+T,
+      "Only about 4 percent! So the picture stays bright, and the sound still gets through."),
  s264=("The gas inside a space pen: is its pressure higher or lower than in a car tire?"+T,
       "Higher! About 45 psi. Most car tires have only about 30 to 35."),
  s263=("One of the two pedals on your bike is screwed in the wrong way around, on purpose. Left or right?"+T,

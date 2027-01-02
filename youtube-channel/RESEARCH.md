@@ -452,3 +452,18 @@ From `topicdb.json`: 90 channels, 2,159 of their last videos. "x" = views divide
 - **Single hits, one or two videos each:** slipping screwdriver 857,049 with 721 (x40); stripped screw 76,101 with 367 (x58); gift with too little paper 173,760 with 1,880 (x38, and it is a maths puzzle); how the bowling ball comes back 463,802 with 838 (x27); fake coin in a vending machine 252,936 with 299 (x283) and 91,995 with 838 (x5), but five others only x1; bicycle that keeps rolling 172,019 with 379 (x133); mechanical watch 430,277 with 819 (x300); zipper 46,380 (3 of 12).
 - **Weak, don't build:** golf ball, kettle, microwave, fridge, stapler, soda can, lighter and match, light switch, door click.
 - **Decided:** lock and zip tie into January at once; then gift paper, pen with two holes, click pen, coin, bowling ball, screwdriver. Strongest ones together as the film x30 "11 secrets of everyday things" on 15 January.
+
+## "What is this hole for", the single videos (2 January 2027, same data)
+| Question | Views | Subscribers | x middle of the channel | With us |
+|---|---|---|---|---|
+| Two friends jump into the same hole | 353,463 | 520 | 185 | s262 (18 January) |
+| A hole through the Earth, six videos | up to 10.2 M | | 118, 110, 72, 54, 52, 18 | s224 (5 January) |
+| Why this pencil sharpener needs two holes | 1,494,197 | 1,180 | 82 | s238, moved up to 11 January |
+| Holes in a bandage | 670,853 | | 21 | not built: patents US3073304, US3024786 (air for the skin) |
+| Movie screens full of holes | 87,331 | 301 | 14 | s265 (24 January) |
+| Who drilled the hole in this needle | 226,616 | 721 | 11 | not built: https://en.wikipedia.org/wiki/Hypodermic_needle |
+| The little hole in a padlock | 24,664 and 32,769 | 15 and 838 | 9 and 2 | not built: drains water |
+| Why manhole covers are round | | | 1 | s250, moved to February |
+- **Decided:** holes that hide in an everyday object stay a January topic (s238, s261, s262, s265); manhole cover to February.
+- Pens: "stops writing when it is still full" had 269,422 views with 1,180 subscribers (x14.7) → s264 (21 January). Worn-out screw (x58) and slipping screwdriver (x40) → s263 (19 January).
+- **Sources of s263 to s265:** rubber band https://www.bobvila.com/articles/how-to-remove-a-stripped-screw and https://en.wikipedia.org/wiki/Cam_out ; full pen https://pilot.co.jp/media_english/008/ and https://en.wikipedia.org/wiki/Space_Pen ; cinema https://harkness-screens.com/digital-perforations (65,000 holes per square meter, 4.1 percent open → 0.9 mm each; 12.2 m x 5.1 m → 4 million) and https://en.wikipedia.org/wiki/Projection_screen .
