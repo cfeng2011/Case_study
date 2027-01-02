@@ -1,0 +1,18 @@
+{
+ "title": "Can a 1-ton boat float on ONE bucket of water? 🛶 #physics #puzzle",
+ "description": "The boat weighs one ton. In the bucket there are 10 liters (2.6 gallons) of water. Can the boat float on that water, and only on that water? Take a guess first!\n\nYes, it can. It only needs the right dock.\n\nWhy: what holds a boat up is the water that touches its hull and presses on it. How hard that water presses depends only on how deep it is, not on how much of it there is. So you can move the walls of the pool closer and closer, and the boat doesn't notice. At the end, the dock has exactly the shape of the boat, and only a thin layer of water is left.\n\nHow thin? A 1-ton boat touches the water with about 8.5 square meters of its hull. One bucket spread over that is 1.2 millimeters thick. A dime is 1.35 millimeters thick.\n\nThe giant ship: a container ship of 400 meters has a wet hull of about 32,000 square meters. Three tank trucks of water would make a layer of almost 3 millimeters. (Nobody could build a dock that exact, and a real ship bends. But the physics is right.)\n\nIn the animation, the layer is drawn thicker, so that you can see it.\n\nSources: https://lecdem.physics.umd.edu/f/f2/1696-f2-08.html and https://www.scientificamerican.com/article/the-hydrostatic-paradox/\n\nAnimation made with my own code. Narration is an AI voice.\n\n#physics #puzzle #boat #water #3danimation #shorts",
+ "tags": [
+  "hydrostatic paradox",
+  "can a boat float on a bucket of water",
+  "battleship in a bathtub",
+  "archimedes",
+  "why do boats float",
+  "physics puzzle",
+  "counterintuitive",
+  "brain teaser",
+  "giant ship",
+  "buoyancy",
+  "3d animation",
+  "shorts"
+ ]
+}
