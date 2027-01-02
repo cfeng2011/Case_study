@@ -1,0 +1,22 @@
+{
+ "title": "Why does the paint on a sharpened pencil end in a wave? ✏️ #math #puzzle",
+ "description": "Sharpen a pencil, and the paint ends in a wave. Your sharpener isn't broken. It cuts a perfect round cone, and the pencil is what isn't round.\n\nA pencil has six flat sides, and its edges stick out farther than the middle of each side. So along the edges, the cone takes off more paint. Six sides, six waves. A round pencil gets a straight line, and a pencil with three sides gets three giant waves.\n\nCheck it yourself (Python):\n\nimport math\na = 3.5         # from the middle of the pencil to a flat side, in millimeters\nslope = 0.2     # how much wider the cone gets per millimeter\nfor sides in (3, 6, 1000):\n    edge = a / math.cos(math.pi / sides)      # from the middle to an edge\n    print(sides, \"sides: waves\", round((edge - a) / slope, 1), \"mm high\")\n\n(A pencil with 1000 sides is almost round.)\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #physics #puzzle #shorts",
+ "tags": [
+  "pencil",
+  "sharpened pencil",
+  "pencil sharpener",
+  "why is the paint on a pencil wavy",
+  "cone",
+  "hyperbola",
+  "conic sections",
+  "geometry",
+  "math",
+  "puzzle",
+  "everyday things explained",
+  "3d animation",
+  "guess the answer",
+  "did you know",
+  "shorts"
+ ],
+ "chapters": {}
+}
