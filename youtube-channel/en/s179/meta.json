@@ -1,0 +1,18 @@
+{
+ "title": "The floor is lava: close a 6×6 hole with a 9×4 board and only 1 cut! 🌋 #math #puzzle",
+ "description": "The floor is lava! The hole is 6 by 6, the board is 9 by 4, and you may cut only once. How do you close the hole?\n\nThe trick: cut the board like a staircase, with steps that are 3 wide and 2 high. Then move one half by one step. The board gets 3 shorter and 2 taller: 9 - 3 = 6 and 4 + 2 = 6. No wood is left over, because 9 × 4 = 36 and 6 × 6 = 36.\n\nIt works with other boards, too, whenever the sides are two square numbers in a row: 4 by 1, 9 by 4, 16 by 9, 25 by 16 ...\n\nSo your turn: a normal screen is 16 by 9. How wide and how high are the steps that turn it into a square, and how big is the square? Write it in the comments!\n\nYou can try it with squared paper and scissors.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #puzzle #geometry #thefloorislava #3danimation #shorts",
+ "tags": [
+  "the floor is lava",
+  "math puzzle",
+  "puzzle",
+  "one cut puzzle",
+  "geometry puzzle",
+  "staircase cut",
+  "rectangle to square",
+  "brain teaser",
+  "riddle",
+  "satisfying",
+  "3d animation",
+  "shorts"
+ ]
+}
