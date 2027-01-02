@@ -18,7 +18,7 @@ class S106(Real):
             a=e(t,b,.25)*(1-sm(t,s.strt-.1,.2))
             if a>0: x,y=A(k); s.arrow(c,x+dx,y+dy,x+dx*.16,y+dy*.16,col,a,20)
     def sounds(s):
-        P1=s.pull+.62; S1=s.intoo+.30; o=[(b,"wood",360.,.5,0.) for b in(s.three,s.two_,s.one_)]
+        P1=s.pull+.62; S1=s.intoo+.30; o=[(b,"wood",360.,.5,0.) for b in(s.three,s.two_,s.one_)]+[(.10+.43*j+.03*i,"soft",260.*2**(i/9),.22,0.) for j in range(3) for i in range(5)]
         for b in(P1,S1): o+=[(b-.04,"clack",700.,.6,0.),(b,"clack",2100.,.45,0.),(b+.08,"bell",note(14),.30,0.),(b+1.12,"clack",1900.,.5,0.),(b+1.26,"clack",2300.,.38,.05),(b+1.45,"clack",2600.,.25,-.05)]
         return o
     def __init__(s,d): super().__init__(d); s.UI+=[(s.pull+.1,"whoosh"),(s.why+.1,"whoosh"),(s.link+.1,"ding")]

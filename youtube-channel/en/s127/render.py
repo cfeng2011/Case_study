@@ -19,7 +19,7 @@ class S127(Real):
         for L,b,z,sz,y in((["It's *C!*"],s.its_c,s.its_c+1.0,200,250),(["Up and down,","*forever!*"],s.its_c+1.05,s.air,106,180),(["But with *air*","in the hole?"],s.air,s.its_a,106,180),(["Then it's *A!*"],s.its_a,1e9,176,250)): g=pop(t,b,.25)*(1-sm(t,z-.13,.11)); s.title(c,L,y,sz,min(1,g),max(.01,g))
         x,y=A("ye"); s.tagp(c,"A: stuck",540,y+128,56,YEL,pop(t,s.its_a+.25,.25))
     def sounds(s):
-        t0=s.fall+.05; t1=s.hi-.02; t2=t1+2.7; o=[(t0-.02,"soft",note(2),.4,0.),(t1,"bell",note(9),.4,0.),(t1+.14,"bell",note(12),.35,0.),(t2,"wood",320.,.45,0.),(t2+.02,"mar",note(7),.35,0.)]
+        t0=s.fall+.05; t1=s.hi-.02; t2=t1+2.7; o=[(.12+.07*i,"soft",620.*2**(-i/8),.20,0.) for i in range(15)]+[(t0-.02,"soft",note(2),.4,0.),(t1,"bell",note(9),.4,0.),(t1+.14,"bell",note(12),.35,0.),(t2,"wood",320.,.45,0.),(t2+.02,"mar",note(7),.35,0.)]
         for a,b,n,k in((t0,t1,26,.13),(t1+.25,t2,13,.13)):
             for i in range(n): u=(i+.5)/n; w=math.sin(u*math.pi); o.append((a+(b-a)*u,"mar",note(1+round(13*w)),k*(.5+.7*w),.25*math.sin(i*1.9)))
         i=1

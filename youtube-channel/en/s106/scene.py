@@ -35,6 +35,7 @@ def pose(t):
     elif t<why+.95: u=sm(t,why+.15,.8); a,b=None,None; m,th=M0*u+.02*(1-u),math.pi*min(1,u*2.2); pu=1-u
     else: a,b=S0,S1
     if a is not None: m,th,pu=stage(t,a,b); m-=tension*(t<why and pu<=0)*(1); m=m-(.30*(1-pu) if t<why and t>=P0 else 0)*(pu<1); m=max(.02,m)
+    if t<1.3: m=max(.02,m-.55*math.sin(math.pi*min(1,t/1.3))*abs(math.sin(math.pi*t/.43))**.8)
     C=bill(m,th); M=NZ+1; z=np.linspace(Z0,ZT,M); V=np.stack([np.repeat(C[:,0][:,None],M,1),np.repeat(C[:,1][:,None],M,1),np.repeat(z[None],NS+1,0)],-1); move(bl_,V.reshape(-1,3))
     linked=(a is not None and t>=b) ; back=why+.15<=t<why+.95 and pu>.55
     if linked: Ma,Mb=chain(t,b)
@@ -44,7 +45,7 @@ def pose(t):
     A_.matrix_world=Ma; B2.matrix_world=Mb
     for i,(k,s) in enumerate(((0,-1),(NS,1))): e_=np.array([C[k,0],C[k,1],(Z0+ZT)/2]); bd[i].location=e_; move(th_[i],tube([e_,e_+np.array([s*9.,0,.35])],.026,8)[0])
     b_=(1.5,4.6,7.7,11.9,15.3,18.8,22.5); c_=np.array(Ma.translation); up=linked or back
-    for i,q in enumerate(fr): s2=(hop(t,P1+.15+.1*i,.45,.5)+hop(t,end-1.1+.1*i,.42,.5)); q.pose(t,None,q.see(tuple(c_) if up else (0,0,ZT)),1. if t<Q("what") or t>P1+.1 else .1,s2,[c+.5*i for c in b_],turn=(.13,0,-.13)[i])
+    for i,q in enumerate(fr): s2=(hop(t,.05+.10*i,.34,.34)+hop(t,.50+.10*i,.34,.30)+hop(t,P1+.15+.1*i,.45,.5)+hop(t,end-1.1+.1*i,.42,.5)); q.pose(t,None,q.see(tuple(c_) if up else (0,0,ZT)),1. if t<Q("what") or t>P1+.1 else .1,s2,[c+.5*i for c in b_],turn=(.13,0,-.13)[i])
     KEY=[(0,(0,-15.2,11.2),(0,0,3.50),5.3),(P0-.05,(0,-15.2,11.2),(0,0,3.50),5.05),(P1-.02,(0,-18.4,8.6),(0,0,3.05),7.3),(P1+.95,(0,-18.4,8.6),(0,0,3.05),7.25),(P1+1.55,(0,-14.,8.6),(0,-.55,1.75),5.0),(why+.1,(0,-14.,8.6),(0,-.55,1.75),4.8),(look+.35,(0,-6.6,17.8),(0,-.25,4.7),4.0),(S1-.30,(0,-6.6,17.8),(0,-.25,4.7),3.8),(S1+.30,(0,-18.4,8.6),(0,0,3.05),7.3),(S1+.95,(0,-18.4,8.6),(0,0,3.05),7.3),(S1+1.6,(0,-14.,8.6),(0,-.55,1.75),5.0),(99,(0,-14.,8.6),(0,-.55,1.75),4.9)]
     for (t0,c0,g0,w0),(t1,c1,g1,w1) in zip(KEY,KEY[1:]):
         if t0<=t<t1: u=sm(t,t0,t1-t0) if t1-t0<3 else (t-t0)/(t1-t0); camera(tuple(lerp(np.array(c0),np.array(c1),u)+np.array([.3*math.sin(t*.25),0,0])),tuple(lerp(np.array(g0),np.array(g1),u)),lerp(w0,w1,u)); break

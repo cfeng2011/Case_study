@@ -21,11 +21,12 @@ def build():
     fr=[Friend("yellow",-2.95,2.6,.95,.95),Friend("pink",2.95,2.6,.95,.95,lean=-.26)]
 def pose(t):
     dime_,can,fold_,inside,stuck,lift,drops,thats=[Q(k) for k in("dime_","can","fold_","inside","stuck","lift","drops","thats")]; go=Q("go"); end=Q("total",30.); O=np.array([0,0,ZF]); ph=math.pi*sm(t,inside-.15,.95); k=pic(t)
-    V=(sim.fold(ph) if t<lift+.1 else at(P_,k))+O; V=V+np.stack([0*V[:,0],.03*math.sin(t*1.8)*(V[:,2]-ZF)*.3*(1-sm(t,inside,.5)),0*V[:,0]],1); move(pap,V)
+    HIT=(.34,.78); kick=sum(.34*math.sin(13*(t-h_))*math.exp(-5.5*(t-h_)) for h_ in HIT if h_<t<h_+1.2); V=(sim.fold(ph) if t<lift+.1 else at(P_,k))+O; V=V+np.stack([0*V[:,0],(.03*math.sin(t*1.8)+kick)*(V[:,2]-ZF)*.3*(1-sm(t,inside,.5)),0*V[:,0]],1); move(pap,V)
     # dime: fills the hole at first, then comes out to the front and drops
-    u=sm(t,dime_+.05,.75); dt=max(0,t-dime_-.85); z=max(RD,ZH-4.9*2.2*dt*dt); on=t<dime_+2.3; tip=sm(t,dime_+1.45,.35); di.pose((-.02-1.9*sm(t,dime_+.9,.8)*0,-.02-2.2*u,z*(1-tip)+(.06)*tip if z<=RD+.001 else z),(-math.pi/2*tip,.3*u,0),on)
+    u=sm(t,dime_+.05,.75); dt=max(0,t-dime_-.85); z=max(RD,ZH-4.9*2.2*dt*dt); on=t<dime_+2.3; tip=sm(t,dime_+1.45,.35); di.pose((-.02-1.9*sm(t,dime_+.9,.8)*0,-.02-2.2*u+kick*(ZH-ZF)*.3,z*(1-tip)+(.06)*tip if z<=RD+.001 else z),(-math.pi/2*tip,.3*u,0),on)
     # quarter: big in front of the hole, bumps against the paper, then goes inside
     a=sm(t,can-.15,.7); b=abs(math.sin(max(0,min(1,(t-can-.75)/.9))*math.tau)); y=-2.3+1.95*sm(t,can+.25,.5)-.35*b*(can+.75<t<can+1.65); home=np.array([2.05,-2.4,RQ]); bs=sm(t,can+1.75,.5); show_=np.array([1.32*bs,y-.35*bs,ZH+1.47*bs+.05*math.sin(t*2.4)*bs]); p=home*(1-a)+show_*a; p[2]+=1.1*4*a*(1-a)*.5; rz=0.
+    if t<1.35: w_=float(np.interp(t,[0,.34,.56,.78,1.25],[.22,1,.55,1,0])); w_=w_*w_*(3-2*w_); p=home*(1-w_)+np.array([0,-.16,ZH])*w_; p[2]+=.5*w_*(1-w_)*4*.4; rz=-.9*(1-w_)*(t<.34)
     i_=sm(t,fold_-.15,.75); p=p*(1-i_)+np.array([0,0,ZF+Z0])*i_; p[1]-=.55*4*i_*(1-i_)*.5
     rot=(0,rz,0)
     if t>=lift+.1:
@@ -43,6 +44,6 @@ def pose(t):
         show(th[i],on); show(bd[i],on)
         if on: move(th[i],tube([q,q+d*L],.022,8)[0]); bd[i].location=q
     b_=(1.5,4.4,7.9,11.6,15.2,18.9,22.6); free=t>drops+.25 and t<thats-.1 or t>Q("longer")+.7
-    for i,q in enumerate(fr): s2=hop(t,drops+.55+.1*i,.42,.5)+hop(t,end-1.1+.1*i,.42,.5); q.pose(t,None,q.see(p if t>can-.2 else (0,0,ZF)),1. if t<can or free or t>thats else .1 if t<stuck or t>lift else -.5,s2,[c+.5*i for c in b_],turn=(.16,-.16)[i])
+    for i,q in enumerate(fr): s2=hop(t,.34+.1*i,.34,.3)+hop(t,.80+.1*i,.34,.3)+hop(t,drops+.55+.1*i,.42,.5)+hop(t,end-1.1+.1*i,.42,.5); q.pose(t,None,q.see(p if t>can-.2 else (0,0,ZF)),1. if t<can or free or t>thats else .1 if t<stuck or t>lift else -.5,s2,[c+.5*i for c in b_],turn=(.16,-.16)[i])
     camera((.35*math.sin(t*.2),-19.,5.6),(0,0,3.30),7.45-.3*sm(t,0,4)); [anchor(n,tuple(V[i])) for n,i in(("i0",I0),("i1",I1))]; anchor("hole",(0,-.1,ZF)); anchor("q",tuple(p)); anchor("ql",(p[0]-RQ,p[1]-.1,p[2])); anchor("qr",(p[0]+RQ,p[1]-.1,p[2])); anchor("dd",(float(at(DD,k)) if t>lift+.1 else float(DD[0]),0,0))
 if __name__=="__main__": build(); run(pose)

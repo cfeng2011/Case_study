@@ -27,6 +27,6 @@ class S105(Real):
     def slot_(s,t):
         z=s.dd(t); d,zc=z["d"],z["z"]; KF=int(np.argmax(zc<zc[0]-1.15)); a,b=s.thats+.75,s.longer+.55; k=4+(KF-4)*max(0,min(1,(t-a)/(b-a))) if t<b else min(len(d)-1,KF+(t-b)*30); return float(np.interp(k,np.arange(len(d)),d))
     def sounds(s):
-        return [(s.dime_+.05,"clack",1250.,.35,0.),(s.dime_+1.32,"clack",1500.,.45,-.1),(s.dime_+1.46,"clack",1700.,.3,-.1),(s.can+.72,"clack",620.,.5,0.),(s.can+1.16,"clack",600.,.42,0.),(s.can+1.6,"clack",580.,.3,0.),(s.fold_+.5,"clack",900.,.3,0.),(s.stuck,"wood",300.,.5,0.),(s.stuck+.18,"wood",290.,.35,0.)]+[x for b in(s.drops+.15,s.longer+.55) for x in((b+.05,"soft",note(4),.45,0.),(b+.72,"clack",980.,.65,0.),(b+.95,"clack",1080.,.45,0.),(b+1.15,"clack",1180.,.35,0.),(b+1.28,"clack",1260.,.25,0.))]
+        return [(.33,"clack",900.,.7,0.),(.35,"bell",1700.,.25,0.),(.77,"clack",840.,.6,0.),(.79,"bell",1600.,.2,0.),(s.dime_+.05,"clack",1250.,.35,0.),(s.dime_+1.32,"clack",1500.,.45,-.1),(s.dime_+1.46,"clack",1700.,.3,-.1),(s.can+.72,"clack",620.,.5,0.),(s.can+1.16,"clack",600.,.42,0.),(s.can+1.6,"clack",580.,.3,0.),(s.fold_+.5,"clack",900.,.3,0.),(s.stuck,"wood",300.,.5,0.),(s.stuck+.18,"wood",290.,.35,0.)]+[x for b in(s.drops+.15,s.longer+.55) for x in((b+.05,"soft",note(4),.45,0.),(b+.72,"clack",980.,.65,0.),(b+.95,"clack",1080.,.45,0.),(b+1.15,"clack",1180.,.35,0.),(b+1.28,"clack",1260.,.25,0.))]
     def __init__(s,d): super().__init__(d); s.UI+=[(s.inside,"whoosh"),(s.lift,"whoosh"),(s.thats-.05,"whoosh"),(s.drops+.3,"ding")]
 if __name__=="__main__": S105(D).cli()
