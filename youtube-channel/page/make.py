@@ -2,7 +2,7 @@
 import sys,os,json,colorsys; D=os.path.dirname(os.path.abspath(__file__)); E=D+"/../en/"; sys.path.insert(0,E+"b3")
 from PIL import Image; import nextup
 S=os.environ["S"]; o=sys.argv[1]; os.makedirs(o+"/img",exist_ok=True); Z=json.load(open(D+"/zh.json")); ID=dict(a.split("=") for a in sys.argv[2:])
-FILMS={3:"x27",7:"x01",11:"x28",15:"x03",19:"x29",23:"x23",27:"x24",31:"x02"}
+FILMS={3:"x27",7:"x01",11:"x28",15:"x30",19:"x29",23:"x03",27:"x23",31:"x24"}
 def tone(im):
     """a dark field in the picture's own colour, white text stays readable on it"""
     p=im.resize((12,12)).crop((0,1,12,6)).resize((1,1)).getpixel((0,0)); h,l,s=colorsys.rgb_to_hls(*[x/255 for x in p]); return "#%02x%02x%02x"%tuple(round(255*x) for x in colorsys.hls_to_rgb(h,.235,min(.62,max(.38,s*1.25))))

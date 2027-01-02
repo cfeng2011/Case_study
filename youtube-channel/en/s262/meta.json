@@ -1,0 +1,22 @@
+{
+ "title": "A hole through a moon of cheese 🧀🕳️ Who gets to the middle first? #physics #math",
+ "description": "A moon made of cheese has a hole right through it. You jump in at the top. Your friend starts halfway down. Who gets to the middle first?\n\nIt's an exact tie!\n\nInside a ball that is the same all the way through, the pull grows with your distance from the middle. Halfway down it's only half as strong. So your friend has half the way to go, but at every moment falls at exactly half your speed.\n\nThat works from anywhere in the hole: the time is always the same. For a ball of cheddar it's about 48 minutes, no matter how big the ball is.\n\nCheck it yourself (Python):\n\nimport math\ndensity = 1060                     # cheddar: about 37% water, 33% fat, 25% protein\nG = 6.674e-11\nprint(round(math.pi / 2 / math.sqrt(4 * math.pi * G * density / 3) / 60, 1))      # 48.1 minutes\n\nSmall print: no air in the hole, the moon doesn't spin, and the bubbles in the cheese are too small to matter. The speeds are for a ball as big as our real Moon (1,080 miles from the top to the middle). In the real Moon your friend would win by about a minute, because its crust is lighter than the rest.\n\nWhat's in cheddar: https://cdc-ccl.ca/en/node/780\n\nAnimation generated with code. Narration is an AI voice.\n\n#space #gravity #cheese #shorts",
+ "tags": [
+  "hole through the moon",
+  "hole through the earth",
+  "moon made of cheese",
+  "gravity inside a planet",
+  "simple harmonic motion",
+  "who wins the race",
+  "physics puzzle",
+  "gravity",
+  "free fall",
+  "what if",
+  "gut vs math",
+  "3d animation",
+  "puzzle",
+  "cheese",
+  "shorts"
+ ],
+ "chapters": {}
+}
