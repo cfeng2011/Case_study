@@ -304,3 +304,12 @@ All paths below `en/`. Folder names: `qNN` quiz, `epNN` single topic, `sNN` Shor
 
 ## Archive
 The channel was planned in Chinese first (25 Dec 2026). Those scripts and drafts are in `ep01` to `ep07`, the topic checks in `verify_topics.py`, the market research in `RESEARCH.md`. They are not published. `tts.py` used ElevenLabs and is no longer used.
+
+## A new Short, step by step (since 2 January 2027)
+
+1. `en/sNNN/script.json` (sections q, a, w, x), record: `bash record.sh 1.08 sNNN`. Then `scene.py` (Blender) and `render.py` (titles, captions, sounds), and the big words of the first second in `en/b3/hooks.py`.
+2. Test pictures: `cd en; python3 sNNN/render.py frames T1,T2,... 480`. Look at every beat before it goes into the queue.
+3. `en/sNNN/spec.py` holds everything around the video (title, description with sources, tags, card, spoken line for the day before, bonus question, Chinese text, ten translated titles): `python3 newshort.py en/sNNN/spec.py`.
+4. One still without the answer goes to `$S/next/sNNN.jpg` (for the card at the end of the Short before it).
+5. `ADD="add:sNNN" bash setjan.sh <the 30 names for 2 to 31 January>` sets the order, records the spoken line, rebuilds the queue, the cards and the bonus questions, and listens to the recordings.
+6. When it is rendered: contact sheet, `check.sh`, `listen.py`, then `publish.py upload sNNN <day>T14:00:00Z`.
