@@ -7,7 +7,7 @@ R1,R2,RE=1.15,1.52,.50; X1,X2=-2.02,1.80; ZN=1.62; ZP=.86
 def rb(ra): return (R1**3+R2**3-ra**3)**(1/3)      # the air stays the same: what one loses, the other one gets
 def build():
     global A,B,fa,fb,app,hnd,dots,fr,C,fc,bub,fm,bubf,cheek
-    room(wall=7.,bg="#6FA0E8",wtex="wall",frames=False); lights(2600,820,size=5); board(13.,8.)
+    room(wall=7.,bg="#6FA0E8",wtex="wall",frames=False); box("wall",(0,7.2,17.6),(48,.4,14),mat("wall"),0,uvs=.14); lights(2600,820,size=5); board(13.,8.)
     br=mat("brass","#E0A93F",.25,metal=.9); gl=mat("pipe","#DDF3FF",.05,spec=.9,coat=1.,alpha=.30); wd=mat("walr",rough=.45,tex="walnut",rep=(.35,1.),coat=.3)
     a=[(X1,0,ZN+.05),(X1,0,ZP+.35)]+[(X1+.35-.35*math.cos(u),0,ZP+.35-.35*math.sin(u)) for u in np.linspace(.1,math.pi/2,8)]; b=[(X2-.35+.35*math.sin(u),0,ZP+.35-.35*math.cos(u)) for u in np.linspace(0,math.pi/2-.1,8)]+[(X2,0,ZP+.35),(X2,0,ZN+.05)]; P=a+[(x,0,ZP) for x in np.linspace(X1+.5,X2-.5,14)]+b
     app=[mesh("pipe",*tube(P,.16,20),gl)]+[lathe("nz",[(.13,ZN-.22),(.20,ZN-.22),(.20,ZN+.02),(.13,ZN+.02)],br,30) for _ in range(2)]; app[1].location.x=X1; app[2].location.x=X2

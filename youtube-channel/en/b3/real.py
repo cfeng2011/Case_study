@@ -3,7 +3,7 @@ A Short is a class with BEATS (name: section, phrase, offset), draw(c,t) for its
 Environment: WORK (big files), BL (python with bpy)"""
 import sys,os,json,subprocess,math,time,types
 EN=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path[:0]=[EN,EN+"/sim"]
-import enlib,lib; from show import *
+import enlib,lib; from show import *; import nextup
 FPS=30; WD=os.environ.get("WORK","/tmp/claude-0/s/791909806012/scratchpad/work"); BLP=os.environ.get("BL","/tmp/claude-0/s/791909806012/scratchpad/bl/bin/python")
 def vivid(sat,con):
     """color filter: Blender's AgX pictures are a little pale; more color and contrast (sat 1, con 1 = unchanged)"""
@@ -49,12 +49,23 @@ class Real(Show):
         return t
     def follow(s,c,t):
         left=(len(s.F)-(int(t*FPS+1e-6)-sum(1 for f in range(int(s.total*FPS)) if f<=t*FPS and any(a<=f/FPS<b for a,b in s.holes))))/FPS; u=2.3-left
-        if abs(s.FY)<80 and s.caps: u=min(u,t-s.caps[-1][1]-.03)      # at the height of the captions: wait for the last one to go
+        N=nextup.after(s.name)
+        if (abs(s.FY)<80 or N and not s.cutend()) and s.caps: u=min(u,t-s.caps[-1][1]-.03)      # at the height of the captions: wait for the last one to go
         g=pop(u,0,.3) if u>0 else 0
         if g<=0 or not s.FOLLOW: return
+        if N: return s.nextcard(c,g,*N,1345 if s.cutend() else 1478)
         A=[(p,j%2) for j,p in enumerate(s.FOLLOW.split("*")) if p]; f=50; w=sum(tw(p,f) for p,_ in A); c.save(); c.translate(540,s.CAPY+s.FY); c.scale(g,g); rr(c,-w/2-34,-44,w+68,84,42,"#0B142B",.82); X=-w/2
         for p,h in A: text(c,p,X,17,f,YEL if h else "#FFFFFF",1,800,"l"); X+=tw(p,f)
         c.restore()
+    def cutend(s): return bool(s.holes) and s.holes[-1][1]>=s.total-1e-6
+    def nextcard(s,c,g,pic,L,y):
+        """picture and question of the next puzzle, above the place where YouTube writes the title"""
+        W,H=930,196; f=min(54,*[fit(q,54,800,W-H-52) for q in L]); c.save(); c.translate(540,y); c.scale(g,g); R=skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-W/2,-H/2,W,H),40,40); c.drawRRect(R,P("#0B142B",.94)); c.drawRRect(R,P(YEL,1,7)); q=skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-W/2+12,-H/2+12,H-24,H-24),30,30); c.save(); c.clipRRect(q,True)
+        if pic:
+            if pic not in s._im: s._im[pic]=skia.Image.MakeFromEncoded(skia.Data.MakeWithCopy(open(pic,"rb").read()))
+            c.drawImageRect(s._im[pic],q.rect(),skia.SamplingOptions(skia.CubicResampler.Mitchell()),skia.Paint(ColorFilter=vivid(1.25,1.05)))
+        else: c.drawRRect(q,P("#2F4FB0")); [(c.drawCircle(-W/2+H/2+(j-1)*52,0,24,P(k)),text(c,str(j+1),-W/2+H/2+(j-1)*52,13,36,"#0B142B",1,800,"c")) for j,k in enumerate(("#8FD0FF","#FFC93C","#FF9AD5"))]
+        c.restore(); X=-W/2+H+14; [text(c,q_,X,(-6,54)[j]+f*.10,f,"#FFFFFF",1,800,"l") for j,q_ in enumerate(L)]; w=tw("NEXT",34)+36; rr(c,X,-H/2-22,w,46,23,YEL); text(c,"NEXT",X+18,-H/2+13,34,"#0B142B",1,800,"l"); c.restore()
     SUB="Guessed right?"; SUBT=""; SUBD=.35; BY=0; TY=372      # the button after the answer (SUBT: the beat at which the answer is out, SUBD seconds later), at the height of the timer or at BY; SUB="" for none
     def afterq(s,t):
         """the time in the finished Short, after the cuts"""
@@ -65,7 +76,11 @@ class Real(Show):
         t,t0=s.afterq(t),s.afterq(s.b[s.SUBT]+s.SUBD if s.SUBT else s.go+1.25); g=pop(t,t0,.3)*(1-sm(t,t0+2.85,.2))
         if g<=0 or not s.SUB: return
         f=44; w0=tw(s.SUB,f); w1=tw("Subscribe",f-2)+56; w=w0+w1+74; c.save(); c.translate(540,(s.BY or s.TY)+6); c.scale(g,g); rr(c,-w/2,-47,w,94,47,"#0B142B",.88); text(c,s.SUB,-w/2+34,15,f,"#FFFFFF",1,800,"l"); k=1+.10*math.sin(math.pi*min(1,max(0,(t-t0-.85)/.35))); c.translate(w/2-15-w1/2,0); c.scale(k,k); rr(c,-w1/2,-33,w1,66,33,"#E5122B"); text(c,"Subscribe",0,15,f-2,"#FFFFFF",1,800,"c"); c.restore()
-    def extra_sound(s): return s.sounds()
+    def extra_sound(s): return s.sounds()+s.cardsound()
+    def cardsound(s):
+        """two quiet notes when the card with the next puzzle comes"""
+        if not nextup.after(s.name) or not s.caps: return []
+        t=s.holes[-1][0]-2.3 if s.cutend() else max(s.total-2.3,s.caps[-1][1]+.03); return [(t+.03,"mar",note(7),.26,0.),(t+.15,"mar",note(9),.26,0.)]
     # ---- pictures from Blender
     def beats(s): os.makedirs(s.out,exist_ok=True); json.dump(s.b,open(s.out+"/beats.json","w"),indent=0); return s.out+"/beats.json"
     def blender(s,out,a,b,st=1,w=None,spp=None,jobs=1,keep=False):
