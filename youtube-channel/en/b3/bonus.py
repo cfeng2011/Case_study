@@ -7,6 +7,8 @@ B=dict(
       "Two rings, and they are linked! One is as long as the paper ring, the other one is twice as long. Try it, it takes two minutes."),
  s183=("Can you do it with THREE nails, so that it falls no matter which one you pull out? 🖼️"+T,
       "Yes! Call the whole path around the two nails P. Now wind: P, then around nail three, then P backward, then back around nail three. Pull out nail three, and P and P backward cancel. Pull out one of the others, and P was nothing to begin with. It works the same way for 4, 5 or 100 nails."),
+ s232=("Another rug is 4 feet wide and 9 feet long, and the room is 6 by 6 feet. Same trick, one staircase cut. How wide and how long is each step?"+T,
+      "2 feet wide and 3 feet long! The rug has to get 2 feet wider and 3 feet shorter, and that is exactly one step."),
  s231=("You hit the white ball straight into another ball of the same weight, head-on and without any spin. What does the white ball do right after the hit?"+T,
       "It stops dead! It gives almost all of its speed to the other ball, and that one rolls away instead."),
  s230=("A boat full of stones floats in a small pool. You throw the stones overboard, and they sink. Does the water in the pool go up or down?"+T,

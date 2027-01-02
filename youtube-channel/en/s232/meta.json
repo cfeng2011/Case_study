@@ -1,0 +1,22 @@
+{
+ "title": "This rug is too long and too narrow. How does one cut make it fit? ✂️ #puzzle #math",
+ "description": "This rug is too long for the room, and it's too narrow. You get just one cut. Can you make it fit perfectly?\n\nCut it like a staircase! Every step is 3 feet wide and 4 feet long. Slide one piece over by one step: the rug gets 4 feet shorter and 3 feet wider, and 9 by 16 feet becomes 12 by 12 feet.\n\nIt has to work with the area: 9 x 16 = 144 and 12 x 12 = 144. But equal areas are not enough for two pieces. The step cut makes a square only when the sides of the rug are in the ratio of two neighboring square numbers, like 9 and 16 (or 4 and 9, 16 and 25).\n\nSources: NRICH, University of Cambridge, \"Rectangle Dissection\" https://nrich.maths.org/6228 and the Wolfram Demonstrations Project, \"Dudeney's Step Dissection of a Rectangle to a Square\" https://demonstrations.wolfram.com/DudeneysStepDissectionOfARectangleToASquare/\n\nAnimation generated with code. Narration is an AI voice.\n\n#puzzle #math #geometry #shorts",
+ "tags": [
+  "rug puzzle",
+  "one cut puzzle",
+  "carpet puzzle",
+  "staircase cut",
+  "dissection puzzle",
+  "geometry",
+  "math puzzle",
+  "cutting puzzle",
+  "puzzle",
+  "brain teaser",
+  "gut vs math",
+  "3d animation",
+  "guess the answer",
+  "shorts",
+  "Dudeney"
+ ],
+ "chapters": {}
+}
