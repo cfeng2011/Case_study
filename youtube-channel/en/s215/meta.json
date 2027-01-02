@@ -1,0 +1,19 @@
+{
+ "title": "Can you fill this cup to the top? 🏆 The cup that punishes greed #physics",
+ "description": "This is the cup of Pythagoras, also called the greedy cup. Fill it halfway and you can drink. Want more? One drop too many, and it loses everything.\n\nThe trick is a bent tube in the middle. Up to the bend, the water just stands in the tube as high as in the cup. Once it gets over the bend, it falls down on the other side and pulls the rest along. That's a siphon, and it only stops when air gets in.\n\nCheck it yourself (Python):\n\nbend, hole, rim = 60, 5, 100                # mm above the bottom of the cup\ndef after_filling(to):\n    level = min(to, rim)\n    if level // (bend + 1):                 # over the bend: the siphon starts ...\n        level = hole                        # ... and only stops when air gets in\n    return level\nfor mm in (20, 40, 60, 61, 80, 100):\n    print(\"fill it to\", mm, \"mm, and\", after_filling(mm), \"mm stay in the cup\")\n\nYou can build one with a paper cup and a bendy straw.\n\nAnimation generated with code. Narration is an AI voice.\n\n#physics #puzzle #siphon #shorts",
+ "tags": [
+  "physics",
+  "puzzle",
+  "greedy cup",
+  "pythagorean cup",
+  "pythagoras cup",
+  "siphon",
+  "how it works",
+  "brain teaser",
+  "guess what happens",
+  "science",
+  "3d animation",
+  "shorts"
+ ],
+ "chapters": {}
+}
