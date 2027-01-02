@@ -7,6 +7,8 @@ B=dict(
       "Two rings, and they are linked! One is as long as the paper ring, the other one is twice as long. Try it, it takes two minutes."),
  s183=("Can you do it with THREE nails, so that it falls no matter which one you pull out? 🖼️"+T,
       "Yes! Call the whole path around the two nails P. Now wind: P, then around nail three, then P backward, then back around nail three. Pull out nail three, and P and P backward cancel. Pull out one of the others, and P was nothing to begin with. It works the same way for 4, 5 or 100 nails."),
+ s271=("On a donut Earth, how many colors would a map need so that neighbors never match?"+T,
+      "Seven! On our round Earth, four are always enough."),
  s270=("And which number would reach the Moon?"+T,
       "Number 63! It would be 257,000 miles tall. The Moon is about 239,000 miles away."),
  s269=("And at which angle should the ball come in?"+T,
