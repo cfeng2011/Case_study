@@ -305,6 +305,12 @@ All paths below `en/`. Folder names: `qNN` quiz, `epNN` single topic, `sNN` Shor
 ## Archive
 The channel was planned in Chinese first (25 Dec 2026). Those scripts and drafts are in `ep01` to `ep07`, the topic checks in `verify_topics.py`, the market research in `RESEARCH.md`. They are not published. `tts.py` used ElevenLabs and is no longer used.
 
+## Helpers from the newest Shorts (2 January 2027)
+- `en/b3/giants.py`: `Eyes(group, matrix, gap, mouth, wide)` puts a face on anything (`.pose(look, oh, closed, on, sad)`), `group/vis`, `number()`, `fused()` (one skin over several balls), `statue()`, `empire()`, `mug()`, `doorframe()`, `Ground`, `Sky`; `en/b3/logtex.py` makes their textures
+- **Cutting a body open**: Blender's "EXACT" boolean solver sometimes returns an empty mesh when a second cut follows a first one → use `solver="MANIFOLD"` and give the materials by position afterwards (`s272 carve()`); thin canals and ears look cleaner as their own surfaces (half pipe, cut face as one polygon, half shell) than as booleans (`s272 ear()`, `sec()`, `smoothed()`)
+- `s271`: `frame(p,n,f)`, `put_on(friend,…)` (stand on any surface in any direction), `cam(at,to,wide,roll)`, `skin()/grid()` (Earth on a donut), `lava()`, morph ball → donut `shape(t)`
+- `s272`: `way()/plug()` (water that runs through a canal and falls out in a curve), `mirror()` (doctor's head mirror and stethoscope), `jet_()`, `swab_()`, head that tips with everything in it (`rho(t)`, `onebox.tilt`)
+
 ## A new Short, step by step (since 2 January 2027)
 
 1. `en/sNNN/script.json` (sections q, a, w, x), record: `bash record.sh 1.08 sNNN`. Then `scene.py` (Blender) and `render.py` (titles, captions, sounds), and the big words of the first second in `en/b3/hooks.py`.

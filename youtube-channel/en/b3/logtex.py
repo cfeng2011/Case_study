@@ -1,6 +1,6 @@
 """The ground for a zoom over many powers of ten, as one picture in polar-log form: across = the angle around the middle, up = log10 of the distance in metres (-3 … 7).
 Zooming by any factor only shifts the picture up or down (Mapping node), and every scale has the same sharpness. From the middle outwards: a table, a terrace, a lawn, a city, coast and fields, the Earth.
-python3 b3/logtex.py   makes tex/logland.png"""
+python3 b3/logtex.py   makes tex/logland.png and tex/esb.png"""
 import os,math,numpy as np
 from PIL import Image
 D0,D1=-3.,7.; W=3072; H=int(round((D1-D0)*math.log(10)/(math.tau/W))); TEX=os.path.dirname(os.path.abspath(__file__))+"/tex/"
@@ -41,7 +41,15 @@ def rows(j0,j1):
     w=fbm(X/9e4+.35*fbm(X/2e5,Y/2e5,61,3)*6,Y/5.2e4,62,6); k=ss(.56,.70,w)*ss(3.2e4,1.2e5,r)*.92; o=mixc(o,np.ones(3,np.float32),k.astype(np.float32))      # clouds
     return (np.clip(o,0,1)*255+.5).astype(np.uint8)
 def one(j): return rows(j,min(H,j+256))
+def esb(n=512):
+    """the front of the Empire State Building: two columns of windows, four storeys, repeats in both directions -> tex/esb.png"""
+    import skia; c=(q:=skia.Surface(n,n)).getCanvas(); c.clear(skia.Color(0xF3,0xE6,0xCB)); w=n/2; R=lambda x,y,b,h,col:c.drawRect(skia.Rect.MakeXYWH(x,y,b,h),skia.Paint(Color=skia.Color(*[int(col[i:i+2],16) for i in(1,3,5)]),AntiAlias=True))
+    for i in range(2):
+        R(i*w+.24*w,0,.52*w,n,"#B9C2D0")
+        for j in range(4): R(i*w+.28*w,j*n/4+.03*n,.44*w,.155*n,"#46648F"); R(i*w+.28*w,j*n/4+.03*n,.44*w,.05*n,"#6C8FBF")
+    q.makeImageSnapshot().save(TEX+"esb.png",skia.kPNG); print("esb.png")
 if __name__=="__main__":
+    esb()
     from multiprocessing import Pool
     with Pool(2) as p: I=np.concatenate(p.map(one,range(0,H,256),chunksize=2))
     Image.fromarray(I).save(TEX+"logland.png",compress_level=3); print("logland.png",I.shape,os.path.getsize(TEX+"logland.png")//2**20,"MB")

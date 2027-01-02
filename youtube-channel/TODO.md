@@ -10,7 +10,7 @@ Why: the linked bagel (s76, a cut in 3D) is the only Short that grew on after it
 | long film, 17:00 | |
 |---|---|
 | 3 Jan | **x27** one cut through a bagel (uploaded on 2 January with this day, https://youtu.be/INcf9Hl_pBw) |
-| 7 Jan | **x01** 12 cutting puzzles |
+| 7 Jan | **x01** 12 cutting puzzles: on YouTube since 2 January (https://youtu.be/vVqbWQMXIjk); q03 has lost its date; `assets x01 list,captions` still to do |
 | 11 Jan | **x28** how does the lead get inside a pencil? 10 secrets (one single object: such films have millions of views on small channels, RESEARCH.md). When it is on YouTube with this day: `hold ep04` |
 | 15 Jan | **x30** why is the hook on a tape measure loose? 11 secrets of everyday things (the strongest topics: tape measure, zip tie, lock, toothpaste …; written 2 January, only rendering is missing). Until it is uploaded, x03 keeps this day |
 | 19 Jan | **x29** why does your windshield have black dots? 11 car secrets (one single object again; car questions are the strongest topic of the market check, RESEARCH.md) |
@@ -40,7 +40,7 @@ February: 1 s235 60 W and 100 W bulb in series: which one is brighter · 2 s254 
 - First comments (`comment.txt`) are ready for all long films up to 27 January
 - all long films get the Shorts' stronger colours since 2 January (`wide.py` plate): x01/p12 was put together before that, so run `film.py part p12` once more before `join`
 - **disk**: a long film needs about 4 GB of pictures (`WORK/x01` …); when a film is on YouTube delete its `plates` (keep `stills` and the mp4). `queue8.sh` stops below 2.5 GB. Can also go: `WORK/q06`, `WORK/q07`, after 3 January `WORK/x03`; `dl/etopo*` (4 GB, public data for the map films) can be downloaded again
-- x01 rendered, checked and uploaded before 7 January, x28 before 11 January, x30 before 15 January, x29 before 19 January, x23 before 27 January (17:00); captions first with `python3 captions.py NAME`; each needs `assets NAME thumb,list,captions` (about 500 units)
+- x01 is done; x28 before 11 January, x30 before 15 January, x29 before 19 January, x23 before 27 January (17:00); captions first with `python3 captions.py NAME`; each needs `assets NAME thumb,list,captions` (about 500 units)
 
 ## First comment + playlist, twelve minutes after the film goes public (reminders are set; they move with the films)
 x27 3 Jan (set) · x01 7 Jan · x28 11 Jan · x30 15 Jan · x29 19 Jan · x03 23 Jan · x23 27 Jan · x24 31 Jan · x02 4 Feb · x25 8 Feb · x26 12 Feb
