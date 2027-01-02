@@ -23,7 +23,7 @@ class S201(Real):
                 a=math.radians(90+90*q); s.arrow(c,x,y,x+L*k*math.cos(a),y+L*k*math.sin(a),mix(RD,GR,q) if False else (GR if q>.5 else RD),min(1,k)*g,34)
         k=pop(t,s.axis+.1,.3)*(1-sm(t,s.years+1.75,.2))
         if k>0 and t>s.earth:
-            w=max(0.,t-(s.axis-.05))/(s.years+1.3-s.axis+.05); w=min(1.,w-.10*(1-math.exp(-w/.10))*(1-min(1,w))); x,y=A("rc"); s.tagp(c,f"{int(round(260*w))*100:,} years",540,y-104,72,YEL,k)
+            w=max(0.,t-(s.axis-.05))/(s.years+1.3-s.axis+.05); w=min(1.,w-.10*(1-math.exp(-w/.10))*(1-min(1,w))); x,y=A("rc"); s.tagp(c,f"{int(round(260*w))*100:,} years",540 if s.W<1081 else x,y-104,72,YEL,k)
     def sounds(s):
         rng=np.random.default_rng(3); o=[(.22,"clack",620.,.5,0.),(.24,"wood",230.,.6,0.),(.55,"clack",800.,.22,0.),(s.hook,"mar",note(4),.4,0.)]; o+=[(s.spin+d+.10,"soft",2400.,.35,0.) for d in(0.,.34,.68)]
         o+=[(s.spin+.3+.055*i,"tick",2400.+60*(i%3),.10,0.) for i in range(int((s.go-s.spin-.3)/.055))]+[(s.go+.05*i,"tick",2400.+60*(i%3),.09,0.) for i in range(int((s.wo-.35-s.go)/.05))]; o+=[(s.go+.02,"clack",1100.,.4,.2)]+[(s.go+.5+.52*i,"mar",note((0,2,4,7,9,7,4,2)[i%8]+2),.25,.5*math.cos(i*.7)) for i in range(8)]

@@ -3,9 +3,9 @@ import sys,os; D_=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,
 from places import *
 import pets
 B_=json.load(open(os.environ["BEATS"])) if "BEATS" in os.environ else {}; Q=lambda k,d=0.: B_.get(k,d); BIG=1e9
-HOW=Q("how",1.9); GO=Q("go",8.); EV=Q("every",10.); TW=Q("two",13.); FO=Q("four",15.5); SE=Q("seven2",17.); SH=Q("ship",19.)-.32; EN=Q("enough",23.)
+HOW=Q("how",1.9); GO=Q("go",8.); EV=Q("every",10.); TW=Q("two",13.); FO=Q("four",15.5); SE=Q("seven2",17.); SH=Q("ship",19.)-.32; EN=Q("enough",23.); MO=Q("more",1e9)-.28      # film: back to the mouse, three more turns
 XL,XR=-1.92,2.05; ZB=6.35; RB=.50; RR=.085; CZ=2.25; SZ=1.55; RI=1.95      # car's rope, swing's rope, beam, rope, height of the wheels, of the seat, from the seat to the ring
-SLIP=.22; RES=HOW-.28
+SLIP=.22; RES=HOW-.28; TH="THUMB" in os.environ      # TH: picture for the film's thumbnail, car and mouse bigger
 NS=260
 def turns(t):
     """how many full turns are around the beam"""
@@ -15,7 +15,7 @@ def turns(t):
     if t<TW-.15: k=(t-EV+.05); return 7-7*sm(t,EV-.05,.30)+sm(t,Q("stronger",EV+1.)-.30,.3)+0.
     if t<FO-.15: return 1+sm(t,TW-.15,.35)
     if t<SE-.15: return 2+2*sm(t,FO-.15,.35)
-    return 4+3*sm(t,SE-.15,.45)
+    return 4+3*sm(t,SE-.15,.45)+(sum(sm(t,MO+.60+.55*i,.3) for i in range(3)) if t>MO else 0.)
 def build():
     global rope,cr,swing,fr,cats,mice,hand,A_,B_s,shp,rope2,sailor,bol,fist2,strs,waves,stO
     desert(); a0=set(bpy.data.objects); wd=mat("walr",rough=.5,tex="walnut",rep=(.35,1.),coat=.25)
@@ -43,7 +43,7 @@ def who(t):
     if t<SE-.20: return "cat",FO-.20
     return "mouse",SE-.20
 def pose(t):
-    h=t>=SH; [show(o,not h) for o in A_]; [show(o,h) for o in stO]; [show(o,not h) for o in cr.children]; X=200.
+    h=SH<=t<MO; [show(o,not h) for o in A_]; [show(o,h) for o in stO]; [show(o,not h) for o in cr.children]; X=200.
     # the slip at the start: the car falls, the mouse flies up
     u=t-SLIP; d=0.
     if u>0: d=min(CZ,8.5*u*u) if t<RES else CZ*(1-sm(t,RES,.42))
@@ -54,6 +54,7 @@ def pose(t):
     z=CZ-d+bc; cr.location=(XL+.10,RB+.05 if d<CZ-.01 else RB,z+wob*.5); cr.rotation_euler=(0,(.10*math.sin(22*u)*math.exp(-3*(u-hit)) if t<RES and u>hit else .02*math.sin(1.3*t)),.05*math.sin(.9*t))
     zs=SZ+d+.02*math.sin(1.9*t)-wob*.5; sx=XR+.05*math.sin(1.5*t); swing.location=(sx,-RB-.08,zs); [show(o,not h) for o in swing.children]
     n=turns(t)
+    if TH: z+=.95; zs+=1.05; swing.location.z=zs
     if not h:
         P=coil(t,n,z+1.86,zs+RI+.10); move(rope,tube(P,RR,8)[0])
         for i,s_ in enumerate(strs): e=(-1,1)[i]; move(s_,tube([(sx+e*.80,-RB-.08,zs),(sx+e*.44,-RB-.08,zs+RI*.5),(sx,-RB-.08,zs+RI-.10)],.04,8)[0])
@@ -68,6 +69,11 @@ def pose(t):
     hn=max(sm(t,RES+.05,.30)*(1-sm(t,GO+.78,.30)),sm(t,EV+.02,.30)*(1-sm(t,TW-.35,.25))); hand.pose((sx+.05+(1-hn)*4.2,-RB-.10,zs+RI+.95),0.,hn>.01 and not h,flip=-1)
     if not h: camera((.45*math.sin(.33*t),-17.,4.7),(.05,0,3.62),lerp(8.15,7.9,sm(t,GO,1.5)))
     else: harbor(t,X)
+    if TH:
+        cr.scale=(1.35,)*3; cr.location.z=z+1.86*(1-1.35); cr.location.x=XL+.135; swing.children[0].scale=(1.55,1.4,1.3)
+        for m in mice: m.scale=(5.0,)*3; m.location.z-=.02
+        for i,s_ in enumerate(strs): e=(-1,1)[i]; move(s_,tube([(sx+e*1.24,-RB-.08,zs),(sx+e*.66,-RB-.08,zs+RI*.5),(sx,-RB-.08,zs+RI-.10)],.05,8)[0])
+        camera((.9,-17.,4.9),(.02,0,4.80),6.05)
     anchor("car",(XL+.10,-.2,z-.05)); anchor("sw",(sx,-.6,zs-.10)); anchor("beam",(0,-RB,ZB+RB)); [anchor("c%d"%i,(XL+(XR-XL)*(i+.75)/7.5,-RB,ZB+RB)) for i in range(7)]; anchor("bol",(X-.55,-.6,1.6))
 def pop_(t,t0):
     u=(t-t0)/.34; return 0.01 if u<=0 else 1. if u>=1 else max(.01,1+2.2*(u-1)**3+1.2*(u-1)**2)

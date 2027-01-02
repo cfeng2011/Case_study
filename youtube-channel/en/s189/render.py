@@ -16,7 +16,7 @@ class S189(Real):
         if t>s.nothing-.1 and t<s.go: x,y=A("h"); g=pop(t,s.nothing,.3)*(1-sm(t,s.what-.25,.2)); s.tagp(c,"nothing touches it",540,y-262,54,"#FFFFFF",g)
         if "z0" in s._A:
             for k,(n,b,r,z,col) in enumerate((("fastest",s.ways,"stable",s.sta1,"#35D07F"),("slowest",s.ways+.2,"stable",s.sta2,"#35D07F"),("middle",s.ways+.4,"flips!",s.tips,"#FF5A4D"))):
-                x,y=A("z%d"%k); q=1-sm(t,s.tryit-.35,.15); s.tagp(c,n,205,y-38,54,"#FFFFFF",pop(t,b,.3)*q); s.tagp(c,r,205,y+48,54,col,pop(t,z,.3)*q)
+                x,y=A("z%d"%k); X=205 if s.W<1081 else x+390; q=1-sm(t,s.tryit-.35,.15); s.tagp(c,n,X,y-38,54,"#FFFFFF",pop(t,b,.3)*q); s.tagp(c,r,X,y+48,54,col,pop(t,z,.3)*q)
     def sounds(s):
         f=[s.go+.37+s.PER*i for i in range(4)]; o=[(.15+.42*j,"soft",523.,.10,.5*(-1)**j) for j in range(5)]+[(s.lets+.10,"soft",392.,.35,0.)]
         o+=[(s.nothing+.75,"bell",note(2),.35,0.),(s.nothing+1.0,"bell",note(0),.25,0.)]

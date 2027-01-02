@@ -36,8 +36,8 @@ class Wide:
     LOW=0
     def lines(s,c,L,y,sz,a=1.,z=1.):
         G=[]; R=[]; L=[p.replace(" ...","...") for p in L]      # three dots never stand alone
-        for p in L: G[-1:]=[G[-1]+" "+p] if G and p.lstrip("*")[0] not in "=+" and G[-1].rstrip("*")[-1] not in ":!." and not(p.lstrip("*")[0].isupper() and len(plain(p).split())>1) else [*G[-1:],p]      # one sentence, broken again
-        for p in G: k=max(tw(plain(w),sz) for w in p.split()); q=min(sz,sz*s.MX/k); R+=[(r,q) for r in s.breaks(p,q)]
+        for p in L: G[-1:]=[G[-1]+" "+p] if G and p.lstrip("*")[0] not in "=+" and G[-1].rstrip("*")[-1] not in ":!." and not(p.lstrip("*")[0].isupper() and len(plain(p).split())>1) else [*G[-1:],p]      # one sentence, broken again; ~ is a space that is never broken
+        for p in G: k=max(tw(plain(w),sz) for w in p.split()); q=min(sz,sz*s.MX/k); R+=[(r.replace("~"," "),q) for r in s.breaks(p,q)]
         if a>0:
             c.save(); c.translate(s.X0,y); c.scale(.9+.1*min(1,z),.9+.1*min(1,z)); Y=0
             for r,q in R:
@@ -55,7 +55,7 @@ class Wide:
         g=pop(t,.12,.35); 
         if g<=0: return
         c.save(); c.translate(58,60); c.scale(g,g); w=tw("PUZZLE",50); text(c,"PUZZLE",0,52,50,"#FFFFFF",1,800,"l",out=9); text(c,str(s.NR),w+18,58,84,YEL,1,800,"l",out=11); w+=18+tw(str(s.NR),84)+22; f=34; q=tw(s.LEVEL,f)+44; rr(c,w,12,q,54,27,LV[s.LEVEL]); text(c,s.LEVEL,w+22,51,f,"#10182E",1,800,"l"); c.restore()
-        n=s.OF; [c.drawCircle(64+j*42,160,8,P(YEL if j<s.NR else "#7F8DB5",1 if j<s.NR else .55)) for j in range(n)]
+        n=s.OF; d=min(42,504/n); [c.drawCircle(64+j*d,160,8,P(YEL if j<s.NR else "#7F8DB5",1 if j<s.NR else .55)) for j in range(n)]
     def clock(s,c,t):
         u=t-s.cd; T=s.THINK
         if not -.15<u<T: return

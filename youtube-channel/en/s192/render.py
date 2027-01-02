@@ -15,7 +15,7 @@ class S192(Real):
         for b,d,q,col in((s.fwd,1,"forward?","#8FD0FF"),(s.bwd,-1,"backward?",YEL)):
             k=e(t,b,.25)*g
             if k>0: s.arrow(c,x+d*45,y+62,x+d*(45+330*k),y+62,col,k,26)
-            if k>0 and W_: s.tagp(c,q,x+d*225,y+150,50,col,pop(t,b+.08,.25)*g)
+            if k>0 and W_: s.tagp(c,q,x+d*520,y+62,50,col,pop(t,b+.08,.25)*g)
         k=e(t,s.back_-.05,.3)*(1-sm(t,s.ride-.35,.15))
         if k>0: s.arrow(c,540+190,y+62,540+190-400*k,y+62,YEL,k,30)
         x,y=A("ped"); k=e(t,s.push,.25)*(1-sm(t,s.path_-.3,.15))

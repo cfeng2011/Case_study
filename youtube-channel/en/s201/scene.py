@@ -6,7 +6,7 @@ from bike import Fist,hoop,rod
 from onebox import globe
 from space import Astro
 B_=json.load(open(os.environ["BEATS"])) if "BEATS" in os.environ else {}; Q=lambda k,d=0.: B_.get(k,d); BIG=1e9
-GO=Q("go",7.4); SPN=Q("spin",3.)-.05; LET=Q("let",4.1); W0=Q("wo",11.5)-.28; TIP=Q("grav",12.8)-.05; BU=Q("but",15.)-.16; PU=Q("push",16.6)-.05; QU=Q("quart",17.6)-.05; SO=Q("so",19.)-.15; SI=Q("side",20.4)-.05; EX=Q("earth",23.)-.28; AX=Q("axis",25.)-.05; YE=Q("years",28.); EN=Q("total",32.)
+GO=Q("go",7.4); SPN=Q("spin",3.)-.05; LET=Q("let",4.1); W0=Q("wo",11.5)-.28; TIP=Q("grav",12.8)-.05; BU=Q("but",15.)-.16; PU=Q("push",16.6)-.05; QU=Q("quart",17.6)-.05; SO=Q("so",19.)-.15; SI=Q("side",20.4)-.05; EX=Q("earth",23.)-.28; AX=Q("axis",25.)-.05; YE=Q("years",28.); EN=Q("total",32.); NO=Q("north",1e9); TV=Q("twelve",1e9); VG=Q("vega",1e9); W12=12000/25772      # the last three: only in the film
 HZ=3.30; A_=1.02; EE=.80; R=1.36; PHI=math.radians(-34); OM=-math.tau/4.7; NU=-13.; G_=OM*NU; SX=400.; EC=np.array([SX,0.,3.75]); RE=1.72; TL=math.radians(23.4); ROD=2.75
 FP=240
 def pendulum(T=5.,c=2.3,th0=0.,v0=0.):
@@ -64,12 +64,13 @@ def dusk():
     for i in range(46): x,y=rg.uniform(-7,7),rg.uniform(-4.5,9); ball("fl",(x,y,.10),rg.uniform(.05,.10),pc[i%3],10,(1,1,.6)) if math.hypot(x,y)>1.2 else None
     return Bp
 def build():
-    global A,C_,bg,wh,sp,sg,st,hand,slap,fr,trail,rope,earth,rodg,ringt,cone,au,lampA,lampS,atmo
+    global nst,beam,A,C_,bg,wh,sp,sg,st,hand,slap,fr,trail,rope,earth,rodg,ringt,cone,au,lampA,lampS,atmo
     lo=lambda: set(bpy.context.scene.objects); k=lo(); party.RX=-.34; dusk(); lampA=[sun("sun",(.62,.62,-.62),3.6,5,"#FFCF9A"),area("fill",(-6,-10,7),(0,0,3),8,520,"#FFE3F0")]; wh,sp,sg,st=spokes(); hand=Fist("#FF8A1F"); slap=Glove("#FF8A1F"); hand.g.scale=slap.g.scale=(.86,)*3
     fr=[Friend("yellow",-1.52,-.05,6.47,.60,lean=-.15),Friend("pink",1.58,-.05,6.60,.60),Friend("mint",-2.30,-1.15,1.62,.70),Friend("blue",2.62,.9,1.50,.70,lean=-.2)]; [stump(*p) for p in((-2.30,-1.15,.95),(2.62,.9,.83))]; rope=mesh("rope",*tube([(0,0,HZ+.1+(5.5-HZ)*i/30) for i in range(31)],.050,10),mat("rope","#F3DEB0",.85)); knot=ring("knot",.37,.065,mat("rope"),30,10); knot.location=(0,0,5.74); knot.rotation_euler=(0,math.pi/2-.07,0)
     trail=mesh("trail",*tube([(0,0,i*.01) for i in range(120)],.045,8),mat("trail","#FFE25A",.6,emit=1.5,alpha=.85)); A=[o for o in lo()-k if o.parent is None]
     k=lo(); earth=globe(RE,mat("earthm",rough=.5,tex="earth",spec=.3,coat=.3,emit=.10),96); rm=mat("rodm","#FFC21F",.25,metal=.3,coat=.6,emit=.35); rodg=group("rodg",[mesh("rod",*tube([(0,0,-ROD+.25),(0,0,0),(0,0,ROD)],.065,16),rm),ball("tp",(0,0,ROD),.15,mat("rtip","#FF3B5C",.3,coat=.6,emit=.5),24),ball("bt",(0,0,-ROD+.25),.11,rm,20)]); atmo=ball("atmo",tuple(EC),RE*1.035,mat("atmo2","#4FA8FF",.9,emit=.7,alpha=.14),64); ringt=mesh("ringt",*tube([(0,0,i*.01) for i in range(140)],.05,10),mat("ringm","#FFE25A",.5,emit=1.8)); rr=ROD*math.sin(TL); rg0=ring("rg0",rr,.022,mat("rg0","#8FA6D8",.6,emit=.5,alpha=.6),90,8); rg0.location=tuple(EC+np.array([0,0,ROD*math.cos(TL)]))
     rg=np.random.default_rng(9); stm=mat("star","#FFFFFF",.5,emit=3.); [ball("star",(SX+rg.uniform(-24,24),30,rg.uniform(-16,27)),float(rg.choice([.03,.045,.07])),stm,8) for _ in range(230)]; au=[Astro("yellow",SX-2.50,-.6,2.12,.52,"#2E6BF0"),Astro("pink",SX+2.50,-.6,2.22,.52,"#FF7A1A")]; C_=[o for o in lo()-k if o.parent is None]
+    nst=[ball(n,(SX,0,8),.17,mat("nst%d"%i,c,.5,emit=6.),20) for i,(n,c) in enumerate((("pol","#FFF6D8"),("veg","#CFE4FF")))]; beam=mesh("beam",*tube(np.linspace((SX,0,6),(SX,0,7),6),.035,8),mat("beamm","#FFE25A",.6,emit=1.6,alpha=.7)); [show(o,False) for o in nst+[beam]]
     lampS=[sun("sun2",(.62,.78,-.35),4.2,4,"#FFF4E0"),area("sfill",(SX-7,-9,3),(SX,0,3),8,380,"#BFD6FF")]; bg=bpy.context.scene.world.node_tree.nodes["Background"]
 def stump(x,y,h):
     o=group("stump",[lathe("sb",[(0,0),(.82,0),(.66,.18),(.60,h-.05),(.56,h),(0,h)],mat("walr"),30),lathe("st",[(0,h),(.53,h),(.53,h+.02),(0,h+.02)],mat("cutw2","#E8C48E",.7),30),lathe("s1",[(.30,h+.021),(.34,h+.021),(.34,h+.03),(.30,h+.03)],mat("cutl","#B98A55",.8),30)]); o.location=(x,y,0); return o
@@ -121,8 +122,11 @@ def pose(t):
         else: z=sm(t,SI-.1,1.2); camera((0,-17.,lerp(3.5,6.2,z)),(0,0,lerp(3.05,3.35,z)),lerp(5.2,7.0,z))
         anchor("hook",(0,0,HZ+.02)); anchor("hub",tuple(M)); Mn=np.array([0,0,HZ])+e*(A_+EE); anchor("tip",tuple(Mn)); a=math.radians(phi/math.pi*180); g=np.array([math.sin(phi),-math.cos(phi),0.]); anchor("sd",tuple(M+g*1.45)); anchor("dn",tuple(M+np.array([0,0,-1.2]))); anchor("rt",tuple(M+np.array([R,0,0])))
     else:
-        u=max(0.,t-AX); w=u/(YE+1.3-AX); w=w-.10*(1-math.exp(-w/.10))*(1-min(1,w)); al=math.radians(-60)-math.tau*w; d=np.array([math.sin(TL)*math.cos(al),math.sin(TL)*math.sin(al),math.cos(TL)]); q=Vector(d).to_track_quat("Z","Y") if False else Vector((0,0,1)).rotation_difference(Vector(d)); M4=q.to_matrix().to_4x4(); earth.matrix_basis=Matrix.Translation(Vector(EC))@M4@Matrix.Rotation(math.tau*(t-EX)/1.9+2.2,4,"Z"); rodg.matrix_basis=Matrix.Translation(Vector(EC))@M4; show(earth,True)
+        u=max(0.,t-AX); w=u/(YE+1.3-AX); w=w-.10*(1-math.exp(-w/.10))*(1-min(1,w)); w=min(1.,w)+W12*sm(t,TV-.1,VG+.25-TV) if NO<1e8 else w; al=math.radians(-60)-math.tau*w; d=np.array([math.sin(TL)*math.cos(al),math.sin(TL)*math.sin(al),math.cos(TL)]); q=Vector(d).to_track_quat("Z","Y") if False else Vector((0,0,1)).rotation_difference(Vector(d)); M4=q.to_matrix().to_4x4(); earth.matrix_basis=Matrix.Translation(Vector(EC))@M4@Matrix.Rotation(math.tau*(t-EX)/1.9+2.2,4,"Z"); rodg.matrix_basis=Matrix.Translation(Vector(EC))@M4; show(earth,True)
         n=140; aa=np.linspace(math.radians(-60),max(al,math.radians(-60)-math.tau*.9995)-1e-3,n); rr=ROD*math.sin(TL); P=np.stack([EC[0]+rr*np.cos(aa),EC[1]+rr*np.sin(aa),EC[2]+ROD*math.cos(TL)+0*aa],1); move(ringt,tube(P,.05,10)[0]); show(ringt,w>.004)
+        if NO<1e8:
+            for i,(o,a_) in enumerate(zip(nst,(0.,W12))): b=math.radians(-60)-math.tau*a_; v=np.array([math.sin(TL)*math.cos(b),math.sin(TL)*math.sin(b),math.cos(TL)]); q=EC+v*(4.35+.0*i); o.location=q; k=(1+.14*math.sin(5*t+i))*(1+.45*sm(t,(NO,VG)[i],.3)*(1-.6*sm(t,TV,.5)*(i==0)))*sm(t,(NO-.2,TV-.2)[i],.4); o.scale=(k,k,k); show(o,k>.02); anchor(("pol","veg")[i],tuple(q))
+            g=sm(t,NO-.1,.5)*(1-sm(t,TV-.1,.3))+sm(t,VG+.1,.35); move(beam,tube(np.linspace(EC+d*ROD,EC+d*(ROD+max(.01,(4.35-.35-ROD)*g)),6),.035,8)[0]); show(beam,g>.02)
         for i,a in enumerate(au): a.pose(t,a.f.see((SX,0,6.),4.),1.,0.,[EX+1.1+.7*i,EX+3.4+.5*i,EX+6.],on=True,wave=((1.,.1),(.1,1.))[i])
-        camera((SX+.4*math.sin(.4*(t-EX)),-17.,7.2),(SX,0,3.95),7.0); anchor("np",tuple(EC+d*(ROD+.2))); anchor("rc",tuple(EC+np.array([0,0,ROD*math.cos(TL)+.25])))
+        z=sm(t,NO-.5,1.2) if NO<1e8 else 0.; camera((SX+.4*math.sin(.4*(t-EX)),-17.,lerp(7.2,6.2,z)),(SX,0,lerp(3.95,5.0,z)),lerp(7.0,8.4,z)); anchor("np",tuple(EC+d*(ROD+.2))); anchor("rc",tuple(EC+np.array([0,0,ROD*math.cos(TL)+.25])))
 if __name__=="__main__": build(); run(pose)

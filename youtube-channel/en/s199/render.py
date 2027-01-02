@@ -11,10 +11,10 @@ class S199(Real):
         T(["The *bottom*","of its wheels!"],185,124,s.bottom-.05,s.where-.4,1); T(["On the rail, a wheel","*stands still* ..."],185,106,s.where-.1,s.edge-.15); T(["... but its edge hangs","*below* the rail"],185,104,s.edge,s.down-.15); T(["Down there, it","swings *backward!*"],185,110,s.down,s.even-.4)
         T(["A bit of every train","goes the *wrong way!*"],185,104,s.even-.1,s.total+1)
         if t<s.go:
-            x,y=A("front"); k=e(t,s.going-.05,.3)*(1-sm(t,s.back-.1,.2)); q=12*math.sin(7*t)
-            if k>0: s.arrow(c,650+q,620,650+q+250*k,620,"#7CFFB0",k,34)
+            x,y=A("front"); k=e(t,s.going-.05,.3)*(1-sm(t,s.back-.1,.2)); q=12*math.sin(7*t); X,Y=(650,620) if s.W<1081 else (1560,190)
+            if k>0: s.arrow(c,X+q-(X>700)*125,Y,X+q+(250-(X>700)*125)*k,Y,"#7CFFB0",k,34)
             k=e(t,s.back-.05,.3)*(1-sm(t,s.go-.15,.15))
-            if k>0: s.arrow(c,650-q,620,650-q-250*k,620,RD,k,34); s.tagp(c,"?",772,622,66,YEL,min(1,pop(t,s.which,.3))*(1-sm(t,s.go-.15,.15)))
+            if k>0: s.arrow(c,X-q+(X>700)*125,Y,X-q-(250-(X>700)*125)*k,Y,RD,k,34); s.tagp(c,"?",X+122+(X>700)*85,Y+2,66,YEL,min(1,pop(t,s.which,.3))*(1-sm(t,s.go-.15,.15)))
         if s.go<=t<s.where-.28:
             k=e(t,s.go+.75,.3)
             for key in("b0","b1","b2"): x,y=A(key); q=8*math.sin(8*t); s.arrow(c,x+62-q,y+34,x+62-q-130*k,y+34,RD,k,22)

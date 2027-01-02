@@ -2,7 +2,7 @@
 import sys,os; D_=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D_+"/../b3")
 from bike import *
 B_=json.load(open(os.environ["BEATS"])) if "BEATS" in os.environ else {}; Q=lambda k,d=0.: B_.get(k,d)
-GO=Q("go",8.6); RIDE=Q("ride",11.8)-.22; PATH=Q("path_",14.6); BOT=Q("bottom",17.6); ROPE=Q("rope_",19.6); UP=Q("upper",26.)-.20; TRY=Q("tryit",24.); END=Q("total",29.)
+GO=Q("go",8.6); RIDE=Q("ride",11.8)-.22; PATH=Q("path_",14.6); BOT=Q("bottom",17.6); ROPE=Q("rope_",19.6); UP=Q("upper",26.)-.20; TRY=Q("tryit",24.); END=Q("total",29.); PB=Q("pull2",1e9)      # film: the upper pedal is pulled, too
 P0=math.radians(24); WB=Bike.R*Bike.G; YR=-.74; GX=2.95
 XB=.9      # where the bike is when the near pedal is at the bottom, in the riding part
 X1,X2,X3=XB-4.5,XB+2.45,XB-1.7
@@ -21,7 +21,7 @@ def bx(t):
         if t<a: return X1-3.3*(a-t)
         if t<ROPE+.35: return X1+(X2-X1)*ease(.5*(t-a)/(BOT+1.55-a)+.25*(1-math.cos(math.pi*min(1,(t-a)/(BOT+1.55-a))))) if t<BOT+1.55 else X2
         return X2+(X3-X2)*ease((t-ROPE-.35)/(TRY-.25-ROPE-.35))
-    return 0.
+    return -2.3*ease((t-PB)/1.7) if t>PB else 0.
 def p0(t): return P0 if t<RIDE else -XB/WB if t<UP else math.radians(180-26)
 TR=[]      # the dots on the path of the pedal
 def build():
@@ -52,6 +52,6 @@ def pose(t):
     if a: k=.50*(-2.6)*ease((t-GO-.10)/1.75) if t>GO else 0.; camera((k+.25*math.sin(.4*t),-17.,4.6),(k+.12,0,1.92),7.5)
     elif b:
         cx=XB-.70; f=sm(t,PATH-.5,1.3); k=lerp(x+.35,cx,f) if t<PATH+.8 else cx; camera((k,-17.,4.4),(k,0,2.15),lerp(7.9,10.1,sm(t,PATH-.2,1.)))
-    else: camera((.2*math.sin(t-UP),-17.,4.6),(.05,0,2.0),7.5)
+    else: k=.5*x; camera((k+.2*math.sin(t-UP),-17.,4.6),(k+.05,0,2.0),7.5)
     anchor("ped",tuple(P+np.array([0,-.3,0]))); anchor("bike",(x+.35,0,.1)); anchor("top",(x+.3,0,3.5)); anchor("gr",(x+.35,-1.8,0)); anchor("hand",tuple(h)); anchor("bot",(bike.ped(XB,-XB/WB)[0],-.6,bike.ped(XB,-XB/WB)[2]))
 if __name__=="__main__": build(); run(pose)
