@@ -1,0 +1,20 @@
+{
+ "title": "Bend dry spaghetti until it breaks: how many pieces do you get? 🍝",
+ "description": "Take a piece of dry spaghetti, hold it at both ends and bend it until it breaks. You'd expect two pieces. But you almost always get three or more. Try it, and tell me how many you got!\n\nWhat happens: when it snaps, both halves want to be straight again. The broken ends jump up, and that sends a wave running through each half. Where the wave is, the spaghetti is bent 43% more than just before the snap, and that was already its limit. So it breaks a second time. All of this takes less than a hundredth of a second.\n\nThe physicist Richard Feynman is said to have broken spaghetti for a whole evening without finding the reason. Basile Audoly and Sébastien Neukirch solved it in 2005, and won an Ig Nobel Prize for it in 2006.\n\nThe spaghetti in the video moves as in a computer simulation: an elastic rod that breaks where the bending gets too strong. Check the 43% yourself (Python):\n\n# one half of the spaghetti right after the snap: how strongly is it bent?\nn = 300\nbent = [1.0] * n                # 1 = just before the snap\nbent[0] = bent[1] = 0.0         # the broken end is free\nold = bent[:]\nfor step in range(300):\n    new = bent[:]\n    for i in range(2, n - 2):\n        force = bent[i-2] - 4*bent[i-1] + 6*bent[i] - 4*bent[i+1] + bent[i+2]\n        new[i] = 2*bent[i] - old[i] - 0.2 * force\n    old, bent = bent, new\nprint(round(max(bent), 2))      # 1.43 = bent 43% more than before\n\nSource: Audoly, Neukirch, Fragmentation of Rods by Cascading Cracks: Why Spaghetti Does Not Break in Half, Physical Review Letters 95, 095505 (2005)\n\nAnimation generated with code. Narration is an AI voice.\n\n#physics #spaghetti #brainteaser #shorts",
+ "tags": [
+  "spaghetti",
+  "why spaghetti never breaks in two",
+  "physics",
+  "kitchen science",
+  "brain teaser",
+  "puzzle",
+  "feynman spaghetti",
+  "try this at home",
+  "science experiment",
+  "everyday physics",
+  "slow motion",
+  "3d animation",
+  "shorts"
+ ],
+ "chapters": {}
+}

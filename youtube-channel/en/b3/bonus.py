@@ -7,6 +7,8 @@ B=dict(
       "Two rings, and they are linked! One is as long as the paper ring, the other one is twice as long. Try it, it takes two minutes."),
  s183=("Can you do it with THREE nails, so that it falls no matter which one you pull out? 🖼️"+T,
       "Yes! Call the whole path around the two nails P. Now wind: P, then around nail three, then P backward, then back around nail three. Pull out nail three, and P and P backward cancel. Pull out one of the others, and P was nothing to begin with. It works the same way for 4, 5 or 100 nails."),
+ s219=("Bonus question: is there a trick to make a spaghetti break into exactly 2 pieces? 🍝"+T,
+      "Yes: twist it first! In 2018, researchers at MIT twisted a spaghetti by almost a full turn and then bent it slowly, and it broke into exactly two. The twist unwinds faster than the bending wave, and takes away the energy for the second crack."),
  s203=("So, what do you get with TWO full turns of the blade? 🥯"+T,
       "Two pieces again. But this time they are wound around each other twice, not once. It's called Solomon's knot, and you can find it on Roman floors."),
  s184=("So how many holes do your pants have? 👖"+T,
