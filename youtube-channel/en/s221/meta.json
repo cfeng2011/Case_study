@@ -1,6 +1,20 @@
 {
  "title": "1 cut: 2 linked rings. What do you get with 2 cuts? 🥯 #math #puzzle",
- "description": "One cut, one full turn of the knife on the way around: a bagel falls into two linked rings. With two cuts, crossed like an X, you get four. And it's not a chain: every ring goes through all the other three.\n\nWhy: look at one slice of the bagel. The two cuts divide it into four quarters. While you go around once, the slice turns once, so every quarter comes back to itself: four rings. And on that trip any two of them wind around each other exactly once.\n\nCheck it yourself (Python):\n\nfrom math import gcd\nfor cuts in (1, 2, 3):\n    parts = 2 * cuts                  # pieces of one slice\n    for quarter_turns in range(1, 5):\n        shift = parts * quarter_turns / 4\n        if shift == int(shift):       # the cuts have to meet again\n            print(cuts, \"cuts,\", quarter_turns / 4, \"turns:\", gcd(parts, int(shift)), \"rings\")\n\nThe last line of every block is the full turn. Mathematicians call the result a torus link. If you try it, use a big bagel, and mind your fingers.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #bagel #topology #shorts",
- "tags": ["math", "math puzzle", "puzzle", "brain teaser", "guess the answer", "geometry", "riddle", "3d animation", "shorts", "bagel", "linked rings", "torus link", "topology"],
+ "description": "One cut, one full turn of the knife on the way around: a bagel falls into two linked rings. With two cuts, crossed like an X, you get four. And it's not a chain: every ring goes through all the other three.\n\nWhy: look at one slice of the bagel. The two cuts divide it into four quarters. While you go around once, the slice turns once, so every quarter comes back to itself: four rings. And on that trip any two of them wind around each other exactly once.\n\nCheck it yourself (Python):\n\nfrom math import gcd\nfor cuts in (1, 2, 3):\n    parts = 2 * cuts                  # pieces of one slice\n    for quarter_turns in range(1, 5):\n        shift = parts * quarter_turns / 4\n        if shift == int(shift):       # the cuts have to meet again\n            print(cuts, \"cuts,\", quarter_turns / 4, \"turns:\", gcd(parts, int(shift)), \"rings\")\n\nThe last line of every block is the full turn. Mathematicians call the result a torus link. If you try it, use a big bagel, and mind your fingers.\n\nThe idea of linked and knotted bagels comes from the mathematician and sculptor George Hart (\"Mathematically Correct Breakfast\", georgehart.com/bagel).\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #bagel #topology #shorts",
+ "tags": [
+  "math",
+  "math puzzle",
+  "puzzle",
+  "brain teaser",
+  "guess the answer",
+  "geometry",
+  "riddle",
+  "3d animation",
+  "shorts",
+  "bagel",
+  "linked rings",
+  "torus link",
+  "topology"
+ ],
  "chapters": {}
 }
