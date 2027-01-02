@@ -11,7 +11,7 @@ def vivid(sat,con):
     r,g,b=.2126,.7152,.0722; k=1-sat; M=[[k*r+sat,k*g,k*b],[k*r,k*g+sat,k*b],[k*r,k*g,k*b+sat]]; o=.5*(1-con); return skia.ColorFilters.Matrix([v for q in M for v in(*[x*con for x in q],0,o)]+[0,0,0,1,0])
 class Real(Show):
     SAT,CON=1.30,1.07
-    BEATS={}; HOLD={}; THINK=2.1; DISP=(); PW=810; SPP=4; JOBS=1; CAPY=1510; ASK=""; ASK_Y=250; NIGHT=None; PH=0; ENV={}; LG=(.10,.20); CUT=(); FOLLOW="A new puzzle *every day*"; FY=-128      # CUT: ((beat where something goes out, beat where it goes on or "end"),…)
+    BEATS={}; HOLD={}; THINK=2.1; DISP=(); PW=810; SPP=3; JOBS=1; CAPY=1510; ASK=""; ASK_Y=250; NIGHT=None; PH=0; ENV={}; LG=(.10,.20); CUT=(); FOLLOW="A new puzzle *every day*"; FY=-128      # CUT: ((beat where something goes out, beat where it goes on or "end"),…)
     def __init__(s,d):
         bad=[k for k in s.BEATS if hasattr(type(s),k)]; assert not bad,f"beat names that are methods already: {bad}"
         s.v=True; s.scene=d+"/scene.py"; s.R=[types.SimpleNamespace(disp=list(s.DISP))]; s.W,s.H=1080,1920; s.Z=4/3; lib.W,lib.H,lib.FPS=1080,1920,FPS; s.CHAP=False; s.LEAD,s.GAP=s.LG; s.PAUSE={"q":s.THINK+.15,**s.HOLD}; lib.Episode.__init__(s,d); s.roomfor(d); s.SFX=[]; s.UI=[]
