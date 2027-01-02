@@ -18,6 +18,7 @@ class Friend:
         for d in(-.42,.42):
             V,F=tube([(d*k+.27*k*math.cos(a),0,-.17*k*math.sin(a)) for a in np.linspace(0,math.pi,12)],.045*k,8); s.eyes.append((ball("eye",(0,0,0),.29*k,mat("eyew","#FFFFFF",.25,coat=.5)),ball("pup",(0,0,0),.165*k,mat("pupil","#0B1020",.2,coat=.6)),mesh("lid",V,F,mat("pupil")),d))
         s.m=mesh("mouth",*tube(s._mouth(1.),.05*k,8),mat("mouth","#5A1626",.4))
+        [show(o,False) for e in s.eyes for o in e[:3]]; show(s.m,False)      # the face lies at the origin until the first pose()
         if hat:
             br=ring("brim",1.1,.17,mat("wool","#FFFFFF",1.,sheen=.4)); br.location.z=.46; c=mat("cap"+CAPS[name],CAPS[name],.9,sheen=.3); g=group("capg",[lathe("cone",[(1.12,.42),(1.05,.66),(.86,1.0),(.62,1.35),(.38,1.72),(.16,2.1),(.02,2.28)],c),br,ball("pom",(0,0,2.36),.27,mat("wool"))]); g.parent=s.h; g.rotation_euler=(-.50,lean,0); g.scale=(k,k,k)
     def _mouth(s,mood):

@@ -1,0 +1,22 @@
+{
+ "title": "Head-on crash, 50 mph each: like a wall at 50 or at 100? 💥🚗 #puzzle #physics",
+ "description": "Two equal cars crash head-on, each at 50 miles an hour. Is that like hitting a wall at 50, or at 100? It feels like 50 + 50 = 100. But it's 50!\n\nLook at the middle. Both cars push equally hard, so nobody gets past this line. For each car it's just like a wall that doesn't move. It goes from 50 to zero, and it crumples up exactly as much. There are two wrecks instead of one, that's where the rest of the energy goes.\n\nHitting a wall at 100 is far worse: twice the speed means four times the energy for one single car.\n\nAnd if you hit an equal parked car at 50? Then both move on together at 25. That's like a wall at just 25!\n\nCheck it yourself (Python):\n\ndef like_a_wall_at(mine, other):      # two equal cars, they end up together\n    together = (mine - other) / 2     # the speed of both right after the crash\n    return mine - together\nprint(\"50 against 50:\", like_a_wall_at(50, 50))\nprint(\"50 against a parked car:\", like_a_wall_at(50, 0))\n\nThe MythBusters tried it with real cars in 2010: both wrecks looked just like the one that had hit a wall at 50. https://en.wikipedia.org/wiki/MythBusters_(2010_season)\n\nAnimation generated with code. Narration is an AI voice.\n\n#physics #car #crashtest #shorts",
+ "tags": [
+  "head-on collision",
+  "car crash physics",
+  "crash test",
+  "two cars crash",
+  "wall at 50 or 100",
+  "newton's third law",
+  "mythbusters",
+  "physics puzzle",
+  "car facts",
+  "gut vs math",
+  "3d animation",
+  "guess the answer",
+  "brain teaser",
+  "everyday physics",
+  "shorts"
+ ],
+ "chapters": {}
+}
