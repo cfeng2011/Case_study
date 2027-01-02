@@ -31,6 +31,9 @@ February: 1 s206 crust of a round loaf · 2 s200 boat on a bucket · 3 s95 brown
 - **The new channel page** (150): `publish.py banner en/brand/banner.png` (3D, "A new puzzle every day!"; the command has never been used: look at the page's settings afterwards), then `publish.py channel go` (new description and keywords in `en/channel.json`)
 - `publish.py assets q07 list` (50), and the closing sentence on own music and sounds for the public long films: `publish.py sync` q01 q02 q05 q06 q07 ep01 ep02 (350; may wait a day)
 
+## Page for the owner (private, Chinese): the programme of January with pictures, questions and answers
+- https://claude.ai/artifact/XZpBXBB3H7qdYJQde8PQVD (slug f7870978-df12-4f3a-ac89-67c19e80c920). Made by `S=… python3 page/make.py page/site NAME=VIDEOID …` (texts `page/zh.json`, order from `nextup.py`, films in `make.py`); publish again with `publish_files` (slug and base_version) when the order changes or new video numbers are known. February needs its own texts
+
 ## Before they go public
 - **s87 before 6 February: `sync`** (the description on YouTube shows \n instead of a new line; repaired here on 1 January; s103 and s104 get the right one with `replace`)
 - The older flat ones in the reserve (s65 s68 s62 s52) have new titles here; `publish.py sync NAME` (50 each) before they are ever used

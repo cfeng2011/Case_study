@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>一月谜题节目单</title>
+<meta name="claude:search" content="Gut vs Math 频道一月的节目单：每天一个谜题短片，每四天一部长片，配图、日期和中文题目。先猜，再点开看答案；可以一次打开全部答案，或跳到今天。像一本带图的谜题日历。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15090f);--ink:light-dark(#1d1216,#f6ecef);--wine:light-dark(#5d1030,#4a0d27);--sun:#ffc93c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"ZCOOL KuaiLe","PingFang SC",sans-serif;font-weight:400;margin:0;line-height:1.15;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
+header{background:var(--wine);color:#fff;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center}
+header img{display:block;width:100%;height:100%;object-fit:cover;max-height:420px}
+header div{padding:28px max(5vw,20px)}
+h1{font-size:clamp(38px,6vw,56px)}header p{margin:12px 0 20px;max-width:30em}
+button,.go{font:inherit;font-weight:600;min-height:44px;padding:8px 18px;border:0;border-radius:22px;background:var(--sun);color:#2a1500;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button+button{background:#ffffff26;color:#fff;margin-left:8px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+main{max-width:1240px;margin:auto;padding:20px 16px 48px;display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+article{background:var(--c);color:#fff;border-radius:18px;overflow:hidden;display:grid;grid-template-columns:38% minmax(0,1fr)}
+article>img{width:100%;height:100%;min-height:212px;object-fit:cover;display:block}
+article>div{padding:14px 16px 12px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+time{font-size:14px;opacity:.86}h2{font-size:21px}
+.f{grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.f h2{font-size:clamp(24px,3.4vw,36px)}.f>div{padding:20px 24px;justify-content:center}.f>img{aspect-ratio:16/9;min-height:0}.f p{margin:0;max-width:32em}
+b{background:var(--sun);color:#2a1500;border-radius:10px;padding:1px 9px;margin-left:8px;font-size:13px}
+@media(min-width:701px){article:not(.f) h2{font-size:26px}}
+details{width:100%;margin-top:auto}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;list-style:none;color:var(--sun)}summary::-webkit-details-marker{display:none}
+details p{margin:0 0 8px;font-size:15.5px}
+article a{color:var(--sun);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+footer{background:var(--wine);color:#fff;padding:24px max(5vw,16px) 32px}footer p{margin:0 auto;max-width:1208px}footer a{color:var(--sun)}
+@media(max-width:700px){main,header,.f{grid-template-columns:minmax(0,1fr)}header img{aspect-ratio:16/10}header div{padding:20px 16px 24px}}
+</style></head><body>
+<header><img src="img/hero.jpg" alt="一个完整的面包圈，旁边是被一刀切成结的同一个面包圈，黄色小人张大了嘴"><div><h1>一月谜题节目单</h1><p>每天 15:00 一个短片谜题，每四天 18:00 一部长片，都是荷兰时间。先猜，再点开看答案。</p><button id="today">跳到今天</button><button id="all" aria-pressed="false">打开全部答案</button></div></header>
+<main id="m"></main>
+<footer><p>频道 Gut vs Math：<a href="https://www.youtube.com/@gutvsmathlab">youtube.com/@gutvsmathlab</a>。顺序是 1 月 2 日定的，之后可能按观看数据微调。</p></footer>
+<script>{
+const L=/*DATA*/,W="日一二三四五六",now=Date.now(),m=document.getElementById("m"),sg=self.Intl?.Segmenter&&new Intl.Segmenter("zh",{granularity:"word"});
+const words=q=>sg?[...sg.segment(q)].map(x=>x.segment).join("<wbr>").replace(/<wbr>(?=[，。？！、：])/g,"").replace("面包<wbr>圈","面包圈"):q.split("").join("<wbr>");      // a line never breaks inside a word
+const at=x=>Date.UTC(2027,0,x.d,x.f?17:14),T=new Date(now),day=T.getFullYear()==2027&&T.getMonth()==0?T.getDate():0;
+m.innerHTML=L.map(x=>{const out=now>at(x),w=W[new Date(2027,0,x.d).getDay()],tag=x.d==day?"<b>今天</b>":"",see=out&&x.v?`<a href="https://youtu.be/${x.v}">在 YouTube 上看</a>`:"";
+return x.f?`<article class="f" style="--c:${x.c}"><img src="img/${x.n}.jpg" alt="长片封面：${x.q}" loading="lazy"><div><time>1 月 ${x.d} 日 周${w} 18:00 · 长片${tag}</time><h2>${words(x.q)}</h2><p>${x.a}</p>${see}</div></article>`
+:`<article id="d${x.d}" style="--c:${x.c}"><img src="img/${x.n}.jpg" alt="" loading="lazy"><div><time>1 月 ${x.d} 日 周${w}${tag}</time><h2>${words(x.q)}</h2><details><summary>看答案</summary><p>${x.a}</p></details>${see}</div></article>`}).join("");
+const all=document.getElementById("all");
+all.onclick=()=>{const on=all.getAttribute("aria-pressed")!="true";all.setAttribute("aria-pressed",on);all.textContent=on?"收起全部答案":"打开全部答案";m.querySelectorAll("details").forEach(q=>q.open=on)};
+document.getElementById("today").onclick=()=>(document.getElementById("d"+day)||m).scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
+}</script></body></html>
