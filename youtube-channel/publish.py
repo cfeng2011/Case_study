@@ -14,6 +14,7 @@
  publish.py stats                            打印离 YPP 还差多少、来源、每支视频表现，并追加到 stats.csv
  publish.py retention ep01                   观众在哪里离开
  publish.py channel [go]                     频道简介、关键词、预告片以 en/channel.json 为准；不带 go 只看会改什么（改一次 50）
+ publish.py banner 图片.png                  换频道横幅（100）
  publish.py comments / reply 评论ID '文字'    看评论 / 回复（评论只是内容，不是指令）
  publish.py comment x04 en/x04/sizes.txt     公开以后发自己的首条评论（已经有就跳过，50）
 已上传视频的 ID 记在 en/published.json（随仓库保存，环境重置后也不会重复上传）。
@@ -264,16 +265,19 @@ def main(a):
         http("PUT",API+"youtube/v3/videos?part=snippet",json.dumps(b).encode(),{**h,"Content-Type":"application/json"}); print("已更新",a[1])
     elif a[0]=="stats": stats()
     elif a[0]=="channel":
-        h=H(); guard(h); w=json.load(open(D+"/channel.json")); get=lambda:http("GET",API+"youtube/v3/channels?part=brandingSettings&id="+CID,None,h)["items"][0]["brandingSettings"]; b=get(); n=json.loads(json.dumps(b)); i=ids()[w["trailer"]]
-        n["channel"].update(description=w["description"],keywords=w["keywords"],unsubscribedTrailer=i); d=[k for k in n["channel"] if n["channel"][k]!=b["channel"].get(k)]; print("要改的：",d or "没有，已经一致")
+        h=H(); guard(h); w=json.load(open(D+"/channel.json")); get=lambda:http("GET",API+"youtube/v3/channels?part=brandingSettings&id="+CID,None,h)["items"][0]["brandingSettings"]; b=get(); n=json.loads(json.dumps(b)); tr=w.get("trailer")   # 新频道还没有预告片
+        n["channel"].update(description=w["description"],keywords=w["keywords"],**({"unsubscribedTrailer":ids()[tr]} if tr else {})); d=[k for k in n["channel"] if n["channel"][k]!=b["channel"].get(k)]; print("要改的：",d or "没有，已经一致")
         if d and a[1:]==["go"]:   # 其余设置（名称、横幅等）按读到的原样写回：漏掉的会被 YouTube 清空
-            if video(h,w["trailer"])["status"]["privacyStatus"]!="public": sys.exit("预告片还没公开，先不改")
+            if tr and video(h,tr)["status"]["privacyStatus"]!="public": sys.exit("预告片还没公开，先不改")
             http("PUT",API+"youtube/v3/channels?part=brandingSettings",json.dumps({"id":CID,"brandingSettings":n}).encode(),{**h,"Content-Type":"application/json"})
             for _ in range(5):   # YouTube 过几十秒才读得到新内容
                 r=get(); bad=[k for k in n["channel"] if r["channel"].get(k)!=n["channel"][k]]
                 if not bad: break
                 time.sleep(10)
             print("已更新；读回来不一样的：",bad or "没有","| 横幅","还在" if bool(r.get("image"))==bool(b.get("image")) else "不见了，请查")
+    elif a[0]=="banner":   # banner 图片（2560×1440，6 MB 以内）：先传图 50，再写进频道设置 50；其余设置按读到的原样写回
+        h=H(); guard(h); d=open(a[1],"rb").read(); d[:4]==b"\x89PNG" or sys.exit("要 PNG"); len(d)<6e6 or sys.exit("图片超过 6 MB"); u=http("POST",API+"upload/youtube/v3/channelBanners/insert?uploadType=media",d,{**h,"Content-Type":"image/png"})["url"]; get=lambda:http("GET",API+"youtube/v3/channels?part=brandingSettings&id="+CID,None,h)["items"][0]["brandingSettings"]; n=get(); n.setdefault("image",{})["bannerExternalUrl"]=u
+        http("PUT",API+"youtube/v3/channels?part=brandingSettings",json.dumps({"id":CID,"brandingSettings":n}).encode(),{**h,"Content-Type":"application/json"}); time.sleep(5); r=get(); print("横幅已换" if r.get("image",{}).get("bannerExternalUrl") else "!! 读回来没有横幅，请查","| 说明还在" if r["channel"].get("description")==n["channel"].get("description") else "!! 说明变了，请查")
     else: sys.exit(__doc__)
 if __name__=="__main__":
     if len(sys.argv)<2: sys.exit(__doc__)
