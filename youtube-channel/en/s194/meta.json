@@ -1,0 +1,18 @@
+{
+ "title": "How many turns until a MOUSE can hold a CAR? 🐭🚗 #physics #puzzle",
+ "description": "A car hangs on a rope. The rope goes around a pole, and on the other end sits a mouse. With too few turns, the car falls and the mouse flies. How many turns around the pole does it take, until the mouse can hold the car? Take a guess first!\n\nWhy so few turns are enough: the rope rubs against the pole all the way around, and every bit of the rope only has to hold what the bits before it have left over. So the effect doesn't add up, it multiplies. In this animation, each full turn makes you 4.8 times as strong (friction number 0.25, like a rope on smooth metal). That's the capstan equation, which goes back to Leonhard Euler.\n\nWhat has to pull at the free end to hold 1,200 kilograms (2,600 pounds), with the half turn over the pole included:\n1 turn: 114 kg (250 lb)\n2 turns: 24 kg (52 lb)\n3 turns: 4.9 kg (11 lb)\n4 turns: 1.0 kg (2.2 lb)\n5 turns: 212 g (7.5 oz)\n6 turns: 44 g (1.6 oz)\n7 turns: 9 g (0.3 oz), and a mouse weighs about 20 g\n\nSailors use it with a few turns around a bollard, and climbers use it, too: a light climber can hold a heavy one, because the rope runs around metal.\n\n(The rope itself has no weight here. Please don't hang a car over a mouse.)\n\nSource: https://en.wikipedia.org/wiki/Capstan_equation\n\nAnimation made with my own code. Narration is an AI voice.\n\n#physics #puzzle #friction #rope #3danimation #shorts",
+ "tags": [
+  "capstan equation",
+  "rope friction",
+  "mouse holds car",
+  "physics puzzle",
+  "how many turns",
+  "exponential growth",
+  "bollard",
+  "brain teaser",
+  "physics experiment",
+  "counterintuitive",
+  "3d animation",
+  "shorts"
+ ]
+}
