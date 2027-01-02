@@ -7,6 +7,8 @@ B=dict(
       "Two rings, and they are linked! One is as long as the paper ring, the other one is twice as long. Try it, it takes two minutes."),
  s183=("Can you do it with THREE nails, so that it falls no matter which one you pull out? 🖼️"+T,
       "Yes! Call the whole path around the two nails P. Now wind: P, then around nail three, then P backward, then back around nail three. Pull out nail three, and P and P backward cancel. Pull out one of the others, and P was nothing to begin with. It works the same way for 4, 5 or 100 nails."),
+ s234=("Your gas pedal is stuck. Why should you press the brake just once, and not pump it?"+T,
+      "The engine helps your foot with suction. With the gas wide open there's almost no suction, and every extra push uses up some of what is left. So: once, hard, and hold!"),
  s233=("You saw right through a six-sided pencil, but at a slant. How many corners does the cut have?"+T,
       "Still six! The hexagon just gets stretched. Only when the cut runs out through the end of the pencil do you get fewer."),
  s232=("Another rug is 4 feet wide and 9 feet long, and the room is 6 by 6 feet. Same trick, one staircase cut. How wide and how long is each step?"+T,
