@@ -19,6 +19,12 @@ Official search, films of 4 to 20 minutes since October 2026, 50 results: 48 com
 
 ---
 
+# The first second of a Short (2 Jan 2027)
+Own numbers, 2 January, 00:52 UTC (engaged views / views, share of the video watched by those): s55 53 % / 79 %, s06 55 % / 68 %, s03 58 % / 64 %, s45 49 % / 73 %, s05 46 % / 63 %. So about half of the people who see the first picture swipe on, and those who stay watch two thirds to four fifths.
+- An [overview by vidIQ](https://vidiq.com/blog/post/viral-video-hooks-youtube-shorts/) recommends 3 to 7 words for the text at the start and says the decision falls in the first second. A figure that circulates (the best Shorts have 70 to 90 % "viewed" in Studio, attributed to the consultant Paddy Galloway) could not be traced to its source. **No controlled test was found anywhere: this is trade wisdom, not a result.**
+- So it is tested here: from 2 January every Short starts with three to five big words for 1.3 seconds and something that already moves. Compare on 7 January with the numbers above.
+- Nobody visits the channel page (2 of about 4,100 views), so the reason to subscribe has to be inside the Short: since 2 January the last two seconds show the next puzzle with its picture.
+
 # Country comparison Shorts explode: the new main line (1 Jan 2027, 20:35 UTC)
 Looked at whole channels, not only at single videos (official API, last uploads and totals of each channel).
 

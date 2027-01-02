@@ -3,7 +3,7 @@ A Short is a class with BEATS (name: section, phrase, offset), draw(c,t) for its
 Environment: WORK (big files), BL (python with bpy)"""
 import sys,os,json,subprocess,math,time,types
 EN=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path[:0]=[EN,EN+"/sim"]
-import enlib,lib; from show import *; import nextup
+import enlib,lib; from show import *; import nextup,hooks
 FPS=30; WD=os.environ.get("WORK","/tmp/claude-0/s/791909806012/scratchpad/work"); BLP=os.environ.get("BL","/tmp/claude-0/s/791909806012/scratchpad/bl/bin/python")
 def vivid(sat,con):
     """color filter: Blender's AgX pictures are a little pale; more color and contrast (sat 1, con 1 = unchanged)"""
@@ -109,11 +109,22 @@ class Real(Show):
         p=skia.Paint(); p.setShader(skia.GradientShader.MakeLinear([(0,y0),(0,y1)],[C4("#050A18",a),C4("#050A18",0)])); c.drawRect(skia.Rect.MakeLTRB(0,min(y0,y1),1080,max(y0,y1)),p)
     def title(s,c,L,y=250,sz=92,a=1.,z=1.,mx=990,gap=1.12):
         """big lines at the top; *words* in yellow"""
+        if s._hk is not None and y<300: k=sm(s._hk,hooks.HT,.16); a*=k; z*=.9+.1*k      # the big words of the first second are still there
         if a<=0: return
         c.save(); c.translate(540,y); c.scale(z,z); c.translate(-540,-y)
         for i,q in enumerate(L):
             f=fit(plain(q),sz,800,mx); parts=[(p,j%2) for j,p in enumerate(q.split("*")) if p]; X=540-sum(tw(p,f) for p,_ in parts)/2
             for p,h in parts: text(c,p,X,y+i*sz*gap,f,YEL if h else "#FFFFFF",a,800,"l",out=11); X+=tw(p,f)
+        c.restore()
+    _hk=None; HY=205
+    def bigwords(s,c,t):
+        """three to five big words in the first second"""
+        L=hooks.HOOK[s.name]; a=1-sm(t,hooks.HT-.06,.13); g=(1+.05*min(1,t/hooks.HT))*(.8+.2*a); f=min(176,*[fit(plain(q),176,800,1000) for q in L])
+        if a<=0: return
+        c.save(); c.translate(540,s.HY+f*.15); c.scale(g,g)
+        for i,q in enumerate(L):
+            P_=[(p,j%2) for j,p in enumerate(q.split("*")) if p]; X=-sum(tw(p,f) for p,_ in P_)/2
+            for p,h in P_: text(c,p,X,i*f*1.06,f,YEL if h else "#FFFFFF",a,800,"l",out=16); X+=tw(p,f)
         c.restore()
     def markp(s,c,ok,x,y,a,w=13,z=20):
         """red cross or green check"""
@@ -143,7 +154,7 @@ class Real(Show):
         s.TY=y; u=(t-s.cd)/s.THINK
         if 0<=u<1: rr(c,540-w/2-6,y-6,w+12,30,15,"#05080F",.7); rr(c,540-w/2,y,w,18,9,"#33467F"); rr(c,540-w/2,y,max(18,w*(1-u)),18,9,YEL if u<.7 else RED)
     def frame(s,c,t):
-        im,s._A=s.plate(t); c.drawImageRect(im,skia.Rect.MakeWH(s.W,s.H),skia.SamplingOptions(skia.CubicResampler.Mitchell()),skia.Paint(ColorFilter=vivid(s.SAT,s.CON))); s.draw(c,s.letter(t)); s.captions(c,t,540,s.CAPY,s.CS); s.button(c,t); s.follow(c,t)
+        im,s._A=s.plate(t); c.drawImageRect(im,skia.Rect.MakeWH(s.W,s.H),skia.SamplingOptions(skia.CubicResampler.Mitchell()),skia.Paint(ColorFilter=vivid(s.SAT,s.CON))); hk=s.name in hooks.HOOK and t<hooks.HT+.2; s._hk=t if hk else None; s.draw(c,s.letter(t)); s._hk=None; hk and s.bigwords(c,t); s.captions(c,t,540,s.CAPY,s.CS); s.button(c,t); s.follow(c,t)
     def draw(s,c,t): pass
     # ---- film
     def chunk(s,i,a,b,out):

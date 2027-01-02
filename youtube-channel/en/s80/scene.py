@@ -52,7 +52,7 @@ def ground(x,y,lid_on):
     if abs(x-HC[0])<HH and abs(y-HC[1])<HH: return .10 if lid_on else -2.1
     return .02
 def pose(t):
-    raining,hole,only,board_,fix,cut1,cut2,four,push,perfect,both,exact,little,big,dry=[Q(k) for k in("raining","hole","only","board","fix","cut1","cut2","four","push","perfect","both","exact","little","big","dry")]; end=Q("total",32.)
+    raining,hole,only,board_,fix,cut1,cut2,four,push,perfect,both,exact,little,big,dry=[Q(k) for k in("raining","hole","only","brd","fix","cut1","cut2","four","push","perfect","both","exact","little","big","dry")]; end=Q("total",32.)
     C1,D1=cut1-.05,1.15; C2,D2=cut2+.10,1.10; SP=four+.05; PU=push-.10; PD=1.75; cutd=t>=SP-.02
     # the four pieces: small gap, then out, half a turn, and together
     gap=.10*sm(t,SP,.30)*(1-sm(t,PU,.2)); u=sm(t,PU,PD); ex=1.0*math.sin(math.pi*u); mv=sm(t,big-.35,1.0); dp=sm(t,dry-.05,.22); a_=-TILT*sm(t,big-.35,.9); ce=np.array([*CC,.0])*(1-mv)+np.array([*HC,.0])*mv; ce=np.array([ce[0],ce[1],.02+1.25*sm(t,big-.6,.5)*(1-dp)-.13*dp]); sh=.03*math.sin((t-dry-.17)*38)*math.exp(-9*(t-dry-.17)) if t>dry+.17 else 0; ce[2]+=sh

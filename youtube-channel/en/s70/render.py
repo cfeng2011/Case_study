@@ -3,7 +3,7 @@ import sys,os; D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D
 from real import *
 class S70(Real):
     CUT=(("b33","share"),)
-    BEATS=dict(two=("q","Two square"),bed=("q","one big square"),cover=("q","Can you"),cuts=("q","two straight"),side=("a","Put them"),width=("a","Take the"),mark=("a","mark it"),c1=("a","Now cut"),cor1=("a","this corner"),c2=("a","And from"),cor2=("a","that corner"),sw1=("a","Swing"),sw2=("a","And this one"),one=("w","One big"),b33=("w","Three by three"),b44=("w","four by four"),b55=("w","five by five"),any=("x","And it works"),pyth=("x","That's Pyth"),share=("x","Now they"))
+    BEATS=dict(two=("q","Two square"),onebig=("q","one big square"),cover=("q","Can you"),cuts=("q","two straight"),side=("a","Put them"),width=("a","Take the"),mark=("a","mark it"),c1=("a","Now cut"),cor1=("a","this corner"),c2=("a","And from"),cor2=("a","that corner"),sw1=("a","Swing"),sw2=("a","And this one"),one=("w","One big"),b33=("w","Three by three"),b44=("w","four by four"),b55=("w","five by five"),any=("x","And it works"),pyth=("x","That's Pyth"),share=("x","Now they"))
     HOLD={"a":.35,"w":.1,"x":1.7}; DISP=[("two straight cuts","2 straight cuts"),("three by three","3 × 3"),("four by four","4 × 4"),("five by five","5 × 5")]
     def draw(s,c,t):
         s.shade(c,0,430,.62); s.shade(c,1920,1330,.50); A=s.an

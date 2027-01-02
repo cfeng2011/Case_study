@@ -40,6 +40,7 @@ x03 3 Jan · x01 7 Jan · x23 11 Jan · x02 15 Jan · 19, 23 and 27 Jan
 
 ## 7 January
 - compare the formats of the original line (3D puzzles, 3D experiments, physics races, simulations, infinity, numbers): share of engaged views, share watched, subscribers per 1,000 views
+- **did the big words in the first second help?** Shorts from 2 January on have them (`en/b3/hooks.py`), the ones before do not (49 to 58 % engaged views among those with more than 300 views). Compare at the same age, at least five Shorts. And the card with the next puzzle: views of the next Short that come from the channel page or from "other"?
 - ask the owner (Studio on the phone): x01 as "related video" of the linked bagel s76 and the other cutting Shorts; links in Shorts descriptions and comments cannot be tapped
 
 ## Second channel, Countries vs Gravity (`CH=cvg`; the name may become Countries and Gravity: `cvg/name.txt`)
