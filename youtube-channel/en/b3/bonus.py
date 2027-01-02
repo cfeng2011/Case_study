@@ -7,6 +7,8 @@ B=dict(
       "Two rings, and they are linked! One is as long as the paper ring, the other one is twice as long. Try it, it takes two minutes."),
  s183=("Can you do it with THREE nails, so that it falls no matter which one you pull out? 🖼️"+T,
       "Yes! Call the whole path around the two nails P. Now wind: P, then around nail three, then P backward, then back around nail three. Pull out nail three, and P and P backward cancel. Pull out one of the others, and P was nothing to begin with. It works the same way for 4, 5 or 100 nails."),
+ s227=("Toothpaste flows out of the tube when you squeeze, but it doesn't run off your brush. So is it a liquid or a solid?"+T,
+      "A bit of both! Toothpaste stays solid until you push hard enough, and only then it flows. Ketchup does the same, and that's why it's stuck in the bottle until it isn't."),
  s228=("Every one of these waves has the same famous shape, and a lamp next to a wall draws it, too. What's it called?"+T,
       "A hyperbola! You always get one when a flat side cuts through a cone like this. The light of a lamp is a cone, too, and the wall is the flat side."),
  s226=("Most pencils have six sides. A round one would be easier to imagine. So why six?"+T,
