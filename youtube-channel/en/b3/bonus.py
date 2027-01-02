@@ -7,6 +7,8 @@ B=dict(
       "Two rings, and they are linked! One is as long as the paper ring, the other one is twice as long. Try it, it takes two minutes."),
  s183=("Can you do it with THREE nails, so that it falls no matter which one you pull out? 🖼️"+T,
       "Yes! Call the whole path around the two nails P. Now wind: P, then around nail three, then P backward, then back around nail three. Pull out nail three, and P and P backward cancel. Pull out one of the others, and P was nothing to begin with. It works the same way for 4, 5 or 100 nails."),
+ s226=("Most pencils have six sides. A round one would be easier to imagine. So why six?"+T,
+      "Six-sided pencils don't roll off the table, and you get more of them out of the same wood: nine instead of eight."),
  s225=("And if an elevator really fell from floor ten: could you save yourself by jumping up at the very last moment?"+T,
       "No! Instead of about 54 miles per hour, you'd still hit the ground at about 48. And you'd have to know the exact moment."),
  s224=("Now the same jump on the Moon. It's almost four times as small as the Earth. Is the fall to the other side shorter or longer?"+T,
