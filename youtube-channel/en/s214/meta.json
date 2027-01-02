@@ -1,0 +1,19 @@
+{
+ "title": "Ice on steel or ice on wood: which one melts first? 🧊 #physics #puzzle",
+ "description": "Touch a steel bench and a wooden bench: the steel feels much colder. So the ice on the steel should last longer, right? No! Both are exactly as warm as the room. Steel only FEELS cold, because it pulls the heat out of your skin so fast. And it pushes heat into the ice just as fast.\n\nCheck it yourself (Python):\n\nfrom math import sqrt, pi\ndef e(k, density, c): return sqrt(k * density * c)          # how fast a thick block takes or gives heat\nsteel, oak, skin = e(50, 7850, 490), e(0.17, 700, 2000), 1300\nroom, body = 20, 33                                         # degrees C\nfor name, b in (\"steel\", steel), (\"wood\", oak):\n    feel = (skin * body + b * room) / (skin + b)            # where skin and block touch\n    melted = 2 * b * room * sqrt(600 / pi) / (917 * 334000) * 1000\n    print(name, \"feels like\", round(feel, 1), \"C and melts\", round(melted, 1), \"mm of ice in 10 minutes\")\n\n25 mm of ice against 1 mm! (This counts only the heat that comes through the block, not the air.) Try it at home with a pan and a cutting board.\n\nAnimation generated with code. Narration is an AI voice.\n\n#physics #ice #experiment #shorts",
+ "tags": [
+  "physics",
+  "puzzle",
+  "ice",
+  "heat",
+  "heat conduction",
+  "experiment at home",
+  "guess the answer",
+  "brain teaser",
+  "everyday physics",
+  "science",
+  "3d animation",
+  "shorts"
+ ],
+ "chapters": {}
+}

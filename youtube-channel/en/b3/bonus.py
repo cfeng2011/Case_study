@@ -23,6 +23,8 @@ B=dict(
       "About 9 cm! (The square root of 80 is 8.94.) Half of all the paper sits in the outer 1.5 cm of a new roll."),
  s213=("Bonus question: somebody ate a corner! How many squares are left on the waffle now? 🧇"+T,
       "26! Every size loses exactly one square, the one in the eaten corner: 15 + 8 + 3 + 0."),
+ s214=("Bonus question: your ice cream has to stay cold on the way home. Wrap it in a warm wool sweater, or better not? 🍦"+T,
+      "Wrap it! A sweater doesn't make heat, it only slows heat down. It keeps the heat out of the ice cream just like it keeps it inside you."),
  s178=("What do you get if you twist both rings before you glue them: one to the left, one to the right? ✂️"+T,
       "Two hearts, and they are linked! 💕 You can see it here on February 14."),
  s198=("Bonus question: a rope can hold 150 lb. You pull on one end with 100 lb, and your friend pulls on the other end with 100 lb. Does it break? 🪢"+T,
