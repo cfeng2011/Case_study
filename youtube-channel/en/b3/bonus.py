@@ -25,6 +25,8 @@ B=dict(
       "26! Every size loses exactly one square, the one in the eaten corner: 15 + 8 + 3 + 0."),
  s214=("Bonus question: your ice cream has to stay cold on the way home. Wrap it in a warm wool sweater, or better not? 🍦"+T,
       "Wrap it! A sweater doesn't make heat, it only slows heat down. It keeps the heat out of the ice cream just like it keeps it inside you."),
+ s218=("Bonus question: how would you get machine B running? There's more than one way! ⚙️"+T,
+      "Take any one gear out: an open chain always runs. Or squeeze in a sixth one, because a ring with an even number runs, too. Well done if you found both!"),
  s217=("Bonus question: take one end of a rope in each hand. Can you tie a knot without ever letting go? 🪢"+T,
       "Yes! Fold your arms first, then pick up one end with each hand. Now unfold your arms: there's your knot. It was in your arms the whole time!"),
  s216=("Bonus question: now pull the cork out of the pipe to glass 5. Which glass is full first? 🚰"+T,

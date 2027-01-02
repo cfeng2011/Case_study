@@ -1,0 +1,20 @@
+{
+ "title": "One of these machines is STUCK! ⚙️ Is it A or B?",
+ "description": "Two machines made of gears. One runs, one is stuck. Did you pick the right one?\n\nGears that touch always turn in opposite directions. So neighbors need two different colors: one for left, one for right. Machine A has ten places where gears touch, and two colors are enough for all of them. Machine B is a ring of five. Go around it: red, blue, red, blue, red... and the last red touches the first red. Both want to turn left, so nothing moves.\n\nThe same goes for every ring: an even number of gears runs, an odd number is stuck. (It counts for flat rings, like the ones in the video.)\n\nCheck it yourself (Python):\n\ndef runs(pairs):                      # pairs of gears that touch\n    turn = {0: 1}                     # 1 = left, -1 = right\n    for a, b in pairs * 2:\n        if a in turn and b not in turn:\n            turn[b] = -turn[a]\n    return all(turn[a] == -turn[b] for a, b in pairs)\n\nA = [(0,1), (1,2), (2,3), (4,5), (5,6), (6,7), (0,4), (1,5), (2,6), (3,7)]\nB = [(0,1), (1,2), (2,3), (3,4), (4,0)]\nprint(\"A runs:\", runs(A))\nprint(\"B runs:\", runs(B))\n\nAnimation generated with code. Narration is an AI voice.\n\n#puzzle #gears #brainteaser #shorts",
+ "tags": [
+  "puzzle",
+  "gears",
+  "gear puzzle",
+  "which machine is stuck",
+  "brain teaser",
+  "iq test",
+  "mechanical puzzle",
+  "logic puzzle",
+  "engineering",
+  "math",
+  "physics",
+  "3d animation",
+  "shorts"
+ ],
+ "chapters": {}
+}
