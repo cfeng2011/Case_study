@@ -7,6 +7,8 @@ B=dict(
       "Two rings, and they are linked! One is as long as the paper ring, the other one is twice as long. Try it, it takes two minutes."),
  s183=("Can you do it with THREE nails, so that it falls no matter which one you pull out? 🖼️"+T,
       "Yes! Call the whole path around the two nails P. Now wind: P, then around nail three, then P backward, then back around nail three. Pull out nail three, and P and P backward cancel. Pull out one of the others, and P was nothing to begin with. It works the same way for 4, 5 or 100 nails."),
+ s237=("Your flashlight takes two batteries. One is empty, the other one is still half full. Is it enough to replace the empty one?"+T,
+      "Better replace both! The half-full one runs out first, and then the new one keeps pushing current through it. That can make the old battery leak."),
  s236=("Train wheels also have a rim on the inside. What is it for, if the cone shape does the steering?"+T,
       "It's the safety net! When the cone alone isn't enough, like in a very tight curve, the rim pushes against the rail and keeps the wheel on the track."),
  s235=("Three identical bulbs in a row on one wire. Which one is the brightest: the first, the middle or the last?"+T,
