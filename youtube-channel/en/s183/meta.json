@@ -1,0 +1,18 @@
+{
+ "title": "Hang the Mona Lisa on 2 nails, so it falls if you pull out EITHER one 🖼️ #math #puzzle",
+ "description": "Two nails, one painting, one string. Normally, you can pull out either nail, and the painting still hangs on the other one. Can you hang it so that it falls, no matter which nail you pull out?\n\nHere is how: wind the string around the red nail, then around the blue nail, then back around the red one, and back around the blue one. \"Back\" means: in the other direction.\n\nWhy does it work? Take away the red nail. Now only two turns are left: around the blue nail, and back around the blue nail. They cancel each other, the string slips off, and down goes the Mona Lisa. Take away the blue nail, and the same thing happens at the red one.\n\nCan you do it with three nails, so that it falls if you pull out any one of them? Yes, you can! Mathematicians have shown that it works with any number of nails. How would you wind the string for three? Write it in the comments!\n\nSource: E. Demaine, M. Demaine, Y. Minsky, J. Mitchell, R. Rivest, M. Patrascu, \"Picture-Hanging Puzzles\" (2012): https://arxiv.org/abs/1203.3602\nPainting: Leonardo da Vinci, Mona Lisa (public domain).\n\nThe string in this video is a physics simulation, and the animation was made with code. Narration is an AI voice.\n\n#math #puzzle #topology #monalisa #3danimation #shorts",
+ "tags": [
+  "picture hanging puzzle",
+  "two nails puzzle",
+  "mona lisa",
+  "topology",
+  "string puzzle",
+  "math puzzle",
+  "impossible puzzle",
+  "brain teaser",
+  "mind blowing",
+  "satisfying",
+  "3d animation",
+  "shorts"
+ ]
+}
