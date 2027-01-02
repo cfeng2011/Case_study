@@ -467,3 +467,28 @@ From `topicdb.json`: 90 channels, 2,159 of their last videos. "x" = views divide
 - **Decided:** holes that hide in an everyday object stay a January topic (s238, s261, s262, s265); manhole cover to February.
 - Pens: "stops writing when it is still full" had 269,422 views with 1,180 subscribers (x14.7) → s264 (21 January). Worn-out screw (x58) and slipping screwdriver (x40) → s263 (19 January).
 - **Sources of s263 to s265:** rubber band https://www.bobvila.com/articles/how-to-remove-a-stripped-screw and https://en.wikipedia.org/wiki/Cam_out ; full pen https://pilot.co.jp/media_english/008/ and https://en.wikipedia.org/wiki/Space_Pen ; cinema https://harkness-screens.com/digital-perforations (65,000 holes per square meter, 4.1 percent open → 0.9 mm each; 12.2 m x 5.1 m → 4 million) and https://en.wikipedia.org/wiki/Projection_screen .
+
+## Ranking of single everyday topics (2 January 2027, 14:27 UTC, same data: 90 channels; "times" = views against the usual views of that channel)
+| Topic | Hits | Best single videos on tiny channels |
+|---|---|---|
+| soda tab that stays on | | 142 times (237,406 views with 118 subscribers) |
+| bike that keeps rolling | 1 strong | 133 times, the others 1 |
+| zipper | 4 of 18 | 35.8 and 3.3 times |
+| bowling: ball return, how a ball is made | | 27 and 19 times |
+| bottle cap fits before the bottle is made | | 24 times (42,051 with 31) |
+| elevator cable snaps (our s225, 6 January) | 23 of 53 above 3 times | |
+| escalator: brushes, flat steps, grooves | 5 of 10 | 17.9 (29,627 with 56), 7.2, 6.5 (29,996 with 120) |
+| crosswalk button that does nothing | | 15.8 (26,055 with 56) |
+| tape measure stays straight | | 14.9 (19,262 with 379) |
+| trains have no steering wheel | | 12.9 (18,642 with 14) |
+| click pen | | 10.8 |
+| scissors fold paper | | 10.2 |
+| fake coin | 3 | 283, 5.4, 4, the others 1 |
+| mechanical watch | 1 | 300, the others 1 to 4 |
+
+Built from it on 2 January: **s266** (tape measure and pizza) and **s267** (escalator brushes).
+
+Sources read on 2 January 2027:
+- Escalator brushes. KONE (https://www.kone.com/en-us/escalators-moving-walkways-autowalks/escalator-safety.html): "Skirt brushes – an effective safety upgrade – give passengers a gentle nudge to the middle." Patent US7264105: "penetration by an edge of a shoe, a scarf, a high heel, a skirt-hem, or a hand, especially of a child, becomes possible." Jalopnik (https://jalopnik.com/heres-what-those-brushes-on-escalator-sides-are-for-and-1848235830): "I've spoken to people about these brushes who genuinely believe that they're there to act as shoe cleaners". Wikipedia, Escalator: "The comb plates, which bolt to the comb bearer", "help to minimize the gap between the stairs and landing, preventing objects or persons from becoming caught in it", speed 0.3 to 0.9 m/s, at the ends "the two tracks converge" so that the steps lie flat. elevatorworld.com refuses automatic reading.
+- Tape measure. Wikipedia, Tape measure: "a curved metallic ribbon", "that can remain stiff and straight when extended"; Theorema Egregium: "proved by Carl Friedrich Gauss in 1827", Latin for "remarkable theorem", with the slice of pizza as its example. How far it stands out: McMaster-Carr (https://www.mcmaster.com/products/tape-measures/length~40-ft/): Stanley FatMax "at least 11 ft. before it collapses", Milwaukee Wide Blade "at least 13 ft. without collapsing".
+- A flat strip of the same steel really hangs: 0.1 mm thick, E = 200 GPa, 7.7 N/m² of weight gives a bending length of 13 cm, so 38 cm of it hang down steeply.
