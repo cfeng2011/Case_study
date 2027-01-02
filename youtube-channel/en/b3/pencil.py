@@ -36,12 +36,12 @@ def lathe_y(name,prof,m,n=24):
 def graphite(): return mat("graph","#2A2D36",.38,spec=.6,metal=.35)
 class Sharp:
     """a pencil that can be sharpened: n flat sides (0: round), .cut(ya): ya is where the point of the cutting cone is (below 0: not there yet, 0: done)"""
-    def __init__(s,name,n,a,r,L,paint,w,ta=TA,N=120,K=9,K2=4):
-        s.A=[math.tau*i/N for i in range(N+1)]; s.R=[rho(f+1e-9,a,n) for f in s.A]; s.r,s.L,s.ta,s.K,s.K2,s.N=r,L,ta,K,K2,N; g=lambda k:[(j*(k+1)+i,j*(k+1)+i+1,(j+1)*(k+1)+i+1,(j+1)*(k+1)+i) for j in range(N) for i in range(k)]
-        P0,W0,L0,G0=s.verts(-9.); s.p=crisp(mesh(name+"p",P0,[(2*i,2*i+2,2*i+3,2*i+1) for i in range(N)],paint),25); s.w=mesh(name+"w",W0,g(K),w); s.l=mesh(name+"l",L0,g(K2),graphite()); s.g=mesh(name+"g",*tube(G0,.032,8,True),mat("glow","#FFF3B0",.4,emit=3.2)); s.o=group(name,[s.p,s.w,s.l,s.g]); s.cut(-9.)
+    def __init__(s,name,n,a,r,L,paint,w,ta=TA,N=120,K=9,K2=4,ec=0.,ld=None):
+        s.A=[math.tau*i/N for i in range(N+1)]; s.R=[rho(f+1e-9,a,n) for f in s.A]; s.r,s.L,s.ta,s.K,s.K2,s.N=r,L,ta,K,K2,N; s.ec=ec; s.B=[ec*math.cos(f)+math.sqrt(max(0.,r*r-(ec*math.sin(f))**2)) for f in s.A]; g=lambda k:[(j*(k+1)+i,j*(k+1)+i+1,(j+1)*(k+1)+i+1,(j+1)*(k+1)+i) for j in range(N) for i in range(k)]
+        P0,W0,L0,G0=s.verts(-9.); s.p=crisp(mesh(name+"p",P0,[(2*i,2*i+2,2*i+3,2*i+1) for i in range(N)],paint),25); s.w=mesh(name+"w",W0,g(K),w); s.l=mesh(name+"l",L0,g(K2),ld or graphite()); s.g=mesh(name+"g",*tube(G0,.032,8,True),mat("glow","#FFF3B0",.4,emit=3.2)); s.o=group(name,[s.p,s.w,s.l,s.g]); s.cut(-9.)
     def verts(s,ya):
         h=lambda q:max(0.,ya+q/s.ta); P_=[];W=[];Ld=[]
-        for f,q in zip(s.A,s.R): c,d=math.cos(f),math.sin(f); P_+=[(q*c,h(q),q*d),(q*c,s.L,q*d)]; W+=[((q+(s.r-q)*i/s.K)*c,h(q+(s.r-q)*i/s.K),(q+(s.r-q)*i/s.K)*d) for i in range(s.K+1)]; Ld+=[(s.r*(1-i/s.K2)*c,h(max(.012,s.r*(1-i/s.K2))),s.r*(1-i/s.K2)*d) for i in range(s.K2+1)]
+        for f,q,b in zip(s.A,s.R,s.B): c,d=math.cos(f),math.sin(f); P_+=[(q*c,h(q),q*d),(q*c,s.L,q*d)]; W+=[((q+(b-q)*i/s.K)*c,h(q+(b-q)*i/s.K),(q+(b-q)*i/s.K)*d) for i in range(s.K+1)]; Ld+=[(b*(1-i/s.K2)*c,h(max(.012,b*(1-i/s.K2))),b*(1-i/s.K2)*d) for i in range(s.K2+1)]
         return P_,W,Ld,[(1.006*q*math.cos(f),h(q),1.006*q*math.sin(f)) for f,q in zip(s.A[:-1],s.R)]
     def cut(s,ya):
         P_,W,Ld,G=s.verts(ya); move(s.p,P_); move(s.w,W); move(s.l,Ld); move(s.g,tube(G,.032,8,True)[0])
