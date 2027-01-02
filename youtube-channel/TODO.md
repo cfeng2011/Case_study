@@ -39,6 +39,7 @@ February: 1 s206 crust of a round loaf · 2 s200 boat on a bucket · 3 s95 brown
 - The older flat ones in the reserve (s65 s68 s62 s52) have new titles here; `publish.py sync NAME` (50 each) before they are ever used
 - First comments (`comment.txt`) are ready for all long films up to 27 January
 - all long films get the Shorts' stronger colours since 2 January (`wide.py` plate): x01/p12 was put together before that, so run `film.py part p12` once more before `join`
+- **disk**: a long film needs about 4 GB of pictures (`WORK/x01` …); when a film is on YouTube delete its `plates` (keep `stills` and the mp4). `queue8.sh` stops below 2.5 GB. Can also go: `WORK/q06`, `WORK/q07`, after 3 January `WORK/x03`; `dl/etopo*` (4 GB, public data for the map films) can be downloaded again
 - x01 rendered, checked and uploaded before 7 January, x23 before 11 January, x02 before 15 January (17:00); each needs `assets NAME thumb,list,captions` (about 500 units)
 
 ## First comment + playlist, twelve minutes after the film goes public (reminders are set; they move with the films)
