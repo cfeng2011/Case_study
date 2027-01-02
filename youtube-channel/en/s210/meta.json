@@ -1,0 +1,19 @@
+{
+ "title": "Peel an orange in one strip and lay it flat: which shape do you get? 🍊 #math #puzzle",
+ "description": "Cut the skin of an orange in one long spiral strip, from the top to the bottom, and lay it flat on the table. You get a double spiral: it curls to one side at the top, runs almost straight around the middle, and curls to the other side at the bottom.\n\nThe narrower the strip, the closer it comes to a famous curve, the Euler spiral. Roads, railways and roller coasters use it, because it starts turning gently instead of all at once.\n\nHow strongly does the strip turn? (Python)\n\nfrom math import sqrt\nrounds = 6.5                      # the strip goes 6.5 times around the orange\nfor way in range(-12, 13, 4):     # way along the strip, 0 = middle of the orange, 1 = radius of the orange\n    x = way / (2 * rounds)\n    print(way, \"strip\", round(x / sqrt(1 - x * x), 2), \"Euler spiral\", round(x, 2))\n\nLeft at one end, 0 in the middle, right at the other end, and the two numbers are close together in the middle part.\n\nMore: Laurent Bartholdi and Andre Henriques, Orange Peels and Fresnel Integrals (2012), arXiv 1202.3033.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #orange #geometry #shorts",
+ "tags": [
+  "math",
+  "math puzzle",
+  "puzzle",
+  "brain teaser",
+  "orange peel",
+  "euler spiral",
+  "spiral",
+  "geometry",
+  "3d animation",
+  "shorts",
+  "which shape",
+  "kitchen science"
+ ],
+ "chapters": {}
+}

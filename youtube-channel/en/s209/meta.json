@@ -1,0 +1,19 @@
+{
+ "title": "How do you cut a cake so that it NEVER dries out? 🎂 #math #lifehack #puzzle",
+ "description": "One cake, one piece a day. A normal slice leaves two open sides, and that is where the cake dries out. Take the piece out of the middle instead, push the rest together, and no side stays open. The next day, turn it by a quarter and do the same again.\n\nHow far apart are the two cuts, if the first piece should be one fifth of the cake? (Python)\n\nfrom math import asin, sqrt, pi\ndef share(u):                     # part of a round cake between the cuts, u = distance between them / width of the cake\n    return 2 / pi * (asin(u) + u * sqrt(1 - u * u))\nu = 0.1\nfor i in range(20):               # Newton's method\n    u -= (share(u) - 1 / 5) / (4 / pi * sqrt(1 - u * u))\nprint(\"a 10 inch cake: cut\", round(10 * u, 2), \"inches apart\")\n\nThe idea is from a letter in the journal Nature, 20 December 1906, page 173: Cutting a Round Cake on Scientific Principles. A rubber band around the cake helps to keep it closed.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #cake #lifehack #shorts",
+ "tags": [
+  "math",
+  "math puzzle",
+  "puzzle",
+  "brain teaser",
+  "life hack",
+  "cake",
+  "how to cut a cake",
+  "geometry",
+  "3d animation",
+  "shorts",
+  "kitchen hack",
+  "cutting puzzle"
+ ],
+ "chapters": {}
+}
