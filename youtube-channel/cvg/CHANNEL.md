@@ -1,6 +1,6 @@
 # Countries vs Gravity: manual of the second channel
 
-English channel for everything about countries, maps and flags. Handle @countriesvsgravity, ID: to be filled in `publish.py` (`KANAL["cvg"]`) after `CH=cvg python3 publish.py check` shows the right, empty channel. All commands: `CH=cvg python3 publish.py …`; files, token, calendar and numbers are separate from Gut vs Math (`cvg/`, `~/.config/countriesvsgravity-youtube/`).
+English channel for everything about countries, maps and flags. Name on YouTube since 2 Jan 2027: "Countries", handle @countriesgravity, ID UC45hjrv8SU7-3AtPB7edckg (in `publish.py`, `KANAL["cvg"]`) shows the right, empty channel. All commands: `CH=cvg python3 publish.py …`; files, token, calendar and numbers are separate from Gut vs Math (`cvg/`, `~/.config/countriesvsgravity-youtube/`).
 
 ## The owner's decisions (1 January 2027, 23:15 to 23:40 UTC)
 - The finished country videos must not go to waste, but not on Gut vs Math (wrong topic) and not on the owner's music channel Windmill. They get a channel of their own, under the same Google account.

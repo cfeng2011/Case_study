@@ -27,7 +27,7 @@ import re,sys,os,fcntl,json,base64,hashlib,secrets,time,calendar,csv,urllib.pars
 # 两个频道，用环境变量 CH 选；目录、令牌、排期、账本完全分开。不写 CH = Gut vs Math（en/）；CH=cvg = Countries vs Gravity（cvg/，国家和地图）
 # CID=None：频道还没核对过，除了 auth-url、exchange、check 以外全部拒绝
 KANAL={"gut":("Gut vs Math","UCh9LSitt9MMANiQwdHPRsOQ","PLG0laYoqEM-Q","en","gutvsmath-youtube",True),      # @gutvsmathlab；播放列表 Episodes
-"cvg":(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"cvg/name.txt")).read().strip(),None,None,"cvg","countriesvsgravity-youtube",False)}      # @countriesvsgravity；最后一项：手机号认证过才能传自定义封面
+"cvg":(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"cvg/name.txt")).read().strip(),"UC45hjrv8SU7-3AtPB7edckg",None,"cvg","countriesvsgravity-youtube",False)}      # @countriesgravity，主人 2027-01-02 建的空频道，ID 由主人给出；最后一项：手机号认证过才能传自定义封面
 NAME,CID,PL,SUB,CFG,THUMB=KANAL[os.environ.get("CH","gut")]
 D=os.path.dirname(os.path.abspath(__file__))+"/"+SUB
 C=os.path.expanduser("~/.config/"+CFG); API="https://www.googleapis.com/"
@@ -65,7 +65,8 @@ def remember(ep,i):
 def guard(h):
     c=channel(h); t=c["snippet"]["title"].strip()
     if not CID or c["id"]!=CID: sys.exit(f"拒绝：授权的频道「{t}」({c['id']}) 不是指定的频道「{NAME}」({CID or '还没核对过 ID'})")
-    if t!=NAME: sys.exit(f"拒绝：授权的是「{t}」，不是「{NAME}」")
+    if t!=NAME and SUB=="en": sys.exit(f"拒绝：授权的是「{t}」，不是「{NAME}」")
+    if t!=NAME: print(f"注意：频道现在叫「{t}」，cvg/name.txt 写的是「{NAME}」")      # 第二个频道可能还会改名；ID 已经核对过
     return c
 def meta(ep):
     m=json.load(open(f"{D}/{ep}/meta.json")); 
