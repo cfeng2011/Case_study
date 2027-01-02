@@ -1,0 +1,22 @@
+{
+ "title": "Fold paper 42 times. How tall does it get? 📄🤯 #puzzle #math",
+ "description": "Fold a piece of paper in half, 42 times. How tall does it get? It goes past the Moon!\n\nA sheet of paper is about 0.1 millimeters thick, and every fold doubles it:\n\n7 folds: half an inch, as thick as your finger\n14 folds: 5 feet 4 inches, as tall as you\n24 folds: 1 mile, twice as tall as the tallest building in the world\n30 folds: 67 miles, and you're in space\n42 folds: 273,000 miles. The Moon is only 239,000 miles away!\n\nJust one problem: every fold needs a lot more paper than the one before. For 42 folds in the same direction, you'd need a strip about 107,000 light-years long. That's as long as our whole galaxy, the Milky Way, is wide.\n\nCheck it yourself (Python):\n\nimport math\nt = 0.0001      # how thick the paper is, in meters\nn = 42          # how many folds\nprint(t * 2**n / 1609.344, \"miles high\")\nprint(math.pi * t / 6 * (2**n + 4) * (2**n - 1) / 9.4607e15, \"light-years of paper\")\n\nSources: The formula for the strip comes from Britney Gallivan: https://en.wikipedia.org/wiki/Mathematics_of_paper_folding\nNASA, distance to the Moon: https://science.nasa.gov/moon/facts/\nNASA, size of the Milky Way: https://imagine.gsfc.nasa.gov/science/objects/milkyway1.html\n\nPlane, satellites, Earth and Moon are drawn bigger than they are.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #paper #puzzle #shorts",
+ "tags": [
+  "fold paper 42 times",
+  "paper folded 42 times",
+  "paper to the moon",
+  "folding paper",
+  "exponential growth",
+  "powers of two",
+  "how many times can you fold paper",
+  "math puzzle",
+  "mind blowing math",
+  "gut vs math",
+  "moon",
+  "3d animation",
+  "guess the answer",
+  "brain teaser",
+  "shorts"
+ ],
+ "chapters": {}
+}
