@@ -48,7 +48,7 @@ x03 3 Jan · x01 7 Jan · x23 11 Jan · x02 15 Jan · x24 19 Jan · x25 23 Jan �
 ## 7 January
 - compare the formats of the original line (3D puzzles, 3D experiments, physics races, simulations, infinity, numbers): share of engaged views, share watched, subscribers per 1,000 views
 - **did the big words in the first second help?** Shorts from 2 January on have them (`en/b3/hooks.py`), the ones before do not (49 to 58 % engaged views among those with more than 300 views). Compare at the same age, at least five Shorts. And the card with the next puzzle: views of the next Short that come from the channel page or from "other"?
-- **did the spoken line at the end ("Tomorrow: …") bring subscribers?** Before 2 January: 5 from 21,500 views (0.23 per 1,000). Compare the Shorts from 2 January on at the same age
+- **did the spoken line at the end ("Subscribe for tomorrow: …" with the red button, from s88 on) bring subscribers?** Before 2 January: 5 from 21,500 views (0.23 per 1,000). Compare the Shorts from 2 January on at the same age
 - ask the owner once, as an extra: switch on the "YouTube Reporting API" in the same Google project (one tap: console.developers.google.com/apis/api/youtubereporting.googleapis.com/overview?project=930605307958). Its daily files have what the normal interface lacks: how often the covers of the long films were shown and how often they were tapped (report `channel_reach_basic_a1`). Since December the traffic source SHORTS_CONTENT_LINKS counts taps on a "related video"
 - ask the owner (Studio on the phone): x01 as "related video" of the linked bagel s76 and the other cutting Shorts; links in Shorts descriptions and comments cannot be tapped
 
