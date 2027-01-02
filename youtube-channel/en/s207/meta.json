@@ -1,0 +1,20 @@
+{
+ "title": "Cut a donut with a tilted knife: what shape do you see? 🍩🔪 #math #puzzle",
+ "description": "Straight down gives two circles side by side. Tilt the knife until it touches the dough on both sides of the hole, and you get two perfect circles again, but now they cross each other.\n\nCheck it yourself (Python):\n\nfrom math import cos, sin, sqrt, hypot, radians\nR, r = 5, 3                               # middle of the hole to the middle of the dough, half the thickness of the dough\ncosb, sinb = sqrt(R*R - r*r) / R, r / R   # the tilt of the knife\nworst = 0\nfor side in (-1, 1):\n    for k in range(360):\n        u, v = R * cos(radians(k)), side * r + R * sin(radians(k))   # a perfect circle on the cut\n        x, y, z = u * cosb, v, u * sinb                              # the same point on the donut\n        worst = max(worst, abs(hypot(hypot(x, y) - R, z) - r))       # how far is it from the skin?\nprint(\"largest gap between the circles and the skin:\", worst)\n\nThe answer is zero, up to rounding. They are called Villarceau circles, after the French astronomer Yvon Villarceau, who described them in 1848. Together with the circle around the hole and the circle around the dough, that makes four perfect circles through every point of a donut.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #donut #geometry #shorts",
+ "tags": [
+  "math",
+  "math puzzle",
+  "puzzle",
+  "brain teaser",
+  "guess the answer",
+  "geometry",
+  "riddle",
+  "3d animation",
+  "shorts",
+  "donut",
+  "torus",
+  "villarceau circles",
+  "cutting puzzle"
+ ],
+ "chapters": {}
+}
