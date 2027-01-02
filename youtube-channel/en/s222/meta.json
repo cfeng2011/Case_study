@@ -1,0 +1,22 @@
+{
+ "title": "1 straight cut through a rolled-up sausage: how many pieces? 🌭 #math #puzzle",
+ "description": "A banana is bent, so one straight cut can go through it twice: three pieces. This sausage is rolled up like a snail, and the knife goes through it ten times: eleven pieces with one single cut.\n\nWhy: every time the knife crosses the sausage, one piece becomes two. So it's always one piece more than crossings, no matter how wild the sausage is bent.\n\nCheck it yourself (Python):\n\nfrom math import ceil, floor\nstart, end = 0.35, 10.6      # a snail with a bit more than 5 turns; angles from the middle, in half turns\ncrossings = floor(end) - ceil(start) + 1      # the knife goes through at every full half turn\nprint(\"crossings:\", crossings, \"pieces:\", crossings + 1)\n\nEvery extra turn adds two more pieces. With twenty turns, one cut gives you about forty.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #food #puzzle #shorts",
+ "tags": [
+  "math",
+  "math puzzle",
+  "puzzle",
+  "brain teaser",
+  "guess the answer",
+  "riddle",
+  "one cut",
+  "how many pieces",
+  "sausage",
+  "banana",
+  "food puzzle",
+  "cutting puzzle",
+  "spiral",
+  "3d animation",
+  "shorts"
+ ],
+ "chapters": {}
+}
