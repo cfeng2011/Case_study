@@ -1,0 +1,20 @@
+{
+ "title": "Can you cut a bagel into a KNOT with just 1 cut? 🥯 #math #puzzle",
+ "description": "Push the knife through, go around once, and turn the blade one and a half times on the way. Pull it open, and the bagel is still one piece. But now it's tied in a trefoil, the simplest real knot there is.\n\nCheck it yourself (Python):\n\nfrom math import cos, pi, copysign\ndef cut(h):                        # h = half turns of the blade on one trip around\n    pieces = 1 if h % 2 else 2     # odd: the upper half comes back as the lower half\n    side = [copysign(1, cos(h * i * pi / 1000 + 0.1)) for i in range(1001)]\n    crossings = sum(a != b for a, b in zip(side, side[1:]))      # seen from above\n    return pieces, crossings\nfor h in range(1, 6):\n    print(h / 2, \"turns: pieces, crossings =\", cut(h))\n\nOne piece with 3 crossings that take turns going over and under: that's the trefoil knot. And with two full turns? Two rings again, but hooked together twice.\n\nPick a bagel with a big hole, and mind your fingers.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #bagel #topology #shorts",
+ "tags": [
+  "math",
+  "math puzzle",
+  "puzzle",
+  "brain teaser",
+  "guess the answer",
+  "geometry",
+  "riddle",
+  "3d animation",
+  "shorts",
+  "bagel",
+  "knot",
+  "trefoil knot",
+  "topology"
+ ],
+ "chapters": {}
+}

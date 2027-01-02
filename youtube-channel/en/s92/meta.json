@@ -1,5 +1,5 @@
 {
- "title": "Can you split this cake fairly with just 1 straight cut? #cake #math #puzzle",
+ "title": "Somebody took a piece out of this cake. Can you still share it with just 1 cut? 🎂 #math #puzzle",
  "description": "Somebody already took a crooked piece out of the middle. Cut through the middle of the cake and the middle of the hole, and both sides are exactly the same.\n\nCheck it yourself (Python):\n\nfrom math import cos, sin, radians\nn, turn, sides = 1000, radians(27), {True: 0, False: 0}\nhx, hy = 1.25, 0.72                          # the middle of the missing piece\nfor i in range(n):\n    for j in range(n):\n        x, y = 6 * ((i + 0.5) / n - 0.5), 4.7 * ((j + 0.5) / n - 0.5)\n        a = (x - hx) * cos(turn) + (y - hy) * sin(turn)\n        b = (y - hy) * cos(turn) - (x - hx) * sin(turn)\n        eaten = int(abs(a) / 0.975) == 0 and int(abs(b) / 0.625) == 0\n        side = hx * y - hy * x               # which side of the cut?\n        if not eaten: sides[side == abs(side)] += 1\nprint(\"crumbs on each side:\", list(sides.values()))\n\nWhy it works: every straight line through the middle of a rectangle cuts it in half. So both sides lose the same amount.\n\nAnimation generated with code. Narration is an AI voice.\n\n#cake #math #satisfying #3danimation #shorts",
  "tags": [
   "math",

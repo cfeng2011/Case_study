@@ -1,5 +1,5 @@
 {
- "title": "1 large pizza or 2 medium? Check with just 3 cuts #pizza #math",
+ "title": "1 large pizza or 2 medium ones: which is more? 🍕 #math #puzzle",
  "description": "18 inches, or two times 12 inches for the same price? Cut every pizza in half, build a triangle, and look at one corner.\n\nCheck it yourself (Python):\n\nfrom math import asin, degrees\nlarge, medium = 18, 12\nprint(\"1 large: \", large ** 2)                        # areas, without the common factor pi / 4\nprint(\"2 medium:\", 2 * medium ** 2)\nprint(\"corner:\", round(degrees(2 * asin(large / 2 / medium)), 1), \"degrees\")\nprint(\"a fair swap for two medium ones:\", round(medium * 2 ** 0.5, 2), \"inches\")\n\nWider than 90 degrees: take the large one. Narrower: take the two medium ones.\n\nAnimation generated with code. Narration is an AI voice.\n\n#pizza #math #satisfying #3danimation #shorts",
  "tags": [
   "math",

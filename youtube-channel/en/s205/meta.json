@@ -1,0 +1,20 @@
+{
+ "title": "A mouse pulls the ladder away: which path does the cat take? 🐱🐭 #math #puzzle",
+ "description": "The cat sits exactly in the middle of the ladder. The top slides down the wall, the foot slides across the floor. Does the cat's path bend towards the corner, away from it, or is it straight?\n\nIt's a quarter circle around the corner. Wall, floor and ladder always make a right triangle, and the middle of its longest side is equally far from all three corners. So the cat is always half a ladder away from the corner.\n\nCheck it yourself (Python):\n\nfrom math import sin, cos, radians, hypot\nladder = 5\nfor angle in range(0, 91, 15):                      # from upright to flat\n    a = radians(angle)\n    x, y = ladder / 2 * sin(a), ladder / 2 * cos(a)  # the cat, in the middle\n    print(angle, \"degrees:\", round(x, 2), round(y, 2), \"distance from the corner:\", round(hypot(x, y), 3))\n\nMove the cat to any other step, and x and y shrink by different amounts: that's an ellipse. Drawing tools for ellipses work exactly like this.\n\n(As long as the top of the ladder keeps touching the wall. No cats were harmed, this one enjoyed it.)\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #cat #geometry #shorts",
+ "tags": [
+  "math",
+  "math puzzle",
+  "puzzle",
+  "brain teaser",
+  "guess the answer",
+  "geometry",
+  "riddle",
+  "3d animation",
+  "shorts",
+  "cat",
+  "ladder",
+  "circle",
+  "ellipse"
+ ],
+ "chapters": {}
+}

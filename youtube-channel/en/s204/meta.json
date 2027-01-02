@@ -1,0 +1,20 @@
+{
+ "title": "Can you connect 3 houses to water, power and internet without crossing lines? 🏠🍩 #math #puzzle",
+ "description": "Three houses, three utilities, nine lines, no crossings. People have tried it on paper for more than a hundred years, and it can't be done. On a donut it can.\n\nCheck it yourself (Python):\n\nplaces, lines = 3 + 3, 3 * 3\nfor ground, number in ((\"flat ground or a ball\", 2), (\"a donut\", 0)):\n    regions = number - places + lines      # Euler: places - lines + regions = number\n    needed = 4 * regions                   # every region has at least 4 sides\n    there = 2 * lines                      # every line has 2 sides\n    print(ground, \"needs\", needed, \"sides and has\", there, \"→\", \"no chance\" if max(needed, there) != there else \"there is room\")\n\nAnd the ball? Same as flat ground: poke a tiny hole into an empty spot, and you can stretch the ball flat without tearing a single line.\n\nMathematicians call the town K3,3. It's one of the two reasons why a network can't be drawn flat.\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #puzzle #donut #shorts",
+ "tags": [
+  "math",
+  "math puzzle",
+  "puzzle",
+  "brain teaser",
+  "guess the answer",
+  "geometry",
+  "riddle",
+  "3d animation",
+  "shorts",
+  "three utilities problem",
+  "donut",
+  "topology",
+  "water gas electricity puzzle"
+ ],
+ "chapters": {}
+}
