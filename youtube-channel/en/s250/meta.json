@@ -1,0 +1,22 @@
+{
+ "title": "Why are manhole covers round and not square? 🕳️🤔 #puzzle #math",
+ "description": "Why are manhole covers round, and not square? Because a square cover can fall into its own hole!\n\nStand a square cover on its edge and turn it a little: from corner to corner, the hole is 1.4 times as wide as the cover. So down it goes. A round cover has the same width in every direction. However you turn it, it's always wider than the hole.\n\nThere are more good reasons for round covers: a cast iron cover weighs 100 to 300 pounds, and a round one can simply be rolled away. It also fits in any position.\n\nAnd the fat triangle? It's called a Reuleaux triangle. It has the same width in every direction, just like a circle, so it can't fall in, either.\n\nNot every cover is round, though. In the UK, for example, most are square or rectangular.\n\nCheck it yourself (Python):\n\nimport math\nside = 24       # inches\nprint(\"corner to corner:\", round(side * math.sqrt(2)), \"inches\")\n\nSource: Wikipedia, Manhole cover: https://en.wikipedia.org/wiki/Manhole_cover\n\nAnimation generated with code. Narration is an AI voice.\n\n#math #geometry #puzzle #shorts",
+ "tags": [
+  "why are manhole covers round",
+  "manhole cover",
+  "round or square",
+  "reuleaux triangle",
+  "constant width",
+  "geometry",
+  "math puzzle",
+  "job interview question",
+  "everyday objects",
+  "gut vs math",
+  "fun facts",
+  "3d animation",
+  "guess the answer",
+  "brain teaser",
+  "shorts"
+ ],
+ "chapters": {}
+}

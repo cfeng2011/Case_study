@@ -1,0 +1,22 @@
+{
+ "title": "How do the balls get inside a ball bearing? 🤔 #puzzle #engineering",
+ "description": "The steel balls in a ball bearing are bigger than the gap between the two rings. So how did they get in? No hammer, no heat, no glue!\n\n1. Push the inner ring to one side, until it touches the outer ring. Now the gap on the other side is twice as wide.\n2. Drop in the balls, one by one, until no more fit.\n3. Spread them out. The inner ring jumps back to the middle all by itself, and no ball can get out again.\n4. Snap on a cage. It keeps the balls apart.\n\nAnd that's why this kind of bearing is never full. In the little bearings of skateboards and fidget spinners there are only seven balls. All seven have to fit into one half of the ring!\n\nCheck it yourself (Python), with the sizes of a skateboard bearing:\n\nimport math\nball = 3.97     # millimeters\ncircle = 15.0   # the circle on which the balls run, in millimeters\nstep = 2 * math.degrees(math.asin(ball / circle))\nprint(\"seven balls side by side reach over\", round(6 * step), \"degrees\")   # about half a circle\n\nSource: Wikipedia, Ball bearing (the Conrad way to put it together): https://en.wikipedia.org/wiki/Ball_bearing\n\nAnimation generated with code. Narration is an AI voice.\n\n#engineering #howitsmade #puzzle #shorts",
+ "tags": [
+  "ball bearing",
+  "how ball bearings are made",
+  "how do balls get in a bearing",
+  "bearing",
+  "skateboard bearing",
+  "fidget spinner",
+  "how it's made",
+  "engineering",
+  "mechanical engineering",
+  "everyday objects",
+  "gut vs math",
+  "3d animation",
+  "guess the answer",
+  "brain teaser",
+  "shorts"
+ ],
+ "chapters": {}
+}
