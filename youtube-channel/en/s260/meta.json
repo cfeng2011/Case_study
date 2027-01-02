@@ -1,0 +1,22 @@
+{
+ "title": "Not enough paper to wrap the gift? 🎁🤔 #math #puzzle",
+ "description": "The sheet doesn't reach around the gift: it's 10 inches too short. Can you still wrap it, without any extra paper?\n\nYes! Turn the sheet by 45 degrees. Now the four corners fold up, and all of them meet in the middle.\n\nWhy it works: the paper hasn't grown, but from corner to corner a square is about 41% longer than from side to side (the square root of 2). For a box with a square bottom, the side of the sheet has to be\n\nturned: 1.41 x (width + height)\nstraight: 2 x (width + height)\n\nSo the normal way needs a square sheet with exactly twice the area. Check it yourself (Python):\n\nwidth, height = 10, 7        # inches\nturned = 2**.5 * (width + height)\nstraight = 2 * (width + height)\nprint(round(turned, 1), round(straight, 1), round(straight**2 / turned**2, 2))      # 24.0 34 2.0\n\nMathematician Sara Santos turned this trick into a rule that leaves some paper to overlap: one and a half times the height, plus the diagonal of the top. https://www.mentalfloss.com/article/60493/how-wrap-present-mathematical-precision-and-waste-less-paper\n\nAnimation generated with code. Narration is an AI voice.\n\n#giftwrapping #geometry #lifehack #shorts",
+ "tags": [
+  "gift wrapping",
+  "wrapping paper hack",
+  "not enough wrapping paper",
+  "wrap a gift diagonally",
+  "geometry puzzle",
+  "square root of 2",
+  "math in real life",
+  "life hack",
+  "sara santos",
+  "paper folding",
+  "gut vs math",
+  "3d animation",
+  "puzzle",
+  "how to wrap a present",
+  "shorts"
+ ],
+ "chapters": {}
+}
