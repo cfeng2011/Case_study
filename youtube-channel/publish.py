@@ -238,11 +238,17 @@ def main(a):
         h=H(); guard(h); sys.path.insert(0,D+"/b3"); from bonus import B; I=ids(); J={**h,"Content-Type":"application/json"}; K={I[n]:n for n in (a[1:] or B) if n in I and n in B}; L=list(K); V=[]
         utc=lambda t: calendar.timegm(time.strptime(t[:19],"%Y-%m-%dT%H:%M:%S")); own=lambda z: z["snippet"].get("authorChannelId",{}).get("value")==CID
         for j in range(0,len(L),50): V+=http("GET",API+"youtube/v3/videos?part=status,snippet&id="+",".join(L[j:j+50]),None,h)["items"]
+        F=[I[n] for n in I if n[0]!="s"]; film=""; U=[]      # 长视频当天和第二天：首评末尾提一句今天的长片（只写片名，没有链接）
+        for j in range(0,len(F),50): U+=http("GET",API+"youtube/v3/videos?part=status,snippet&id="+",".join(F[j:j+50]),None,h)["items"]
+        for v in U:
+            p=v["status"].get("publishAt") or (v["snippet"]["publishedAt"] if v["status"]["privacyStatus"]=="public" else None); d=(utc(p)-time.time())/3600 if p else 99
+            if -30<d<10: film="\n\n🎬 "+(f"Today at {p[11:16]} UTC on this channel: " if d>0 else "New on this channel: ")+v["snippet"]["title"]
+        film and print("首评末尾：",film.strip())
         for v in V:
             i=v["id"]; n=K[i]; q,an=B[n]
             if v["status"]["privacyStatus"]!="public" or not a[1:] and time.time()-utc(v["snippet"]["publishedAt"])>6*86400: continue
             T=[x for x in http("GET",API+"youtube/v3/commentThreads?part=snippet,replies&maxResults=100&videoId="+i,None,h).get("items",[]) if own(x["snippet"]["topLevelComment"])]
-            if not T: http("POST",API+"youtube/v3/commentThreads?part=snippet",json.dumps({"snippet":{"videoId":i,"channelId":CID,"topLevelComment":{"snippet":{"textOriginal":q}}}}).encode(),J); print("已发加分题",n); continue
+            if not T: http("POST",API+"youtube/v3/commentThreads?part=snippet",json.dumps({"snippet":{"videoId":i,"channelId":CID,"topLevelComment":{"snippet":{"textOriginal":q+film}}}}).encode(),J); print("已发加分题",n); continue
             x=next((x for x in T if x["snippet"]["topLevelComment"]["snippet"]["textOriginal"][:40]==q[:40]),None)
             if not x or not an or time.time()-utc(x["snippet"]["topLevelComment"]["snippet"]["publishedAt"])<20*3600: print("还不用动",n); continue
             R_=http("GET",API+"youtube/v3/comments?part=snippet&maxResults=100&parentId="+x["id"],None,h).get("items",[])
