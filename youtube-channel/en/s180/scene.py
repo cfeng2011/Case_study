@@ -35,7 +35,7 @@ def melt(B,h1,h2):
 Z0=3.05
 def pose(t):
     u1,u2,k3=legs(t); x_=t>=WH; out=sm(t,WH-.35,.35); k2=(u1+u2)/2; show(body,not x_); raw.hide_render=True; B,(h1,h2),ca=toy(u1,u2,k3)
-    mid=((-RB-TB)+(RB+ca+RA+TA))/2; yaw=lerp(math.radians(16)+.13*math.sin(.9*t),.07*math.sin(.9*t),k3); tl=lerp(math.radians(30),math.radians(7),k3); roll=math.radians(38)+.03*math.sin(1.3*t); C_=Matrix.Translation((.22*k2*(not x_),-.2,Z0+.05*math.sin(1.4*t))); M=C_@Matrix.Rotation(roll,4,"Y")@Matrix.Rotation(tl,4,"X")@Matrix.Rotation(yaw,4,"Z"); M=M@Matrix.Translation((-mid,0,0)); sq=1+.05*math.sin(15*(t-ME))*math.exp(-4*(t-ME)) if ME<t<BW else 1.; M=M@Matrix.Diagonal((sq,1,1/sq,1)); g_=1-out*.999*(not x_); body.matrix_world=M@Matrix.Diagonal((g_,g_,g_,1))
+    mid=((-RB-TB)+(RB+ca+RA+TA))/2; yaw=lerp(math.radians(16)+.13*math.sin(.9*t),.07*math.sin(.9*t),k3); tl=lerp(math.radians(30),math.radians(7),k3); roll=math.radians(38)+.03*math.sin(1.3*t); C_=Matrix.Translation((.22*k2*(not x_),-.2,Z0+.05*math.sin(1.4*t))); M=C_@Matrix.Rotation(roll,4,"Y")@Matrix.Rotation(tl,4,"X")@Matrix.Rotation(yaw,4,"Z"); M=M@Matrix.Translation((-mid,0,0)); sq=1+.05*math.sin(15*(t-ME))*math.exp(-4*(t-ME)) if ME<t<BW else 1.; tg=sum((math.sin(math.pi*min(1,(t-a)/.28)) if t<a+.28 else -.45*math.sin(20*(t-a-.28))*math.exp(-6*(t-a-.28))) for a in(.06,.66) if t>a) if t<2.2 else 0.; M=M@Matrix.Diagonal((sq*(1+.17*tg),1-.06*tg,(1-.10*tg)/sq,1)); g_=1-out*.999*(not x_); body.matrix_world=M@Matrix.Diagonal((g_,g_,g_,1))
     if not x_: melt(B,h1,h2)
     cu=sm(t,ST+.55,.25)*(not x_)*(1-out)
     for o,P in zip(cf,(h1,h2)):
@@ -46,7 +46,7 @@ def pose(t):
         g=sm(t,WH,.35); wb=.22*math.sin(1.9*(t-WH)); N_=C_@Matrix.Rotation(roll,4,"Y")@Matrix.Rotation(math.radians(30),4,"X")@Matrix.Rotation(math.radians(14)+.2*math.sin(.9*(t-WH)),4,"Z")@Matrix.Scale(max(g,.001),4)@Matrix.Translation((-.85,0,0)); sep[0].matrix_world=N_; sep[1].matrix_world=N_@Matrix.Translation((RB+.48+.17*math.sin(2.3*(t-WH)),0,0))@Matrix.Rotation(wb,4,"X")@Matrix.Rotation(.5*wb,4,"Y")
     happy=ME<t<WH; J=M@Vector((RB,0,0)); c=tuple(J)
     for i,f in enumerate(fr):
-        h=hop(t,Q("yes",7.)+.05+.12*i,.38,.4)+hop(t,ME+.45+.12*i,.42,.5)+hop(t,ME+1.0+.12*i,.38,.4)+hop(t,LK+.1+.1*i,.34,.3)+hop(t,UN+.95+.1*i,.38,.45); f.pose(t,f.p,f.see(c),(1. if happy or t<.9 or t>Q("yes",7) and t<ST else .2 if t<Q("yes",7.) or t>=WH else .6),h,[b+.35*i for b in(1.3,3.9,6.6,9.4,12.9,15.6,18.4,21.2,24.,26.6)],turn=.16)
+        h=hop(t,.08+.1*i,.34,.30)+hop(t,.68+.1*i,.34,.30)+hop(t,Q("yes",7.)+.05+.12*i,.38,.4)+hop(t,ME+.45+.12*i,.42,.5)+hop(t,ME+1.0+.12*i,.38,.4)+hop(t,LK+.1+.1*i,.34,.3)+hop(t,UN+.95+.1*i,.38,.45); f.pose(t,f.p,f.see(c),(1. if happy or t<.9 or t>Q("yes",7) and t<ST else .2 if t<Q("yes",7.) or t>=WH else .6),h,[b+.35*i for b in(1.3,3.9,6.6,9.4,12.9,15.6,18.4,21.2,24.,26.6)],turn=.16)
     near=sm(t,ST-.25,.8)*(1-sm(t,ME+.10,.75)); a_=sm(t,Q("soft",2.2)-1.0,.7)*(1-sm(t,Q("yes",7.)-.5,.6)); base=lerp(5.35,6.25,sm(t,ME+.05,.7)*(1-sm(t,BW+.2,LK-BW-.2))+sm(t,UN-.15,.55)*(1-sm(t,WH-.3,.5))); w=lerp(base,4.55,a_); w=lerp(w,3.75,near); far=np.array([.0,0,2.42]); J_=np.array([J.x,0,J.z]); k=max(near,.55*a_); to=far*(1-k)+J_*k; camera((.3*math.sin(t*.3)+to[0]*.6,-17.,6.2+(to[2]-2.4)*.6),tuple(to),w)
     P=lambda v: tuple(M@Vector(v))
     for n_,Pk in(("ft1",h1),("ft2",h2)): s=np.r_[0,np.cumsum(np.linalg.norm(np.diff(Pk,axis=0),axis=1))]; anchor(n_,P([np.interp(TB+.42,s,Pk[:,q]) for q in range(3)]))

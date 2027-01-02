@@ -59,6 +59,8 @@ def now(t):
     return place(BACK-.001-(BACK-SN-.002)*sm((t-BACK)/.70,0,1))      # everything runs backward
 def pose(t):
     o=now(t)
+    if t<1.05:
+        v=math.sin(math.pi*min(1,t/1.05))**.6 if t>0 else 0; Rk=Matrix.Rotation(.30*v*math.sin(2*math.pi*3.1*t),3,"Y")@Matrix.Rotation(.20*v*math.sin(2*math.pi*2.3*t+.6),3,"X"); c0=Vector((0,-.35,ZC)); o=[(Rk@q[0],np.array(c0+Rk@(Vector(q[1])-c0)+Vector((.16*v*math.sin(2*math.pi*3.1*t),0,.20*v*abs(math.sin(2*math.pi*3.1*t))))),q[2],q[3]) for q in o]
     for k in range(3):
         M,C,g,lam=o[k]; op=k==1 and lam<.9999; P=ell(k,lam if op else 1.); ob=R[3] if op else R[k]; V,_=tube(P,r_*max(g,.001),16,not op); ob.matrix_world=Matrix.Translation(Vector(C))@M.to_4x4(); move(ob,V); show(ob,g>.03)
         if k==1: show(R[1] if op else R[3],False)
@@ -66,7 +68,7 @@ def pose(t):
     M,C,_,_=o[1]; tip=np.array(Vector(C)+M@Vector((0,a_,0))) if t<SN+.05 else np.array(Vector(place(SN-.01)[1][1])+place(SN-.01)[1][0]@Vector((0,a_,0))); inn=1-sm(t,SN-.55,.38); out=sm(t,SN+.06,.35); q=tip+np.array([-.10,0,0])+np.array([3.2,-1.,1.0])*(inn+out); op=.62*(1-sm(t,SN-.12,.12))+.05; d=np.array([-1.,.22,-.10]); Xv=Vector(d).normalized(); Zv=Vector((0,-1,.35)).normalized(); Yv=Zv.cross(Xv).normalized(); Zv=Xv.cross(Yv); RM=Matrix((Xv,Yv,Zv)).transposed(); sc.pose(tuple(q-np.array(Xv)*.55),RM.to_euler(),op,SN-.55<t<SN+.41)
     ld=(SN+.16+.50+.62,SN+.62+.62,SN+.95+.62)
     for i,f in enumerate(fr):
-        j=hop(t,ld[i]+.05,.40,.45)+hop(t,ld[i]+.55,.40,.35); sad=NO<t<CUT; f.pose(t,(FX[i],FY,FR),f.see((C[0]*.3,-.35,ZC)) if t<SN else f.see((0,-16,4)) if ld[i]<t<WHY-.5 else f.see((0,-.35,ZC)),-.45 if sad else (1. if t>SN or t<Q("canyou",5.) else .1),j,[b+.37*i for b in (1.1,3.9,6.6,9.3,12.1,15.0,17.9,20.8,23.)],turn=(.14,0,-.14)[i])
+        j=hop(t,.05+.09*i,.34,.38)+hop(t,.52+.09*i,.34,.32)+hop(t,ld[i]+.05,.40,.45)+hop(t,ld[i]+.55,.40,.35); sad=NO<t<CUT; f.pose(t,(FX[i],FY,FR),f.see((C[0]*.3,-.35,ZC)) if t<SN else f.see((0,-16,4)) if ld[i]<t<WHY-.5 else f.see((0,-.35,ZC)),-.45 if sad else (1. if t>SN or t<Q("canyou",5.) else .1),j,[b+.37*i for b in (1.1,3.9,6.6,9.3,12.1,15.0,17.9,20.8,23.)],turn=(.14,0,-.14)[i])
     w=lerp(lerp(lerp(6.9,6.4,sm(t,Q('any',1.)+3*DT-.2,.6)),8.5,sm(t,SN+.35,.7)),6.6,sm(t,WHY-.5,.7)); tz=lerp(lerp(3.15,2.55,sm(t,SN+.35,.7)),3.15,sm(t,WHY-.5,.7)); camera((.3*math.sin(t*.3),-17.,5.8),(0,0,tz),w)
     for k,n_ in enumerate("rgb"): M,C,_,_=o[k]; anchor("c"+n_,tuple(Vector(C)+M@Vector(((0,b_+.0,0),(0,0,b_),(b_,0,0))[k]))); anchor("e"+n_,tuple(Vector(C)+M@Vector(((a_,0,0),(0,a_,0),(0,0,a_))[k])))
     anchor("mid",(0,-.35,ZC)); [anchor("f%d"%i,(FX[i],FY-1,2.2)) for i in range(3)]

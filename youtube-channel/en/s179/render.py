@@ -16,6 +16,7 @@ class S179(Real):
         g3=pop(t,s.screen+.45,.25); tag("16","t16",0,-46,g3,"#FFFFFF"); tag("9","t9",52,0,g3,"#FFFFFF"); g4=pop(t,s.square+.1,.25); tag("?","hole",0,0,g4)
     def sounds(s):
         r=np.random.default_rng(3); o=[(t0+float(u),"soft",float(f),.16,float(p)) for t0,u,f,p in zip(np.arange(.1,s.fits,.42),r.uniform(0,.3,99),r.uniform(90,170,99),r.uniform(-.4,.4,99))]      # bubbles
+        o+=[(.60,"thud",85.,.8,0.)]+[(.62+.035*i,"soft",700.*2**(-i/7),.20,.05*(-1)**i) for i in range(12)]
         o+=[(s.go+.05+.15*i,"wood",330.+40*(i%2),.34,-.2+.04*i) for i in range(10)]+[(s.slide+.50,"clack",420.,.6,0.),(s.slide+.02,"soft",300.,.3,0.)]+[(s.fits+.06,"thud",70.,1.,0.),(s.fits+.07,"wood",170.,.9,0.)]
         for i,sx in((0,-1),(1,1)): b=s.fits+.55+.16*i; o+=[(b+.5,"wood",200.+30*i,.6,.3*sx),(b+.84,"wood",215.+30*i,.35,.3*sx),(b+1.42,"thud",130.,.35,.6*sx)]
         o+=[(s.why+.022*9*j+.02,"mar",note(5+j),.30,-.3+.2*j) for j in range(4)]+[(s.why+.022*k,"wood",600.+20*(k%9),.08,0.) for k in range(0,36,2)]+[(s.six+.28+.016*k,"wood",520.+16*(k%9),.10,0.) for k in range(0,36,2)]+[(s.six+.30+.19*j,"mar",note(7+j),.30,-.3+.2*j) for j in range(4)]

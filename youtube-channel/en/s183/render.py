@@ -9,7 +9,7 @@ class S183(Real):
     def draw(s,c,t):
         s.shade(c,0,430,.62); s.shade(c,1920,1330,.50); A=s.an
         T=lambda L,y,z,a,b,g=0: s.title(c,L,y,z,(e(t,a,.25) if not g else min(1,pop(t,a,.3)))*(1-sm(t,b,.15)),1. if not g else max(.01,pop(t,a,.3)))
-        T(["Pull out *either* nail:","it falls! *How?*"],185,104,-1,s.norm-.15); s.timer(c,t,372)
+        T(["Pull out *either* nail:","it falls! *How?*"],185,104,-1,s.norm-.15); s.timer(c,t,1222)
         x=(A("red")[0]+A("blue")[0])/2; y=A("red")[1]; g=pop(t,s.how-.02,.3)*(1-sm(t,s.norm+.02,.18))
         g*=1+.75*max(0,1-abs(t-s.norm+.08)/.13)
         if g>0: s.tagp(c,"?",x,y+34,212,YEL,g)

@@ -22,7 +22,7 @@ class S182(Real):
         x=540-w/2
         for p,col in P_: text(c,p,x,y,z,col,g,800,"l",out=11); x+=tw(p,z)
     def sounds(s):
-        o=[]
+        o=[(.06+.155*i,"clack",330.+45*(i%3),.55-.05*i,.25*(-1)**i) for i in range(6)]
         for i in range(3): b=s.any+.02+1.14*i; o+=[(b+.12,"soft",note(3+2*i),.34,-.3+.3*i),(b+.36,"bell",note(5+2*i),.18,-.3+.3*i),(b+.80,"soft",note(5+2*i),.26,-.3+.3*i)]
         for i in range(5): b=s.noway+.05+.35*i; o.append((b,"clack",360.+30*(i%3),.5*.8**i,.2*(-1)**i)) if b<s.cut-.2 else None
         sn=s.one+.10; o+=[(sn,"clack",1100.,.7,.4),(sn+.02,"bell",1250.,.35,.4),(sn+.05,"clack",500.,.4,.3)]

@@ -16,7 +16,7 @@ class S184(Real):
           for i,(k,dx,dy) in enumerate((("l_neck",0,0),("l_L",0,0),("l_R",0,0),("l_hem",0,20))): x,y=A(k); g=pop(t,s.four+.16*i,.22)*(1-sm(t,s.only-.02,.12)); s.tagp(c,str(i+1),x+dx,y+dy,76,YEL,g)
         for i,j in enumerate((0,1,2)): x,y=A("h%d"%j); g=pop(t,s.disk+.62+.13*i,.22)*(1-sm(t,s.and_-.3,.12)); s.tagp(c,str(i+1),x,y-155,70,YEL,g)
     def sounds(s):
-        o=[(s.ans,"bell",note(7),.3,0.)]+[(s.short+.13*j,"soft",note(3)*2**(j/10),.16,0.) for j in range(12)]+[(s.ring,"bell",note(9),.34,0.),(s.one-.02,"wood",420.,.6,0.)]+[(s.tshirt-.02,"thud",110.,.5,0.)]
+        o=[(.02+.075*i,"mar",note(5+(i*3)%7),.20,.1+.03*i) for i in range(13)]+[(s.ans,"bell",note(7),.3,0.)]+[(s.short+.13*j,"soft",note(3)*2**(j/10),.16,0.) for j in range(12)]+[(s.ring,"bell",note(9),.34,0.),(s.one-.02,"wood",420.,.6,0.)]+[(s.tshirt-.02,"thud",110.,.5,0.)]
         o+=[(s.four+.16*i,"mar",note(4+i),.36,(0,-.5,.5,0)[i]) for i in range(4)]+[(s.pull+.55+.09*j,"soft",200.*2**(j/9),.16,(-1)**j*.3) for j in range(14)]+[(s.disk+.05+.13*i+.1,"wood",380.+60*i,.6,(-.5,0,.5)[i]) for i in range(3)]+[(s.disk+.62+.13*i,"mar",note(6+i),.34,(-.5,0,.5)[i]) for i in range(3)]
         return o+[(s.and_+.52,"thud",100.,.5,0.)]
     def __init__(s,d): super().__init__(d); s.UI+=[(s.tshirt-.5,"whoosh"),(s.only,"ding"),(s.pull,"whoosh"),(s.and_-.3,"whoosh")]

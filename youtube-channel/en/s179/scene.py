@@ -11,7 +11,7 @@ def sofa(at):
     c=mat("sofa","#14A79B",.85,sheen=.5,spec=.2); d=mat("sofad","#0E857C",.85,sheen=.4,spec=.2); P_=[box("sb",(0,0,.38),(6.0,1.7,.55),d,.10),box("s1",(-1.44,-.06,.80),(2.86,1.66,.40),c,.17),box("s2",(1.44,-.06,.80),(2.86,1.66,.40),c,.17),box("b1",(-1.44,.92,1.55),(2.86,.52,1.5),c,.22),box("b2",(1.44,.92,1.55),(2.86,.52,1.5),c,.22),box("a1",(-3.14,.05,.78),(.62,1.95,1.30),c,.26),box("a2",(3.14,.05,.78),(.62,1.95,1.30),c,.26)]
     g=group("sofa",P_); g.location=at; return g
 def build():
-    global seam,A,B,whole,line,lava,nz,glow,bub,emb,ye,pk,saw,tiles,dust,tv,fr
+    global ba,spl,seam,A,B,whole,line,lava,nz,glow,bub,emb,ye,pk,saw,tiles,dust,tv,fr
     reset("#4A5A92",.86,expo=.42); a=HS/2+.02; hx,hy=HC; f=mat("fl","#FFFFFF",.42,"floor",(.55,1.1),spec=.4,coat=.15); rk=mat("rock","#3B1D14",.9)
     for k,P in enumerate(([(-16,-14),(-a,-14),(-a,8),(-16,8)],[(a,-14),(16,-14),(16,8),(a,8)],[(-a,-14),(a,-14),(a,hy-a),(-a,hy-a)],[(-a,hy+a),(a,hy+a),(a,8),(-a,8)])): prism("floor%d"%k,P,-.34,0,f,uvs=.20,bev=.012)
     for x,y,w,l in((-a-.3,hy,.6,HS+1.2),(a+.3,hy,.6,HS+1.2),(0,hy-a-.3,HS,.6),(0,hy+a+.3,HS,.6)): box("rk",(x,y,-1.24),(w,l,1.8),rk)
@@ -23,7 +23,7 @@ def build():
     oak=mat("oakb","#FFFFFF",.45,"oak",(.9,1.5),spec=.4,coat=.2); sd=mat("oaks","#C99A5E",.6); whole=prism("whole",b2([(0,0),(9,0),(9,4),(0,4)]),0,TH,oak,sd,.16,.03); A=prism("A",b2(LA),0,TH,oak,sd,.16,.022); B=prism("B",b2(LB),0,TH,oak,sd,.16,.022)
     dk=mat("slit","#3A2110",.9); line=[]
     for p,q in zip(CUT[:-1],CUT[1:]): L=np.linalg.norm(q-p); o=box("slit",(0,0,0),(1,.05,.012),dk); line.append((o,p,q,L))
-    bm_=mat("bub","#FF6A00",.35,emit=.95); bub=[ball("bub",(0,0,-9),1.,bm_,24) for _ in range(9)]; em_=mat("emb","#FFB52E",.5,emit=5.); emb=[ball("emb",(0,0,-9),1.,em_,10) for _ in range(30)]
+    bm_=mat("bub","#FF6A00",.35,emit=.95); bub=[ball("bub",(0,0,-9),1.,bm_,24) for _ in range(9)]; em_=mat("emb","#FFB52E",.5,emit=5.); emb=[ball("emb",(0,0,-9),1.,em_,10) for _ in range(30)]; spl=[ball("spl",(0,0,-9),1.,em_,12) for _ in range(16)]; ba=beachball("beach",.56)
     seam=[]
     for (p,q,w) in(((6,0),(6,2),0),((6,2),(3,2),2),((3,2),(3,4),2),((3,4),(0,4),1)):
         p,q=[np.array(b2([v])[0]) for v in(p,q)]; L=np.linalg.norm(q-p); m=(p+q)/2; o=box("seam",(m[0],m[1],TH),(L if abs(q-p)[0]>abs(q-p)[1] else .045,.045 if abs(q-p)[0]>abs(q-p)[1] else L,.014),dk); o.parent=A; seam.append((o,w))
@@ -44,6 +44,8 @@ def pose(t):
     for i,o in enumerate(bub):
         T_=1.25+.1*i; n=int(t/T_+BP[i,2]); u=(t/T_+BP[i,2])%1; q=BP[(i+9*n)%40]; r=q[3]*(u/.85)**.5 if u<.85 else q[3]*(1+.5*(u-.85)/.15); o.location=(HC[0]+q[0],HC[1]+q[1],-.92); z=.8 if u<.85 else .8*(1-(u-.85)/.15)**2; o.scale=(r,r,max(.01,r*z)); show(o,not closed)
     for i,o in enumerate(emb): u=(t/1.9*EP[i,3]+EP[i,2])%1; o.location=(HC[0]+EP[i,0]+EP[i,4]*u+.10*math.sin(6*u+i),HC[1]+EP[i,1]+EP[i,5]*u,-.9+3.6*u); r=.035*(1-u)+.004; o.scale=(r,)*3; show(o,t<FIT-.15)
+    hb=.60; zb=2.3-8.*t*t if t<hb-.03 else -.30-.55*(t-hb); ba.location=(HC[0]+.10,HC[1]-.05,zb); ba.rotation_euler=(.5+1.6*min(t,hb),.35+.6*min(t,hb)+.10*math.sin(9*(t-hb))*(t>hb),0); show(ba,t<1.9); sqb=.10*math.sin(16*(t-hb))*math.exp(-5*(t-hb)) if t>hb else 0; ba.scale=(1+sqb,1+sqb,1-sqb)
+    for i,o in enumerate(spl): u=t-hb; on=0<u<.9; a_=2.4*i; v_=1.1+.5*math.sin(3.1*i); o.location=(HC[0]+.1+(.45+v_*u)*math.cos(a_),HC[1]+(.45+v_*u)*math.sin(a_),-.85+(4.2+1.1*math.sin(1.7*i))*u-7.5*u*u); o.scale=(.085*(1-u*.7) if on else .001,)*3; show(o,on and o.location.z>-.95)
     at,z,st,lift=boards(t); cut=t>=C1; show(whole,not cut); show(A,cut); show(B,cut); [show(o,cut and (w==2 or w==0 and t<SL+.1 or w==1 and t>SL+.45)) for o,w in seam]; whole.location=(*BC,.02); A.location=(*at,z); B.location=(*(at+st),z+lift)
     Ls=np.array([q[3] for q in line]); S_=Ls.sum(); p=min(1,max(0,(t-C0-.08)/(C1-C0-.16)))*S_; c=np.r_[0,np.cumsum(Ls)]; sp=None
     for (o,a,b,L),s0 in zip(line,c):

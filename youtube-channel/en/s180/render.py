@@ -13,7 +13,7 @@ class S180(Real):
         T(["What if they are","*not joined?*"],185,110,s.what,s.total+1)
         for k,col,dx,dy in(("ft1",YEL,-10,125),("ft2","#FFFFFF",20,-125)): x,y=A(k); s.tagp(c,k[2],x+dx,y+dy,74,col,pop(t,s.two_,.25)*(1-sm(t,s.meet+.1,.15)))
     def sounds(s):
-        o=[(s.yes,"bell",note(8),.3,0.)]; 
+        o=[(s.yes,"bell",note(8),.3,0.)]+[(a+.03*j,"soft",190.*2**(j/8),.24,0.) for a in(.06,.66) for j in range(8)]+[(a+.30,"mar",note(2),.30,0.) for a in(.06,.66)]; 
         o+=[(s.stretch+.15+.07*j,"soft",170.*2**(j/10),.24,0.) for j in range(11)]+[(s.two_,"mar",note(5),.34,-.3),(s.two_+.12,"mar",note(7),.34,.3)]
         for a,lo in((s.f1,210.),(s.f2,250.)): o+=[(a-.05+.32*j+.17,"wood",lo*2**(j/12),.55,-.3+.12*j) for j in range(5)]
         o+=[(s.meet-.02,"thud",120.,.6,0.),(s.free,"bell",note(11),.3,0.)]
