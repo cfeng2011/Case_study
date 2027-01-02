@@ -33,7 +33,7 @@ def chops():
     h=S0/2; o=ROOT[0]; return [((o[0]+h,o[1]+2.2*h),math.pi/2),((o[0]+2.2*h,o[1]+h),math.pi),((o[0]+.6*h,o[1]+2*h),math.pi),((o[0]+2*h,o[1]+.6*h),math.pi/2),((o[0]+3*h,o[1]+1.2*h),math.pi)]
 def pose(t):
     small,little,mid_,three,size,form,each,a1,a2=[Q(k) for k in("small","little","mid_","three","size","form","each","again1","again2")]; T2,T3,T4,T5=each+1.45,a1+.10,a2+.10,a2+.78; L=0 if t<little-.05 else 1 if t<T2 else 2 if t<T3 else 3 if t<T4 else 4 if t<T5 else 5
-    show(big,L==0); [show(o,L==1) for p in pc for o in p[1:3]]
+    show(big,L==0); big.location.z=drop(t,-.05,2.6,.40); [show(o,L==1) for p in pc for o in p[1:3]]
     for l,obs in enumerate(lev,1): [show(o,l==L) for o in obs]
     st=[sm(t,size-.25+.20*i,.62)*(1-sm(t,each-.35+.10*(3-i),.60)) for i in range(4)]; sp=.15*sm(t,little-.05,.35)*(1-sm(t,each+.3,.4))
     for i,(q,o,g,c,a) in enumerate(pc):
@@ -49,7 +49,7 @@ def pose(t):
             h=1.6+1.9*(-q)**1.3 if q<0 else 1.5*abs(math.cos(math.pi*min(1,q))) if q<1 else 1.5+2.2*(q-1); d=np.array([math.cos(a),math.sin(a)]); kn.pose((x-d[0]*2.1,y-d[1]*2.1,.20+h),(0,0,a),True); on=True
     if not on: kn.pose((0,0,-60),on=False)
     b_=(1.3,3.9,7.0,10.2,13.2,16.9,20.9)
-    for i,f in enumerate(fr): jy=hop(t,three+.2+.1*i,.42,.6)+sum(hop(t,x+.06*i,.36,.45) for x in(T2,T3,T4,T5)); f.pose(t,None,f.see((0,-.5,.9+2.6*min(st))),1.,jy,[b+.4*i for b in b_],turn=(.15,0,-.15)[i])
+    for i,f in enumerate(fr): jy=hop(t,.36+.03*i,.40,.42)+hop(t,three+.2+.1*i,.42,.6)+sum(hop(t,x+.06*i,.36,.45) for x in(T2,T3,T4,T5)); f.pose(t,None,f.see((0,-.5,.9+2.6*min(st))),1.,jy,[b+.4*i for b in b_],turn=(.15,0,-.15)[i])
     camera((.3*math.sin(t*.25),-12.6,20.8),(0,.55+.5*min(st),0.),7.9-.3*sm(t,0,4)+.9*min(st)); anchor("mid",(C0[0],C0[1],1.3))
 def pop_(t,t0,d=.32): x=(t-t0)/d; return 0. if x<=0 else 1. if x>=1 else 1-(1-x)**3*math.cos(x*6.)
 if __name__=="__main__": build(); run(pose)

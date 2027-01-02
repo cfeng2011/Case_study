@@ -34,7 +34,7 @@ def pose(t):
         c=np.array([0,GY[q]+AP,.03]); v=sm(t,LN+.06*q,.85); 
         if v>0:
             side_=(-1,1)[h]; cutd=sm(t,CT+CD*(6.1-(GY[q]-.9))/12.1,.25); c2=c+[side_*.09*cutd,0,0]; w=sm(t,OUT+.10*q,.70); d=np.array([side_*PX,GY[q]+AP,PH-.05]); e_=c2*(1-w)+d*w; e_[2]+=1.1*math.sin(math.pi*w); p=a*(1-v)+e_*v; p[2]+=.9*math.sin(math.pi*v)*(w==0); r=rot*v+(math.pi/8 if h==0 else -math.pi/8)*w
-        bump=.18*abs(math.sin(max(0,t-one+9)*0)); g.location=tuple(p); g.rotation_euler=(0,0,r)
+        bump=.18*abs(math.sin(max(0,t-one+9)*0)); p[2]+=drop(t,-.05,2.8,.40); g.location=tuple(p); g.rotation_euler=(0,0,r)
     # knife
     X=Matrix(((0,0,1),(1,0,0),(0,1,0))).to_euler(); on=True; z=lambda T:.06+3.3*(1-sm(t,T-.35,.42))+3.3*sm(t,T+.30,.40)
     if T1-.42<t<T1+.62: kn.pose((0,-2.45+.25*math.sin(18*t),z(T1)),(0,0,math.pi/2))
@@ -51,7 +51,7 @@ def pose(t):
         elif wait<=t<RW: look=(((-PX if i<4 else -PX),y,.6))
         elif t>=OUT: look=((-PX,PX)[i//4],y,.3) if t<cuts+2.2 else (0,-9,6)
         elif t>=CT: look=(0,tip,0)
-        f.at=np.array([x,y,0.]); j=hop(t,got(i),.36,.45)*(t<RW)+hop(t,got2(i),.36,.55)+hop(t,b8+.05*i,.40,.6)+hop(t,every+.9+.06*(7-i),.38,.45); f.pose(t,(x,y),f.see(look),1-1.9*sad(i),j,[b+.27*i%1.9 for b in bl],turn=(.42,-.42)[i//4])
+        f.at=np.array([x,y,0.]); j=hop(t,.36+.04*(i%4),.40,.42)+hop(t,got(i),.36,.45)*(t<RW)+hop(t,got2(i),.36,.55)+hop(t,b8+.05*i,.40,.6)+hop(t,every+.9+.06*(7-i),.38,.45); f.pose(t,(x,y),f.see(look),1-1.9*sad(i),j,[b+.27*i%1.9 for b in bl],turn=(.42,-.42)[i//4])
     zi=sm(t,can-.55,1.0)*(1-sm(t,SV-.10,.9)); zl=sm(t,LN,.8)*(1-sm(t,OUT-.2,.8)); wd=lerp(lerp(13.1-.35*sm(t,0,1.6),7.4,zi),11.2,zl)-.25*sm(t,cuts,4.); camera((.5*math.sin(t*.2),-13.4,21.),(0,lerp(.05,.10,zi),lerp(-.2,.8,zi)),wd)
     anchor("cen",(0,0,1.)); [anchor(f"q{i}",(*(np.array([math.cos(math.pi/4+i*math.pi/2),math.sin(math.pi/4+i*math.pi/2)])*1.05),TOP_)) for i in range(4)]; [anchor(f"p{i}",((-PX,PX)[i//4],GY[i%4]-.1,1.0)) for i in range(8)]
 if __name__=="__main__": build(); run(pose)

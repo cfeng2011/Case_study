@@ -19,6 +19,7 @@ class S75(Real):
         for k in range(3): x,y=A(f"x{k}"); w=pop(t,s.x3+.12*k,.25)*(1-sm(t,s.run4-.1,.2)); w>0 and (c.drawCircle(x,y,34*w,P("#05080F",.7,16)),c.drawCircle(x,y,34*w,P(RED,1,9)))
         for k in range(4): x,y=A(f"m{k}"); s.tagp(c,str(k+1),x,y,54,YEL,pop(t,s.run4+.15*k,.25)*(1-sm(t,s.pieces-.1,.2)))
         g=e(t,s.pieces+.1,.25)*(1-sm(t,s.three-.05,.2)); s.title(c,["*11 pieces, 11 friends*"],250,96,g); g=pop(t,s.three,.35); s.title(c,["But 3 get","*no crust!*"],200,116,min(1,g),max(.01,g))
+    LAND=((.35,105.,.6),(.60,140.,.25))
     def sounds(s):
         o=[(s.opts,"mar",note(6),.4,-.4),(s.o2,"mar",note(8),.4,0),(s.o3,"mar",note(10),.4,.4)]+[(s.usual+.05+.10*i,"soft",note(4+i),.3,0) for i in range(4)]
         for a,d in((s.c1-.10,.62),(s.c2-.10,.62),(s.c3+.35,.75),(s.c4+.30,1.0)): o+=[(a+d*i/8,"clack",1700.+90*i,.34,-.5+.12*i) for i in range(9)]+[(a+d,"wood",210.,.5,.3)]

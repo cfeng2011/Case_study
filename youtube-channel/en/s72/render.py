@@ -18,6 +18,7 @@ class S72(Real):
             g=pop(t,ti,.3); x=540+(i-1)*250
             if g>0: c.save(); c.translate(x,250); c.scale(g,g); text(c,q,0,55,170,(FG,FG,YEL)[i],1,800,"c",out=13); c.restore()
             if i: s.arrow(c,x-175,250,x-85,250,YEL,e(t,ti-.05,.2),13)
+    LAND=((.35,95.,.6),(.60,130.,.25))
     def sounds(s):
         o=[(s.guests+.07*i,"mar",note(6+i),.30,(-.6,.6)[i//4]) for i in range(8)]; CT=s.once-.05
         for a,p in((s.one+.05,0),(s.two+.05,.2)): o+=[(a+.03+.07*i,"clack",1500.-80*i,.42,p) for i in range(5)]+[(a+.36,"wood",150.,.7,p)]

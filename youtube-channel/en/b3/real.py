@@ -5,6 +5,7 @@ import sys,os,json,subprocess,math,time,types
 EN=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path[:0]=[EN,EN+"/sim"]
 import enlib,lib; from show import *; import nextup,hooks
 FPS=30; WD=os.environ.get("WORK","/tmp/claude-0/s/791909806012/scratchpad/work"); BLP=os.environ.get("BL","/tmp/claude-0/s/791909806012/scratchpad/bl/bin/python")
+UI=os.environ.get("UI")
 def vivid(sat,con):
     """color filter: Blender's AgX pictures are a little pale; more color and contrast (sat 1, con 1 = unchanged)"""
     r,g,b=.2126,.7152,.0722; k=1-sat; M=[[k*r+sat,k*g,k*b],[k*r,k*g+sat,k*b],[k*r,k*g,k*b+sat]]; o=.5*(1-con); return skia.ColorFilters.Matrix([v for q in M for v in(*[x*con for x in q],0,o)]+[0,0,0,1,0])
@@ -59,8 +60,8 @@ class Real(Show):
         c.restore()
     def cutend(s): return bool(s.holes) and s.holes[-1][1]>=s.total-1e-6
     def nextcard(s,c,g,pic,L,y):
-        """picture and question of the next puzzle, above the place where YouTube writes the title"""
-        W,H=930,196; f=min(54,*[fit(q,54,800,W-H-52) for q in L]); c.save(); c.translate(540,y); c.scale(g,g); R=skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-W/2,-H/2,W,H),40,40); c.drawRRect(R,P("#0B142B",.94)); c.drawRRect(R,P(YEL,1,7)); q=skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-W/2+12,-H/2+12,H-24,H-24),30,30); c.save(); c.clipRRect(q,True)
+        """picture and question of the next puzzle, above the place where YouTube writes the title and left of its buttons"""
+        W,H=846,196; f=min(54,*[fit(q,54,800,W-H-40) for q in L]); c.save(); c.translate(474,y); c.scale(g,g); R=skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-W/2,-H/2,W,H),40,40); c.drawRRect(R,P("#0B142B",.94)); c.drawRRect(R,P(YEL,1,7)); q=skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-W/2+12,-H/2+12,H-24,H-24),30,30); c.save(); c.clipRRect(q,True)
         if pic:
             if pic not in s._im: s._im[pic]=skia.Image.MakeFromEncoded(skia.Data.MakeWithCopy(open(pic,"rb").read()))
             c.drawImageRect(s._im[pic],q.rect(),skia.SamplingOptions(skia.CubicResampler.Mitchell()),skia.Paint(ColorFilter=vivid(1.25,1.05)))
@@ -76,7 +77,8 @@ class Real(Show):
         t,t0=s.afterq(t),s.afterq(s.b[s.SUBT]+s.SUBD if s.SUBT else s.go+1.25); g=pop(t,t0,.3)*(1-sm(t,t0+2.85,.2))
         if g<=0 or not s.SUB: return
         f=44; w0=tw(s.SUB,f); w1=tw("Subscribe",f-2)+56; w=w0+w1+74; c.save(); c.translate(540,(s.BY or s.TY)+6); c.scale(g,g); rr(c,-w/2,-47,w,94,47,"#0B142B",.88); text(c,s.SUB,-w/2+34,15,f,"#FFFFFF",1,800,"l"); k=1+.10*math.sin(math.pi*min(1,max(0,(t-t0-.85)/.35))); c.translate(w/2-15-w1/2,0); c.scale(k,k); rr(c,-w1/2,-33,w1,66,33,"#E5122B"); text(c,"Subscribe",0,15,f-2,"#FFFFFF",1,800,"c"); c.restore()
-    def extra_sound(s): return s.sounds()+s.cardsound()
+    LAND=()      # when something falls in at the start and lands: (second, pitch, loudness), …
+    def extra_sound(s): return s.sounds()+s.cardsound()+[(t,"thud",p,v,0.) for t,p,v in s.LAND]
     def cardsound(s):
         """two quiet notes when the card with the next puzzle comes"""
         if not nextup.after(s.name) or not s.caps: return []
@@ -107,7 +109,7 @@ class Real(Show):
     # ---- lettering
     def shade(s,c,y0,y1,a=.55):
         p=skia.Paint(); p.setShader(skia.GradientShader.MakeLinear([(0,y0),(0,y1)],[C4("#050A18",a),C4("#050A18",0)])); c.drawRect(skia.Rect.MakeLTRB(0,min(y0,y1),1080,max(y0,y1)),p)
-    def title(s,c,L,y=250,sz=92,a=1.,z=1.,mx=990,gap=1.12):
+    def title(s,c,L,y=250,sz=92,a=1.,z=1.,mx=970,gap=1.12):
         """big lines at the top; *words* in yellow"""
         if s._hk is not None and y<300: k=sm(s._hk,hooks.HT,.16); a*=k; z*=.9+.1*k      # the big words of the first second are still there
         if a<=0: return
@@ -119,7 +121,7 @@ class Real(Show):
     _hk=None; HY=205
     def bigwords(s,c,t):
         """three to five big words in the first second"""
-        L=hooks.HOOK[s.name]; a=1-sm(t,hooks.HT-.06,.13); g=(1+.05*min(1,t/hooks.HT))*(.8+.2*a); f=min(176,*[fit(plain(q),176,800,1000) for q in L])
+        L=hooks.HOOK[s.name]; a=1-sm(t,hooks.HT-.06,.13); g=(1+.05*min(1,t/hooks.HT))*(.8+.2*a); f=min(176,*[fit(plain(q),176,800,935) for q in L])
         if a<=0: return
         c.save(); c.translate(540,s.HY+f*.15); c.scale(g,g)
         for i,q in enumerate(L):
@@ -154,7 +156,10 @@ class Real(Show):
         s.TY=y; u=(t-s.cd)/s.THINK
         if 0<=u<1: rr(c,540-w/2-6,y-6,w+12,30,15,"#05080F",.7); rr(c,540-w/2,y,w,18,9,"#33467F"); rr(c,540-w/2,y,max(18,w*(1-u)),18,9,YEL if u<.7 else RED)
     def frame(s,c,t):
-        im,s._A=s.plate(t); c.drawImageRect(im,skia.Rect.MakeWH(s.W,s.H),skia.SamplingOptions(skia.CubicResampler.Mitchell()),skia.Paint(ColorFilter=vivid(s.SAT,s.CON))); hk=s.name in hooks.HOOK and t<hooks.HT+.2; s._hk=t if hk else None; s.draw(c,s.letter(t)); s._hk=None; hk and s.bigwords(c,t); s.captions(c,t,540,s.CAPY,s.CS); s.button(c,t); s.follow(c,t)
+        im,s._A=s.plate(t); c.drawImageRect(im,skia.Rect.MakeWH(s.W,s.H),skia.SamplingOptions(skia.CubicResampler.Mitchell()),skia.Paint(ColorFilter=vivid(s.SAT,s.CON))); hk=s.name in hooks.HOOK and t<hooks.HT+.2; s._hk=t if hk else None; s.draw(c,s.letter(t)); s._hk=None; hk and s.bigwords(c,t); s.captions(c,t,528 if s.W<1200 else 540,s.CAPY,s.CS); s.button(c,t); s.follow(c,t); UI and s.W<1200 and s.zones(c)
+    def zones(s,c):
+        """UI=1: what YouTube's own buttons cover on a phone (measured on the owner's screenshot, 1080 x 2424): 37 px at each side are cut off, buttons from x 910 on below y 1050, name and title below y 1640"""
+        for r in((0,0,37,1920),(1043,0,37,1920),(37,0,1006,86),(910,1050,133,820),(37,1640,873,280)): c.drawRect(skia.Rect.MakeXYWH(*r),P("#FF2D55",.45))
     def draw(s,c,t): pass
     # ---- film
     def chunk(s,i,a,b,out):

@@ -37,7 +37,7 @@ def seg():
     h=np.sqrt(R*R-OFF**2); C0=N_*OFF[:,None]-TD*h[:,None]*1.02; C1=N_*OFF[:,None]+TD*h[:,None]*1.02
 def pose(t):
     four,most,usual,watch,c1,c2,c3,sev,c4,elev,why,run4,split,pieces,three=[Q(k) for k in("four","most","usual","watch","c1","c2","c3","sev","c4","elev","why","run4","split","pieces","three")]; end=Q("total",40.)
-    CUT=[(c1-.10,.62),(c2-.10,.62),(c3+.35,.75),(c4+.30,1.0)]; u=[sm(t,a,d) for a,d in CUT]; gone=t>=CUT[0][0]+.05; show(whole,not gone); gp=[.055*sm(t,a+d*.75,.3) for a,d in CUT]; ex=sm(t,elev+.0,.5)*.11*(1-sm(t,why-.15,.4)); ex+=.0
+    CUT=[(c1-.10,.62),(c2-.10,.62),(c3+.35,.75),(c4+.30,1.0)]; u=[sm(t,a,d) for a,d in CUT]; gone=t>=CUT[0][0]+.05; show(whole,not gone); whole.location.z=.10+drop(t,-.05,2.6,.40); gp=[.055*sm(t,a+d*.75,.3) for a,d in CUT]; ex=sm(t,elev+.0,.5)*.11*(1-sm(t,why-.15,.4)); ex+=.0
     ZP=.10
     for i,(s,c,cr,ar) in enumerate(REG):
         o=PC[i]; show(o,gone); p=sum(N_[k]*s[k]*gp[k] for k in range(4))+c*ex; v=sm(t,pieces+.10+.06*i,.85); seat=GIVE[i]; tg=SEAT[seat]*.685; q=p*(1-v)+(tg-c)*v; a=(.0 if not cr else ((math.atan2(tg[1],tg[0])-math.atan2(c[1],c[0])+math.pi)%math.tau-math.pi))*v
@@ -58,7 +58,7 @@ def pose(t):
     else: wh.pose((0,0,-60),0,0,0,False)
     b_=(1.4,3.8,6.3,9.6,12.9,16.2,19.7,23.4,27.0,30.8,33.6); mv=sm(t,pieces-.30,1.0); hun=t>pieces+.6
     for i,f in enumerate(fr):
-        mine=GIVE.index(i); cr=REG[mine][2]; got=pieces+.10+.06*mine+.85; tg=(*(SEAT[i]*.685),.2) if hun else (0,0,.2); md=1. if cr else 1-1.9*sm(t,three-.05+.1*(i%3),.3); f.at=np.array([*SEAT[i],0.]); f.pose(t,None,f.see(tg),md,hop(t,got,.36,.45)+(hop(t,three+1.1+.05*i,.38,.45) if cr else 0)+hop(t,elev+.1+.03*i,.38,.4),[b+.37*i%2.1 for b in b_],turn=-.45*SEAT[i][0]/FR)
+        mine=GIVE.index(i); cr=REG[mine][2]; got=pieces+.10+.06*mine+.85; tg=(*(SEAT[i]*.685),.2) if hun else (0,0,.2); md=1. if cr else 1-1.9*sm(t,three-.05+.1*(i%3),.3); f.at=np.array([*SEAT[i],0.]); f.pose(t,None,f.see(tg),md,hop(t,.36+.03*i,.40,.42)+hop(t,got,.36,.45)+(hop(t,three+1.1+.05*i,.38,.45) if cr else 0)+hop(t,elev+.1+.03*i,.38,.4),[b+.37*i%2.1 for b in b_],turn=-.45*SEAT[i][0]/FR)
     zi=1-mv; wd=lerp(13.2,6.5-.35*sm(t,0,3.),zi); yi=[f.n for f in fr].index('yellow'); y_=SEAT[yi]*.86; g=sm(t,three+.15,1.25); wd=lerp(wd,5.1,g); tx,ty,tz=lerp(0,y_[0],g),lerp(lerp(.10,.12,zi),y_[1]+.15,g),lerp(lerp(-.3,.1,zi),.2,g); camera((tx+.35*math.sin(t*.23),ty-12.6+3.*g,21.-3.5*g),(tx,ty,tz),wd)
     for i,(s,c,cr,ar) in enumerate(REG): p=sum(N_[k]*s[k]*gp[k] for k in range(4))+c*ex; anchor(f"p{i}",(*(c+p),ZP+.42)); anchor(f"s{i}",(*(SEAT[GIVE[i]]*.685),.5))
     X=[]      # the four pieces cut number four runs through: middles between its crossings

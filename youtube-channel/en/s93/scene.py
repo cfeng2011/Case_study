@@ -56,7 +56,7 @@ def pose(t):
     ghost=cross+.55<t<fourth-.05; cy=bpy.context.scene.cycles; SPP0.setdefault(0,cy.samples); cy.samples=14 if ghost else SPP0[0]
     if t>=fourth-.05: st=0
     for q in dn.children: show(q,st==0)
-    dn.location=tuple(C); dn.rotation_euler=(0,0,-.55*(1-sm(t,0,six-.4)))
+    dn.location=tuple(C+np.array([0,0,drop(t,-.05,2.6,.40)])); dn.rotation_euler=(0,0,-.55*(1-sm(t,0,six-.4)))
     for L,n in((A6,6),(A9,9),(A13,13)): vis(L,st==n)
     x6=.16*pop_(t,six)*(1-sm(t,nine-.15,.15)); x9=.17*pop_(t,nine)*(1-sm(t,no-.12,.15)); put_(A6,lambda i,a:(C+a[3]*x6*[1,1,.2],1.)); put_(A9,lambda i,a:(C+a[3]*x9*[1,1,.2],1.))
     if st==13:
@@ -76,7 +76,7 @@ def pose(t):
         if 0<=q<1: a=(0,math.pi/3,-math.pi/3)[i]; kn.pose((-4.3*math.cos(a),-.35-4.3*math.sin(a),2*r+.35+1.3*abs(1-2*q)),(0,0,a),True); on=True
     if not on: kn.pose((0,0,-60),on=False)
     b_=(1.3,3.3,5.4,8.1,11.3,15.2,19.0,21.2)
-    for i,f in enumerate(fr): jy=hop(t,th+.9+.12*i,.42,.6)+hop(t,most4+.7+.1*i,.42,.6); f.pose(t,None,f.see((0,-.3,1.2)),1. if not no-.1<t<th else .1,jy,[b+.4*i for b in b_],turn=(.15,0,-.15)[i])
+    for i,f in enumerate(fr): jy=hop(t,.36+.03*i,.40,.42)+hop(t,th+.9+.12*i,.42,.6)+hop(t,most4+.7+.1*i,.42,.6); f.pose(t,None,f.see((0,-.3,1.2)),1. if not no-.1<t<th else .1,jy,[b+.4*i for b in b_],turn=(.15,0,-.15)[i])
     z=sm(t,th-.05,.8)*(1-sm(t,trick-.4,.7)); zz=sm(t,cross+.5,1.2)*(1-sm(t,fourth-.2,.6)); camera((.3*math.sin(t*.25)-1.2*zz,-12.6,20.8),(-.45*zz,lerp(.75,.60,z),0.),lerp(8.3-.3*sm(t,0,4),9.4,z)-1.1*zz)
     for i,a in enumerate(A13): p=(np.array([0,(R*1. if i==0 else -R),r*.95]) if i<2 else np.array([a[3][0],a[3][1],a[4][:,2].max()*.9]))*SC+LAY[i]; anchor("n%d"%(i+1),tuple(p))
     anchor("top",(0,-.3,3.)); anchor("pt",tuple(C+PP))

@@ -21,6 +21,7 @@ class S99(Real):
         a=e(t,s.why,.2)*(1-sm(t,s.row5-.1,.15)); s.title(c,["Why so *messy?*"],205,120,a)
         a=e(t,s.row5,.25)*(1-sm(t,s.last-.1,.2)); s.title(c,["No row of *5*"]+(["4 × 4 = only *16*"] if t>s.four4 else []),185,110,a)
         a=e(t,s.last,.25); s.title(c,["*Number 17*","has to squeeze in"],185,110,a)
+    LAND=((0.29,190.,.22),(0.33,208.,.22),(0.37,226.,.22),(0.41,199.,.22),(0.45,217.,.22),(0.49,190.,.22),(0.53,208.,.22),(0.57,226.,.22),(0.61,199.,.22))
     def sounds(s):
         import numpy as np
         R_=np.argsort(np.hypot(*np.array(M_)[:,:2].T)*-1+.3*(np.abs(np.array(M_)[:,2])>5)); o=[(s.smaller+.43+.55*k,"thud",110.,.55,0.) for k in(0,1)]+[(s.smaller+.45+.55*k,"wood",210.,.45,0.) for k in(0,1)]

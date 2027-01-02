@@ -28,7 +28,7 @@ def build():
 def angle(t):
     """how far around the small disc is, clockwise from the top; second value: does it roll (1) or only go around (0)"""
     turns,go,watch,why,dist,going=[Q(k) for k in("turns","go","watch","why","dist","going")]
-    if t<watch+.55: u=sm(t,Q("big")+.25,.8)-sm(t,Q("big")+1.55,.8); return .42*u,1.
+    if t<watch+.55: u=sm(t,Q("big")+.25,.8)-sm(t,Q("big")+1.55,.8); return .42*u-1.05*max(0.,1-t/.95)**2,1.      # comes rolling to the top in the first second
     if t<why: v=max(0,min(1,(t-watch-.55)/ROLL)); return math.tau*v,1.
     if t<going: v=max(0,min(1,(t-Q("color")-.15)/3.3)); return math.tau*v*(1 if t>Q("color") else 0),1.
     return math.tau*sm(t,going+.15,2.9),0.

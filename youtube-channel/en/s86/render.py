@@ -21,6 +21,7 @@ class S86(Real):
         a=e(t,s.pyt,.25)*(1-sm(t,s.narrow-.1,.2)); s.title(c,["18² beats 12² + 12²"],322,88,a)
         a=e(t,s.narrow+.2,.25)*(1-sm(t,s.exact-.1,.2)); s.title(c,["Narrower?"],190,112,a); g=pop(t,s.takem,.3)*(1-sm(t,s.exact-.1,.2)); s.title(c,["*Take the 2 medium!*"],315,100,min(1,g),max(.01,g))
         a=e(t,s.exact+.2,.25); s.title(c,["Exactly *90°*?"],190,112,a); g=pop(t,s.same,.3); s.title(c,["*Both the same!*"],315,108,min(1,g),max(.01,g))
+    LAND=((.31,100.,.6),(.41,125.,.45),(.51,135.,.45))
     def sounds(s):
         o=[(s.large+.45,"thud",95.,.4,0.),(s.two+.45,"thud",120.,.35,-.4),(s.two+.57,"thud",130.,.35,.4)]
         for a,d,p in((s.cutt-.05,.58,0.),(s.cutt+.63,.46,-.4),(s.cutt+1.17,.46,.4)): o+=[(a+d*j/6,"clack",1100.+70*(j%3),.36,p) for j in range(7)]+[(a+d,"wood",170.,.55,p)]

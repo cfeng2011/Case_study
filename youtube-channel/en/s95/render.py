@@ -15,6 +15,7 @@ class S95(Real):
         a=e(t,s.each,.25)*(1-sm(t,T2-.05,.12)); s.title(c,["Now every piece,","*the same way*"],185,108,a)
         for n,a0,a1 in((16,T2,T3),(64,T3,T4),(256,T4,T5),(1024,T5,99)):
             if a0<=t<a1: g=pop(t,a0,.28); s.title(c,[f"*{n:,}* pieces"],205,132 if n<1000 else 124,1,.75+.25*g)
+    LAND=((.35,100.,.65),(.60,135.,.25))
     def sounds(s):
         T=(s.each+1.45,s.again1+.10,s.again2+.10,s.again2+.78); o=[(s.little-.95+.19*i+.10,"wood",150.+12*(i%3),.6,-.15+.07*i) for i in range(5)]+[(s.mid_+.02,"mar",note(4),.5,0.)]+[(s.three+.17*i+.02,"mar",note(6+2*i),.45,-.3+.3*i) for i in range(3)]+[(s.size+.37+.20*i,"wood",140.+14*i,.5,0.) for i in range(4)]
         for j,x in enumerate(T): o+=[(x+.035*i,"clack",520.+110*j+30*(i%4),.34-.02*i,-.4+.11*i) for i in range(8)]+[(x+.02,"mar",note(5+2*j),.4,0.)]

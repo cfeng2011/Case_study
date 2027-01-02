@@ -44,7 +44,7 @@ def pose(t):
     for i,g in enumerate(PC):
         c=CEN[i]; n=c/np.linalg.norm(c); cor=len(rim(M[i],M[i+1]))>2; h=(hop(t,some+.25+.11*i,.42,.55) if cor else hop(t,dont2+.05+.07*i,.42,.55))+hop(t,equal+.1+.05*i,.40,.35); p=n*(.42*out)+n*.012; g.location=at(p[0],p[1],h)
     uncut=t<EC+.04 or t>height-.02
-    for o in whole: o.location=at(0,0); show(o,uncut)
+    for o in whole: o.location=at(0,0,drop(t,-.05,2.6,.40)); show(o,uncut)
     for g in PC: [show(o,not uncut) for o in g.children]
     # wrong: equal angles; then the walk around the rim with a pin at every seventh
     for i,o in enumerate(wr): show(o,dont+.05+.04*i<t<meas-.02)
@@ -64,7 +64,7 @@ def pose(t):
     for i,o in enumerate(hl): show(o,height+.05+.06*i<t<works-.05)
     for i,o in enumerate(eb): show(o,same+.0+.07*i<t<works-.05)
     b_=(1.5,3.9,6.8,10.1,13.7,17.4,20.8,24.6,28.1,31.7,34.8); tg=tuple(np.array(walk.location)) if w0<t<w1 else at(0,0,1.)
-    for i,f in enumerate(fr): jy=hop(t,seven+.10+.08*i,.40,.5)+hop(t,equal+.25+.06*i,.42,.5)+hop(t,just+.5+.06*i,.42,.55); f.at=np.array([*f.p]); f.pose(t,None,f.see(tg),1.-1.3*sm(t,dont+.1,.3)*(1-sm(t,meas+.1,.3)),jy,[b+.27*i%1.7 for b in b_],turn=(0,.15,-.15,.35,-.35,.35,-.35)[i])
+    for i,f in enumerate(fr): jy=hop(t,.36+.03*i,.40,.42)+hop(t,seven+.10+.08*i,.40,.5)+hop(t,equal+.25+.06*i,.42,.5)+hop(t,just+.5+.06*i,.42,.55); f.at=np.array([*f.p]); f.pose(t,None,f.see(tg),1.-1.3*sm(t,dont+.1,.3)*(1-sm(t,meas+.1,.3)),jy,[b+.27*i%1.7 for b in b_],turn=(0,.15,-.15,.35,-.35,.35,-.35)[i])
     z=sm(t,meas,.9)*(1-sm(t,works-.2,.9)); camera((.3*math.sin(t*.25),-13.2,20.6),(0,.42-.55*z,.0),10.1-.35*sm(t,0,4)-1.9*z); anchor("cen",at(0,0,TOP))
     for i in range(7): c=CEN[i]; n=c/np.linalg.norm(c); p=c*1.12+n*.42*out; anchor(f"n{i}",at(p[0],p[1],TOP+.1)); q=edge(S0+4*(i+.5)/7); anchor(f"e{i}",at(q[0]*1.20,q[1]*1.20,TOP+.1)); q=edge(S0+4*i/7); anchor(f"m{i}",at(q[0],q[1],TOP+.75))
     for i,p in enumerate(((0,-A),(A,0),(0,A),(-A,0))): anchor(f"h{i}",at(p[0]*.52,p[1]*.52,TOP+.1))

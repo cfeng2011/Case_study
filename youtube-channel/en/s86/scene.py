@@ -18,7 +18,7 @@ def pose(t):
     large,two,price,which,check,three,cutt,take,put_,tri_,look,wider,wins,pyt,narrow,takem,exact,same=[Q(k) for k in("large","two","price","which","check","three","cutt","take","put","tri","look","wider","wins","pyt","narrow","takem","exact","same")]; end=Q("total",33.)
     T=[(cutt-.05,.58),(cutt+.63,.46),(cutt+1.17,.46)]; u=[sm(t,a,d) for a,d in T]; gp=[.05*sm(t,a+d*.7,.25) for a,d in T]
     r=RL+(RL*16/18-RL)*sm(t,narrow+.05,.75)+(RM*math.sqrt(2)-RL*16/18)*sm(t,exact+.05,.75); h,be,al=tri(r); k=r/RL
-    p0=hop(t,large+.05,.45,.30)+hop(t,wins+.10,.5,.7)+hop(t,same+.1,.42,.35); p1=[hop(t,two+.05+.12*i,.42,.30)+hop(t,takem+.05+.12*i,.45,.55)+hop(t,same+.15,.42,.35) for i in range(2)]
+    p0=drop(t,-.05,2.6,.36)+hop(t,large+.05,.45,.30)+hop(t,wins+.10,.5,.7)+hop(t,same+.1,.42,.35); p1=[drop(t,-.05,2.6,.46+.10*i)+hop(t,two+.05+.12*i,.42,.30)+hop(t,takem+.05+.12*i,.45,.55)+hop(t,same+.15,.42,.35) for i in range(2)]
     # large pizza
     on=t<T[0][0]+T[0][1]*.5; show(wl,on); wl.location=(*CL,p0); [show(o,not on) for o in hl]; v=sm(t,take+.05,.95); q=CL*(1-v)+np.array([0,Y0])*v; hl[0].location=(q[0],q[1]-gp[0]*(1-v)-.012*v,p0+1.3*math.sin(math.pi*v)); hl[0].scale=(k,k,1)
     w=sm(t,take-.05,1.0); hl[1].location=(-9.5*w,CL[1]+gp[0]+1.5*w,.6*math.sin(math.pi*min(1,w*1.2))); show(hl[1],not on and w<1)
@@ -37,7 +37,7 @@ def pose(t):
     ap=np.array([0,Y0+h]); 
     for i,s in enumerate((-1,1)): u_=sm(t,look+.10,.55); on=u_>0 and t<end; show(side[i],on); d=np.array([s*math.cos(be),-math.sin(be)])*2*RM*.985*u_; on and move(side[i],tube([(ap[0],ap[1]-.0,TZ),(ap[0]+d[0],ap[1]+d[1],TZ)],.045,8)[0])
     c=sm(t,wider-.55,.8); dp=max(HD,HD/math.tan(al/2))+.03; card.location=(0,ap[1]-dp-5.0*(1-c)*0,3.6*(1-c)); show(card,c>.01); [show(o,c>.01) for o in card.children]; card.scale=(max(.01,c),)*3
-    b_=(1.4,3.9,6.6,9.9,13.4,16.9,20.4,23.9,27.6,31.0); T_=(*CL,0) if t<cutt+.5 else (*(CM*[-1,1]),0) if t<cutt+1.15 else (*CM,0) if t<take else (0,0,0); jy=lambda i:hop(t,wins+.15+.1*i,.42,.7)+hop(t,takem+.1+.1*i,.4,.5)+hop(t,same+.15+.1*i,.4,.5)
+    b_=(1.4,3.9,6.6,9.9,13.4,16.9,20.4,23.9,27.6,31.0); T_=(*CL,0) if t<cutt+.5 else (*(CM*[-1,1]),0) if t<cutt+1.15 else (*CM,0) if t<take else (0,0,0); jy=lambda i:hop(t,.36+.03*i,.40,.42)+hop(t,wins+.15+.1*i,.42,.7)+hop(t,takem+.1+.1*i,.4,.5)+hop(t,same+.15+.1*i,.4,.5)
     for i,f in enumerate(fr): f.at=np.array([*f.p]); f.pose(t,None,f.see(T_),1.,jy(i),[b+.4*i for b in b_],turn=(.2,0,-.2)[i])
     z=sm(t,take+.4,1.6); z2=sm(t,look,1.0)*(1-sm(t,wins-.1,.9)); camera((.3*math.sin(t*.25),-13.0,21.2),(0,.40-.80*z+.10*z2,0.),9.3-.35*sm(t,0,4)-1.45*z-.75*z2)
     anchor("L",(*(CL if t<take else (0,Y0-r*.48)),.6)); [anchor(f"M{i}",(*((CM*[s,1]) if t<take else np.array([s*r/2,Y0+h/2])+np.array([s*math.sin(be),math.cos(be)])*RM*.48),.6)) for i,s in enumerate((-1,1))]; anchor("ap",(0,Y0+h,.5)); anchor("deg",(0,Y0+h-1.15,.3)); anchor("up",(0,Y0+h+.62,.3))

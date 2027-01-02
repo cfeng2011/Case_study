@@ -47,7 +47,7 @@ class Mix(Real):
             if i==0 and "ask" in s.b and t<s.ask: s.title(c,s.HEAD,290,112,1.)
             else: b=a if i else s.ask; k=pop(t,b,.25); s.title(c,Q,290,96,min(1,k)*(1-sm(t,g-.08,.10)),max(.01,k)); k=pop(t,s.t0[s.PZ[i][2]]-.05,.28); s.title(c,[A],330,150,min(1,k),max(.01,k))
             s.chips(c,t,i); s.also(c,t,i,q); s.clock3(c,t,i)
-        if not any(a-.12<t<g for _,a,g in s.T3): s.captions(c,t,540,s.CAPY,s.CS)
+        if not any(a-.12<t<g for _,a,g in s.T3): s.captions(c,t,528,s.CAPY,s.CS)
         [s.band(c,t,a,str(j+2),COL[j+1]) for j,(a,_,_) in enumerate(s.T3[1:])]; s.band(c,t,s.end,"?","#FFFFFF"); s.follow(c,t)
     def also(s,c,t,i,q): pass
     def sounds(s):

@@ -7,12 +7,12 @@ m_=.24; YT=1+1/(2*m_); YB=1-1/(2*m_)
 WRONG=[(0,0),(0,2),(2,2),(2,0),(0,0)]; FOUR=[(0,0),(0,3),(3,0),(0,0),(2.32,2.32)]; THREE=[(-m_*1.25,-.25),(m_*(YT-1),YT),(1-m_*(YB-1),YB),(2+m_*1.25,2.25)]
 PEG=[(i,j) for j in range(3) for i in range(3)]
 def build():
-    global key,fill,peg,lit,rope,rope2,tip,pin,fr
-    room(wall=11.2); key,fill=lights(2900,820,size=5); board(9.8,13.2); wd=mat("pegw","#FBF3E2",.45,spec=.4,coat=.3); hi=mat("pegy","#FF9E00",.35,spec=.5,coat=.4,emit=.28); st=mat("wal",rough=.4,tex="walnut",rep=(.5,1.),coat=.4); r=RK*A; peg=[];lit=[]
+    global key,fill,peg,lit,stems,rope,rope2,tip,pin,fr
+    room(wall=11.2); key,fill=lights(2900,820,size=5); board(9.8,13.2); wd=mat("pegw","#FBF3E2",.45,spec=.4,coat=.3); hi=mat("pegy","#FF9E00",.35,spec=.5,coat=.4,emit=.28); st=mat("wal",rough=.4,tex="walnut",rep=(.5,1.),coat=.4); r=RK*A; peg=[];lit=[];stems=[]
     box("plate",(O_[0]+A,O_[1]+A,.04),(2*A+1.7,2*A+1.7,.10),mat("mint","#8FD3C4",.8,sheen=.1),.05)
     K_=[(0,.42),(r*.72,.42),(r*.97,.50),(r,.60),(r*.95,.70),(r*.78,.765),(r*.4,.785),(0,.79)]
     for p in PEG:
-        x,y,_=W(p); a=lathe("stem",[(0,0),(.22,0),(.18,.12),(.17,.46),(0,.46)],st,24); a.location=(x,y,.04); b=lathe("knob",K_,wd,40); b.location=(x,y,.04); c=lathe("knoby",[(q*1.015,z+.004*(z>.6)) for q,z in K_],hi,40); c.location=(x,y,.04); peg.append(b); lit.append(c)
+        x,y,_=W(p); a=lathe("stem",[(0,0),(.22,0),(.18,.12),(.17,.46),(0,.46)],st,24); a.location=(x,y,.04); b=lathe("knob",K_,wd,40); b.location=(x,y,.04); c=lathe("knoby",[(q*1.015,z+.004*(z>.6)) for q,z in K_],hi,40); c.location=(x,y,.04); peg.append(b); lit.append(c); stems.append(a)
     rope=mesh("rope",*tube(np.zeros((80,3))+np.linspace(0,1,80)[:,None],.075,10),mat("rope","#E5302F",.55,spec=.4,sheen=.3,emit=.10)); rope2=mesh("ropew",*tube(np.zeros((80,3))+np.linspace(0,1,80)[:,None],.075,10),mat("ropew","#3E6FE0",.55,spec=.4,sheen=.3,emit=.10)); tip=ball("tip",(0,0,0),.17,mat("tipm","#FFE14A",.3,emit=5.),24)
     pin=[group(f"pin{i}",[lathe("ps",[(0,0),(.05,0),(.05,.66),(0,.66)],mat("steel","#DCE4EE",.35,metal=.75),12),ball("ph",(0,0,.80),.19,mat("pinr","#E5302F",.3,coat=.7),24)]) for i in range(2)]
     fr=[Friend("yellow",-2.75,8.0,.35,1.2),Friend("pink",2.75,8.0,.35,1.2,lean=-.28)]
@@ -47,7 +47,7 @@ def pose(t):
     if Z is not None: tip.location=tuple(Z[-1]+np.array([0,0,.10]))
     n=0
     for i,p in enumerate(PEG):
-        on=Z is not None and touched(Z,p,(RK*A if on3 else .05)); n+=on; show(lit[i],on); show(peg[i],not on); j=.05*math.sin(t*38)*math.exp(-3*(t-miss)) if t>miss and p==(1,1) and t<dont+.6 else 0; [setattr(o,"location",(W(p)[0]+j,W(p)[1],.04)) for o in(peg[i],lit[i])]
+        on=Z is not None and touched(Z,p,(RK*A if on3 else .05)); n+=on; show(lit[i],on); show(peg[i],not on); j=.05*math.sin(t*38)*math.exp(-3*(t-miss)) if t>miss and p==(1,1) and t<dont+.6 else 0; z_=.04+drop(t,-.05,2.2,.32+.035*i); [setattr(o,"location",(W(p)[0]+j,W(p)[1],z_)) for o in(peg[i],lit[i])]; stems[i].location.z=z_
     for i,(c,t0) in enumerate(((FOUR[1],past+.15),(FOUR[2],nxt+.05))): u=sm(t,t0,.3)*(1-sm(t,thick-.1,.3)); g=pin[i]; g.location=tuple(W(c,0.)+np.array([0,0,5*(1-u)])); [show(o,u>.01) for o in g.children]
     b_=(1.5,3.9,6.8,10.1,13.7,17.4,20.8,24.6,28.1,31.7); tg=tuple(Z[-1]) if Z is not None else tuple(W((1,1))); jy=lambda i:hop(t,alln+.15+.1*i,.42,.6)+hop(t,K3[-1][0]+.15+.1*i,.42,.6)
     for i,f in enumerate(fr): f.at=np.array([*f.p]); f.pose(t,None,f.see(tg),1.-1.7*(sm(t,miss,.25)*(1-sm(t,start-.1,.3))),jy(i),[b+.4*i for b in b_],turn=(.22,-.22)[i])

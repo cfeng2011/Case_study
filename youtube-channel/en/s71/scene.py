@@ -28,8 +28,9 @@ def build():
 def pose(t):
     fourth,sq,three,long_,s1,s2,hing,swing,wood,four,nothing,only,years,proof,no,dinner=[Q(k) for k in("fourth","square","three","long","short","short2","hinges","swing","wood","four","nothing","only","years","proof","no","dinner")]; end=Q("total",36.)
     q=sm(t,swing-.05,2.15); fm=frames(q); opn=.045*sm(t,hing+.05,.4)*(1-sm(t,swing+1.8,.3)); hopt=0
+    dz=drop(t,-.05,2.4,.40); whole.location.z=dz      # the table falls in
     for n in P:
-        an,f=fm[n]; x,y=f(CP[n]); k=T[n]; pu=.10*math.exp(-max(0,t-four-.12*list(P).index(n))*5)*abs(math.sin((t-four-.12*list(P).index(n))*8)) if t>four+.12*list(P).index(n) else 0; k.location=(x,y,pu); k.rotation_euler=(0,0,an)
+        an,f=fm[n]; x,y=f(CP[n]); k=T[n]; pu=dz+.10*math.exp(-max(0,t-four-.12*list(P).index(n))*5)*abs(math.sin((t-four-.12*list(P).index(n))*8)) if t>four+.12*list(P).index(n) else dz; k.location=(x,y,pu); k.rotation_euler=(0,0,an)
     cutd=t>=hing-.12; show(whole,not cutd); [show(TOP[n],cutd) for n in P]
     W=lambda n,x,z=0.:(*fm[n][1](x),z)
     # cut lines and saw
@@ -58,7 +59,7 @@ def pose(t):
     if look_ is None:
         if t<hing: i=max([0]+[j for j in range(3) if cuts[j][2]<=t]); p0,p1,ti,du,n=cuts[i]; uu=sm(t,ti,du); look_=W(n,p0+(p1-p0)*uu)
         else: i=min(2,int((t-hing)/.16)); look_=W(("P2","P2","P3")[i],(D,E,K_)[i])
-    joy=lambda i:max(0.,hop(t,dinner+.12*i,.42,.55)+hop(t,dinner+.5+.1*i,.40,.4)+hop(t,swing+2.5+.09*i,.36,.35))
+    joy=lambda i:max(0.,(hop(t,.36+.04*i,.40,.42) if i<3 else 0.)+hop(t,dinner+.12*i,.42,.55)+hop(t,dinner+.5+.1*i,.40,.4)+hop(t,swing+2.5+.09*i,.36,.35))
     for i in range(3): p=S0[i]*(1-u)+S1[i]*u; n=np.linalg.norm(p); p=p*(1+back*2.15/n); fr[i].at=np.array([*p,.1]); fr[i].pose(t,tuple(p),fr[i].see(look_),1.-.9*(sm(t,fourth+.5,.3)*(1-sm(t,long_-.3,.3))),joy(i)+.35*math.sin(math.pi*sm(t,swing-.30,.45)),[b+.31*i for b in bl],turn=(.35,-.35,0)[i]*(1-.3*u))
     v=sm(t,fourth-.15,1.15); w=sm(t,swing+1.35,.95); p=np.array([8.2,7.2])*(1-v)+WAIT*v; p=p*(1-w)+S1[3]*w; h_=sum(hop(t,fourth-.15+.29*j,.29,.55) for j in range(4))+sum(hop(t,swing+1.35+.32*j,.32,.5) for j in range(3)); fr[3].at=np.array([*p,.1]); fr[3].pose(t,tuple(p),fr[3].see(look_ if t>three+.8 else (0,0,0)),(-.75 if fourth+1.0<t<long_ else 1.),h_+joy(3),[b+.8 for b in bl],turn=-.25*(1-w),on=t>fourth-.2)
     y=1-sm(t,dinner-.15,.55); z=9*y*y; pz.location=(0,0,.01+z+.35*abs(math.sin(max(0,t-dinner-.40)*9))*math.exp(-max(0,t-dinner-.40)*5)*(t>dinner+.40)); [show(o,t>dinner-.2) for g in pz.children for o in ([g] if g.type=="MESH" else g.children)]

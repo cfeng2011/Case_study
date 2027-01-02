@@ -15,6 +15,7 @@ class S83(Real):
         g=pop(t,s.alln+.05,.35)*(1-sm(t,s.thick-.1,.2)); s.title(c,["*9 of 9!*"],215,150,min(1,g),max(.01,g))
         a=e(t,s.thick+.2,.25); s.title(c,["Thick pegs:"],190,108,a); g=pop(t,s.three,.35); s.title(c,["*just 3 lines!*"],318,124,min(1,g),max(.01,g))
         for i,q in enumerate((s.thick+1.1,s.thick+1.95,s.thick+2.8)): x,y=A(f"m{i}"); s.tagp(c,str(i+1),x,y,54,"#FFFFFF",pop(t,q,.25))
+    LAND=((0.27,210.,.28),(0.31,222.,.28),(0.34,234.,.28),(0.38,246.,.28),(0.41,258.,.28),(0.45,270.,.28),(0.48,282.,.28),(0.52,294.,.28),(0.55,306.,.28))
     def sounds(s):
         k=s.cd-.35; o=[(k+.62*i+.05+.27*j,"mar",note(3+i+j),.36,-.3+.2*i) for i in range(4) for j in range(2)]+[(s.miss,"wood",160.,.8,0.)]
         for a,d,f in((s.past,.72,3),(s.down+.25,.9,5),(s.back,.5,7),(s.up,.7,9)): o+=[(a+d*j/3,"mar",note(f+j),.45,-.2+.2*j) for j in range(3)]

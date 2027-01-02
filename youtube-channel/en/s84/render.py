@@ -18,6 +18,7 @@ class S84(Real):
         a=e(t,s.height,.25)*(1-sm(t,s.works-.1,.2)); s.title(c,["*Same height*"]+(["*+ same edge*"] if t>s.same else [])+(["= same cake!"] if t>s.so else []),165,96,a)
         a=e(t,s.works,.25); s.title(c,["Works for"],180,104,a)
         for n,t0,t1 in((5,s.five-.05,s.nine-.08),(9,s.nine-.05,s.tw-.08),(23,s.tw-.05,99)): g=pop(t,t0,.25)*(1-sm(t,t1-.04,.05)); s.title(c,[f"*{n} people!*"],305,128,min(1,g),max(.01,g))
+    LAND=((.35,95.,.65),(.60,130.,.25))
     def sounds(s):
         w0,w1=s.walk_+.05,s.split+.75; o=[(s.seven+.10+.08*i,"mar",note(5+i),.30,-.5+.16*i) for i in range(7)]+[(s.dont+.05+.04*i,"wood",150.+8*i,.35,0.) for i in range(7)]+[(w0+(w1-w0)*INV(i/7)+.15,"mar",note(5+i),.46,-.4+.13*i) for i in range(7)]
         o+=[(s.cutt+.30+.235*i+.10,"clack",1200.+60*(i%3),.55,-.2+.07*i) for i in range(7)]+[(s.cutt+.30+.235*i+.13,"wood",150.+14*i,.45,0.) for i in range(7)]

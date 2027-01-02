@@ -41,12 +41,12 @@ def pose(t):
         x,y,z,a,tip,v=place(i,t); gm=grump(i,t); q=0.; 
         if t<yes: x*=s/S0; y*=1; x+=0
         if gm>.9: q=.012*math.sin(t*5.+i*2.1)      # everybody fidgets
-        g_.location=(x,y,z); g_.rotation_euler=(tip,tip*.6,a+q*0); bk=any(abs((t+.37*i)%4.3-b)<.075 for b in(1.1,)); lk=(.5*math.sin(t*.8+i),.35*math.cos(t*.6+2*i)) if gm<.5 else (.8*math.sin(t*1.3+2.4*i),.2+.3*math.cos(t*1.7+i)); op=.12 if bk else lerp(1,.62,gm); ca,sa=math.cos(-a),math.sin(-a); zt=HB/2
+        g_.location=(x,y,z+drop(t,-.05,2.2,.34+.02*i)); g_.rotation_euler=(tip,tip*.6,a+q*0); bk=any(abs((t+.37*i)%4.3-b)<.075 for b in(1.1,)); lk=(.5*math.sin(t*.8+i),.35*math.cos(t*.6+2*i)) if gm<.5 else (.8*math.sin(t*1.3+2.4*i),.2+.3*math.cos(t*1.7+i)); op=.12 if bk else lerp(1,.62,gm); ca,sa=math.cos(-a),math.sin(-a); zt=HB/2
         for w,p_,br,x0 in ey: w.scale=(1,op,.42); p_.scale=(1,min(1,op*1.35),.35); p_.location=(x0+.055*lk[0],.08+.045*lk[1]*op,zt+.08); br.location=(x0,.265-.075*gm,zt+.07+.02*gm); br.rotation_euler=(0,0,(-1 if x0>0 else 1)*(-.42*gm+.12*(1-gm)))
         m=lerp(1.,-.75,gm); move(mo,tube([(u*.17,-.20+.075*m*(u*u-.5),zt+.012) for u in np.linspace(-1,1,11)],.026,6)[0])
     gq=(.5+.5*math.sin((t-neat)*7))*sm(t,neat+1.9,.2)*(1-sm(t,smaller-.1,.2)) if neat else 0; [show(o,gq>.05) for o in ghost]; [setattr(o,"scale",(.6+.4*gq,)*2+(1,)) for o in ghost]
     b_=(1.2,4.3,7.7,11.1,14.6,18.2,21.9,25.6)
     for i,f in enumerate(fr):
-        jy=hop(t,yes+.1+.1*i,.42,.5)+hop(t,beat+.1+.1*i,.42,.5); md=1. if t<yes or beat-.1<t<why else lerp(1.,-.35,sm(t,yes+2.2,.4)); f.pose(t,None,f.see((0,0,.5)) if t<beat or t>why else (0,-.1),md,jy,[b+.5*i for b in b_],turn=(.12,0,-.12)[i])
+        jy=hop(t,.50+.05*i,.40,.42)+hop(t,yes+.1+.1*i,.42,.5)+hop(t,beat+.1+.1*i,.42,.5); md=1. if t<yes or beat-.1<t<why else lerp(1.,-.35,sm(t,yes+2.2,.4)); f.pose(t,None,f.see((0,0,.5)) if t<beat or t>why else (0,-.1),md,jy,[b+.5*i for b in b_],turn=(.12,0,-.12)[i])
     camera((.25*math.sin(t*.2),-10.2,15.2),(0,.60,.25),8.0-.35*sm(t,0,4)-.35*sm(t,yes+1.,1.2)); anchor("wl",(-h,h+WW/2,.95)); anchor("wr",(h,h+WW/2,.95)); anchor("wm",(0,-h-WW,.5)); anchor("bot",(0,-h-WW-.75,.1))
 if __name__=="__main__": build(); run(pose)

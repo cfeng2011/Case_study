@@ -19,6 +19,7 @@ class S93(Real):
         a=e(t,s.trick,.25)*(1-sm(t,s.cross+.45,.2)); s.title(c,["The trick:","*tilt the knife*"],185,112,a)
         a=e(t,s.cross+.6,.25)*(1-sm(t,s.fourth-.15,.2)); s.title(c,["All 3 cuts cross","*inside the dough*"],185,112,a)
         a=e(t,s.fourth,.25); g=pop(t,s.most4+.75,.3); s.title(c,["And with *4* cuts?"]+(["*24 pieces!*"] if g>0 else []),185,118,a)
+    LAND=((.35,110.,.55),(.60,145.,.2))
     def sounds(s):
         T0=s.thirteen+.75; k=[s.tilt+.02+.5*i for i in range(3)]
         return [(s.three+.05+.4*i+.2,"soft",300.+40*i,.25,0.) for i in range(3)]+[(s.six+.03,"wood",150.,.6,0.),(s.nine+.03,"wood",165.,.6,0.),(s.no,"soft",140.,.4,0.)]+[(T0+.115*i,"mar",note(i),.42,-.3+.05*i) for i in range(13)]+[(x+.26,"wood",170.+15*i,.55,0.) for i,x in enumerate(k)]+[(s.cross+.95,"mar",note(9),.5,-.2),(s.most4+.78,"mar",note(7),.5,0.),(s.most4+.90,"mar",note(11),.45,0.)]
