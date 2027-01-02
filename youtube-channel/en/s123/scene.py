@@ -57,6 +57,8 @@ def burj():
         for i,(h,r) in enumerate(((210-30*j,62),(340-35*j,46),(470-35*j,31),(585-30*j,17))): L.append(lathe("w",[(0,0),(15*k*1.25,0),(15*k*1.25,h*k),(0,h*k)],m,16)); L[-1].location=(r*k*1.25*math.cos(a),r*k*1.25*math.sin(a),0)
     return group("r4",L+[lathe("c",[(0,0),(22*k,0),(20*k,500*k),(14*k,610*k),(9*k,690*k),(4*k,740*k),(1.5*k,828*k),(0,828*k)],m,20)])
 MIX=np.random.default_rng(12).permutation(1000).reshape(8,125)
+_r=np.random.default_rng(5); NR_=168; _q=_r.permutation(49*4)%49; _d=_r.normal(size=(NR_,3))*(.6,.6,.6)+(-1.1,-.35,-.25); PR0=np.array([1.5,-.6,4.9])+1.40*_d/np.linalg.norm(_d,axis=1)[:,None]
+PR2=np.concatenate([np.array([(x,y,z) for x,y in _r.permutation(np.array([(a,b) for a in range(7) for b in range(7)]))]) for z in range(4)])[:NR_]*.56+PV+(.32,.32,.28)+_r.uniform(-.04,.04,(NR_,3))*(1,1,0); PR1=(PR0+PR2)/2+(0,0,1.7); TLR=-.30+np.arange(NR_)*.0105      # the people who rain out of the Earth at the start
 def fill(t,k):
     """how far each of the ten layers has come down (1 = in place), for the round that starts at k"""
     return [max(0.,min(1.,(t-Q(k)-.12-.082*j)/.14)) for j in range(10)]
@@ -73,7 +75,9 @@ def pose(t):
     for o in [one.h,one.m]+[q for e in one.eyes for q in e[:3]]:
         if not on1: show(o,False)
     u=fill(t,"k1"); c=E/10*10**(1-Z)
-    for o,h,ix in I1:
+    for j,(o,h,ix) in enumerate(I1 if z0 else []):
+        g=1-sm(t,Q("k0")-.42,.2); [show(q,g>0) for q in h.children]; h.scale=(.54*max(g,.01),)*3; V=np.full((125,3),(0.,0.,-90.)); tt=np.clip((t-TLR[j::8])/.55,0,1)[:,None]; X=(1-tt)**2*PR0[j::8]+2*tt*(1-tt)*PR1[j::8]+tt*tt*PR2[j::8]; X[tt[:,0]<=0]=(0,0,-90); V[:len(X)]=X; move(o,V)
+    for o,h,ix in ([] if z0 else I1):
         vis=t>Q("k1") and Z<2-1e-6; [show(q,vis) for q in h.children]; h.scale=(c,c,c)
         if vis: place(o,ix,c,u,Z>=1-1e-6)
     for m,(k,L) in enumerate(zip(("k2","k3"),I23),2):

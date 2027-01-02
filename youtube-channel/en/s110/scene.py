@@ -45,7 +45,7 @@ def put_racer(o,r,y,s,g=1.,up=0.):
 def pose(t):
     w,x_,end=Q("why"),Q("size_"),Q("total",27.); LN=dict(ball=-LW,disk=0.,ring=LW,marble=-LW*.5-.1,giant=LW*.72); sw=x_-.30; lead=None
     for i,k in enumerate(("ball","disk","ring")):
-        t0=Q(("ball_","disk_","ring_")[i])-.15; u=(t-t0+(.25 if i==0 else 0))/.34; g=0 if u<=0 else 1 if u>=1 else 1-(1-u)**3*math.cos(u*7); g*=1-sm(t,sw+.05*i,.22); s=run[k](t); p=put_racer(rc[k],R0,LN[k],s,g,.35*hop(t,t0+.05,.3,1.)); anchor(k,tuple(p)); anchor(k+"t",(p[0],p[1],p[2]+R0+.15))
+        t0=Q(("ball_","disk_","ring_")[i])-.15; u=(t-t0+(.25 if i==0 else 0))/.34; dz=drop(t,t0-(.15 if i==0 else 0),3.0,.30) if t<4. else 0.; g=(dz<90)*(1-sm(t,sw+.05*i,.22)); s=run[k](t); p=put_racer(rc[k],R0,LN[k],s,g,dz); anchor(k,tuple(p)); anchor(k+"t",(p[0],p[1],p[2]+R0+.15))
     for i,(k,r) in enumerate((("marble",RM),("giant",RG))): u=(t-sw-.28-.12*i)/.34; g=0 if u<=0 else 1 if u>=1 else 1-(1-u)**3*math.cos(u*7); s=rw2[k](t); p=put_racer(rc[k],r,LN[k],s,g); anchor(k,tuple(p)); anchor(k+"t",(p[0],p[1],p[2]+r+.12))
     for i,(k,r,gt) in enumerate((("ball",R0,g1),("disk",R0,g1),("ring",R0,g1),("marble",RM,g2),("giant",RG,g2))):
         h=.13 if r>.3 else .07; x,z,a=path(math.sqrt(2*r*h)+.045); d=sm(t,gt-.02,.07); on=(t<gt+.1 and (i<3)) or (i>2 and sw+.3<t<gt+.1); o=ch[i]; o.location=(x+math.sin(a)*(h/2-.2*d),LN[k],z+math.cos(a)*(h/2-.2*d)); o.rotation_euler=(0,a,0); o.scale=(1,1 if r>.3 else .5,h/.13); show(o,on)

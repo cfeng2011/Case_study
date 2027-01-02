@@ -24,7 +24,7 @@ class S115(Real):
             a=(1-sm(t,f0+.02,.28))*(t>=f0-.02)*(1. if f0==ph else .6)
             if a>0: c.drawRect(skia.Rect.MakeWH(3000,3000),skia.Paint(Color4f=skia.Color4f(1,1,1,.85*a)))
     def sounds(s):
-        P=s.runs(); g1,g2,g3,T=P["g1"],P["g2"],P["g3"],P["T"]; ph=g1+T; o=[(s.ready,"mar",note(4),.45,0.),(s.set_,"mar",note(4),.45,0.),(s.gate,"mar",note(11),.5,0.),(s.gate,"clack",900.,.4,-.4)]+[(b,"wood",300.+40*i,.35,-.3+.2*i) for i,b in enumerate((s.one_+.33,s.mid+.33,s.low+.33))]
+        P=s.runs(); g1,g2,g3,T=P["g1"],P["g2"],P["g3"],P["T"]; ph=g1+T; o=[(.14+.20*i,"thud",130.+20*i,.45,-.3+.2*i) for i in range(3)]+[(.15+.20*i,"soft",note(1+2*i),.35,-.3+.2*i) for i in range(3)]+[(s.ready,"mar",note(4),.45,0.),(s.set_,"mar",note(4),.45,0.),(s.gate,"mar",note(11),.5,0.),(s.gate,"clack",900.,.4,-.4)]+[(b,"wood",300.+40*i,.35,-.3+.2*i) for i,b in enumerate((s.one_+.33,s.mid+.33,s.low+.33))]
         for W_,R,v,on in((P["F1"].when,P["R"],1.,g2-.7),(P["F2"].when,P["R"],.6,g3-.8),(P["F3"].when,P["R3"],.9,1e9)):
             for i,r in enumerate(R):
                 te=W_(r.te); d=r.w.q0

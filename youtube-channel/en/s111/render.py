@@ -23,7 +23,7 @@ class S111(Real):
             if a>0 and math.hypot(u-x,w-y)>26: s.arrow(c,x,y,u,w,(YEL,"#FFFFFF")[i],a,20)
             g=pop(t,rp.when(r1[i].tf),.25); x,y=A(f"t{i}"); s.tagp(c,("1st","2nd")[i],x,y-26,54,YEL if i==0 else "#FFFFFF",g)
     def sounds(s):
-        g1,g2,r1,rp=s.runs(); o=[(s.ready,"mar",note(4),.45,0.),(s.set_,"mar",note(4),.45,0.),(s.gate,"mar",note(11),.5,0.),(s.gate,"clack",900.,.4,-.3),(s.marbles,"wood",260.,.4,-.2),(s.marbles+.22,"wood",320.,.4,-.1)]
+        g1,g2,r1,rp=s.runs(); o=[(s.ready,"mar",note(4),.45,0.),(s.set_,"mar",note(4),.45,0.),(s.gate,"mar",note(11),.5,0.),(s.gate,"clack",900.,.4,-.3),(.16,"wood",260.,.5,-.2),(.42,"wood",320.,.5,-.1)]
         for W,v in((lambda u:g1+u,1.),(rp.when,.7)):
             for i,r in enumerate(r1):
                 o+=[(W(r.te),"thud",120.+40*i,.45*v,.4),(W(r.tf),"bell" if i==0 else "mar",note(13-4*i),.34*v,.3)]; d=0.; T=np.arange(len(r.Q))*r.h

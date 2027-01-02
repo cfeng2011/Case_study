@@ -18,7 +18,7 @@ class S107(Real):
         x,y=A("cub"); g=pop(t,s.weigh+.75,.25)*(1-sm(t,s.ground-.05,.15)); s.tagp(c,"as heavy as the anchor",x,y-48,42,YEL,g)
         x,y=A("cub1"); g=pop(t,s.own+.1,.25)*(1-sm(t,s.wood_-.25,.15)*(s.W>1080)); s.tagp(c,"as big as the anchor",x-20,y-50,42,YEL,g)
     def sounds(s):
-        o=[(b,"mar",note(k),.36,p) for b,k,p in((s.up_,9,-.4),(s.down_,5,0.),(s.same,7,.4))]
+        o=[(.74,"wood",210.,.7,-.3),(.74,"clack",400.,.45,-.3),(.80,"soft",note(1),.4,-.3)]+[(b,"mar",note(k),.36,p) for b,k,p in((s.up_,9,-.4),(s.down_,5,0.),(s.same,7,.4))]
         for b in(s.go-.05,s.ground-.10): o+=[(b,"wood",240.,.45,-.3),(b+.74,"thud",95.,.75,.3),(b+.75,"soft",note(1),.7,.3),(b+.82,"soft",note(4),.45,.3),(b+1.69,"clack",420.,.45,.3),(b+1.69,"thud",130.,.35,.3)]+[(b+1.0+.13*j,"mar",note(12+j%3),.12,.3) for j in range(4)]
         o+=[(s.board_+.75,"wood",210.,.5,-.3),(s.board_+.75,"clack",400.,.35,-.3)]+[(s.weigh-.1+.085*i,"mar",note(4+i),.30,.3) for i in range(8)]+[(s.own+.1,"bell",note(12),.25,.3)]
         return o

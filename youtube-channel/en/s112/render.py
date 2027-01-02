@@ -13,7 +13,7 @@ class S112(Real):
         g=pop(t,s.just,.3)*(1-sm(t,s.carve-.1,.15)); s.title(c,["A cylinder with","*two slanted cuts*"],185,108,min(1,g),max(.01,g))
         g=pop(t,s.carve,.3); s.title(c,["Carve one from","a *cucumber!*"],185,112,min(1,g),max(.01,g))
     def sounds(s):
-        o=[(b,"mar",note(5+2*i),.36,(-.4,0.,.4)[i]) for i,b in enumerate((s.rd0,s.sq0,s.tr0))]+[(s.yes,"mar",note(12),.35,0.)]
+        o=[(b,"wood",200.+30*i,.6,(-.4,0.,.4)[i]) for i,b in enumerate((.24,s.sq0+.18,s.tr0+.18))]+[(s.one-.30+.07*i,"clack",700.+120*i,.3,(-.4,0.,.4)[i]) for i in range(3)]+[(b,"mar",note(5+2*i),.36,(-.4,0.,.4)[i]) for i,b in enumerate((s.rd0,s.sq0,s.tr0))]+[(s.yes,"mar",note(12),.35,0.)]
         for i,b in enumerate((s.cir,s.squ,s.tria)): p=(-.4,0.,.4)[i]; o+=[(b+.32,"clack",1100.,.35,p),(b+.50,"wood",210.+25*i,.6,p),(b+.50,"thud",120.,.4,p),(b+.62,"bell",note(11+2*i),.28,p)]
         return o
     def __init__(s,d): super().__init__(d); s.UI+=[(s.yes-.1,"whoosh")]+[(b-.25,"whoosh") for b in(s.top_,s.frnt,s.side_)]+[(s.just-.2,"whoosh")]

@@ -28,7 +28,7 @@ def build():
 def pose(f_):
     t=CK(f_); th=TI(t); tg.rotation_euler=(0,th,0); w=lambda x,y,z: np.array([OX+x*math.cos(th)+z*math.sin(th),y,OZ-x*math.sin(th)+z*math.cos(th)])
     for i,(s,u) in enumerate(zip(sh,TU)):
-        a,b=u(t),u(t+1/60); sp=(b[2]-a[2])*60; go=t>=u.go; near=max(0,1-(u.go-t)/1.3) if not go else 0; wob=0. if s.n==0 else .03*near*math.sin(t*26); s.pose(t,a,a[2]+wob,th,1. if go or t<.9 else .1-.9*near,sp); anchor(f"s{i}",tuple(w(a[0],s.y,a[1]))); anchor(f"u{i}",tuple(w(a[0],s.y,a[1]+s.R+.18)))
+        a,b=u(t),u(t+1/60); sp=(b[2]-a[2])*60; go=t>=u.go; near=max(0,1-(u.go-t)/1.3) if not go else 0; wob=0. if s.n==0 else .03*near*math.sin(t*26); s.pose(t,(a[0],a[1]+(drop(t,-.20+.14*i,3.4,.30) if t<2. else 0.),a[2]),a[2]+wob,th,1. if go or t<.9 else .1-.9*near,sp); anchor(f"s{i}",tuple(w(a[0],s.y,a[1]))); anchor(f"u{i}",tuple(w(a[0],s.y,a[1]+s.R+.18)))
     for d,q in zip((-1,1),jk):
         A=np.array([OX-L*.80,d*1.45,.10]); B=w(-L*.80,d*1.45,-TH-.0); D_=B-A; l=np.linalg.norm(D_); rot=Vector(D_).to_track_quat("Z","Y").to_euler()
         for i,o in enumerate(q): k=l/3; o.location=A+D_/l*(k*i*(1 if i else 0)); o.rotation_euler=rot; o.scale=(1,1,max(.02,k*(1.02)))

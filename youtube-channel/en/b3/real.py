@@ -141,6 +141,11 @@ class Real(Show):
         with get_context("fork").Pool(4) as p: p.starmap(show._go,[(i,b[i],b[i+1],s.out) for i in range(K)],chunksize=1)
         open(s.out+"/l.txt","w").write("".join(f"file c{i:03}.mp4\n" for i in range(K))); s.track(s.out); f=f"{s.d}/{s.name}.mp4"
         subprocess.check_call(["ffmpeg","-v","error","-y","-f","concat","-i",s.out+"/l.txt","-i",s.out+"/a.wav","-filter_complex","[1:a]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[o]","-map","0:v","-map","[o]","-c:v","copy","-c:a","aac","-b:a","256k","-t",str(n/FPS),"-movflags","+faststart",f]); print(f,round(n/FPS,1))
+    def opening(s,T,jobs=1):
+        """new first T seconds for a finished Short whose pictures are still there: only these are rendered again, then the whole film is put together anew (joining the old file would show a jump in the colours)"""
+        import shutil; f=f"{s.d}/{s.name}.mp4"; old=f"{s.out}/{s.name}.old.mp4"; os.path.exists(f) and not os.path.exists(old) and shutil.copy(f,old)
+        miss=[x for x in s.F if x>=int(T*FPS) and not os.path.exists(f"{s.pl}/p{x:05}.jpg")]; assert not miss,(len(miss),"pictures of the rest are missing")
+        s.blender(s.pl,0,int(T*FPS),1,jobs=jobs); s.video()
     def cli(s):
         m=sys.argv[1]; A=sys.argv[2:]
         if m=="beats": print(s.beats()); print({k:round(v,2) for k,v in s.b.items()})
@@ -150,6 +155,7 @@ class Real(Show):
             F=sorted({int(t*FPS) for t in T}); E=dict(os.environ,**s.ENV,BEATS=s.beats()); code=f"import sys,runpy; sys.argv=['x','{s.pl}_t','0','0','1','{w}','{s.SPP}','{s.high(w)}']; import os; os.environ['FRAMES']='{','.join(map(str,F))}'; runpy.run_path('{s.scene}',run_name='__main__')"; r=subprocess.run([BLP,"-c",code],env=E,capture_output=True,text=True); print((r.stdout+r.stderr)[-700:] if "DONE" not in r.stdout else r.stdout.strip().split("\n")[-1]); s.pl+="_t"; s.strip(f"{s.out}/test.png",[f/FPS+.001 for f in F],int(A[2]) if len(A)>2 else 5,int(A[3]) if len(A)>3 else 400); print(f"{s.out}/test.png")
         elif m=="plates": z=time.time(); s.plates(int(A[0]) if A else s.JOBS,"keep" in A); print(round(time.time()-z),"s for",int(s.total*FPS),"pictures")
         elif m=="video": s.video()
+        elif m=="opening": s.opening(float(A[0]),int(A[1]) if len(A)>1 else s.JOBS)
         elif m=="audio": os.makedirs(s.out,exist_ok=True); s.track(s.out); print(s.out+"/a.wav")
         elif m=="strip": s.strip(A[0],[float(x) for x in A[1].split(",")],int(A[2]) if len(A)>2 else 6,int(A[3]) if len(A)>3 else 360)
         elif m=="times": print(round(s.total,2)); [print(f"{k:<6}{s.t0[k]:7.2f}–{s.t0[k]+s.al[k][1][-1]:6.2f}  {x[:90]}") for k,x in s.sc]

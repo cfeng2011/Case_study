@@ -42,6 +42,9 @@ def build():
     cr=car(); hs=house(); fr=[Friend("blue",2.05,-2.75,.45,.45,lean=.2)]
 def pose(t):
     s=scl(t); f=s/S0; a0=Q("ton")-.25; first=t<a0; g0=sm(t,a0,.22); heap.scale=(max(.001,1.2*(1-g0)),)*3; heap.location=(.1,-.25,0); hv=[q for o in heap.children for q in([o]+list(o.children))]; [show(q,g0<1) for q in hv]
+    for i,o in enumerate(sorted(heap.children,key=lambda o: (round(o.get("z0",o.location[2]),2),o.name))):
+        if "z0" not in o: o["z0"]=o.location[2]
+        o.location[2]=o["z0"]+(party.drop(t,-.27+.95*i/max(1,len(heap.children)),4.2,.30) if t<2. else 0.)
     dr=max(0,1-(t-a0-.10)/.36)**2*6; on=t>a0+.05 and t<Q("thou")+.2; show(cube1,on); cube1.scale=(T1*s,)*3; cube1.location=(PV[0]+T1*s/2,PV[1]+T1*s/2,T1*s/2+dr)
     u=layers(t,Q("thou")+.02,10,.082); v1=t>Q("thou") and t<Q("all_")+1.1; show(st1[1],v1); st1[1].scale=(T1*s,)*3; v1 and drop(st1[0],T1*s,PV,u)
     u=layers(t,Q("all_")+.42,6,.15,.16); v2=t>Q("all_")+.1; show(st2[1],v2); c=BIG/6*s; st2[1].scale=(c*.995,)*3; v2 and drop(st2[0],c,PV,u,t>Q("all_")+1.1)

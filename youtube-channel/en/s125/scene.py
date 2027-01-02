@@ -24,6 +24,9 @@ def pose(t):
     k=sm(t,ba+.05,.45); C=MID*(1-k)+np.array([BALLS[0][0],0,ZB])*k; C=C+np.array([0,0,.9*4*k*(1-k)]); back=sm(t,c,.55)**2; C=C*(1-back)+np.array([0,-RE,EC[2]+1.2])*back
     tl=a+(np.arange(N)+.5)/N*(b-a)*.93; u=(t-tl)/.62; fly=(u>0)&(u<1)&(t<c); P0=EC+D0*RE*1.01; w=np.clip(u,0,1)[:,None]; P1=(P0+MID)/2+(D0*np.array([1,1,.3]))*1.1; X=(1-w)**2*P0+2*w*(1-w)*P1+w*w*MID; X[~fly]=(0,0,-90); move(drops,X); show(drops.children[0],bool(fly.any()))
     got=float((u>=1).sum())/N if t<c else 1.; r=RW*got**(1/3); wb=.05*math.sin(t*13)*(1 if a<t<b+.6 else math.exp(-max(0,t-ba-.5)*4) if t>ba else .3); show(water,got>.002 and back<.98); water.location=C; rr_=max(.001,r*(1-back*.3)); water.scale=(rr_*(1+wb),rr_*(1+wb),rr_*(1-wb))
-    for i,(o,(x,r)) in enumerate(zip(ghost,BALLS)): g=1. if i==0 else 1-sm(t,ba+.35+.12*i,.2); show(o,g>0 and not(i==0 and t>ba+.4)); o.scale=(g,g,g); o.location=(x,0,ZB); anchor(f"b{i}",(x,0,ZB)); anchor(f"e{i}",(x+r*max(g,.001),0,ZB))
+    for i,(o,(x,r)) in enumerate(zip(ghost,BALLS)):
+        g=1. if i==0 else 1-sm(t,ba+.35+.12*i,.2)
+        if t<1.4: v_=min(1,max(0,(t-.10-.22*i)/.26)); g=v_+.55*math.sin(math.pi*v_)*(1-v_) if v_<1 else 1+.10*math.sin(20*(t-.36-.22*i))*math.exp(-7*(t-.36-.22*i))
+        show(o,g>0 and not(i==0 and t>ba+.4)); o.scale=(g,g,g); o.location=(x,0,ZB); anchor(f"b{i}",(x,0,ZB)); anchor(f"e{i}",(x+r*max(g,.001),0,ZB))
     anchor("w",tuple(C)); e=np.array([0,-math.cos(PIT),math.sin(PIT)]); cc=np.array([0,0,.42]); camera(tuple(cc+e*26),tuple(cc),7.9)
 if __name__=="__main__": build(); run(pose)

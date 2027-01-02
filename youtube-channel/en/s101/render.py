@@ -22,7 +22,7 @@ class S101(Real):
         g=pop(t,s.take+.02,.3)*(1-sm(t,s.back-.1,.2)); s.title(c,["Number *2*"]+(["into number *5*"] if t>s.into else []),185,118,min(1,g),max(.01,g))
         g=pop(t,s.done,.3)*(1-sm(t,99,.2)); s.title(c,["*Only 1 glass!*"],205,128,min(1,g),max(.01,g))
     def sounds(s):
-        o=[(s.three_+.1+.12*i,"mar",note(8),.3,-.5+.2*i) for i in range(3)]+[(s.empt+.05+.12*i,"mar",note(3),.3,.1+.2*i) for i in range(3)]+[(s.fe-.15+.30*i,"mar",note((8,3)[i%2]),.34,-.5+.2*i) for i in range(6)]
+        o=[(.10+.13*i,"clack",1350.+60*i,.34,-.5+.2*i) for i in range(6)]+[(.10+.13*i,"wood",300.+20*i,.30,-.5+.2*i) for i in range(6)]+[(s.three_+.1+.12*i,"mar",note(8),.3,-.5+.2*i) for i in range(3)]+[(s.empt+.05+.12*i,"mar",note(3),.3,.1+.2*i) for i in range(3)]+[(s.fe-.15+.30*i,"mar",note((8,3)[i%2]),.34,-.5+.2*i) for i in range(6)]
         o+=[(s.take+.3,"clack",1500.,.4,-.3)]+[(s.into+.15+.055*j,"clack",620.+14*j+60*(j%3),.13,.3) for j in range(26)]+[(s.back+.78,"clack",1500.,.5,-.3),(s.back+.79,"wood",260.,.4,-.3)]
         return o+[(s.count+.05+.46*i+.30,"mar",note((9,4)[i%2]),.42,-.5+.2*i) for i in range(6)]
     def __init__(s,d): super().__init__(d); s.UI+=[(s.take+.25,"whoosh"),(s.back-.2,"whoosh"),(s.done+.02,"ding")]

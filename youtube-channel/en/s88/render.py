@@ -14,7 +14,7 @@ class S88(Real):
         g=pop(t,s.two+.35,.35)*(1-sm(t,s.linked-.1,.2)); s.title(c,["*Two rings!*"],205,124,min(1,g),max(.01,g))
         g=pop(t,s.linked+.05,.35); s.title(c,["Two rings…","*linked together!*"],185,112,min(1,g),max(.01,g))
     def sounds(s):
-        o=[]
+        o=[(.30,"wood",300.,.6,0.),(.64,"wood",340.,.3,0.)]+[(k*math.pi/11,"clack",900.+70*(k%3),.26,.2*math.sin(k)) for k in range(2,int((s.snip+.10)*11/math.pi)+1)]
         for a,b in((s.snip+.10,s.many-.05),(s.again+.10,s.two-.10)):
             k=int(a*11/math.pi)+1
             while k*math.pi/11<b: o.append((k*math.pi/11,"clack",900.+70*(k%3),.34,.25*math.sin(k))); k+=1

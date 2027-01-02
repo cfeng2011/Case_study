@@ -13,7 +13,7 @@ def build():
 def pose(t):
     bl=(1.6,4.9,8.0,12.7,15.9,19.3,22.7,26.); g1,g2,g3=P["g1"],P["g2"],P["g3"]; vm=max(r.vm for r in P["R"]); end=Q("total",29.); ph=g1+P["T"]
     for i,(f,l) in enumerate(zip(fr,ln)):
-        q,v=way(P,i,t); l.w=(P["R"] if t<g3-.72 else P["R3"])[i].w; still=ph<t<ph+PHOTO-.15; mv=v/vm; u_=(Q("one_"),Q("mid"),Q("low"))[i]; up=.32*hop(t,u_,.36,1.)+sum(.5*hop(t,ph+PHOTO+.55+.08*i+k,.38,1.) for k in(0,.42))+.45*hop(t,P["F3"].when(P["R3"][i].te)+.25,.38,1.); m=1. if t<Q("who") or v>.02 or t>ph else .25
+        q,v=way(P,i,t); l.w=(P["R"] if t<g3-.72 else P["R3"])[i].w; still=ph<t<ph+PHOTO-.15; mv=v/vm; u_=(Q("one_"),Q("mid"),Q("low"))[i]; up=(drop(t,-.16+.20*i,3.2,.30) if t<2. else .32*hop(t,u_,.36,1.))+sum(.5*hop(t,ph+PHOTO+.55+.08*i+k,.38,1.) for k in(0,.42))+.45*hop(t,P["F3"].when(P["R3"][i].te)+.25,.38,1.); m=1. if t<Q("who") or v>.02 or t>ph else .25
         c,a=ride(f,t if not still else ph,l,q,v,vm,(0.,-.35) if still else (.95,-.55) if v>.02 else (.55,-.25) if q<4 else (-.5,.1),m,[b+.4*i for b in bl if not still],turn=YAW*.6 if not still else YAW,up=up); r=P["R"][i].w; l2=l.w; l.w=r; gt=g1 if t<g2-.3 else g2; l.doors(sm(t,gt-.02,.07) if t<g2-.62 or g2-.08<t<g3-.72 else 1. if t>g3-.72 else 1-sm(t,g2-.25,.15)); l.w=l2
         x,z,s=l.w.at(q); e_=np.array([math.cos(s),0,-math.sin(s)]); anchor(f"m{i}",tuple(c)); anchor(f"t{i}",(c[0],c[1],c[2]+RR+.78)); anchor(f"v{i}",tuple(c+e_*(RR+.12))); anchor(f"w{i}",tuple(c+e_*(RR+.12+1.75*mv)))
     rd,st=Q("ready"),Q("set_"); tl.pose((None if t<rd-.05 else 0 if t<st else 1 if t<g1 else 2) if t<g2-.6 else 0 if t<g2 or g3-.72<t<g3 else 2); wave(fl,t); c=np.array([-.12,.0,1.95]); camera(tuple(c+EY*24+np.array([.3*math.sin(t*.2),0,0])),tuple(c),8.35-.25*sm(t,0,4))

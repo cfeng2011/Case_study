@@ -16,7 +16,7 @@ def tip(t):
     dip,left=Q("dip"),Q("down"); hov=.42+.07*math.sin(t*2.1); a=sm(t,dip-.2,.9); return lerp(lerp(2.0,hov,a),-DEEP,sm(t,left-.15,.75))
 def pose(t):
     global wfin
-    two,dip,without,down,push,so,try_=[Q(k) for k in("two","dip","without","down","push","so","try_")]; end=Q("total",30.); f=lambda u:-TILT*step(u,down+.16,6.2,2.6); th=f(t)+.006*math.sin(t*1.7)*math.exp(-.5*t); D_=sc.pose(th); z0=D_[0][2]+.0; zT=sc.z+.395+.10+LV+tip(t); xL=-sc.L
+    two,dip,without,down,push,so,try_=[Q(k) for k in("two","dip","without","down","push","so","try_")]; end=Q("total",30.); f=lambda u:-TILT*step(u,down+.16,6.2,2.6); th=f(t)+.006*math.sin(t*1.7)*math.exp(-.5*t)+(0. if FILM or t>4 else .13*math.cos(5.2*t)*math.exp(-1.25*t)); D_=sc.pose(th); z0=D_[0][2]+.0; zT=sc.z+.395+.10+LV+tip(t); xL=-sc.L
     for i,(x,y,z) in enumerate(D_):
         gl[i].location=(x,y,z); lv=LV
         if i==0:      # the finger takes the place of some water, so the level rises

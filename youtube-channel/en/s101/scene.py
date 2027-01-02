@@ -48,7 +48,7 @@ def left(t):
 def pose(t):
     three,alt,touch,take,into,back,done,f1=[Q(k) for k in("three_","alter","only","take","into","back","done","count")]; end=Q("total",25.); p,phi=flight(t); p=p if t>take else Vector((XS[1],0,0)); M=RY(phi).to_4x4(); M.translation=p
     for i in range(6):
-        b=hop(t,f1+.05+.46*i,.34,.28) if t>f1-.1 else hop(t,alt+.95+.42*i,.34,.14) if False else 0; T=Matrix.Translation((XS[i],0,.035+b)); 
+        b=hop(t,f1+.05+.46*i,.34,.28) if t>f1-.1 else hop(t,alt+.95+.42*i,.34,.14) if False else drop(t,-.20+.13*i,3.6,.30) if t<2. else 0; T=Matrix.Translation((XS[i],0,.035+b)); 
         if i==1: T=Matrix.Translation(Vector((0,0,.035+b)))@M
         G[i].matrix_world=T; v={0:V0,1:left(t),2:V0,4:V0-left(t-.16)}.get(i,0.); fill(i,phi if i==1 else 0.,v,T)
     q=(left(t-.02)-left(t+.02))/.04; on=q>1e-3; show(st_,on)

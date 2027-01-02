@@ -20,7 +20,7 @@ class S110(Real):
         for k,n in(("marble","marble"),("giant","giant ring")): x,y=A(k+"t"); g=pop(t,s.size_+.35,.25)*(1-sm(t,s.even+.5,.15)); s.tagp(c,n,x-(60 if k=="marble" else 0),y-24,44,"#FFFFFF",g)
         g=pop(t,r2["marble"].tf,.3); s.title(c,["The *marble* wins!"],205,122,min(1,g),max(.01,g)); x,y=A("marblet"); s.tagp(c,"1st",x,y-26,54,YEL,g)
     def sounds(s):
-        r1,r2=s.runs(); o=[(b-.02,"wood",200.+60*i,.45,-.3+.1*i) for i,b in enumerate((s.ball_,s.disk_,s.ring_))]+[(s.ready,"mar",note(4),.45,0.),(s.set_,"mar",note(4),.45,0.),(s.gate,"mar",note(11),.5,0.),(s.gate,"clack",900.,.4,-.3)]
+        r1,r2=s.runs(); o=[(b+(.13 if i else -.0),"wood",200.+60*i,.55,-.3+.1*i) for i,b in enumerate((s.ball_,s.disk_,s.ring_))]+[(s.ready,"mar",note(4),.45,0.),(s.set_,"mar",note(4),.45,0.),(s.gate,"mar",note(11),.5,0.),(s.gate,"clack",900.,.4,-.3)]
         for R,g in((r1,s.gate),(r2,s.even+.05)):
             for i,(k,r) in enumerate(R.items()):
                 o+=[(r.tc,"thud",110.+30*i,.5 if k!="marble" else .2,.4),(r.tf,"bell" if i==0 else "mar",note(13-3*i),.34-.06*i,.3)]; d=0

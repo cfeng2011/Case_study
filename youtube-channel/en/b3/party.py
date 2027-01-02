@@ -32,6 +32,16 @@ class Friend:
     def see(s,p,far=6.):
         """look direction for a point on the table"""
         d=np.asarray(p,float)-s.at; q=np.array([d[0],d[1]*.8+d[2]*.6]); n=np.linalg.norm(q)+1e-6; q=q/n*min(1,n/far*2.2); return (float(q[0]),float(q[1]))
+def drop(t,t0,h=3.,T=.30):
+    """how high something is that falls in from the height h, lands at t0+T and bounces twice; 99 = not there yet"""
+    u=(t-t0)/T
+    if u<0: return 99.
+    if u<1: return h*(1-u*u)
+    for b,d in((.10,.632),(.018,.268)):
+        v=(u-1)/d
+        if v<1: return h*b*4*v*(1-v)
+        u-=d
+    return 0.
 def hop(t,t0,d=.42,h=.7):
     u=(t-t0)/d; return 4*h*u*(1-u) if 0<u<1 else 0.
 def plate(r=1.15,rim="#E8483F",name="plate"):

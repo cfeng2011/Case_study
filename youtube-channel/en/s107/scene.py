@@ -58,9 +58,10 @@ def level(t):
     return d,(P.VW+P.vol(d)+sub)/P.AT
 def pose(t):
     k,u=state(t); d,lv=level(t); zL=Z0+lv; rock=.022*math.sin(t*1.5); b0=Q("board_")+.75; fall0=Q("go")-.05 if t<Q("board_") else Q("ground")-.10
+    if t<2.6: rock+=.07*math.exp(-1.9*t)*math.sin(6.6*t)+(.20*math.exp(-2.1*(t-.74))*math.sin(6.6*(t-.74)) if t>.74 else 0.)
     if k=="fall": rock+=.085*math.exp(-1.9*u)*math.sin(5.4*u)
     if k=="deck" and t>Q("go"): rock+=.06*math.exp(-2.2*u)*math.sin(6.*u)
-    wv=lambda x,y:.014*np.sin(2.3*x+1.9*t)+.009*np.sin(3.9*x-2.6*t+1.7*y)
+    w0=(.05*math.exp(-1.9*t) if t<2.6 else 0.)+(.085*math.exp(-1.9*(t-.74))*min(1,(t-.74)*9) if .74<t<3. else 0.); wv=lambda x,y:.014*np.sin(2.3*x+1.9*t)+.009*np.sin(3.9*x-2.6*t+1.7*y)+w0*np.sin(4.6*x-9.*t)
     def waves(x,y):
         h=wv(x,y); s=t-(fall0+FLY)
         if k=="fall" and s>0: r=np.hypot(x-XS,y); w=s-r/5.; h=h+.17*np.where(w>0,np.exp(-1.7*w)*np.sin(9.5*w)*np.exp(-.22*r)*np.clip(w*6,0,1),0)
@@ -71,7 +72,9 @@ def pose(t):
     def fallpos(u):
         if u<FLY: q=u/FLY; s0=np.array([BX+ax,0.,Z0+P.H0-P.DR["board"]+ZD+P.BOT]); p=s0*(1-q)+hit*q; p[2]+=4*1.15*q*(1-q); return p,-.55*math.sin(math.pi*q)
         q=min(1,(u-FLY)/SINK); q_=1-(1-q)**1.5 if q<1 else 1.; w=u-FLY-SINK; a=LEAN*(1-math.exp(-5*w)*(math.cos(6*w))) if w>0 else 0.; p=hit*(1-q_)+g_*q_; p[0]+=(LEAN and a*P.BOT*.0); return p,min(a,LEAN)
-    if k=="deck": pa,an_=on,rock-.0
+    if k=="deck":
+        pa,an_=on,rock-.0
+        if t<.74: q=max(0,min(1,(t+.06)/.80)); pa=on+np.array([.10*math.sin(math.pi*q),0,4*1.25*q*(1-q)]); an_=rock+.55*math.sin(2*math.pi*q)
     elif k=="fall": pa,an_=fallpos(u)
     else: q=u*u*(3-2*u); p1=g_; pa=p1*(1-q)+on*q; pa[2]+=4*1.5*q*(1-q); an_=LEAN*(1-q)
     A=Matrix.Translation(tuple(pa))@Matrix.Rotation(an_,4,"Y")

@@ -21,9 +21,10 @@ def lid(m):
         g=R*GAP; P_=[(g*math.cos(a),g*math.sin(a)) for a in np.arange(96)/96*math.tau] if sh=="round" else [(-g,-g),(g,-g),(g,g),(-g,g)] if sh=="square" else [(-g*1.01,-g),(g*1.01,-g),(0,g*1.03)]; n=len(P_); V=[(x+HX[i],y,z) for z in(ZL-.6,ZL+.4) for x,y in P_]; F=[tuple(range(n))[::-1],tuple(range(n,2*n))]+[(q,(q+1)%n,n+(q+1)%n,n+q) for q in range(n)]; k=mesh("cut",V,F,mat("holeside","#8E5B34",.7),smooth=False); k.hide_render=True; b=o.modifiers.new("b%d"%i,"BOOLEAN"); b.operation="DIFFERENCE"; b.object=k; b.solver="EXACT"; K.append(k)
     return o
 def build():
-    global bl,VB,fr,BOXES
+    global bl,VB,fr,BOXES,PB
     room(wall=7.6); lights(2150,800); board(13.5,12.5); wd=mat("oakl",tex="oak",rough=.55); lid(wd); bs=mat("sorter","#3D8BFF",.5,coat=.3); dk=mat("inside","#173A78",.9)
     [box("side",p,q,bs,.05,3) for p,q in(((0,1.0,ZL/2-.06),(6.45,.10,ZL-.12)),((-3.2,0,ZL/2-.06),(.10,2.0,ZL-.12)),((3.2,0,ZL/2-.06),(.10,2.0,ZL-.12)))]; gl=mat("front","#CFE6FF",.05,alpha=.13,spec=.5); mesh("fg",[(-3.15,-1.0,0),(3.15,-1.0,0),(3.15,-1.0,ZL-TL),(-3.15,-1.0,ZL-TL)],[(0,1,2,3)],gl); [box("fr",p,q,bs,.04,3) for p,q in(((0,-1.02,.10),(6.5,.10,.20)),((-3.185,-1.035,ZL/2-.05),(.15,.10,ZL-.11)),((3.185,-1.035,ZL/2-.05),(.15,.10,ZL-.11)))]; box("bot",(0,0,.03),(6.3,2.0,.05),mat("felt","#FFE9C4",.95),.01)
+    g_=R*.96; PB=[ball("pl0",(0,0,0),g_,mat("plr","#E8483F",.35,coat=.6,spec=.5),40),box("pl1",(0,0,0),(2*g_,2*g_,2*g_),mat("plg","#35B97A",.35,coat=.6,spec=.5),.06,3),prism("pl2",[(-g_,-g_),(g_,-g_),(0,g_)],-g_,g_,mat("ply","#FFD23F",.35,coat=.6,spec=.5),None,.16,.05)]
     pa=mat("paint","#FF8A1E",.35,coat=.6,spec=.5); cu=mat("cutf","#FFD27A",.45,coat=.4); bl,VB=solid([pa,cu],True); fr=[Friend("mint",-2.3,2.85,.62,.72),Friend("yellow",0,3.05,.62,.72),Friend("pink",2.3,2.85,.62,.72,lean=-.26)]
     for name,ax in(("circle from the top",(0,1)),("square from the front",(1,2)),("triangle from the side",(0,2))):      # what the three outlines are
         P=VB[:,ax]; w=P.max(0)-P.min(0); H=np.array(sorted({tuple(p) for p in np.round(P,6)})); ar=hull_area(H); print(name,"width %.3f height %.3f area %.3f"%(*w,ar),"| exact",round({"circle from the top":math.pi*R*R,"square from the front":4*R*R,"triangle from the side":2*R*R}[name],3))
@@ -40,6 +41,8 @@ E_=lambda x,y,z: Matrix.Rotation(z,4,"Z")@Matrix.Rotation(y,4,"Y")@Matrix.Rotati
 ROT=dict(round=E_(0,0,0),square=Matrix(((0,1,0,0),(0,0,1,0),(1,0,0,0),(0,0,0,1))),tri=Matrix(((1,0,0,0),(0,0,1,0),(0,-1,0,0),(0,0,0,1))))      # block axes to world axes: which side looks down
 def pose(t):
     go,yes,T=Q("yes"),Q("yes"),[Q("top_"),Q("frnt"),Q("side_")]; cyl,x_,end=Q("cyl"),Q("carve"),Q("total",26.); hov=ZL+1.55
+    for i,o in enumerate(PB):
+        w=t-(Q("one")-.30+.07*i); z=.06+R+(drop(t,(-.16,Q("sq0")-.22,Q("tr0")-.22)[i],4.9,.40) if t<6 else 0.)+(34*w*w if w>0 else 0.); o.location=(HX[i],0,z); o.rotation_euler=(0,0,0); show(o,z<11)
     sh=[Q("cir"),Q("squ"),Q("tria")]; q0=ROT["round"].to_quaternion(); up=np.array([0,-.1,hov+.75]); pos=up.copy(); rot=(Matrix.Rotation(.9*(t-yes)+.5,4,"Z")@Matrix.Rotation(.45,4,"X")).to_quaternion(); g=sm(t,yes-.15,.25)
     for i,k in enumerate(ORD):
         a=T[i]-.25; d=sh[i]+.10; r=ROT[k].to_quaternion()      # fly above the hole and turn, drop at the word, hop out again

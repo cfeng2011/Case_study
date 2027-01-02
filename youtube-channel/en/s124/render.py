@@ -12,7 +12,7 @@ class S124(Real):
         x,y=A("car"); g=pop(t,s.car_,.25)*(1-sm(t,s.thou-.15,.12)); s.tagp(c,"1 ton",x,y-52,48,YEL,g); x0,y0=A("c1"); s.tagp(c,"1 ton",max(150,x0+10),y0-150,48,YEL,g)
         x,y=A("hs"); g=pop(t,s.b["all_"]+1.35,.25); s.tagp(c,"7 floors",min(x,960),y-62,42,"#FFFFFF",g)
     def sounds(s):
-        a,h=s.thou+.02,s.b["all_"]+.42; o=[(a+.082*j+.12,"clack",900.*1.06**j,.26,-.2+.02*j) for j in range(10)]+[(a+.082*j+.12,"mar",note(j+1),.22,-.3+.06*j) for j in range(10)]+[(h+.15*j+.14,"thud",105.+6*j,.45,0.) for j in range(6)]+[(h+.15*j+.14,"mar",note(2*j+2),.24,-.2+.08*j) for j in range(6)]
+        a,h=s.thou+.02,s.b["all_"]+.42; o=[(.03+.062*i,"clack",1500.+190*(i*5%7),.20,-.35+.045*i) for i in range(15)]+[(.99,"bell",note(9),.30,0.),(.99,"wood",260.,.35,0.)]+[(a+.082*j+.12,"clack",900.*1.06**j,.26,-.2+.02*j) for j in range(10)]+[(a+.082*j+.12,"mar",note(j+1),.22,-.3+.06*j) for j in range(10)]+[(h+.15*j+.14,"thud",105.+6*j,.45,0.) for j in range(6)]+[(h+.15*j+.14,"mar",note(2*j+2),.24,-.2+.08*j) for j in range(6)]
         return o+[(s.ton+.26,"thud",85.,.8,-.4),(s.ton+.28,"clack",1300.,.4,-.4),(s.ton+.38,"wood",230.,.4,.4),(s.b["all_"]+1.25,"wood",300.,.3,.4)]+[(s.just+.05+.08*i,"bell",note(n),.28,-.3+.15*i) for i,n in enumerate((7,9,11,14,16))]
     def __init__(s,d): super().__init__(d); s.UI+=[(s.ton-.28,"whoosh"),(s.b["all_"]-.08,"whoosh")]
 if __name__=="__main__": S124(D).cli()

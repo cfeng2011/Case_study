@@ -29,7 +29,7 @@ class S104(Real):
         g=pop(t,s.one,.3)*(1-sm(t,s.cut2-.1,.2)); s.title(c,["Still *one piece*","of paper"],185,112,min(1,g),max(.01,g))
         g=pop(t,s.cut2,.3); L=["A real postcard:","*6 feet* around!"] if t>s.six-.05 else ["A real postcard:"]; s.title(c,L,185,108,min(1,g),max(.01,g))
     def sounds(s):
-        i0,dt,m0,m1=s.cuts(); o=[]
+        i0,dt,m0,m1=s.cuts(); o=[(.27,"thud",120.,.8,0.),(.28,"clack",520.,.35,0.),(.69,"soft",note(1),.45,0.)]
         for k in range(11): o+=[(i0+k*dt+.03,"tick",900.+60*(k%2),.40,-.35+.07*k),(i0+k*dt+.09,"clack",1150.+70*(k%2),.24,-.35+.07*k)]
         o+=[(m0+(m1-m0)*j/5,"clack",1050.,.26,.3-.12*j) for j in range(6)]+[(m0+(m1-m0)*j/5-.05,"tick",880.,.36,.3-.12*j) for j in range(6)]; J=(s.pull+2.30,s.one+.35,s.cut2+.9)
         for i,j in enumerate(J): o+=[(j,"soft",note(5+i),.5,0.),(j+.53,"mar",note(9+2*i),.45,0.),(j+1.,"thud",115.+12*i,.55,(0,.3,-.3)[i])]

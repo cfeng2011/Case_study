@@ -26,7 +26,7 @@ class S117(Real):
         a=z*(1-sm(t,s.over+.25,.2)); x,y=A("tc"); u_,v=A("tv"); kx,ky=A("tk")
         if a>.02: P_=skia.Paint(Color4f=C4("#FFFFFF",.95*a),AntiAlias=True,Style=skia.Paint.kStroke_Style,StrokeWidth=8,StrokeCap=skia.Paint.kRound_Cap); P_.setPathEffect(skia.DashPathEffect.Make([20,20],0)); c.drawLine(x,y,u_,v,P_); [c.drawCircle(X,Y,r_,skia.Paint(Color4f=C4(cc,a),AntiAlias=True)) for X,Y,r_,cc in((x,y,24,"#05080F"),(x,y,17,YEL),(kx,ky,24,"#05080F"),(kx,ky,17,"#FF3B4E"))]
     def sounds(s):
-        T,U,CK=s.runs(); o=[]; cut=s.mid_-.75
+        T,U,CK=s.runs(); o=[(.10+.14*i,"wood",230.+35*i,.50,.4-.16*i) for i in range(6)]; cut=s.mid_-.75
         for i,(n,q) in enumerate(zip(N,U)):
             p=.5-.18*i; o.append((q.go,"mar",note(4+2*i),.34,p)); L_=q.hit if len(q.hit)<60 else q.hit[::2]
             for h,v in q.hit:

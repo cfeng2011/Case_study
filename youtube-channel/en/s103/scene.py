@@ -38,6 +38,7 @@ def build():
 def pose(t):
     r,op=clock(t); z,f=state(r); end=Q("total",30.); what,go,thats,quarter=Q("what"),Q("go"),Q("thats"),Q("quarter"); land=r>=TL; w=(r-TL)/.30 if land else 0.
     if r<0: z=z+.035*math.sin(t*2.6)*np.linspace(0,1,len(z))          # breathes a little while it hangs
+    if t<1.5: z=z[0]+(z-z[0])*(1-.72*math.exp(-4.6*t)*math.cos(8.2*t))
     if land: x=np.linspace(0,1,len(z)); z=z+(1-x)*.55*abs(math.sin(7.5*w))*math.exp(-3.2*w)
     V=np.stack([CX,CY,z[:,None]+DZ[None]],-1); move(slk,V.reshape(-1,3)); zt=Z0+hang(0.); cl.pose((0,0,zt-.02),op)
     b_=(1.4,4.9,8.1,11.4,14.9,18.2,21.9); sq=.0

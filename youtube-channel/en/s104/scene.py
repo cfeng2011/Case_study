@@ -18,6 +18,10 @@ def way(u):
     y=A_[1]+(C_[1]-A_[1])*u; v=A_[1]/(A_[1]-C_[1]); hz=(CZ-LOW-RF)/(4*v*(1-v)); return np.array([0.,y,RF+4*hz*u*(1-u)])
 def place(i,t,J):
     """friend i: waits at the side, hops to the middle, jumps through the loop, hops out of the way"""
+    if i==0 and t<1.1:
+        if t<.27: u=(t+.08)/.35; return np.array([-1.7+1.3*u,-2.9+1.9*u,RF+(CZ-.25-RF)*(1-(1-u)**2)])
+        if t<.66: u=(t-.27)/.39; return np.array([-.4-.5*u,-1.0-1.3*u,RF+(CZ-.25-RF)*(1-u*u)])
+        u=max(0,min(1,(t-.70)/.36)); return np.array([-.9+.9*u,-2.3+5.6*u,RF+4*.10*u*(1-u)])
     d=t-J[i]; h=lambda a,b,u,z: np.array([a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,RF+4*z*u*(1-u)])
     if d<-.14: u=max(0,min(1,(d+.56)/.42)); return h(ST[i],A_,u if ST[i]!=A_ else 0,.45)
     if d<DUR: return way(max(0,d/DUR))
@@ -33,10 +37,10 @@ def clear():
             for c,r in((p,RF),(p+np.array([0,0,.46*k]),1.27*k),(p+np.array([.25*g*k,.5*k,1.35*k]),.66*k),(p+np.array([.6*g*k,1.1*k,2.1*k]),.28*k)): o.append((float(np.linalg.norm(X-c,axis=1).min()-r),round(float(u),2)))
     return min(o)
 def pose(t):
-    i0,dt,m0,m1,pull,J=times(); end=Q("total",30.); V=sheet_at(t)+np.array([0,0,CZ]); op=sm(t,pull,1.5); V=V+np.stack([0*V[:,0],.05*math.sin(t*1.7)*(V[:,2]-CZ)*.4*(1-op)+.03*math.sin(t*2.3)*op*np.sin(V[:,0]),0*V[:,0]],1); move(card,V)
+    i0,dt,m0,m1,pull,J=times(); end=Q("total",30.); V=sheet_at(t)+np.array([0,0,CZ]); kick=.95*math.sin(9*(t-.27))*math.exp(-2.6*(t-.27)) if .27<t<2.6 else 0.; V[:,1]+=kick*(CZ+1.2-V[:,2])*.5; fi=.17*kick; swing=lambda X: np.stack([X[...,0]*math.cos(fi)+(CZ+9-X[...,2])*math.sin(fi),X[...,1],CZ+9-(CZ+9-X[...,2])*math.cos(fi)+X[...,0]*math.sin(fi)],-1); V0,V=V,swing(V); op=sm(t,pull,1.5); V=V+np.stack([0*V[:,0],.05*math.sin(t*1.7)*(V[:,2]-CZ)*.4*(1-op)+.03*math.sin(t*2.3)*op*np.sin(V[:,0]),0*V[:,0]],1); move(card,V)
     for i,h in enumerate(H_):
         p=V[h]; a=math.atan2(p[2]-CZ,p[0]); two=i in(0,5); d0=np.array([0,0,1.]); d1=np.array([math.cos(a),0,math.sin(a)]); u=sm(t,pull-.25,.35); d=(d0*(1-u)+d1*u) if two else d1; d=d/np.linalg.norm(d); on=two or t>pull-.25; L=9. if two else 9*u; show(th[i],on); show(bd[i],on)
-        if on: move(th[i],tube([p,p+d*(L+.01)],.022,8)[0]); bd[i].location=p
+        if on: move(th[i],tube([p,swing(V0[h]+d*(L+.01)) if kick else p+d*(L+.01)],.022,8)[0]); bd[i].location=p
     # scissors: up along one cut, down along the next, then once along the middle
     if t<i0-.30 or t>m1+.45: sc_.pose((0,0,-60),on=False)
     else:
@@ -45,7 +49,7 @@ def pose(t):
         sc_.pose(at,(math.pi/2,-rot,0),op_)
     b_=(1.3,4.1,8.4,12.2,15.9,19.4,23.1)
     for i,q in enumerate(fr):
-        u=(t-J[i])/DUR; pr=sm(t,J[i]-.30,.25)*(1-sm(t,J[i]-.05,.06)); q.p=place(i,t,J); s2=hop(t,Q("big")+.12*i,.42,.5)+hop(t,end-1.35+.1*i,.42,.55)*(u>1)+hop(t,end-.8+.1*i,.42,.45)*(u>1); q.pose(t,None,(0,-.15) if u>1.1 else q.see((0,0,CZ)),1. if t<Q("hole") or t>pull+.8 else .15,s2-.10*pr,[b+.5*i for b in b_],turn=0. if u>.05 else (0,.14,-.14)[i])
+        u=(t-J[i])/DUR; pr=sm(t,J[i]-.30,.25)*(1-sm(t,J[i]-.05,.06)); q.p=place(i,t,J); s2=hop(t,Q("big")+.12*i,.42,.5)+hop(t,end-1.35+.1*i,.42,.55)*(u>1)+hop(t,end-.8+.1*i,.42,.45)*(u>1); q.pose(t,None,(0,-.15) if u>1.1 else q.see((0,0,CZ)),((1. if t<.27 else -.7 if t<1.25 else .15) if i==0 else 1. if t<.3 else .2) if t<Q("hole") or t>pull+.8 else .15,s2-.10*pr,[b+.5*i for b in b_],turn=0. if u>.05 else (0,.14,-.14)[i])
     camera((.35*math.sin(t*.2),-19.,5.9),(0,0,3.28),7.55-.3*sm(t,0,4)); anchor("c",(0,-.05,CZ))
     if t<pull:
         for k in range(1,N): X=-W/2+k*w; lo,hi=(-H/2+w,H/2-w) if k%2 else (-H/2,-w); anchor(f"l{k}",(X,-.03,CZ+lo)); anchor(f"h{k}",(X,-.03,CZ+hi)); anchor(f"m{k}",(X,-.03,CZ+w)); anchor(f"t{k}",(X,-.03,CZ+H/2))

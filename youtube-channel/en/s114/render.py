@@ -23,7 +23,7 @@ class S114(Real):
             x,y=A(f"v{i}"); u,w=A(f"w{i}"); a=e(t,g2+.35,.3)*(1-sm(t,F.when(R[i].tf)+.02,.12))
             if a>0 and math.hypot(u-x,w-y)>24: s.arrow(c,x,y,u,w,(("#FFFFFF",YEL,"#FFFFFF")[i]),a,20)
     def sounds(s):
-        g1,g2,R,F=s.runs(); o=[(s.ready,"mar",note(4),.45,0.),(s.set_,"mar",note(4),.45,0.),(s.gate,"mar",note(11),.5,0.),(s.gate,"clack",900.,.4,-.4)]+[(b,"mar",note(k),.28,-.2) for b,k in((s.str_,6),(s.ste_,4),(s.cur_,9))]
+        g1,g2,R,F=s.runs(); o=[(.14+.20*i,"thud",130.+20*i,.45,-.3+.2*i) for i in range(3)]+[(.15+.20*i,"soft",note(1+2*i),.35,-.3+.2*i) for i in range(3)]+[(s.ready,"mar",note(4),.45,0.),(s.set_,"mar",note(4),.45,0.),(s.gate,"mar",note(11),.5,0.),(s.gate,"clack",900.,.4,-.4)]+[(b,"mar",note(k),.28,-.2) for b,k in((s.str_,6),(s.ste_,4),(s.cur_,9))]
         for W_,v,on in((lambda u:g1+u,1.,g2-.8),(F.when,.7,1e9)):
             for i,r in enumerate(R):
                 te,tf=W_(r.te),W_(r.tf)

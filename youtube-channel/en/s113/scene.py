@@ -36,7 +36,7 @@ def pose(t):
     for g,q in zip(ge,a): g.rotation_euler=(0,-q,0)
     dr.rotation_euler=(0,-d,0); L=BL_[-1]; s0=(-K.RB*a[2])%L      # the belt runs with the wheel of the green gear
     for i,o in enumerate(mk): q=(i*L/16+K.RB*(a[2]-K._a0)*1.)%L; k=min(int(np.searchsorted(BL_,q,"right"))-1,len(BP)-1); u=(q-BL_[k])/max(1e-9,BL_[k+1]-BL_[k]); o.location=BP[k]*(1-u)+BP[(k+1)%len(BP)]*u+np.array([0,-.02,0])
-    zy=Z0-K.RD*d; W=wet(); spl=max([w for w in W if w<=t],default=None); sub=zy-RY<ZW; bob=.05*math.sin(t*3.1)*math.exp(-.5*max(0,t-(spl or 0)))*sub; zy+=bob; sw=.05*math.sin(t*1.7)*(1-.7*sub); c=(XT+sw*.6,YD-.22,zy)
+    zy=Z0-K.RD*d; W=wet(); spl=max([w for w in W if w<=t],default=None); sub=zy-RY<ZW; bob=.05*math.sin(t*3.1)*math.exp(-.5*max(0,t-(spl or 0)))*sub; zy+=bob; sw=.05*math.sin(t*1.7)*(1-.7*sub)+1.25*math.cos(4.4*t)*math.exp(-.95*t)*(t<6); c=(XT+sw*.6,YD-.22,zy)
     dn=t>Q("turn")+.6 and theta(t)>.5; mood=(.9 if sub and spl and t-spl>.9 else -1. if dn or sub else -.45 if t>Q("will")-.1 else .8); yel.pose(t,c,(0.,-.9) if t<(spl or 99) and t>Q("will") else (.2*math.sin(t*2),.1),mood,0.,(1.4,4.8,8.0,15.7,19.5),1. if spl and .0<t-spl<.5 else 0.,turn=.10*math.sin(t*1.3)); tip=np.array([c[0],c[1]-.02,zy+RY*1.18/1.18*1.96]); k=RY/1.18; H=Vector(yel.h.location); tip=np.array(yel.h.matrix_basis@Matrix.Translation((0,0,0))@(Matrix.Rotation(-.50,4,"X")@Vector((0,0,2.36*k)))); move(rope,tube([np.array([XT,YD-.22,K.CD[1]]),tip+np.array([0,0,.02])],.035,10)[0])
     r_=np.linspace(0,RT-.075,25)[1:]; an=np.arange(72)/72*math.tau; h=.012*math.sin(t*2.)
     rr_=np.repeat(r_,72); aa=np.tile(an,24); z=.010*np.sin(3*rr_*np.cos(aa)+2*t)+.008*np.sin(4*rr_*np.sin(aa)-2.3*t); lev=ZW+(.05 if sub else 0.)

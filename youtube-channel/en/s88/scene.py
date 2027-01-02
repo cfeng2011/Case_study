@@ -29,10 +29,15 @@ def pose(t):
     if t<no+.2:
         p=sm(t,c0,c1-c0)*1.0; p=max(0,min(1,(t-c0)/(c1-c0))); w=np.clip((p*(N+4)-((np.arange(n)-R0)%N))/3.,0,1)*.42; w=w*(1-sm(t,no-.03,.2)); A[:,0]+=(A[:,1]-A[:,0])*w[:,None]
     if again-.1<t<two: p=max(0,min(1,(t-e0)/(e1-e0))); w=np.clip((p*(n+4)-((np.arange(n)-R1)%n))/3.,0,1)*.36; A[:,H]+=(A[:,H-1]-A[:,H])*w[:,None]; B[:,0]+=(B[:,1]-B[:,0])*w[:,None]
+    if t<1.3:
+        u=t/.30; dz=2.6*(1-u*u) if u<1 else .55*max(0,1-((t-.30)/.17-1)**2)*(t<.64)+.14*max(0,1-((t-.64)/.09-1)**2)*(t>=.64)*(t<.82); q_=-1.5*(1-sm(t,0,.62))**1.6; c_,s_=math.cos(q_),math.sin(q_)
+        for Z_ in(A,B): x,y=Z_[...,0].copy(),Z_[...,1]+.2; Z_[...,0]=c_*x-s_*y; Z_[...,1]=s_*x+c_*y-.2; Z_[...,2]+=dz
     move(A_,A.reshape(-1,3)); move(B2,B.reshape(-1,3))
     for C,m,r0,s0,s1 in((G(X)[0][:N,0],N,R0,c0,c1),(G(X)[0][:,H],n,R1,e0,e1)):
         if s0-.45<t<s1+.5:
-            p=max(0,min(1,(t-s0)/(s1-s0))); P0,an=cutter(C,r0+p*m,m,0,0,t,a); out=(1-sm(t,s0-.42,.42))+sm(t,s1,.45); d=np.array([math.cos(an),math.sin(an),0]); P=P0-d*.35+np.array([2.2,-6.5,1.5])*out; sc.pose(tuple(P),(0,0,an),.62*abs(math.sin(t*11.))+.06,True); on=True
+            p=max(0,min(1,(t-s0)/(s1-s0))); P0,an=cutter(C,r0+p*m,m,0,0,t,a); out=(1-sm(t,s0-.42,.42))*(.38 if s0==c0 else 1.)+sm(t,s1,.45); d=np.array([math.cos(an),math.sin(an),0]); P=P0-d*.35+np.array([2.2,-6.5,1.5])*out; sc.pose(tuple(P),(0,0,an),.62*abs(math.sin(t*11.))+.06,True); on=True
+    if not on and .22<t<c0:
+        P0,an=cutter(G(X)[0][:N,0],R0,N,0,0,t,a); out=1-.62*sm(t,.22,.5); d=np.array([math.cos(an),math.sin(an),0]); sc.pose(tuple(P0-d*.35+np.array([2.2,-6.5,1.5])*out+np.array([0,0,.25*math.sin(5*t)])),(0,0,an),.62*abs(math.sin(t*11.))+.06,True); on=True
     if not on: sc.pose((0,0,-60),on=False)
     b_=(1.3,3.9,7.2,10.4,13.2,16.9,19.8); at=(0,-.2,1.7)
     for i,f in enumerate(fr): jy=hop(t,twice+.15*i,.42,.6)+hop(t,linked+.55+.12*i,.42,.6); f.pose(t,None,f.see(at),1. if not no-.7<t<no else .2,jy,[b+.4*i for b in b_],turn=(.15,0,-.15)[i])

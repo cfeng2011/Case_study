@@ -14,7 +14,7 @@ class S123(Real):
         for j,(k,b) in enumerate(zip(("lamp post","15 floors","Empire State Building","Burj Khalifa"),K_)):
             x,y=A(f"r{j+1}"); z=K_[j+1]-.12 if j<3 else 1e9; g=pop(t,b+(.95 if j<3 else 1.35),.25)*(1-sm(t,z-.1,.1)); w=tw(k,36)+34; s.tagp(c,k,min(x,1062-w/2),y-52,36,"#FFFFFF",g)
     def sounds(s):
-        o=[]
+        o=[(.28+.058*i,"mar",note((i*3)%8+i//7),.15,-.45+.02*i) for i in range(28)]+[(.28+.058*i,"wood",230.+18*(i*5%9),.16,-.45+.02*i) for i in range(28)]
         for m,k in enumerate((s.k1,s.k2,s.k3)): o+=[(k+.12+.082*j+.12,"wood",210.*1.09**j,.34,-.2+.02*j) for j in range(10)]+[(k+.12+.082*j+.12,"mar",note(j+m),.20,-.3+.06*j) for j in range(10)]+[(k+.95,"mar",note(7+m),.25,.4)]
         a=s.b["all_"]; o+=[(a+.10+.13*i+.17,"wood",200.+22*i,.42,-.2+.05*i) for i in range(1,8)]+[(a+.10+.13*i+.17,"mar",note(i+4),.22,0.) for i in range(1,8)]+[(s.k4+.02+.08*i,"bell",note(n),.30,-.3+.15*i) for i,n in enumerate((7,9,11,14,16))]
         return o+[(s.k0+.25,"thud",130.,.5,-.3),(s.k0+.29,"soft",note(4),.4,-.3),(s.ten_,"mar",note(9),.3,0.)]
