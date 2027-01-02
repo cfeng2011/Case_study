@@ -25,16 +25,16 @@ class S252(Real):
         # the speeds: always sixty together
         def sp(l,r,al,cl=BL,cr=OR,z=84):
             for n,v,co in(("L0",l,cl),("R0",r,cr)):
-                x,y=A(n); x=max(150,min(930,x)); s.tagp(c,v,x,y+36,z,co,al,DARK if co in(GR,BL,OR) else "#FFFFFF")
+                x,y=A(n); x=max(150,min(s.W-150,x)); s.tagp(c,v,x,y+36,z,co,al,DARK if co in(GR,BL,OR) else "#FFFFFF")
         sp("30","30",e(t,s.stg+.15,.2)*off(s.inn+.15,.15)); sp("40","20",e(t,s.slo-.25,.2)*off(s.rol-.35,.12)); al=e(t,s.los-.05,.2)*off(CX-.12); sp("40","20",al)
         if t>=CX:
             sp("0","60",e(t,s.spi-.02,.2)*off(T-2.5,.2))
         g=pop(t,s.get+.55,.25)*off(CX-.12)
-        if g>0: s.tagp(c,"40 + 20 = 60",540,1388,68,"#FFFFFF",min(1,g),DARK)
+        if g>0: s.tagp(c,"40 + 20 = 60",*s.upr(540,1388),68,"#FFFFFF",min(1,g),DARK)
         al=e(t,s.stg+.45,.2)*off(s.inn-.2,.12)
-        if al>0: x,y=A("case"); s.tagp(c,"30 + 30 = 60",540,1388,68,"#FFFFFF",al*e(t,s.cry+.7,.2),DARK)
+        if al>0: x,y=A("case"); s.tagp(c,"30 + 30 = 60",*s.upr(540,1388),68,"#FFFFFF",al*e(t,s.cry+.7,.2),DARK)
         g=pop(t,s.sit+.75,.25)*off(T-2.5,.2)
-        if g>0: s.tagp(c,"0 + 60 = 60",540,1388,68,"#FFFFFF",min(1,g),DARK)
+        if g>0: s.tagp(c,"0 + 60 = 60",*s.upr(540,1388),68,"#FFFFFF",min(1,g),DARK)
     def sounds(s):
         rg=random.Random(7); CX=s.ice-.34; o=[]
         def hum(a,b,d,v,f=86.):

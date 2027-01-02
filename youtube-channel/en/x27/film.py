@@ -94,7 +94,7 @@ class Bagels(Saga):
         if b["doesnt"]-.05<t<SH["sH"][1]:
             for k,ok,dy in(("dn",True,300),("f9",False,300)):
                 g=pop(t,b["doesnt"]+(.05 if ok else .45),.3)
-                if g>0: x,y=s.an(k); s.verdict(c,x,y-dy if False else y,g,ok)
+                if g>0 and k in s._A: x,y=s.an(k); s.verdict(c,x,y,g,ok)
         if b["many2"]<t<b["skin"]-.4:
             for i in range(8):
                 g=pop(t,b["nev2"]-.15+.07*i,.25)*(1-sm(t,b["skin"]-.55,.15))

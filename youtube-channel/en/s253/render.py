@@ -31,17 +31,17 @@ class S253(Real):
             # the energy of both cars, in two columns
             f=sm(t,s.sqr+.15,1.7); al=e(t,s.eny+.5,.3)*off(C2-.1)
             for x,full,v,col,lab in((98,4900,4900*(1-u),YL,"70 × 70"),(982,10000,10000-4900*u,RD,"100 × 100")):
-                H=620; yb=1330; h=H*full/10000
+                H=620; yb=1330; h=H*full/10000; x,yb=s.upr(x,yb)
                 rr(c,x-46,yb-H,92,H,20,"#0B142B",.55*al); hh=max(0.,H*v/10000*f)
                 if hh>6: rr(c,x-40,yb-hh,80,hh,min(14,hh/2),col,al)
                 if full<10000 and t>s.sqr+1.6: rr(c,x-46,yb-h-3,92,6,3,"#FFFFFF",.9*al)
-                z=46; w_=tw(lab,z,800); xx=min(max(x,w_/2+14),1066-w_/2); text(c,lab,xx,yb+56,z,"#FFFFFF",al*e(t,s.sqr+.2,.2),800,"c",out=9)
+                z=46; w_=tw(lab,z,800); xx=min(max(x,w_/2+14),s.W-14-w_/2); text(c,lab,xx,yb+56,z,"#FFFFFF",al*e(t,s.sqr+.2,.2),800,"c",out=9)
                 num="{:,}".format(int(round(v*f/100.)*100)) if t>s.sqr+.15 else ""
-                if num: w_=tw(num,52,800); xx=min(max(x,w_/2+14),1066-w_/2); text(c,num,xx,yb-H-22,52,col,al,800,"c",out=9)
+                if num: w_=tw(num,52,800); xx=min(max(x,w_/2+14),s.W-14-w_/2); text(c,num,xx,yb-H-22,52,col,al,800,"c",out=9)
             g=pop(t,s.twi+.1,.25)*off(s.whe-.05)
-            if g>0: s.tagp(c,"2×",848,1000,110,RD,min(1,g),"#FFFFFF")
+            if g>0: s.tagp(c,"2×",*s.upr(848,1000),110,RD,min(1,g),"#FFFFFF")
             g=pop(t,s.hlf+.15,.25)*off(C2-.1)
-            if g>0: s.tagp(c,"½ left",838,930,70,RD,min(1,g),"#FFFFFF")
+            if g>0: s.tagp(c,"½ left",*s.upr(838,930),70,RD,min(1,g),"#FFFFFF")
         else:
             v2=20*(1 if t<T20 else max(0,1-(t-T20)*A2/U2)); tag("y","%d"%round(v2),YL,e(t,C2+.1,.2))
             if t<H3: tag("r","%d"%round(30 if t<T30 else 30*(1-(t-T30)*A2/U3)),RD,e(t,C2+.1,.2))

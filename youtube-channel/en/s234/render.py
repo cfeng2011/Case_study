@@ -20,9 +20,9 @@ class S234(Real):
             if g>0: x,y=A("pg"); s.tagp(c,"STUCK!",x+20,y-34,66,"#FF4D5E",min(1,g),"#FFFFFF")
         g=e(t,s.engi-.05,.25)*off(s.test-.25,.1)
         if g>0:
-            T0,T1=s.engi+.05,s.brks+.02; U0,U1=s.brks+.15,s.ridd+.55; v=60*min(1,max(0,(t-T0)/(T1-T0))) if t<U0 else 60*max(0,1-(t-U0)/(U1-U0)); w=8.*min(1,max(0,(t-T0)/(T1-T0))) if t<s.brks-.02 else 3.*min(1,max(0,(t-U0)/(U1-U0))); s.dial(c,322,560,132,v/80,"%d"%round(v),"mph",g,YEL); s.dial(c,758,560,132,(w%10)/10,"%.1f"%w,"seconds",g,"#7FC4FF",True)
+            T0,T1=s.engi+.05,s.brks+.02; U0,U1=s.brks+.15,s.ridd+.55; v=60*min(1,max(0,(t-T0)/(T1-T0))) if t<U0 else 60*max(0,1-(t-U0)/(U1-U0)); w=8.*min(1,max(0,(t-T0)/(T1-T0))) if t<s.brks-.02 else 3.*min(1,max(0,(t-U0)/(U1-U0))); s.dial(c,*s.upr(322,560),132,v/80,"%d"%round(v),"mph",g,YEL); s.dial(c,*s.upr(758,560),132,(w%10)/10,"%.1f"%w,"seconds",g,"#7FC4FF",True)
         if not main:
-            a=e(t,s.test+.15,.25)*off(s.soif-.25); text(c,"Test from 70 mph: Car and Driver",540,1420,38,"#FFFFFF",.85*a,600,"c")
+            a=e(t,s.test+.15,.25)*off(s.soif-.25); text(c,"Test from 70 mph: Car and Driver",*s.upr(540,1420),38,"#FFFFFF",.85*a,600,"c")
             for k,T,tx,dx,col in(("lb",s.flor+.95,"normal",-176,"#7FC4FF"),("lr",s.flor+1.40,"gas down",176,"#FF8A93")):
                 g=pop(t,T,.3)
                 if g>0: x,y=A(k); s.tagp(c,tx,x+(dx*.2),y-52,50,col,min(1,g),DARK)
@@ -32,7 +32,7 @@ class S234(Real):
         g=pop(t,s.neut-.05,.3)
         if g>0:
             for i,l in enumerate("PRND"):
-                n=(l=="D" and t<s.neut+.35) or (l=="N" and t>=s.neut+.35); x=540+(i-1.5)*128; rr(c,x-56,480,112,112,26,YEL if n else "#22304F",min(1,g)); text(c,l,x,562,74,DARK if n else "#8FA0C4",min(1,g),800,"c")
+                n=(l=="D" and t<s.neut+.35) or (l=="N" and t>=s.neut+.35); x,y=s.upr(540,480); x+=(i-1.5)*128; rr(c,x-56,y,112,112,26,YEL if n else "#22304F",min(1,g)); text(c,l,x,y+82,74,DARK if n else "#8FA0C4",min(1,g),800,"c")
     def spd(s,t):
         if t<s.brk+.3: return sm(t,.05,.9)
         if t<s.a_: return 1-.95*sm(t,s.brk+.3,.25)

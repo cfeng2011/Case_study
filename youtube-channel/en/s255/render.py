@@ -4,9 +4,9 @@ from real import *
 import random
 DARK="#0B142B"; RD="#FF4D5E"; YL="#FFC93C"; GR="#46D58C"
 class S255(Real):
-    BEATS=dict(head=("q","Two cars crash"),each=("q","each at fifty"),wal=("q","Is that like"),hun=("q","or at a hundred"),a_=("a","At fifty"),mid=("w","Look at the middle"),bot=("w","Both cars push"),nob=("w","so nobody"),jus=("w","It's just like"),ech=("w","Each car goes"),cru=("w","and crumples"),par=("x","And if you hit"),jst=("x","That's like a wall"))
+    BEATS=dict(cras=("q","Two cars crash"),each=("q","each at fifty"),wal=("q","Is that like"),hun=("q","or at a hundred"),a_=("a","At fifty"),mid=("w","Look at the middle"),bot=("w","Both cars push"),nob=("w","so nobody"),jus=("w","It's just like"),ech=("w","Each car goes"),cru=("w","and crumples"),par=("x","And if you hit"),jst=("x","That's like a wall"))
     HOLD={"q":1.62,"a":1.35,"w":1.75,"x":2.3}; SUBT="a_"; SUBD=-.42; DISP=()
-    def hits(s): return dict(T1=s.head+.36,T2=s.a_+.22,C1=s.mid-.16,TS0=s.bot-.10,TS1=s.nob+.55,C2=s.ech-.10,T4=s.ech+1.02,T5=s.cru+1.28,C3=s.par-.16,T6=s.par+1.42,T7=s.jst+1.05)
+    def hits(s): return dict(T1=s.cras+.36,T2=s.a_+.22,C1=s.mid-.16,TS0=s.bot-.10,TS1=s.nob+.55,C2=s.ech-.10,T4=s.ech+1.02,T5=s.cru+1.28,C3=s.par-.16,T6=s.par+1.42,T7=s.jst+1.05)
     def draw(s,c,t):
         s.shade(c,0,430,.50); s.shade(c,1920,1330,.42); A=s.an; off=lambda a,d=.15:1-sm(t,a,d); T=s.total; H=type("H",(),s.hits())
         s.title(c,["Like hitting a wall","at *50* or at *100?*"],196,110,e(t,1.36,.2)*off(s.go-.02)); s.timer(c,t,372)
@@ -15,7 +15,7 @@ class S255(Real):
         s.title(c,["From *50*","to *zero*"],196,122,e(t,s.ech+.05,.2)*off(s.cru-.14)); g=pop(t,s.cru,.25)*off(H.T5-.10); s.title(c,["*Same* speed,","*same* damage"],196,116,min(1,g),.8+.2*g); g=pop(t,H.T5+.05,.25)*off(H.C3-.1); s.title(c,["*100* is","way worse!"],196,122,min(1,g),.8+.2*g)
         s.title(c,["Hit a *parked car*","at 50?"],196,112,e(t,s.par,.2)*off(s.jst-.14)); g=pop(t,s.jst,.25); s.title(c,["Like a wall","at *25!*"],196,124,min(1,g),.8+.2*g)
         def tag(n,v,col,al,z=62,dy=0,dx=0):
-            if al>0 and n in s._A: x,y=A(n); s.tagp(c,v,min(max(x+dx,80),1000),y-20+dy,z,col,al,DARK if col in(YL,GR,"#FFFFFF") else "#FFFFFF")
+            if al>0 and n in s._A: x,y=A(n); s.tagp(c,v,min(max(x+dx,80),s.W-80),y-20+dy,z,col,al,DARK if col in(YL,GR,"#FFFFFF") else "#FFFFFF")
         wide=not(H.C1<=t<H.C2); end=off(T-2.5,.2)
         # lane 1
         if t<H.C1:

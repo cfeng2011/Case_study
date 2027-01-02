@@ -5,9 +5,10 @@ from places import *
 B_=json.load(open(os.environ["BEATS"])) if "BEATS" in os.environ else {}; Q=lambda k,d=0.: B_.get(k,d); E_=["brk","whic","a_","stop","thnk","engi","brks","ridd","test","flor","sixt","lent","soif","hard","neut"]
 brk,whic,a_,stop,thnk,engi,brks,ridd,test,flor,sixt,lent,soif,hard,neut=[Q(k,1e6) for k in E_]; KC=1.5; VM=11.; X0=-46.; CT=test-.20; CB=soif-.22
 def speed(t):
-    if t<brk+.30: return 3.5+(VM-3.5)*sm(t,.10,1.3)
-    if t<a_: return VM*(1-.90*sm(t,brk+.30,.25))
-    if t<engi-.1: return VM*max(0.,1-(t-a_)/.95)**1. if t<a_+.95 else 0.
+    k=min(1.,2.51/(brk+.30))      # a longer question (film): slower, so the road is long enough
+    if t<brk+.30: return k*(3.5+(VM-3.5)*sm(t,.10,1.3))
+    if t<a_: return k*VM*(1-.90*sm(t,brk+.30,.25))
+    if t<engi-.1: return k*VM*max(0.,1-(t-a_)/.95)**1. if t<a_+.95 else 0.
     if t<brks+.15: return VM*min(1.,(t-engi+.1)/(brks+.05-engi+.1))
     if t<CT: return VM*max(0.,1-(t-brks-.15)/(ridd+.55-brks-.15))
     if t<CB: return 0.

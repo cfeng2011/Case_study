@@ -11,7 +11,7 @@ class S257(Real):
         s.title(c,["Gas cap:","*left or right?*"],196,118,e(t,1.36,.2)*off(s.tel-.14)); s.title(c,["Your car *tells* you!","Where?"],196,106,e(t,s.tel,.2)*off(s.go-.02)); s.timer(c,t,372)
         for k,T0,x,d in(("left?",s.lef,170,-1),("right?",s.rgt,900,1)):
             g=pop(t,T0+.05,.25)*off(s.tel-.1)
-            if g>0: s.tagp(c,k,x,640,70,"#FFFFFF",min(1,g),DARK); s.arrow(c,x-d*70,775,x+d*70,775,YEL,min(1,g),20)
+            if g>0: X,Y=s.upr(x,640); s.tagp(c,k,X,Y,70,"#FFFFFF",min(1,g),DARK); X,Y=s.upr(x,775); s.arrow(c,X-d*70,Y,X+d*70,Y,YEL,min(1,g),20)
         g=pop(t,s.a_,.25)*off(s.nex-.12); s.title(c,["The little *arrow!*"],236,116,min(1,g),.8+.2*g)
         g=e(t,s.a_+.55,.25)*off(C2-.06)
         if g>0 and "fa" in s._A: x,y=A("fa"); q=9*math.sin(t*7); s.arrow(c,x+10-q,y+330+q,x+10-q,y+150+q,YEL,g,24)

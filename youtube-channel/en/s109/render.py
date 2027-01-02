@@ -9,7 +9,7 @@ class S109(Real):
         s.shade(c,0,430,.62); s.shade(c,1920,1330,.50); A=s.an
         a=e(t,-1,.25)*(1-sm(t,s.go-.1,.2)); s.title(c,["The car *speeds up.*","Where does the balloon go?"],185,104,a); s.timer(c,t,372)
         for b,k,x,d in((s.back_,"backward",290,-1),(s.forw,"forward",790,1)):
-            g=pop(t,b,.25)*(1-sm(t,s.go-.05,.15)); s.tagp(c,k,x,1385,56,"#FFFFFF",g); s.arrow(c,x-d*70,1300,x+d*70,1300,YEL,min(1,g),17)
+            g=pop(t,b,.25)*(1-sm(t,s.go-.05,.15)); X,Y=s.upr(x,1385); s.tagp(c,k,X,Y,56,"#FFFFFF",g); X,Y=s.upr(x,1300); s.arrow(c,X-d*70,Y,X+d*70,Y,YEL,min(1,g),17)
         g=pop(t,s.forward_,.3)*(1-sm(t,s.when-.1,.2)); s.title(c,["*Forward!*"],205,150,min(1,g),max(.01,g))
         g=pop(t,s.when+.1,.3)*(1-sm(t,s.heavier-.1,.15)); s.title(c,["The *air* goes back,","just like you"],185,108,min(1,g),max(.01,g))
         g=pop(t,s.heavier,.3)*(1-sm(t,s.push_-.1,.15)); s.title(c,["Air is *7 times*","as heavy as helium"],185,108,min(1,g),max(.01,g))

@@ -15,7 +15,7 @@ class S256(Real):
         g=pop(t,s.a_+.55,.25)*off(s.scr-.4)
         if g>0: x,y=A("gl"); s.tagp(c,"glue",x,y+120,78,PK,min(1,g),DARK); 
         s.title(c,["No *screws* here"],236,118,e(t,s.scr,.2)*off(s.glu-.14)); g=pop(t,s.scr+1.05,.2)*off(s.glu-.06)
-        if g>0: s.markp(c,False,540,870,min(1,g),34,150)
+        if g>0: s.markp(c,False,*s.upr(540,870),min(1,g),34,150)
         g=pop(t,s.glu,.25)*off(C2-.05); s.title(c,["It's *glued* in!"],236,126,min(1,g),.8+.2*g)
         s.title(c,["Sunlight would","*destroy the glue*"],196,112,e(t,s.sun,.2)*off(s.ban-.14)); s.title(c,["So: a","*black band*"],196,122,e(t,s.ban,.2)*off(s.shd-.14)); g=pop(t,s.shd,.25)*off(C3-.05); s.title(c,["Like a","*sunshade!*"],196,126,min(1,g),.8+.2*g)
         if C2<=t<C3:
@@ -30,15 +30,15 @@ class S256(Real):
             g=e(t,s.hrd+.55,.25)*off(s.fad-.1); x,y=A("hot"); s.tagp(c,"hot",x,y,70,"#FF6A1A",g,"#FFFFFF"); x,y=A("cold"); s.tagp(c,"less hot",x+60,y,70,"#DFF8FF",g,DARK)
             g=e(t,s.stre-.1,.25)*off(s.fad-.12)
             if g>0:
-                _,y=A("edge"); k=int(t*15); rg=random.Random(k//2); pts=[(x,y+rg.uniform(8,30)*(1 if i%2 else -1)) for i,x in enumerate(range(-20,1120,38))]; p=skia.Path(); p.moveTo(*pts[0]); [p.lineTo(*q) for q in pts[1:]]
+                _,y=A("edge"); k=int(t*15); rg=random.Random(k//2); xl=s.upr(0,0)[0]; xl=xl-20 if s.W<1200 else A("edge")[0]-562; pts=[(xl+x,y+rg.uniform(8,30)*(1 if i%2 else -1)) for i,x in enumerate(range(0,1140,38))]; p=skia.Path(); p.moveTo(*pts[0]); [p.lineTo(*q) for q in pts[1:]]
                 for col,w,a in((DARK,24,.8),("#FFFFFF",13,1.)): P_=P(col,a*g,w); P_.setStrokeJoin(skia.Paint.kRound_Join); c.drawPath(p,P_)
                 u=sm(t,s.stre+.25,.35); rg=random.Random(9)
                 for x0,ln in((590,520),(880,430)):
-                    x,yy=x0,y; p=skia.Path(); p.moveTo(x,yy); n=11
+                    x,yy=s.upr(x0,0)[0],y; p=skia.Path(); p.moveTo(x,yy); n=11
                     for i in range(int(n*u)): x+=rg.uniform(-52,52); yy+=ln/n; p.lineTo(x,yy)
                     for col,w,a in((DARK,17,.55),("#FFFFFF",8,1.)): P_=P(col,a*g,w); P_.setStrokeJoin(skia.Paint.kRound_Join); c.drawPath(p,P_)
             g=pop(t,s.dbd+.9,.25)
-            if g>0: s.markp(c,True,880,1230,min(1,g),24,70)
+            if g>0: s.markp(c,True,*s.upr(880,1230),min(1,g),24,70)
         s.title(c,["Look behind","*the mirror*"],196,118,e(t,s.loo,.2)*off(s.sam-.12)); g=pop(t,s.sam,.25)*off(s.too-.14); s.title(c,["The *same* dots!"],236,120,min(1,g),.8+.2*g); g=pop(t,s.too,.25); s.title(c,["Glued on,","*too!*"],196,126,min(1,g),.8+.2*g)
         g=e(t,s.sam+.05,.2)*off(T-2.5,.2)
         if g>0 and "m" in s._A: x,y=A("m"); q=10*math.sin(t*6); s.arrow(c,x-330-q,y+250+q,x-205-q,y+105+q,YEL,g,20)

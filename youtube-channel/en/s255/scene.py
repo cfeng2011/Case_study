@@ -2,10 +2,10 @@
 import sys,os; D_=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D_+"/../b3")
 import party; party.RX=-.20
 from places import *
-B_=json.load(open(os.environ["BEATS"])) if "BEATS" in os.environ else {}; Q=lambda k,d=0.: B_.get(k,d); E_=["head","each","wal","hun","cd","go","a_","mid","bot","nob","jus","ech","cru","par","jst","total"]
-head,each,wal,hun,cd,go,a_,mid,bot,nob,jus,ech,cru,par,jst,total=[Q(k,1e6) for k in E_]
+B_=json.load(open(os.environ["BEATS"])) if "BEATS" in os.environ else {}; Q=lambda k,d=0.: B_.get(k,d); E_=["cras","each","wal","hun","cd","go","a_","mid","bot","nob","jus","ech","cru","par","jst","total"]
+cras,each,wal,hun,cd,go,a_,mid,bot,nob,jus,ech,cru,par,jst,total=[Q(k,1e6) for k in E_]
 TAU=math.tau; NOSE=1.70; XF=.45; Z_=NOSE-XF; D50,D25,D100=.55,.275,1.06; V50=7.2; ROW=(3.55,.55,-2.45)      # floors of the three lanes
-T1=head+.36; T2=a_+.22; C1=mid-.16; TS0=bot-.10; TS1=nob+.55; C2=ech-.10; T4=ech+1.02; T5=cru+1.28; C3=par-.16; T6=par+1.42; T7=jst+1.05
+T1=cras+.36; T2=a_+.22; C1=mid-.16; TS0=bot-.10; TS1=nob+.55; C2=ech-.10; T4=ech+1.02; T5=cru+1.28; C3=par-.16; T6=par+1.42; T7=jst+1.05
 # ------------------------------------------------ one car that can crumple
 NX,NC=112,28; X0_=-1.70
 def prof(x):

@@ -133,6 +133,7 @@ class Real(Show):
             s._im[f]=(skia.Image.MakeFromEncoded(skia.Data.MakeWithCopy(open(p+".jpg","rb").read())),json.load(open(p+".json")))
         return s._im[f]
     def an(s,k): return s._A[k]
+    def upr(s,x,y): return x,y      # a fixed place in the upright picture; the wide films put it somewhere else
     # ---- lettering
     def shade(s,c,y0,y1,a=.55):
         p=skia.Paint(); p.setShader(skia.GradientShader.MakeLinear([(0,y0),(0,y1)],[C4("#050A18",a),C4("#050A18",0)])); c.drawRect(skia.Rect.MakeLTRB(0,min(y0,y1),1080,max(y0,y1)),p)
