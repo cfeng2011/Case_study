@@ -1,0 +1,22 @@
+{
+ "title": "How does a vending machine spot a fake coin? 🪙 #physics #howitworks #science",
+ "description": "A quarter doesn't stick to a magnet. But when it rolls past a strong one, electric currents start to swirl inside the metal. These swirls (eddy currents) act like little magnets themselves, and they always fight the motion. So the coin slows down, and nothing even touches it!\n\nHow much it slows down depends on the metal. Plastic doesn't conduct electricity: no swirls, no brake. Aluminum conducts very well and is very light: by our calculation (conductivity ÷ density) it is braked about 3 times as much as a real quarter. So every coin leaves the magnet with its own speed, and the speed decides how far it jumps: the real one lands in the right slot, the fake ones land too far or too short. And steel just sticks to the magnet.\n\nThis is the classic mechanical coin tester, and our model is simplified: real ones also check size, thickness and weight, and their chutes look different. Newer machines use coils instead of a magnet. The coils make the same kind of currents swirl in the coin, and measure them.\n\n(Please don't try this with fake coins. That's illegal!)\n\nSources:\nEddy currents and vending machines: https://en.wikipedia.org/wiki/Eddy_current\nA coin tester with a magnet, where coins that are braked too much \"fall short\" and get rejected (patent from 1965): https://patents.google.com/patent/US3193075A/en\nAn older one from 1936: https://patents.google.com/patent/US2064425\nA newer one with coils: https://patents.google.com/patent/US5579887A/en\nWhat a quarter is made of: https://en.wikipedia.org/wiki/Quarter_(United_States_coin)\n\nAnimation generated with code. Narration is an AI voice.\n\n#magnet #coin #vendingmachine #shorts",
+ "tags": [
+  "vending machine",
+  "fake coin",
+  "how does a vending machine work",
+  "coin detector",
+  "eddy currents",
+  "magnet",
+  "quarter",
+  "counterfeit coin",
+  "physics",
+  "how it works",
+  "science",
+  "gut vs math",
+  "3d animation",
+  "guess the answer",
+  "shorts"
+ ],
+ "chapters": {}
+}
