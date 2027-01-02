@@ -3,8 +3,8 @@ import sys,os; D_=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,
 from party import *
 import rope as Rp
 B_=json.load(open(os.environ["BEATS"])) if "BEATS" in os.environ else {}; Q=lambda k,d=0.: B_.get(k,d); BIG=1e9; Z_=dict(np.load(D_+"/rope.npz")); YW=1.6; N=Rp.N; FP=60; PW,PH=Rp.PW,Rp.PH; XS,ZS=-.30,PH/2-.10
-EI=Q("either",2.); NO=Q("norm",8.)+.38; WI=Q("wind",11.)-.30; R1,B1,R2,B2=Q("r1",12.),Q("b1",13.),Q("r2",14.5),Q("b2",16.); LF=Q("b2e",17.3); PR=Q("red",20.)-.02; RW=Q("pb",22.)-.35; PB=Q("blue",23.2)-.02; X3=Q("x3",26.)-.40; TH=Q("three",27.)
-RW2=RW+.55
+PR,PB=Q("red",.6)-.10,Q("blue",2.9)-.10; RW1,RW2=Q("pull2",2.3)-.28,Q("how",4.5)-.42; BK=.40; SW=Q("norm",8.)-.12; NO=Q("other",9.)-.62; WI=Q("wind",11.)-.30; R1,B1,R2,B2=Q("r1",12.),Q("b1",13.),Q("r2",14.5),Q("b2",16.); LF=Q("b2e",17.3); PW_=Q("any",20.)-.02; X3=Q("x3",26.)-.40; TH=Q("three",27.)
+FALL=[(PR,RW1,"r",.95),(PB,RW2,"b",.95),(PW_,1e9,"b",.66)]      # pulled out at, rewound at, which nail, speed
 L1=Rp.length(Z_["n0"]); L2=Rp.length(Z_["w0"])
 def depth(s,wound):
     """distance of the string from the wall at arc length s"""
@@ -60,45 +60,39 @@ def pull(t,t0,side):
     """a nail comes out of the wall and flies away: depth, place, turn"""
     u=max(0.,t-t0); o=1.5*sm(t,t0-.10,.22)+5.*u; c=np.array([side*(1.12+2.6*u),5.55+1.6*u-5.5*u*u]); return o,(c if u>0 else None),-side*5*u,u<1.0
 def pose(t):
-    wob=.012*math.sin(2.1*t); ra=ba=True; rk=dict(out=0.); bk=dict(out=0.); look=(0,-.6); q=np.array([0,float(Z_["nM"][0][1]),0.]); hit=[]
-    def face(tp): return 2 if t>tp-.45 else 0
-    if t<WI:      # the normal way
-        k=(t-NO)*FP
-        if k<=0: P=Z_["n0"]; q=Z_["nM"][0].copy(); setstr("n",P,depth(np.linspace(0,L1,N),False))
-        else: k*=.85; P=at(Z_["nX"],k); q=at(Z_["nM"],k+1); setstr("n",P,depth(np.linspace(0,L1,N),False)); o,c,r,on=pull(t,NO,-1); rk=dict(out=o,at=c,rot=r,on=on); 
-        if NO-.45<t: rk["mood"]=2
-        for i,(pk,t0) in enumerate(((rk,EI+.55),(bk,EI+.85))):
-            if k<=0: pk["out"]=.22*math.sin(min(1,max(0,(t-t0)/.35))*math.pi)+.12*math.sin(min(1,max(0,(t-t0-.38)/.3))*math.pi); pk["mood"]=2 if t0<t<Q("how",5.)+.6 else 1 if t<EI else 0 if k>-60 else 1
-        setpic(q); bk["mood"]=bk.get("mood",0) if k<=0 else 0; sg=None
-    elif t<PR or RW2<=t<PB:      # the string is wound
-        back=sm(t,WI,.42); pa=sm(t,LF,.55); pa=pa+.10*math.sin(11*(t-LF-.55))*math.exp(-5*(t-LF-.55)) if t>LF+.55 else pa; w=Z_["wq"]; qs=np.array([XS,ZS,0.]); q=qs+(w-qs)*pa if t<PR else w.copy()
+    rk=dict(out=0.,mood=0); bk=dict(out=0.,mood=0); w=Z_["wq"]; ev=next((e for e in FALL if e[0]-.40<t<(e[1]+BK)),None) if t<X3+.25 else None; L_=np.linspace(0,L2,N)
+    if SW<=t<WI:      # the normal way
+        k=(t-NO)*FP*.85; M_=Z_["nM"]; P=Z_["n0"] if k<=0 else at(Z_["nX"],k); q=M_[0].copy() if k<=0 else at(M_,k+1); setstr("n",P,depth(np.linspace(0,L1,N),False)); setpic(q)
+        if k>-.4*FP: rk["mood"]=2
+        if k>0: o,c,r,on=pull(t,NO,-1); rk.update(out=o,at=c,rot=r,on=on)
+    elif WI<=t<PW_-.40:      # the string is wound
+        back=sm(t,WI,.42); pa=sm(t,LF,.55); pa=pa+.10*math.sin(11*(t-LF-.55))*math.exp(-5*(t-LF-.55)) if t>LF+.55 else pa; qs=np.array([XS,ZS,0.]); q=qs+(w-qs)*pa
         if t<WI+.45: q0=at(Z_["nM"],.85*(WI-NO)*FP+1); q=q0+(qs-q0)*back
-        setpic(q); P,l=Rp.path(*Rp.hooks(*q),Rp.seqw()); P,l,L=Rp.even(P,l); s=np.linspace(0,L2,N); rk["out"]=1.6*(1-sm(t,WI+.05,.35)) if t<PR else 0.; rk["on"]=t>WI+.03
-        if t<LF and t<PR:
-            K=[(WI+.5,0.),(R1,.25),(R1+.95,SL[0]+.5),(B1+.05,SL[0]+.9),(B1+.95,SL[1]+.15),(R2+.25,SL[1]+.5),(R2+1.45,SL[2]+.35),(B2+.15,SL[2]+.7),(B2+1.15,SL[3]+.10),(LF-.02,L2)]; S=float(np.interp(t,[a for a,_ in K],[b for _,b in K]))*L/L2; i=S/L*(N-1); j=int(i); E=P[min(j,N-1)]+(P[min(j+1,N-1)]-P[min(j,N-1)])*(i-j); P=P.copy(); P[j+1:]=E; dp=depth(s,True); dp[j+1:]=dp[min(j+1,N-1)]; setstr("w",P,dp,S>.02); show(tip,S>.02); tip.location=(E[0],YW-dp[min(j+1,N-1)],E[1])
-        else: setstr("w",P,depth(s,True))
-        if PR-.45<t<PR: rk["mood"]=2
-        if PB-.45<t: bk["mood"]=2
-        if t>=RW2: rk["mood"]=0
-    elif t<X3+.25:      # it falls
-        a=t<RW2; tp=PR if a else PB; K="r" if a else "b"; i=(t-tp)*FP*SLOW; i=i if t<RW or not a else 0
-        if a and t>=RW: i=min((RW-tp)*FP*SLOW,1.2*FP)*(1-(t-RW)/.55)
-        i=max(0,i); setstr("w",at(Z_["X"+K],i),depth(np.linspace(0,L2,N),True)); q=at(Z_["M"+K],i+1); setpic(q,q[1]>-3.4); tt=tp+i/FP; o,c,r,on=pull(tt,tp,-1 if a else 1); (rk if a else bk).update(out=o,at=c,rot=r,on=on,mood=2); (bk if a else rk)["mood"]=0 if i>30 else 2
+        setpic(q); P,l=Rp.path(*Rp.hooks(*q),Rp.seqw()); P,l,L=Rp.even(P,l); rk["out"]=1.6*(1-sm(t,WI+.05,.35)); rk["on"]=t>WI+.03
+        if t<LF:
+            K=[(WI+.5,0.),(R1,.25),(R1+.95,SL[0]+.5),(B1+.05,SL[0]+.9),(B1+.95,SL[1]+.15),(R2+.25,SL[1]+.5),(R2+1.45,SL[2]+.35),(B2+.15,SL[2]+.7),(B2+1.15,SL[3]+.10),(LF-.02,L2)]; S=float(np.interp(t,[a for a,_ in K],[b for _,b in K]))*L/L2; i=S/L*(N-1); j=int(i); E=P[min(j,N-1)]+(P[min(j+1,N-1)]-P[min(j,N-1)])*(i-j); P=P.copy(); P[j+1:]=E; dp=depth(L_,True); dp[j+1:]=dp[min(j+1,N-1)]; setstr("w",P,dp,S>.02); show(tip,S>.02); tip.location=(E[0],YW-dp[min(j+1,N-1)],E[1])
+        else: setstr("w",P,depth(L_,True))
+    elif t<X3+.25:      # it hangs, and falls when a nail is pulled out
+        q=w.copy(); P=Z_["w0"]; q[0]+=0*t
+        if ev:
+            tp,rw,K,v=ev; i=(t-tp)*FP*v; i=i if t<rw else min((rw-tp)*FP*v,1.15*FP)*(1-sm(t,rw,BK)); i=max(0.,i); P=at(Z_["X"+K],i); q=at(Z_["M"+K],i+1) if i>0 else q; tt=tp+i/FP/v; a,b=(rk,bk) if K=="r" else (bk,rk); a["mood"]=2; b["mood"]=2 if i<30 else 0
+            if t>tp: o,c,r,on=pull(tt,tp,-1 if K=="r" else 1); a.update(out=o,at=c,rot=r,on=on)
+        setstr("w",P,depth(L_,True)); setpic(q,q[1]>-3.4)
     else:
         g=sm(t,X3+.25,.35); q=np.array([0,ZS-3.2*(1-sm(t,X3+.25,.45)),0.]); setpic(q); k=sm(t,X3+.5,.6); P=snake(Rp.hooks(*q)[0],t); n_=int(k*(N-1)); P[n_+1:]=P[n_]; setstr("q",P,.24+.25*np.linspace(0,1,N),k>.02); show(tip,k>.02); tip.location=(P[-1][0],YW-.49,P[-1][1])
     if t>=X3:
         m=sm(t,X3,.45); rk.update(at=(lerp(-1.12,-1.85,m),5.55),out=0.,on=True,rot=0.,mood=1); bk.update(at=(lerp(1.12,1.85,m),5.55),out=1.6*(1-sm(t,X3+.15,.35)),on=t>X3+.13,rot=0.,mood=1)
-    gg=pop_(t,TH-.15); grn.pose(out=1.5*(1-sm(t,TH-.2,.3)),on=t>TH-.2,mood=1,look=(0,-.6),at=(0,5.55),sc=1.)
-    if not(WI+.5<t<LF and t<PR or t>X3+.55): show(tip,False)
+    grn.pose(out=1.5*(1-sm(t,TH-.2,.3)),on=t>TH-.2,mood=1,look=(0,-.6),at=(0,5.55),sc=1.)
+    if not(WI+.5<t<LF or t>X3+.55): show(tip,False)
     lk=lambda c: tuple(np.clip((np.array([q[0],q[1]])-c)*.45,-1,1)); red.pose(look=lk(Rp.CP[0]),**rk); blu.pose(look=lk(Rp.CP[1]),**bk)
-    fall=[(PR,RW),(PB,X3+.3)]; T_=(q[0],YW-.3,max(q[1]+.3,-1.)); 
-    if WI+.5<t<LF and t<PR: T_=tuple(tip.location)
+    T_=(q[0],YW-.3,max(q[1]+.3,-1.)); fl=[(a,b,.80 if v>.9 else 1.25) for a,b,_,v in FALL]
+    if WI+.5<t<LF: T_=tuple(tip.location)
     for i,f in enumerate(fr):
-        h=hop(t,Q("how",5.)+.1+.1*i,.34,.25)+hop(t,LF+.55+.1*i,.36,.3); shake=0.
-        for a,b in fall:
-            if a<t<b: h+=hop(t,a+1.30,.34,.42)+hop(t,a+1.72+.1*i,.3,.2)
-        f.pose(t,f.p,f.see(T_),(-.55 if any(a+.05<t<b for a,b in fall) else .15 if t<Q("how",5.)+2.2 else 1. if LF+.5<t<PR else .5),h,[b+.35*i for b in(1.1,3.4,6.1,8.8,11.9,14.6,17.5,20.3,23.1,25.9,28.)],turn=(.22,-.22)[i])
-    z=sm(t,WI+.1,.8)*(1-sm(t,LF,.8)); sx=-.20*(sm(t,WI,.8)-sm(t,X3,.6)); sh_=sum(.05*math.sin(60*(t-a-.95))*math.exp(-9*(t-a-.95)) for a,_ in fall if t>a+1.30); w=lerp(6.05,5.0,z); to=(sx,0,lerp(2.72,3.75,z)+sh_); camera((.35*math.sin(t*.3)+sx,-17.,to[2]+2.2),to,w)
+        h=hop(t,SW+.1+.1*i,.34,.25)+hop(t,LF+.55+.1*i,.36,.3)
+        for a,b,c in fl:
+            if a<t<b: h+=hop(t,a+c,.34,.42)+hop(t,a+c+.42+.1*i,.3,.2)
+        f.pose(t,f.p,f.see(T_),(-.55 if any(a+.05<t<b for a,b,_ in fl) else .15 if t<SW else 1. if LF+.5<t<PW_ else .5),h,[b+.35*i for b in(2.2,5.1,7.9,10.8,13.7,16.6,19.0,22.1,24.9)],turn=(.22,-.22)[i])
+    z=sm(t,WI+.1,.8)*(1-sm(t,LF,.8)); sx=-.20*(1-sm(t,SW-.2,.4)+sm(t,WI,.8)-sm(t,X3,.6)); sh_=sum(.05*math.sin(60*(t-a-c))*math.exp(-9*(t-a-c)) for a,b,c in fl if a+c<t<b); w=lerp(6.05,5.0,z); to=(sx,0,lerp(2.72,3.75,z)+sh_); camera((.35*math.sin(t*.3)+sx,-17.,to[2]+2.2),to,w)
     anchor("red",(Rp.CP[0][0],YW-1.,Rp.CP[0][1])); anchor("blue",(Rp.CP[1][0],YW-1.,Rp.CP[1][1])); anchor("pic",(float(q[0]),YW-.3,float(q[1])))
 def pop_(t,a): return sm(t,a,.25)
 if __name__=="__main__": build(); run(pose)
