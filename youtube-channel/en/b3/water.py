@@ -39,3 +39,17 @@ class Jet:
                 q+=d
         s.bd.set(B,.055*beads)
         return hit
+class Stream:
+    """water along any row of points (new places in every picture)"""
+    def __init__(s,name,r=.085,n=40,col="#6CCBFF"): s.r=r; s.n=n; s.o=mesh(name,*tube([(i*.1,0,0) for i in range(n)],r,10),mat("jet"+col,col,.06,spec=.9,coat=.7,emit=.30))
+    def pose(s,t,P,a0=1.,a1=1.,on=True):
+        """a0, a1: how thick it is at its first and its last point"""
+        P=np.asarray(P,float).reshape(-1,3); L=np.linalg.norm(np.diff(P,axis=0),axis=1).sum() if len(P)>1 else 0; on=on and L>.08; show(s.o,on)
+        if not on: return
+        d=np.concatenate([[0],np.cumsum(np.linalg.norm(np.diff(P,axis=0),axis=1))]); q=np.linspace(0,d[-1],s.n); X=np.stack([np.interp(q,d,P[:,k]) for k in range(3)],1); X[:,2]+=.012*np.sin(9*q-31*t); R=s.r*np.linspace(a0,a1,s.n)*(1+.13*np.sin(11*q-44*t)); R[0]*=.3 if a0<1 else 1; R[-1]*=.3 if a1<1 else 1; move(s.o,tube(X,R,10)[0])
+def splash(t,at,n=22,seed=0,v=(1.3,1.3,2.0),dirx=0.,g=11.,life=.42,r=.034):
+    """places and sizes of drops that jump off a point all the time; for Swarm.set"""
+    L=[];R=[]
+    for i in range(n):
+        p=life*(.7+.5*rnd(i+seed,1)); k=math.floor(t/p+rnd(i+seed,2)); u=(t/p+rnd(i+seed,2)-k)*p; j=i+seed+61*k; L.append((at[0]+(dirx+v[0]*(2*rnd(j,3)-1))*u,at[1]-v[1]*rnd(j,4)*u,at[2]+v[2]*(1.4*rnd(j,5)-.4)*u-g*u*u/2)); R.append(r*(.7+.9*rnd(i+seed,6)))
+    return L,R

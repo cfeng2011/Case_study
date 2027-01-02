@@ -220,7 +220,7 @@ class Claw:
         for i in range(3): a=math.pi/2+i*math.tau/3; b=mesh("prong",*tube(C,.085,14),m); j=ball("joint",(.34,0,0),.16,c,24); t=ball("tipb",tuple(C[-1]),.10,c,20); e=group("arm",[b,j,t]); e.parent=s.g; s.e.append((e,a))
     def pose(s,at,open_=0.,on=True):
         """open_ 0 (holds) .. 1 (wide open)"""
-        s.g.location=at
+        s.g.location=at; [show(o,on) for o in s.g.children_recursive]
         for e,a in s.e: e.matrix_basis=Matrix.Translation((0,0,s.h))@Matrix.Rotation(a,4,"Z")@Matrix.Translation((.34,0,0))@Matrix.Rotation(-.62*open_,4,"Y")@Matrix.Translation((-.34,0,0))
 class Coin:
     """a coin that stands and shows its face to the camera (-y); origin in its middle"""
