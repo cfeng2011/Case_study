@@ -1,0 +1,22 @@
+{
+ "title": "60 W or 100 W on the same wire: which one is brighter? 💡 #physics #puzzle",
+ "description": "Two old-school light bulbs, 60 watts and 100 watts, one after the other on the same wire. You switch them on. Which one is brighter?\n\nThe 60! The 100 barely glows.\n\nThe 100-watt bulb has the thicker wire inside, so electricity gets through more easily. At home, every bulb has its own line to the full voltage: the 100 lets more current through, and it shines brighter. But in a row, both bulbs get exactly the same current. Now the thin wire of the 60 is the hard part of the way, so that's where most of the energy turns into heat and light.\n\nIn numbers: when it's hot, a 60-watt bulb (120 volts) has about 240 ohms, a 100-watt bulb only 144. Same current, more ohms: more heat.\n\nAnd because there is only one way around, unscrewing one bulb turns off both. That's why one dead bulb could switch off a whole string of old Christmas lights.\n\nThis works with bulbs that have a glowing wire. LED bulbs have electronics inside and behave differently. Please don't try it with the current from your wall!\n\nSources: UC Santa Barbara, lecture demonstration \"Light bulbs, series & parallel\": https://web.physics.ucsb.edu/~lecturedemonstrations/Composer/Pages/64.36.html\nUniversity of Illinois, Ask the Van, \"Bulbs in Series\": https://van.physics.illinois.edu/ask/listing/2321\nWikipedia, \"Incandescent light bulb\".\n\nAnimation generated with code. Narration is an AI voice.\n\n#physics #electricity #puzzle #shorts",
+ "tags": [
+  "light bulb puzzle",
+  "60 watt vs 100 watt",
+  "bulbs in series",
+  "series circuit",
+  "parallel circuit",
+  "which bulb is brighter",
+  "electricity",
+  "physics puzzle",
+  "christmas lights",
+  "how it works",
+  "gut vs math",
+  "3d animation",
+  "school physics",
+  "guess the answer",
+  "shorts"
+ ],
+ "chapters": {}
+}
