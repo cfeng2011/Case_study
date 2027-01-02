@@ -1,3 +1,36 @@
+# Everyday objects, asked in 3D: the topic decides (2 Jan 2027, 08:00 UTC)
+Source: the official YouTube Data API (searches limited to videos since 1 Dec 2026, channels below 3,000 subscribers, video below 3 minutes). Views move; numbers of 2 Jan 2027. Small channels only, so these views come from the Shorts feed and not from subscribers.
+
+Our own 28 Shorts get about 1,000 test views each, whatever they look like; only the linked bagel (s76, a cut in 3D) went on to 3,968 in 18 hours. Channels as small as ours get 10 to 100 times more when the question is about **a thing everybody has had in the hand**:
+
+| Question | Videos over 10,000 views | Middle of the best 15 | Best one |
+|---|---|---|---|
+| Why is the hook of a tape measure loose? | 46 of 46 | 41,747 | 822,776 with 456 subscribers |
+| Jump into a hole through the Earth | 30 of 30 | 73,245 | 353,463 with 520 |
+| How does the lead get into a pencil? | 23 of 37 | 45,796 | 147,235 with 33 |
+| How do the stripes get into toothpaste? | 21 of 40 | 31,308 | |
+| How does the gas pump know that the tank is full? | 9 of 44 | 14,590 | |
+| What if an elevator cable snaps? | | | 9,000 to 69,000 on channels with 3 to 100; best or second best video in 7 of 7 channels |
+
+New channels that live on it:
+
+| Channel | Started | Subscribers | Views | What |
+|---|---|---|---|---|
+| Hidden Mechanic | 21 Oct 2026 | 41,600 | 45.2 M with 30 videos, all over 10,000 | striped toothpaste 12.4 M, pencil 9.4 M, mechanical pencil 7.6 M; **long film "Pencil Sharpeners Are Smarter Than You Think", 299 s, 3.7 M** |
+| One Gold Part | 26 Dec 2026 | 6,150 | 5.0 M with 8 videos of about 130 s | "How Does a Piano Work?" 3.1 M, music box 1.8 M |
+| Objects Unfolded | | 838 | | bowling ball return 464,000, tape hook 271,000, zip tie 179,000, coin check 92,000 |
+| Industrial CGI | | 379 | | sewing machine stitch 434,000 in a video of 10 s, bike freewheel 172,000, zipper 46,000 |
+| illumind (most like ours) | | 21,400 | 46.4 M with 97 videos, the middle one only 6,280 | rug with one cut 25.4 M, tree with one cut 5.3 M, sewing machine from one wire 5.3 M in a day, two paper rings to a square 5.2 M, nine squares wrap a gift 2.5 M, cake for five 1.7 M |
+
+More topics with many views on small channels: pencil tip uneven 1.76 M · sharpener with two holes 1.49 M · light bulbs 1.38 M · wavy pencil shavings 1.3 M · boat lock 998,000 · screwdriver slips 857,000 · why ball bearings are round 381,000 · which pencil wears down faster 315,000 · sharpener knows when to stop 274,000 · fake coin 253,000 · soda tab 237,000 · Earth as a donut 175,000 · pool table and the white ball 154,000 · movie screen holes 87,000 · basketball nets 77,000 · Heron's fountain 53,000 · hairy tennis balls 47,000.
+
+- All lengths from 10 to 150 seconds work; the biggest ones are 45 to 150 s. Ours stay at 25 to 35 s for now.
+- About 0.5 to 1.2 subscribers per 1,000 views in this field (ours before 2 January: 0.26).
+
+**Decided:** the promise stays the same ("Guess first. Then check.", a puzzle where the gut is wrong), one Short a day. But from 3 January the objects are ones everybody knows: s223 tape measure, s224 hole through the Earth, s225 elevator, s226 pencil lead, s227 striped toothpaste, s228 the wave on a sharpened pencil, then pool table, vending machine, sewing machine, gas pump and so on, mixed with the best cut puzzles. Nothing is copied: own question, own script, own scene, a source for every claim in the description. Judge on 7 January with at least 72 hours per video. If one of them breaks out: a film of about five minutes on that one object, made from the scenes of its Shorts.
+
+---
+
 # "How many countries fit inside ...?" works as a long film, too (1 Jan 2027, 21:24 UTC)
 Official search, films of 4 to 20 minutes since October 2026, 50 results: 48 come from channels with fewer than 20,000 subscribers, the middle one has **11,568 views, 58 % have more than 5,000**. That is the best number we ever measured for long films, and only long films bring watch hours.
 

@@ -7,6 +7,8 @@ B=dict(
       "Two rings, and they are linked! One is as long as the paper ring, the other one is twice as long. Try it, it takes two minutes."),
  s183=("Can you do it with THREE nails, so that it falls no matter which one you pull out? 🖼️"+T,
       "Yes! Call the whole path around the two nails P. Now wind: P, then around nail three, then P backward, then back around nail three. Pull out nail three, and P and P backward cancel. Pull out one of the others, and P was nothing to begin with. It works the same way for 4, 5 or 100 nails."),
+ s229=("What happens when the bottom spool of a sewing machine is empty and you just keep sewing?"+T,
+      "The needle still makes its holes, but the top thread has nothing to hold on to. Pull at it, and the whole seam comes out!"),
  s227=("Toothpaste flows out of the tube when you squeeze, but it doesn't run off your brush. So is it a liquid or a solid?"+T,
       "A bit of both! Toothpaste stays solid until you push hard enough, and only then it flows. Ketchup does the same, and that's why it's stuck in the bottle until it isn't."),
  s228=("Every one of these waves has the same famous shape, and a lamp next to a wall draws it, too. What's it called?"+T,
