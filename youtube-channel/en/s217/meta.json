@@ -1,0 +1,20 @@
+{
+ "title": "Which rope makes a knot when you pull? 🪢 A, B or C?",
+ "description": "Three ropes, and only one of them makes a knot when you pull both ends. Did you pick the right one?\n\nC is the wildest, but every loop just lies on top of the next one, so it all slides off. A and B look like twins. In A, the rope goes under three times and then over three times, so it falls apart. In B, it goes under, over, under, over, all the way, and that can't be pulled straight.\n\nNobody animated these ropes by hand. A small simulation moves them, with one rule: a rope can't pass through itself.\n\nCheck it yourself (Python). Color every piece of rope with one of 3 colors, so that at each crossing all three pieces are the same, or all different. A loose rope gives 3 ways. More than 3 means a real knot!\n\nfrom itertools import product\n\ndef ways(rope):                       # L, C, R = left, center, right crossing\n    n = 0; over = {}; under = {}\n    for crossing, how in rope.split():     # o = over, u = under\n        if how == \"o\": over[crossing] = n\n        else: under[crossing] = (n, n + 1); n += 1\n    return sum(all((c[over[k] % n] + c[a % n] + c[b % n]) % 3 == 0\n                   for k, (a, b) in under.items())\n               for c in product(range(3), repeat=n))\n\nprint(\"A:\", ways(\"Lu Cu Ru Lo Co Ro\"))\nprint(\"B:\", ways(\"Lu Co Ru Lo Cu Ro\"))\n\nAnimation generated with code. Narration is an AI voice.\n\n#puzzle #knot #brainteaser #shorts",
+ "tags": [
+  "puzzle",
+  "knot puzzle",
+  "which rope makes a knot",
+  "rope puzzle",
+  "brain teaser",
+  "knot theory",
+  "topology",
+  "optical illusion",
+  "iq test",
+  "math",
+  "simulation",
+  "3d animation",
+  "shorts"
+ ],
+ "chapters": {}
+}
