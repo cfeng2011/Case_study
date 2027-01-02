@@ -65,10 +65,10 @@ def pose(t):
     p1,p2,p3=t<C1,C1<=t<C2,t>=C2; r0A=rad("A",G); bl=[1.1,3.6,6.0,8.9,11.7,14.4,17.6,20.2,23.1,26.,29.]
     for g,on in((A,p1),(B,p1),(A2,p2 and t<bopp-.12),(B2,p2 and t>=bopp-.12),(A3,p3 and t<curv-.25),(ws,p3)): [show(o,on) for o in g.children]
     # the race
-    S=drive(t); Y0=4.7; yA=max(-2.95,Y0-S); sA=Y0-yA; wob=.09*math.sin(t*5)*math.exp(-1.5*t); hA=hop(t,fata-.05,.40,.45); hB=hop(t,thnb-.05,.40,.45)
+    S=drive(t); Y0=4.7+1.75*(1-min(1.,t/1.15))**2*(t<1.15); in_=(Y0-4.7); yA=max(-2.95,Y0-S); sA=Y0-yA; wob=.09*math.sin(t*5)*math.exp(-1.5*t); hA=hop(t,fata-.05,.40,.45); hB=hop(t,thnb-.05,.40,.45)
     dA=.17*math.sin(.92*sA)*(1-.5*sm(sA,4,3.5)); yw=math.atan(.17*.92*math.cos(.92*sA)*min(1,sA))*(1-.5*sm(sA,4,3.5)) if 0<sA<7.6 else 0.; stop=sm(sA,7.4,.3); bo=.25*math.sin(max(0,t-a_-2.45)*12)*math.exp(-5*max(0,t-a_-2.45)) if yA<=-2.94 else 0
-    put_(A,XA+dA,yA+abs(bo)*.6,ZR+.5*(rad("A",G-dA)+rad("A",-G-dA))+hA,yw,(rad("A",G-dA)-rad("A",-G-dA))/(2*G)*-1.,sA/r0A+wob+bo)
-    dB=min(.56,.050*math.cosh(.92*S)-.05*(1-min(1,S))); ywB=math.atan(.050*.92*math.sinh(.92*min(S,3.45))); ub=0. if S<3.45 else t-tB; yB=Y0-S if S<3.45 else Y0-3.45; rollB(B,0,XB,yB,dB,ywB,S/rad("B",G)+wob if S<3.45 else 3.45/rad("B",G),ub) if hB==0 else put_(B,XB,Y0,ZR+rad("B",G)+hB,0,0,0)
+    put_(A,XA+dA,yA+abs(bo)*.6,ZR+.5*(rad("A",G-dA)+rad("A",-G-dA))+hA,yw,(rad("A",G-dA)-rad("A",-G-dA))/(2*G)*-1.,(sA-in_)/r0A+wob*(t>1.1)+bo)
+    dB=min(.56,.050*math.cosh(.92*S)-.05*(1-min(1,S))); ywB=math.atan(.050*.92*math.sinh(.92*min(S,3.45))); ub=0. if S<3.45 else t-tB; yB=Y0-S if S<3.45 else Y0-3.45; rollB(B,0,XB,yB,dB,ywB,(S-in_)/rad("B",G)+wob*(t>1.1) if S<3.45 else 3.45/rad("B",G),ub) if hB==0 else put_(B,XB,Y0,ZR+rad("B",G)+hB,0,0,0)
     joy=sum(hop(t,a_+q,.38,.55) for q in(1.9,2.4)); up=hop(t,a_+1.35,.5,.9)
     fr[0].pose(t,(-.40,2.55 if t<a_ else 2.55-4.2*sm(t,a_+.1,2.1),.50),((.9 if math.sin(t*1.5)>0 else -.9),.5) if t<a_+1.3 else (.9,.3) if t<a_+2.0 else (-.9,-.1),1.,joy,bl,on=p1); fr[1].pose(t,(3.25,-1.75,.66),(-.3,.9),1.-1.9*sm(t,a_+1.25,.25),up,[b+.3 for b in bl],on=p1)
     # near view

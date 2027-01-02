@@ -309,6 +309,7 @@ The channel was planned in Chinese first (25 Dec 2026). Those scripts and drafts
 
 1. `en/sNNN/script.json` (sections q, a, w, x), record: `bash record.sh 1.08 sNNN`. Then `scene.py` (Blender) and `render.py` (titles, captions, sounds), and the big words of the first second in `en/b3/hooks.py`.
 2. Test pictures: `cd en; python3 sNNN/render.py frames T1,T2,... 480`. Look at every beat before it goes into the queue.
+   **The object itself must move from the first picture on** (checked for all January Shorts on 2 January: nine of them stood still for 1 to 2 seconds, now bulbs are screwed in, tires fall, the car rolls up to the gas station, the pencil points at hole 1 and hole 2, cups and pencils roll into place). The movement may show the question, never the answer (the two batteries turn instead of falling). No face behind the big words. Look at it with `tools/strips.sh 0,0.2,0.4,0.6,0.8,1.0,1.3,1.7 300 8 PREFIX sNNN …`.
 3. `en/sNNN/spec.py` holds everything around the video (title, description with sources, tags, card, spoken line for the day before, bonus question, Chinese text, ten translated titles): `python3 newshort.py en/sNNN/spec.py`.
 4. One still without the answer goes to `$S/next/sNNN.jpg` (for the card at the end of the Short before it).
 5. `ADD="add:sNNN" bash setjan.sh <the 30 names for 2 to 31 January>` sets the order, records the spoken line, rebuilds the queue, the cards and the bonus questions, and listens to the recordings.

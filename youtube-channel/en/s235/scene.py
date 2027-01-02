@@ -52,7 +52,8 @@ def pose(t):
     for b in A: b.show(main)
     for b in BB: b.show(not main)
     [show(o,not main) for o in hang+cord]; [show(o,main) for o in cabs+[base,btn]]
-    A[1].g.location=(DX,0,1.0*out); A[1].g.rotation_euler=(0,0,-9.5*out); [show(o,main) for o in A[1].up]
+    i0,i1=1-sm(t,-.10,.86),1-sm(t,.02,.92)  # both are screwed in at the start
+    A[0].g.location=(-DX,0,.95*i0); A[0].g.rotation_euler=(0,0,-8.*i0); A[1].g.location=(DX,0,1.0*out+.95*i1); A[1].g.rotation_euler=(0,0,-9.5*out-8.*i1); [show(o,main) for o in A[1].up]
     # the button and the friend on it
     dn=.13*sm(t,a_-.02,.06); btn.location=(0,0,.44-dn); J=hop(t,a_-.50,.52,1.55)+hop(t,a_+.9,.36,.4)+hop(t,swit+.1,.34,.35); mood=1. if t<dark else -1.3*sm(t,dark,.3)+.0; mood=1. if t<dark else mood if t<1e6 else 1.
     fr.pose(t,(0,0,.44-dn+.31+.49),(-.6,.55) if a_<t<look or t>thin and t<unsc else (.6,.5) if unsc<t<dark+.3 else (.1,.95) if t>thwy else (.5*math.sin(t*1.7),.5),mood,J,[1.3,3.9,6.4,9.5,13.,16.2,19.5,23.,26.4,29.6],on=main)

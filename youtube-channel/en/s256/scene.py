@@ -101,7 +101,7 @@ def pose(t):
             if on: s_=min(1.,(t-T0)/.14); s_*=1+.35*math.sin(math.pi*s_); tq,z=fly(t,T1,7.5+1.5*r[0],15); g.location=tuple(P3(*q,.03)+N_*(.8*tq+.35*(1-min(1,s_)))+np.array([1.8*r[1]*tq+.35*q[0]*tq,-3.*tq,z])); g.rotation_mode="QUATERNION"; g.rotation_quaternion=Matrix.Rotation(r[2]*9*tq,4,"X").to_quaternion()@Vector((0,0,1)).rotation_difference(Vector(N_)); g.scale=(max(.02,s_),)*3
         for i,f in enumerate(fr[:2]):
             lk=(0,.1) if t<dot-.1 else (-.9,.8) if t<a_ else (0,.9) if t<C2 else ((-.7,.95) if i==0 else (.7,.95)); f.pose(t,f.p,lk,-.2 if glu<t<glu+1.0 else 1.,hop(t,a_+.1+.1*i,.4,.3),[b+.5*i for b in bl])
-        if t<a_: u=sm(t,dot-.45,1.15); C=P3(-2.55,3.35,0); Z=np.array([0,-1.,1.35])*(1-u)+C*u; wide=11.2*(1-u)+3.5*u; el=math.radians(17+10*u); wide*=1-.05*sm(t,2.6,2.3)
+        if t<a_: u=sm(t,min(dot-.45,.05),1.30); C=P3(-2.55+.55*sm(t,1.5,3.6),3.35,0); Z=np.array([0,-1.,1.35])*(1-u)+C*u; wide=11.2*(1-u)+3.5*u; el=math.radians(17+10*u); wide*=1-.05*sm(t,2.6,2.3)
         elif t<C2: u=1-sm(t,a_-.02,.55); C=P3(-2.55,3.35,0); Z=np.array([0,-1.,1.75])*(1-u)+C*u; wide=11.4*(1-u)+3.32*u; el=math.radians(17+10*u)
         else: u=sm(t,C4+.25,1.3); C=P3(0,HH-1.15,0); Z=np.array([0,-1.,1.55])*(1-u)+C*u; wide=10.6*(1-u)+4.3*u; el=math.radians(17+2*u)
         for n_,q in(("d",(-2.28,3.02)),("m",(0,HH-1.0)),("gl",(0,.17))): anchor(n_,tuple(P3(*q,.1)))

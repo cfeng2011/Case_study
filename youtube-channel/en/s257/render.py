@@ -24,7 +24,7 @@ class S257(Real):
         if C3<=t<C4 and g>0: x,y=A("pump"); s.markp(c,False,x-20,y-40,min(1,g),20,54)
         s.title(c,["So he wrote","*a memo*"],196,120,e(t,s.mem,.2)*off(C5-.06)); g=pop(t,s.wor,.25); s.title(c,["Now it's *all over*","*the world!*"],196,112,min(1,g),.8+.2*g)
     def sounds(s):
-        rg=random.Random(8); C2,C3,C4,C5=s.poi-.14,s.des-.14,s.mem-.14,s.wor-.14; o=[(.35,"bell",note(8),.28,0),(.50,"bell",note(5),.28,0),(s.lef+.05,"mar",note(5),.38,-.5),(s.rgt+.05,"mar",note(8),.38,.5),(s.tel+.1,"soft",note(6),.36,0),(s.whe,"mar",note(10),.36,0),(s.cd,"bell",note(3),.2,0)]
+        rg=random.Random(8); C2,C3,C4,C5=s.poi-.14,s.des-.14,s.mem-.14,s.wor-.14; o=[(.06*i,"wood",64.-1.2*i,.30-.013*i,0) for i in range(17)]+[(.85,"bell",note(8),.28,0),(1.0,"bell",note(5),.28,0),(s.lef+.05,"mar",note(5),.38,-.5),(s.rgt+.05,"mar",note(8),.38,.5),(s.tel+.1,"soft",note(6),.36,0),(s.whe,"mar",note(10),.36,0),(s.cd,"bell",note(3),.2,0)]
         o+=[(s.a_,"bell",note(9),.36,0),(s.a_+.14,"bell",note(13),.28,-.2)]+[(s.a_+.6+.785*i,"soft",note(11),.22,-.2) for i in range(5)]
         o+=[(s.poi+.05,"mar",note(7),.34,-.3),(s.poi+.75,"clack",760.,.45,-.4),(s.poi+1.45,"thud",140.,.6,-.4),(s.poi+1.5,"bell",note(11),.32,-.3)]
         x=s.des+.1

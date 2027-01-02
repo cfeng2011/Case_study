@@ -36,7 +36,7 @@ class S254(Real):
         g=pop(t,s.sho+1.45,.25)*off(T-2.5,.2)
         if g>0 and "w" in s._A and t<s.sho+1.75: x,y=A("w"); s.tagp(c,"rain tires",x-40,y+150,60,WB,min(1,g),DARK)
     def sounds(s):
-        rg=random.Random(6); C2,C3,C4,C5=s.gno-.14,s.rac-.14,s.why-.14,s.stx-.14; TS=s.a_+1.12; o=[(s.whi+.2,"soft",note(4),.36,-.3),(s.whi+.45,"soft",note(6),.36,.3),(s.gro+.25,"mar",note(5),.36,-.3),(s.smo+.25,"mar",note(8),.36,.3),(s.cd,"bell",note(3),.2,0)]
+        rg=random.Random(6); C2,C3,C4,C5=s.gno-.14,s.rac-.14,s.why-.14,s.stx-.14; TS=s.a_+1.12; o=[(.48,"thud",88.,.9,-.3),(.61,"thud",80.,.9,.3),(.86,"thud",96.,.4,-.3),(.99,"thud",90.,.4,.3)]+[(s.whi+.2,"soft",note(4),.36,-.3),(s.whi+.45,"soft",note(6),.36,.3),(s.gro+.25,"mar",note(5),.36,-.3),(s.smo+.25,"mar",note(8),.36,.3),(s.cd,"bell",note(3),.2,0)]
         o+=[(s.a_-.05+1.3*i/20,"wood",70+5*i,.26,0) for i in range(20)]+[(s.a_+1.55,"bell",note(11),.34,.3)]
         x=TS
         while x<TS+1.2: o.append((x,"tick",1900+900*rg.random(),.20,-.3)); x+=.02

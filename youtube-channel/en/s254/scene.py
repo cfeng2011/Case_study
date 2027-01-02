@@ -87,14 +87,24 @@ def raining(t,c,sx,sz,on,y=-2.2,v=13.):
     for o,r in rain:
         show(o,on)
         if on: z=((r[1]-t*v/sz)%1)*sz; o.location=(c[0]+(r[0]-.5)*sx,c[1]+y+(r[2]-.5)*2.,c[2]-sz/2+z); o.rotation_euler=(0,.05,0)
+def landing(u,h=1.15,g=13.):
+    """a rubber tire falls from h and bounces twice"""
+    T=math.sqrt(2*h/g)
+    if u<T: return h-.5*g*max(0.,u)**2
+    u-=T
+    for e in(.20,.045):
+        v=math.sqrt(2*g*h*e); T=2*v/g
+        if u<T: return v*u-.5*g*u*u
+        u-=T
+    return 0.
 def pose(t):
     bl=[1.9,3.6,5.9,8.4,11.,13.5,16.2,18.8,21.3,24.,26.2]
     if t<C2 or t>1e5:
         an=rad(45)*sm(t,a_-.05,1.45); TS=a_+1.12; sl=0. if t<TS else .5*6.5*(t-TS)**2; wob=.0; plank.rotation_euler=(an,0,0); Rm=Matrix.Rotation(an,3,"X"); pv=np.array([0,-3.7,0]); en=.05*math.sin(t*2.)
         for i,(g,f) in enumerate(zip(A_t,fr)):
-            x=(-1.85,1.85)[i]; s_=3.35-(sl if i==0 else .10*sm(t,TS,.8)); p=pv+np.array(Rm@Vector((x,s_,1.42))); roll=-.55 if t<a_ else -.55; yaw=math.pi/2+(.10*math.sin(t*.9+i*1.5) if t<a_ else .10*math.sin(a_*.9+i*1.5)*(1-sm(t,a_,.5)))
+            x=(-1.85,1.85)[i]; zl=landing(t-.06-.13*i); s_=3.35-(sl if i==0 else .10*sm(t,TS,.8)); p=pv+np.array(Rm@Vector((x,s_,1.42+zl))); roll=-.55 if t<a_ else -.55; yaw=math.pi/2+(.10*math.sin(t*.9+i*1.5) if t<a_ else .10*math.sin(a_*.9+i*1.5)*(1-sm(t,a_,.5)))
             if i==0 and s_<-.6: p=pv+np.array(Rm@Vector((x,-.6,1.42)))+np.array([0,-(-.6-s_)*.8,-(-.6-s_)*1.1])
-            put_(g,tuple(p),Rm.to_quaternion()@qz(yaw)@qy(roll+i*.3)); q=p+np.array(Rm@Vector((0,0,1.42+.50))); sad=i==0 and t>TS-.25; f.pose(t,tuple(q),((.8,-.2) if i==0 else (-.8,-.2)) if t<go else ((0,-.7) if i==0 else (-.6,-.6)),-1. if sad else 1.,(hop(t,whi+.2+.25*i,.36,.25)+(hop(t,TS+.9,.34,.4)+hop(t,TS+1.3,.34,.35) if i else 0.)),[b+.4*i for b in bl])
+            put_(g,tuple(p),Rm.to_quaternion()@qz(yaw)@qy(roll+i*.3)); q=p+np.array(Rm@Vector((0,0,1.42+.50+.16*min(1,zl*3)))); sad=i==0 and t>TS-.25; f.pose(t,tuple(q),((.8,-.2) if i==0 else (-.8,-.2)) if t<go else ((0,-.7) if i==0 else (-.6,-.6)),-1. if sad else 1.,(hop(t,whi+.2+.25*i,.36,.25)+(hop(t,TS+.9,.34,.4)+hop(t,TS+1.3,.34,.35) if i else 0.)),[b+.4*i for b in bl])
         u=sm(t,a_,1.3); Z=np.array([0,-1.2+.9*u,1.55+.75*u]); wide=8.6+.5*u; el=rad(20); anchor("a",(-1.85,-1.9,.35)); anchor("b",(1.85,-1.9,.35)); anchor("bt",tuple(fr[1].at+np.array([0,0,.8])))
     elif t<C3:
         X=X2; v=2.55; s_=max(0.,(t-C2)*v+.5); s_=min(s_,8.9)

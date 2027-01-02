@@ -43,7 +43,7 @@ def pose(t):
     D=np.zeros_like(GB); wet=sm(t,PI0+.1,2.6); level=ZW-1.5*wet
     for i,(s,((A,B),c)) in enumerate(zip(P_,PC)):
         g=gotime(i); L=np.linalg.norm(B-A); full=L+1.35+.10*(i%3)
-        if i==0: d=-2.6*(1-sm(t,strt-.35,.9))+.0 if t<g-.02 else full*min(1,1.06*(1-math.exp(-7.5*(t-g+.02)))); d=d+.16*sm(t,strt+.45,.35) if t<g-.02 else max(d,.16)
+        if i==0: d=-(1.05+.55*math.sin(math.pi*min(1,t/.62)))*(1-sm(t,strt-.15,.72)) if t<g-.02 else full*min(1,1.06*(1-math.exp(-7.5*(t-g+.02)))); d=d+.16*sm(t,strt+.45,.35) if t<g-.02 else max(d,.16)
         else: u=(t-g+.20)/.26; d=-5+5*min(1,max(0,u)) if t<g+.06 else full*min(1,1.06*(1-math.exp(-9*(t-g-.06))))
         out=t-PI0-.05*i; 
         if out>0: d=full-26.*out*out-3*out

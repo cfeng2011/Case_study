@@ -49,6 +49,7 @@ def pose(t):
         # quick: both holes
         y=Y0-1.1*(1-sm(t,0,.01)); x=0.; w0,w1=a_-.15,two_-.38; v0,v1=two_+.05,look-.75
         x=X1*sm(t,a_-.45,.40)+(X2-X1)*sm(t,two_-.32,.34); y=Y0+.18*math.sin(t*2.)*(t<a_-.4)
+        x+=.94*(X1*(sm(t,.0,.24)-sm(t,.50,.34))+X2*(sm(t,.50,.34)-sm(t,1.22,.38))+X2*(sm(t,sowh+.45,.40)-sm(t,cd+.25,.45))); y+=.42*(sm(t,.20,.14)-sm(t,.36,.16)+sm(t,.82,.14)-sm(t,.98,.18)+sm(t,sowh+.95,.16)-sm(t,sowh+1.12,.2))  # this hole or that one?
         if t>w0: y=along(t,w0,w1,Y0,YS) if t<w1 else along(t,w1,w1+.30,YS,Y0)
         if t>v0: y=along(t,v0,v1,Y0,Y2) if t<v1 else along(t,v1+.1,v1+.5,Y2,Y0)
         m1=min(YS,max(Y0,y if t<w1 else YS)) if t>w0 else Y0; ya=m1-YA if t>w0 else -9.; m2=(y if t<v1 else Y2) if t>v0 else -9.; dd=Y2-m2 if t>v0 else 9.; spin=9.*max(0,min(t,w1)-w0)+9.*max(0,min(t,v1)-v0); on1=w0+.25<t<w1; on2=v0+.45<t<v1; P=PA; sp1=w0+.3; sp2=v0+.5

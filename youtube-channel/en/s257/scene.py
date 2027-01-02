@@ -2,7 +2,7 @@
 import sys,os; D_=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D_+"/../b3")
 import party; party.RX=-.16
 from places import *
-from onebox import globe,stars
+from onebox import globe,stars,tilt
 B_=json.load(open(os.environ["BEATS"])) if "BEATS" in os.environ else {}; Q=lambda k,d=0.: B_.get(k,d); E_=["you","gas","lef","rgt","tel","whe","cd","go","a_","nex","poi","des","idea","wro","soa","mem","wor","total"]
 you,gas,lef,rgt,tel,whe,cd,go,a_,nex,poi,des,idea,wro,soa,mem,wor,total=[Q(k,1e6) for k in E_]
 TAU=math.tau; rad=math.radians; X2,X3,X4=400.,800.,1200.; C2=poi-.14; C3=des-.14; C4=mem-.14; C5=wor-.14; RF,RS_=1.30,1.45; XF_,XS_=1.62,-1.72; ZD=.0
@@ -20,7 +20,7 @@ def toycar(col):
 def pumpbox(X):
     w=mat("pw","#FFFFFF",.35,coat=.6); r=mat("pr","#F2404F",.3,coat=.7); d=mat("pd","#232B3E",.5); g=[box("p1",(0,0,1.15),(1.10,.80,2.3),r,.12),box("p2",(0,-.02,1.62),(.84,.82,.62),w,.06),box("p3",(0,-.44,1.64),(.62,.03,.36),d,.02),box("p4",(0,0,2.42),(1.26,.94,.20),w,.06),box("p5",(0,0,.10),(1.36,1.02,.20),w,.05),ball("p6",(0,0,2.78),.30,mat("pg","#FFC93C",.3,coat=.7,emit=.25),28)]; return group("pump",g)
 def build():
-    global need1,need2,arr,glow,halo,rc,bc,lid1,lid2,pmp,nz,hose,arr2,fr,rain,puddle,memo,arr3,pen,world,cars_,att,pmpA,wheel_,sta
+    global stg,need1,need2,arr,glow,halo,rc,bc,lid1,lid2,pmp,nz,hose,arr2,fr,rain,puddle,memo,arr3,pen,world,cars_,att,pmpA,wheel_,sta
     reset("#8CCBFF",.74,expo=.12); sun("sun",(.35,.75,-.95),3.0,6,"#FFF1D8"); area("dash",(-3,-9,5),(0,0,0),5,520,"#FFF0DA"); chrome=mat("chrome","#DDE4F2",.22,metal=.85); dk=mat("dashb","#2A3354",.75,sheen=.2); dk2=mat("dashb2","#39456E",.7,sheen=.2); wh=mat("whi","#FFFFFF",.5,emit=.25); ye=mat("yel","#FFD23F",.45,coat=.3)
     # ---- the dashboard, seen by the driver
     box("db",(0,.9,-4.6),(16,1.7,9.4),dk,.3,5); box("dt",(0,2.3,-.15),(16,4.6,.55),dk2,.25,5); hood=[(-3.75,-1.75),(-3.75,.55),(-3.35,1.35),(-2.5,1.80),(-1.6,1.92),(1.6,1.92),(2.5,1.80),(3.35,1.35),(3.75,.55),(3.75,-1.75),(3.2,-2.05),(-3.2,-2.05)]; o=rslab("hood",hood,1.5,dk2,.18,5); o.location=(0,.55,0); inn=rslab("hoodi",[(x*.93,(z+.05)*.90-.05) for x,z in hood],.10,mat("dface","#0E1530",.7),.03); inn.location=(0,-.22,0)
@@ -33,7 +33,7 @@ def build():
     for s in(-1,1): p=pumpbox(0); p.location=(s*3.5,13.5,-1.28); p.scale=(1.55,)*3; sta.append(p)
     cn=box("can",(0,14.5,5.6),(11.5,5,.7),mat("canw","#FFFFFF",.4,coat=.5),.12); box("cb",(0,11.96,5.6),(11.6,.08,.34),mat("canr","#F2404F",.4),0); [box("cp",(s*5.2,14.5,2.),(.36,.36,7.),mat("canw"),.05) for s in(-1,1)]; rg=np.random.default_rng(5); leaf=[mat("lf%d"%i,c,.85) for i,c in enumerate(("#3F9B4F","#55AE55","#2F8750"))]
     for i in range(16): x=-16+2.1*i+rg.uniform(-.5,.5); k=rg.uniform(1.2,2.0); [ball("bush",(x+dx*k,25+rg.uniform(0,4),-1.2+(.4+zz)*k),r*k,leaf[(i+j)%3],20) for j,(dx,zz,r) in enumerate(((0,.35,1.),(.8,.15,.75),(-.8,.1,.7)))]
-    att=Friend("mint",.0,12.0,2.75,1.15,hat=None); box('kiosk',(0,13.6,.3),(4.2,1.6,3.2),mat('canw'),.12); box('kb',(0,12.78,1.75),(4.3,.1,.34),mat('canr'),0)
+    att=Friend("mint",.0,12.0,2.75,1.15,hat=None); box('kiosk',(0,13.6,.3),(4.2,1.6,3.2),mat('canw'),.12); box('kb',(0,12.78,1.75),(4.3,.1,.34),mat('canr'),0); stg=group('stg',sta+[o for o in bpy.data.objects if o.name.split('.')[0] in('can','cb','cp','kiosk','kb')])
     # ---- the gas station from behind the car
     X=X2; mesh("gB",[(X-60,-60,-.03),(X+60,-60,-.03),(X+60,16,-.03),(X-60,16,-.03)],[(0,1,2,3)],mat("grass2"),smooth=False); mesh("rB",[(X-5.,-60,0),(X+5.,-60,0),(X+5.,16,0),(X-5.,16,0)],[(0,1,2,3)],mat("asp"),smooth=False)
     for i in range(16): x=X-16+2.1*i+rg.uniform(-.5,.5); k=rg.uniform(1.2,2.0); [ball("bush",(x+dx*k,14+rg.uniform(0,3),(.4+zz)*k),r*k,leaf[(i+j)%3],20) for j,(dx,zz,r) in enumerate(((0,.35,1.),(.8,.15,.75),(-.8,.1,.7)))]
@@ -56,8 +56,11 @@ def pose(t):
     bl=[2.1,4.6,7.2,9.4,12.,14.3,17.2,20.9,23.1,25.6]; el=rad(7)
     show(hose,C2<=t<C4); [show(o,C2<=t<C4) for o in nz.children]
     if t<C2 or t>1e5:
-        need1.rotation_euler=(0,-rad(225-270*(0+.0)/8),0); fl=.085+.012*math.sin(t*2.3); need2.rotation_euler=(0,-rad(205-230*fl),0); g=sm(t,a_-.02,.25) if t<1e5 else 0; b=glow.node_tree.nodes["Principled BSDF"]; c=(1,1-.34*g,1-.95*g); b.inputs["Base Color"].default_value=(*[x**2.2 for x in c],1); b.inputs["Emission Color"].default_value=(*[x**2.2 for x in c],1); b.inputs["Emission Strength"].default_value=.35+1.1*g*(1+.35*math.sin(t*8)); k=1+.55*g+.16*g*math.sin(t*8); arr.scale=(k,1,k); arr.location=(XF_-.46-.05*g,-.335-.02*g,ZD-.705); show(halo,False)
-        att.pose(t,(0,12.0,2.75),(0,-.5) if t<a_ else (.3,-.7),1.,hop(t,you+.4,.4,.5)+hop(t,you+.9,.4,.4)+hop(t,a_+.2,.4,.5),bl)
+        # the car rolls up to the station: it grows, the needle falls to zero
+        kk=1-.42*(1-min(1.,t/1.05))**2.1; PV=Vector((0,25.,-1.2)); stg.scale=(kk,)*3; stg.location=PV*(1-kk)
+        need1.rotation_euler=(0,-rad(225-270*(1.5*(1-min(1.,t/1.05))**1.4)/8),0); fl=.085+.012*math.sin(t*2.3); need2.rotation_euler=(0,-rad(205-230*fl),0); g=sm(t,a_-.02,.25) if t<1e5 else 0; b=glow.node_tree.nodes["Principled BSDF"]; c=(1,1-.34*g,1-.95*g); b.inputs["Base Color"].default_value=(*[x**2.2 for x in c],1); b.inputs["Emission Color"].default_value=(*[x**2.2 for x in c],1); b.inputs["Emission Strength"].default_value=.35+1.1*g*(1+.35*math.sin(t*8)); k=1+.55*g+.16*g*math.sin(t*8); arr.scale=(k,1,k); arr.location=(XF_-.46-.05*g,-.335-.02*g,ZD-.705); show(halo,False)
+        att.h.scale=att.m.scale=(1,1,1); [setattr(e[2],"scale",(1,1,1)) for e in att.eyes]; att.pose(t,(0,12.0,2.75),(0,-.5) if t<a_ else (.3,-.7),1.,hop(t,you+.75,.4,.6)+hop(t,you+1.25,.4,.4)+hop(t,a_+.2,.4,.5),bl)
+        if kk<1: tilt(att,Matrix.Translation(PV)@Matrix.Scale(kk,4)@Matrix.Translation(-PV))
         u=sm(t,tel-.1,2.0); w=sm(t,a_-.05,.55); Z=np.array([0,0,1.55])*(1-u)+np.array([.25,0,.55])*u; wide=9.4*(1-u)+7.3*u; Z=Z*(1-w)+np.array([XF_-.12,0,ZD-.42])*w; wide=wide*(1-w)+2.75*w; wide*=1-.10*sm(t,nex,2.2)
         anchor("fa",(XF_-.50,-.4,ZD-.70)); anchor("fp",(XF_,-.4,ZD-.70)); anchor("sb",(0,0,1.9))
     elif t<C4:

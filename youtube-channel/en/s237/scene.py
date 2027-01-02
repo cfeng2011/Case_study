@@ -5,7 +5,7 @@ from party import *
 _s=importlib.util.spec_from_file_location("bulbs",D_+"/../s235/scene.py"); bulbs=importlib.util.module_from_spec(_s); _s.loader.exec_module(bulbs); party.RX=-.14
 B_=json.load(open(os.environ["BEATS"])) if "BEATS" in os.environ else {}; Q=lambda k,d=0.: B_.get(k,d); E_=["same","howc","cd","a_","bnc","insi","grai","soak","bean","asyo","cera","grow","spri","dont","long","empt","only","notn"]
 same,howc,cd,a_,bnc,insi,grai,soak,bean,asyo,cera,grow,spri,dont,long,empt,only,notn=[Q(k,1e6) for k in E_]
-R,H=.76,3.50; XN,XU=-1.42,1.42; HD=2.30; F_=R/.60; TF=.50; HIT=a_+.06+TF; C1,C2=insi-.16,dont-.16; XC=.0
+R,H=.76,3.50; TAU_=2*math.pi; XN,XU=-1.42,1.42; HD=2.30; F_=R/.60; TF=.50; HIT=a_+.06+TF; C1,C2=insi-.16,dont-.16; XC=.0
 def body(n):
     """the whole battery, bottom at z=0"""
     st=mat("can","#D3DAE6",.22,metal=.85,spec=.7); bl=mat("bsk","#0FA35A",.30,coat=.8); ye=mat("bsy","#FFC21F",.30,coat=.8); wt=mat("bsw","#FFFFFF",.35,coat=.6)
@@ -64,7 +64,8 @@ def pose(t):
     lean=0.
     if t>=C2:
         zn=0.; zu=hop(t,long-.35,.45,.5); lean=.30*sm(t,dont+.05,.4)*(1-sm(t,long-.5,.35))
-    BN.location=(XN,0,zn); BU.location=(XU,0,zu); BN.rotation_euler=(0,wb*(t<a_+.1),0); BU.rotation_euler=(0,-wb*(t<a_+.1)+lean,0); [show(o,main) for o in list(BN.children)+list(BU.children)]
+    tn=1-sm(t,-.22,1.15); tu=1-sm(t,-.10,1.2)  # they turn into place: nothing to see from any side
+    BN.location=(XN-.55*tn,0,zn); BU.location=(XU+.55*tu,0,zu); BN.rotation_euler=(0,wb*(t<a_+.1),-TAU_*tn); BU.rotation_euler=(0,-wb*(t<a_+.1)+lean,TAU_*tu); [show(o,main) for o in list(BN.children)+list(BU.children)]
     # the inside
     cut=not main; second=t>=asyo-.12
     if cut:
@@ -84,7 +85,7 @@ def pose(t):
     if main: k2=sm(t,long-.3,.8) if t>C2 else 0.; w=8.0-.15*sm(t,0,1.)+.2*k2; A_=np.array([0,0,2.55+.08*k2]); el=math.radians(9+1.*math.sin(t*.5)); az=math.radians(2.*math.sin(t*.45))
     else: w=3.75-.15*sm(t,insi,2.5); A_=np.array([XC,0,1.50]); el=math.radians(7); az=math.radians(-9+4*math.sin((t-insi)*.5))
     camera(tuple(A_+26*np.array([math.sin(az)*math.cos(el),-math.cos(az)*math.cos(el),math.sin(el)])),tuple(A_),w)
-    anchor("n",(XN,-R,zn+H+.62)); anchor("u",(XU,-R,zu+H+.62)); anchor("nb",(XN,-.9,-.02)); anchor("ub",(XU,-.9,-.02)); anchor("gl",(XC-.30,-.1,1.7)); anchor("gr",(XC+.30,-.1,1.7)); anchor("lamp",(XU,0,H+1.55)); anchor("bin",(3.15,-.9,1.1))
+    anchor("n",(XN-.55*tn,-R,zn+H+.62)); anchor("u",(XU+.55*tu,-R,zu+H+.62)); anchor("nb",(XN,-.9,-.02)); anchor("ub",(XU,-.9,-.02)); anchor("gl",(XC-.30,-.1,1.7)); anchor("gr",(XC+.30,-.1,1.7)); anchor("lamp",(XU,0,H+1.55)); anchor("bin",(3.15,-.9,1.1))
 def bounce2(u,h,e):
     h=h*e
     for _ in range(9):

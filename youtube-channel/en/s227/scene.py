@@ -46,7 +46,7 @@ def brush(col):
         for j in range(4): q=lathe("br",[(0,-.50),(.105,-.50),(.125,0),(0,.02)],(w,b2)[(i//3)%2],12); q.location=(-1.5+.273*i,-.33+.22*j,ZB); b.append(q)
     return group("brush",b)
 def build():
-    global front,upg,white,bands,redz,pipe,streak,st1,st2,br1,br2,fr,shade_
+    global front,upg,white,bands,redz,pipe,streak,st1,st2,br1,br2,fr,shade_,pil; pil=[]
     room(wall=7.5,z=-5.2); lights(2500,760,key=(-7,-12,11),size=6); area("low",(2,-11,-6),(0,0,0),6,300,"#FFE9D6"); tq=mat("tq","#16B5B0",.42,spec=.5,coat=.3); dk=mat("tqd","#0C7E80",.5); wp=mat("wpaste","#FFFFFF",.22,spec=.6,coat=.6,emit=.05); rp=mat("rpaste","#EE1C2E",.25,spec=.6,coat=.6); ap=mat("apaste","#17B890",.25,spec=.6,coat=.6); ye=mat("pipem","#FFC21F",.35,spec=.5,coat=.4)
     back=loft("back",math.pi/2,1.5*math.pi,tq,uv=False); crimp=[box("cr",(0,0,ZT+.17),(3.62,.13,.52),dk,.03)]+[box("cr2",(0,-.075,ZT+.02+.10*i),(3.56,.03,.03),tq,0) for i in range(4)]; hk=[mesh("hk",*tube([(0,0,ZT+.35),(0,0,9.5)],.05,10),mat("rope","#E9D8B4",.9)),box("clip",(0,0,ZT+.42),(1.1,.34,.34),mat("clip","#F2A33C",.5,coat=.3),.06)]
     wf=lambda s:(lambda:tube([(s*(wid(z)-.02),-.02,z) for z in ZZ[:-1]],.062,10)[0]); walls=[mesh("wall_",*tube([(s*(wid(z)-.02),-.02,z) for z in ZZ[:-1]],.062,10),tq) for s in(-1,1)]; DENT.extend((o,wf(s)) for o,s in zip(walls,(-1,1))); nk=[box("nk",(s*.445,-.02,(ZN+ZO)/2),(.13,.12,ZN-ZO),tq,.01) for s in(-1,1)]
@@ -56,7 +56,7 @@ def build():
     pipe=[box("pi",(s*(RP+RW)/2,-.05,(z0+z1)/2),(RW-RP,.16,z1-z0),ye,.012) for s in(-1,1) for z0,z1 in((ZO,HO[0]),(HO[1],ZP))]; streak=[box("sk",(s*(RP-.035),-.055,0),(.085,.03,1.),rp,0) for s in(-1,1)]+[box("sk2",(s*(RP+.03),-.085,(HO[0]+HO[1])/2),(.16,.03,HO[1]-HO[0]-.02),rp,0) for s in(-1,1)]
     front=group("front",[loft("fr",-math.pi/2,math.pi/2,mat("label",rough=.36,tex="tubel",spec=.5,coat=.35),1.03)]+[mesh("thr",*tube([(.52*math.sin(a),-.52*math.cos(a),ZN-.12-.17*i) for a in np.linspace(-math.pi/2,math.pi/2,24)],.045,8),dk) for i in range(4)]); upg=group("upg",[back,white]+walls+crimp+bands[:3])
     st1=stripe("st1",[wp,rp],lambda q:1 if q%6 in(5,0) else 0); st2=stripe("st2",[wp,rp,ap],lambda q:2 if q<=7 or q>=31 else 1 if 11<=q<=25 and 13<=q<=23 else 0); br1=brush("#7C5CE0"); br2=brush("#FF7A3D")
-    for s in(-1,1): lathe("pil",[(0,-5.2),(.75,-5.2),(.70,-5.0),(.52,-4.8),(.52,.75),(.78,.95),(.80,1.12),(0,1.12)],mat("pilm","#F4EEE2",.6),40).location=(s*2.85,1.1,0)
+    for s in(-1,1): pil.append(lathe("pil",[(0,-5.2),(.75,-5.2),(.70,-5.0),(.52,-4.8),(.52,.75),(.78,.95),(.80,1.12),(0,1.12)],mat("pilm","#F4EEE2",.6),40)); pil[-1].location=(s*2.85,1.1,0)
     fr=[Friend("yellow",-2.85,1.1,1.12+.86,.86),Friend("green",2.85,1.1,1.12+.86,.86,lean=-.28)]
 def showg(g,on): [show(o,on) for o in g.children]
 def pose(t):
@@ -86,7 +86,9 @@ def pose(t):
         if abs(pul-LAST[0])>1e-4: move(o,fn())
     LAST[0]=pul
     jy=sum(hop(t,T_,.36,.4) for T_ in(a_+.35,a_+.75,thik+1.2,thik+1.6)); fear=sm(t,insd,.3)*(1-sm(t,a_,.2))
-    for i,g in enumerate(fr): s_=1-2*i; g.pose(t,(g.p[0]+s_*(.80*pul),g.p[1]-.80*sq,g.p[2]),(.8*s_,-.75 if t>thru else -.45),.9-1.4*fear,jy if i==0 else sum(hop(t,T_+.1,.36,.4) for T_ in(a_+.35,a_+.75,thik+1.2,thik+1.6)),[b+.6*i for b in bl])
+    lo=-1.12*(1-sm(t,1.22,.42))  # the faces stay below the big words, then they rise
+    for o in pil: o.location.z=lo
+    for i,g in enumerate(fr): s_=1-2*i; g.pose(t,(g.p[0]+s_*(.80*pul),g.p[1]-.80*sq,g.p[2]+lo),(.8*s_,-.75 if t>thru else -.45),.9-1.4*fear,jy if i==0 else sum(hop(t,T_+.1,.36,.4) for T_ in(a_+.35,a_+.75,thik+1.2,thik+1.6)),[b+.6*i for b in bl])
     # camera: the brush, the whole tube, the opening, tube and brush
     z1=1-sm(t,insd-.35,.7); z2=sm(t,pip-.45,.7)*(1-sm(t,evry-.35,.6)); z3=sm(t,evry-.35,.6)*(1-sm(t,othr-.25,.6)); r=1-z1-z2-z3; A=(T0-np.array([0,0,.42*sm(t,thik+1.0,.7)]))*r+np.array([-.45,0,-.62])*z1+np.array([0,0,.62])*z2+np.array([-.35,0,-.55])*z3; w=math.exp(math.log(8.1)*r+math.log(5.0)*z1+math.log(3.5)*z2+math.log(4.5)*z3); camera(tuple(A+21.*np.array([.03*math.sin(t*.35),-math.cos(EL),math.sin(EL)])),tuple(A),w)
     anchor("pl",(-RW,-.15,.95)); anchor("pr",(RW,-.15,.95)); anchor("c1",(0,-.15,1.85)); anchor("c0",(0,-.15,-.30)); anchor("hl",(-RW-.05,-.15,.42)); anchor("hr",(RW+.05,-.15,.42)); anchor("rl",(-.82,-.15,.78)); anchor("rr_",(.82,-.15,.78)); anchor("top",(0,-.15,2.7)); anchor("noz",(0,-.3,-.8)); anchor("lay",(-1.,-.3,ZL))

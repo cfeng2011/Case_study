@@ -68,7 +68,7 @@ def pose(t):
     go,a_,zero,miss,wild,race=[Q(k) for k in("go","a_","zero","miss","wild","race")]; bl=[1.3,3.9,6.2,9.5,13.3,17.2,20.7,25.1,28.8,32.4,36.]; m,s=fall_(t); top=RE+FR*.55
     # he stands beside the hole, jumps in, and then follows the computed fall
     st=spot(21.5,203,1.)+np.array([0,0,FR*.90]); u=max(0,min(1,(t-go+.12)/.42)); P0=np.array([0,0,s*top])
-    if t<go+.30: P0=st*(1-u)+np.array([0,0,top])*u+np.array([0,0,1.])*(1.7*u*(1-u)+.10*abs(math.sin(t*6.5))*(u==0)*(t>Q("howl")-.1))
+    if t<go+.30: P0=st*(1-u)+np.array([0,0,top])*u+np.array([0,0,1.])*(1.7*u*(1-u)+.10*abs(math.sin(t*6.5))*(u==0)*(t>Q("howl")-.1)+hop(t,-.06,.50,.95)+hop(t,.50,.34,.36))
     fear=sm(t,Q("howl"),.3)*(1-sm(t,go+.1,.1)); lk=(.9,-1.0) if t<go else (0,-.9) if t<a_ else (-.8,-.1) if t<Q("midw")-.9 else (0,-.8) if t<Q("zero") else (-.8,-.1) if t<miss else (0,-.8); md=1.-1.6*fear if t<go+.3 else .9 if s<-.96 else -.6 if t<a_ else -.5+1.4*sm(t,Q('mph')+.3,.4)*(t<Q('back')+.4) if t<zero else -.6; sm_=1-sm(t,wild-.12,.22)
     up_friend(fr,t,P0,lk,md,bl,-9.*(1-u) if t<go+.3 else 0.,max(.01,sm_),sm_>.02)
     jy=sum(hop(t,T_,.36,h) for T_,h in((a_+.15,.34),(a_+.56,.24))); gone=sm(t,wild-.2,.25); rw=sm(t,Q('midw')-.95,.1)*(1-sm(t,Q('midw')-.45,.1)); th=180-21.5; up_friend(low,t,spot(th,203,1.+(FR*.86+jy)/RE),(-.9,.5) if t<a_ else (-.9,-.2),1.,[b+.5 for b in bl],180+12,max(.01,1-gone),gone<1)
@@ -83,6 +83,6 @@ def pose(t):
         else: o,p,q,n=tubes[i-1]; P_=(p+q)/2+(p-q)/2*u*(1+.5/np.linalg.norm(p-q)*max(0,abs(u)-.9)*10)+n*.34
         up_friend(f,t,P_,(0,-.4),1.,[b+.31*i for b in bl],0.,r,r>.02); anchor(f"m{i}",(0,-.2,0) if i==0 else tuple((p+q)/2+n*.2))
     # camera: close at the edge of the hole, the whole Earth, then along with the friend through the middle, and the whole Earth again
-    c=1-sm(t,Q("how0")-.1,1.1) if t<8 else 0.; q_=sm(t,wild-.35,.7); A=(T0+np.array([0,0,-.55])*q_)*(1-c)+np.array([-.35,0,RE+.10])*c; w=math.exp(math.log(7.9+.15*q_)*(1-c)+math.log(4.9)*c); k=sm(t,Q("midw")-.45,.7)*(1-sm(t,zero+.05,.8)); A=A*(1-k)+np.array([.86,0,float(np.clip(P0[2],-RE-.1,RE+.1))-.15])*k; w=math.exp(math.log(w)*(1-k)+math.log(4.5)*k); sw=.05*math.sin(t*.35); camera(tuple(A+21.*np.array([math.sin(sw)*math.cos(EL),-math.cos(sw)*math.cos(EL),math.sin(EL)])),tuple(A),w)
+    c=1-sm(t,min(.34,Q("how0")-.1),1.45) if t<8 else 0.; q_=sm(t,wild-.35,.7); A=(T0+np.array([0,0,-.55])*q_)*(1-c)+np.array([-.35,0,RE+.10])*c; w=math.exp(math.log(7.9+.15*q_)*(1-c)+math.log(4.9)*c); k=sm(t,Q("midw")-.45,.7)*(1-sm(t,zero+.05,.8)); A=A*(1-k)+np.array([.86,0,float(np.clip(P0[2],-RE-.1,RE+.1))-.15])*k; w=math.exp(math.log(w)*(1-k)+math.log(4.5)*k); sw=.05*math.sin(t*.35); camera(tuple(A+21.*np.array([math.sin(sw)*math.cos(EL),-math.cos(sw)*math.cos(EL),math.sin(EL)])),tuple(A),w)
     anchor("me",tuple(P0)); anchor("mid",(0,-.1,0)); anchor("top",(0,-.1,RE)); anchor("bot",(0,-.1,-RE)); anchor("lon",tuple(face(-1,28,1.06,.1))); anchor("nyc",tuple(face(-1,78,1.06,.1))); anchor("hl",(-HW,-.2,P0[2])); anchor("hr",(HW,-.2,P0[2]))
 if __name__=="__main__": build(); run(pose)

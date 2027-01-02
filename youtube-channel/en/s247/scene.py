@@ -27,11 +27,15 @@ def build():
     chips=[box("ch%d"%i,(0,0,0),(.16,.05,.10),w,0) for i in range(70)]
     fr=[Friend("mint",-2.35,5.6,.40,1.25,hat=None,lean=.1),Friend("orange",2.35,5.6,.40,1.25,hat=None,lean=-.2)]
 def showg(g,on): [show(o,on) for o in g.children]
+def tumble(t,hb,n=2,T=.86):
+    """rolls over n of six sides into its place: x, height, angle still to go"""
+    p=n*(1-(1-min(1.,max(0.,t/T)))**1.35); k=min(n,int(p)); f=(p-k)*TAU/6; side=2*hb*math.tan(math.pi/6); R=side; x=-side*(n-k)
+    return (x+side/2+R*math.sin(f-math.pi/6),R*math.cos(f-math.pi/6)-hb,-(n-k)*TAU/6+f) if k<n else (0.,0.,0.)
 def pose(t):
     bl=[1.5,4.4,8.3,11.6,15.1,18.4,21.3]
     # the two big pencils of the question
-    gone=sm(t,TB0-.50,.50); r_=RR*BIG; u=max(0.,t-(rolw+.30)); s=.5*5.2*u*u; x=1.55+s; fall=max(0.,x-5.35); g,_=big[0]; on=x<8.5 and t<go; g.location=(x,-.35,r_+.012-1.3*fall*fall); g.rotation_euler=(0,s/r_+.25*math.sin(2*t)*(u<=0),0); showg(g,on)
-    g,_=big[1]; wb=t-(rolw+.34); rock=.26*math.exp(-3.4*wb)*abs(math.sin(7.5*wb)) if wb>0 else 0.; cx=-1.45*(1-sm(t,rolw+.9,.7)); hb=W6*BIG*1.05/2; spin=sm(t,a_-.02,.55); g.location=(cx,-.35-.0*gone,hb+.012+.30*rock+1.5*math.sin(math.pi*spin)+9*gone*gone); g.rotation_euler=(0,math.pi/6+rock+TAU/6*round(6*1)*spin,0); showg(g,gone<1)
+    gone=sm(t,TB0-.50,.50); r_=RR*BIG; u=max(0.,t-(rolw+.30)); s=.5*5.2*u*u; inn=1.9*(1-min(1.,t/.95))**2*(t<.95); x=1.55+s+inn; fall=max(0.,x-5.35); g,_=big[0]; on=x<8.5 and t<go; g.location=(x,-.35,r_+.012-1.3*fall*fall); g.rotation_euler=(0,(s+inn)/r_+.25*math.sin(2*(t-.95))*(u<=0)*(t>.95),0); showg(g,on)
+    g,_=big[1]; wb=t-(rolw+.34); rock=.26*math.exp(-3.4*wb)*abs(math.sin(7.5*wb)) if wb>0 else 0.; cx=-1.45*(1-sm(t,rolw+.9,.7)); hb=W6*BIG*1.05/2; tx_,tz_,tr_=tumble(t,hb) if t<.9 else (0.,0.,0.); spin=sm(t,a_-.02,.55); g.location=(cx+tx_,-.35-.0*gone,hb+.012+tz_+.30*rock+1.5*math.sin(math.pi*spin)+9*gone*gone); g.rotation_euler=(0,math.pi/6+tr_+rock+TAU/6*round(6*1)*spin,0); showg(g,gone<1)
     for j in range(6): a=math.pi/2-TAU*j/6; anchor(f"s{j}",(cx+(hb+.27)*math.cos(a),-.35-2.15,hb+(hb+.27)*math.sin(a)))
     anchor("bigh",(cx,-2.5,hb)); anchor("bigr",(x,-2.5,r_))
     # the two boards, the cutters and the pencils

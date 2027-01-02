@@ -23,7 +23,7 @@ class S247(Real):
         g=pop(t,s.free+.25,.3)*off(s.stil-.50)
         if g>0: x,y=A("nin"); s.tagp(c,"FREE!",x+20,y-6,84,"#46D58C",min(1,g),DARK)
     def sounds(s):
-        rg=random.Random(6); o=[(s.sixn+.10+.11*j,"mar",note(1+j),.26,-.2) for j in range(6)]; r0=s.rolw+.30; u=.1
+        rg=random.Random(6); o=[(.33,"clack",430.,.7,-.3),(.34,"wood",210.,.7,-.3),(.86,"clack",400.,.8,-.3),(.87,"wood",190.,.8,-.3)]+[(s.sixn+.10+.11*j,"mar",note(1+j),.26,-.2) for j in range(6)]; r0=s.rolw+.30; u=.1
         while u<1.15: o.append((r0+u,"wood",230.+60*rg.random(),.10+.18*u,.3+.5*u)); u+=max(.035,.13-.09*u)
         o+=[(r0+1.50,"clack",820.,.55,.9),(r0+1.64,"clack",900.,.4,.9),(r0+1.74,"clack",860.,.28,.9),(s.rolw+.34,"wood",300.,.4,-.4),(s.rolw+.76,"wood",280.,.25,-.4),(s.cd,"bell",note(3),.2,0)]
         o+=[(s.a_,"thud",82.,.7,0),(s.a_+.55,"wood",170.,.7,0),(s.save+.2,"bell",note(9),.32,0),(s.save+1.19,"thud",70.,1.,0),(s.save+1.20,"wood",150.,.8,0),(s.save+1.43,"thud",66.,1.,0),(s.save+1.44,"wood",140.,.8,0)]
