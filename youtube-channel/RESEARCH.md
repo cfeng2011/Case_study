@@ -425,3 +425,10 @@ From the official YouTube search and statistics: videos since June 2026 from cha
 2. 发布顺序：01 → 02 → 06 → 04 → 03 → 07 → 05。需求证据最强的 02 提前；医疗、金钱题材分散开，不做角色化“专家”，简介写明不是建议。
 3. 每期另做一条约 40 秒的竖版短视频引流，配音到位后制作，单独设计，不直接裁切长片。
 4. 上线 4 期后看数据：完播率低于 40% 就改开头；某类题材点击率明显更高就加做；同时试一期 6～8 分钟长片。
+
+## Car questions (2 January 2027, official search, Shorts since 1 January 2026 by views)
+- **Seat belt that locks when you yank it**: the 26 best all have more than 7,000 views, mostly tiny channels of December 2026: [Explain story](https://www.youtube.com/watch?v=d0uonYu8vjM) 67,753 with 90 subscribers, [Ichorfilm](https://www.youtube.com/watch?v=QYUgwQyejyc) 31,619 with 65, [Ask The Bolt](https://www.youtube.com/watch?v=1ymx4T667fg) 24,773 with 13; [Zack D. Films](https://www.youtube.com/watch?v=ehXAyMXLsGw) 11.3 million.
+- **Differential**: [Innerkraft](https://www.youtube.com/watch?v=8ts6yk1AcaI) 544,017 with 479 subscribers, [shardul speaks](https://www.youtube.com/watch?v=ktubetrwWBk) 287,722 with 220, [Ichorfilm](https://www.youtube.com/watch?v=ftmCf0g3kqQ) 96,750 with 65; the 26 best all above 45,000.
+- **Black dots on the windshield**: 1.95 million, 1.1 million, 729,313 on middle-sized channels; with 29 and 87 subscribers still [15,686](https://www.youtube.com/watch?v=bPS68OA-ZVc) and [19,230](https://www.youtube.com/watch?v=VgjbMjna67w).
+- **Head-on crash, 50 + 50 or wall at 100**: few Shorts; [XPERIMENTAL](https://www.youtube.com/watch?v=tVoW5FihHWo) 28,475 with 86 subscribers, [Zero Theory](https://www.youtube.com/watch?v=4b7LBu4isco) 22,938.
+- **Decided:** a series about the car, every question one where the gut is wrong, one or two a week between the other puzzles, and all of them together as one film ("Your car: 11 secrets") like the pencil film.
