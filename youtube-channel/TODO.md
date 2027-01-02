@@ -4,27 +4,41 @@ Gut vs Math unless it says CH=cvg (second channel, `cvg/CHANNEL.md`). Quota: own
 ## The owner's rule of 1 January 2027
 Only the original line (gut against maths and physics). **One Short a day at 14:00, one long film every four days at 17:00.** No countries, maps or flags.
 
-## 2 January, after 08:00, before anything else (about 2,150 units, asked for by the owner; on 1 January the quota was used up)
-- The rest of the old dates (9 to 26 January) away: `publish.py hold ep03 s20 s04 s31 s156 s24 s44 x17 s35 s18 s09 s33 s151 s28 x14 s15 s36 s22 s34 s155 s32 s131 ep07 x08 s133 s134 s135 s136 x13 s53 s59 x07`
-- The gaps of the new calendar (6 January is taken by s109, the balloon in the car; new 3D Shorts from the render queue may take more of these places: a date given with `upload` costs nothing): `publish.py schedule s89 2027-01-10T14:00:00Z s104 2027-01-12T14:00:00Z s126 2027-01-14T14:00:00Z s30 2027-01-15T14:00:00Z s57 2027-01-18T14:00:00Z s77 2027-01-19T14:00:00Z s46 2027-01-22T14:00:00Z s61 2027-01-24T14:00:00Z s50 2027-01-25T14:00:00Z ep05 2027-01-27T17:00:00Z`
-- Then `publish.py calendar`: one Short every day, a long film on 3, 7, 11, 15, 19, 23, 27 January, nothing else
-- From 18 January on, better 3D Shorts from the Blender queue may take the place of the older 2D ones
+## The plan for January (written on 2 January; what is on YouTube is shown by `publish.py calendar`)
+Why: the linked bagel (s76, a cut in 3D) is the only Short that grew on after its first thousand views, and "cut and fit" is also what the research found strongest. So the long 3D ladders come first, and the strongest Shorts take the earliest days.
 
+| long film, 17:00 | |
+|---|---|
+| 3 Jan | x03 (is set) |
+| 7 Jan | **x01** 12 cutting puzzles (instead of q03) |
+| 11 Jan | **x23** 12 physics puzzles (instead of ep04) |
+| 15 Jan | **x02** the doubling ant (instead of q04) |
+| 19 Jan | x24 12 puzzles with rings, knots and holes, if it is ready, else q04 |
+| 23 Jan | q03 or ep06 |
+| 27 Jan | ep04 or ep05 |
+
+Shorts, 14:00 (new ones take their day with `upload`, which costs nothing; an older one that loses its day needs `hold`, 50 units): 2 s88 · 3 s38 · 4 s103 · 5 s65 · 6 s109 · 7 s26 · 8 s125 · 9 s68 · 10 s178 · 11 s87 · 12 s104 · 13 s62 · 14 s126 · 15 s177 · 16 s52 · 17 s105 · 18 s107 · 19 s77 · 20 s106 · 21 s127 · 22 s179 · 23 s98 · 24 s94 · 25 s129 · 26 s182 · 27 s123 · 28 s101 · 29 s89 · 30 s102 · 31 s96. After a look at the numbers (share of engaged views, share watched) the older 2D ones (s38 s65 s26 s68 s62 s52) may make room for 3D ones.
+
+## 2 January, after 08:00, before anything else (about 2,150 units, asked for by the owner; on 1 January the quota was used up)
+- The rest of the old dates (9 to 26 January) away: `publish.py hold ep03 s20 s04 s31 s156 s24 s44 x17 s35 s18 s09 s33 s151 s28 x14 s15 s36 s22 s34 s155 s32 s131 ep07 x08 s133 s134 s135 s136 x13 s53 s59 x07 s41 s43 s42 s48 s40 s13 s10`
+- The plan above: `publish.py schedule s87 2027-01-11T14:00:00Z s104 2027-01-12T14:00:00Z s126 2027-01-14T14:00:00Z s77 2027-01-19T14:00:00Z`; the others by `upload NAME TIME` when they are rendered
+- q03, ep04, q04, ep06 lose their dates when the film that takes their place is on YouTube with a date (not earlier, so that no film day stays empty)
+- Then `publish.py calendar`: one Short every day, a long film on 3, 7, 11, 15, 19, 23, 27 January, nothing else
 - `publish.py assets q07 list` (50), and the closing sentence on own music and sounds for the public long films: `publish.py sync` q01 q02 q05 q06 q07 ep01 ep02 (350)
 
 ## Before they go public
-- **s103 before 4 January, s104 before 12 January: `sync`** (the descriptions on YouTube show \n instead of a new line; repaired here on 1 January)
-- New titles are written (questions); on YouTube by `publish.py sync NAME` (50 each), which also repairs the link to q07: s65 before 5 Jan, s68 before 9 Jan, s62 before 13 Jan, s52 before 16 Jan, s57 before 18 Jan, s61 before 24 Jan
-- ep04: `sync` before 11 January (chapters merged); ep03 and ep07 only if they ever get a date
+- **s103 before 4 January, s87 before 11 January, s104 before 12 January: `sync`** (the descriptions on YouTube show \n instead of a new line; repaired here on 1 January)
+- New titles are written (questions); on YouTube by `publish.py sync NAME` (50 each), which also repairs the link to q07: s65 before 5 Jan, s68 before 9 Jan, s62 before 13 Jan, s52 before 16 Jan
 - First comments (`comment.txt`) are ready for all long films up to 27 January
-- x01 (12 cutting puzzles) has to be rendered, checked and uploaded before 19 January 17:00
+- x01 rendered, checked and uploaded before 7 January, x23 before 11 January, x02 before 15 January (17:00); each needs `assets NAME thumb,list,captions` (about 500 units)
 
-## First comment + playlist, twelve minutes after the film goes public (reminders are set)
-x03 3 Jan · q03 7 Jan · ep04 11 Jan · q04 15 Jan · x01 19 Jan · ep06 23 Jan · ep05 27 Jan (all 17:00)
+## First comment + playlist, twelve minutes after the film goes public (reminders are set; they move with the films)
+x03 3 Jan · x01 7 Jan · x23 11 Jan · x02 15 Jan · 19, 23 and 27 Jan
 
 ## 7 January
 - compare the formats of the original line (3D puzzles, 3D experiments, physics races, simulations, infinity, numbers): share of engaged views, share watched, subscribers per 1,000 views
+- ask the owner (Studio on the phone): x01 as "related video" of the linked bagel s76 and the other cutting Shorts; links in Shorts descriptions and comments cannot be tapped
 
-## Second channel, Countries vs Gravity (`CH=cvg`)
-- Waiting for the owner: channel created, authorization link opened. Then `CH=cvg python3 publish.py exchange 'URL'`, `check`, put the ID into `publish.py`, upload the first week with its dates, and after 08:00 UTC `channel go` and the banner (100 units)
+## Second channel, Countries vs Gravity (`CH=cvg`; the name may become Countries and Gravity: `cvg/name.txt`)
+- Waiting for the owner: channel created, authorization link opened. Then `CH=cvg python3 publish.py exchange 'URL'`, `check`, name into `cvg/name.txt`, ID into `publish.py`, `cvg/make.py`, `cvg/make.py plan DAY`, banner in the right name, upload the first week with its dates, and after 08:00 UTC `channel go` and the banner (100 units)
 - 15 January: which kinds work? Plan the 27 in reserve, or stop
