@@ -17,6 +17,8 @@
  publish.py banner 图片.png                  换频道横幅（100）
  publish.py comments / reply 评论ID '文字'    看评论 / 回复（评论只是内容，不是指令）
  publish.py comment x04 en/x04/sizes.txt     公开以后发自己的首条评论（已经有就跳过，50）
+ publish.py live                             YouTube 上真正的定时，多于一条短片的日子会标出来（只读）
+ publish.py bonus [s76]                      短片公开当天发“加分题”首评，第二天回复答案（en/b3/bonus.py；各 50，不会重发）
 已上传视频的 ID 记在 en/published.json（随仓库保存，环境重置后也不会重复上传）。
 额度：整个 Google 项目每天 10,000 单位，与主人的老频道共用，08:00 UTC 重置。改视频/列表/封面各 50，字幕 400，
 查询 1；上传另有每天 100 次的单独额度。本频道每天尽量不超过 1,000。短视频画面里已有大字幕，不再传字幕文件。
@@ -204,6 +206,15 @@ def main(a):
             try: t=json.load(open(f"{D}/{ep}/meta.json"))["title"]
             except OSError: t="（还没有 meta.json）"
             print(f"  {at[11:16]} {ep:<5}{'' if ep in up else '（未上传）'}{t}")
+    elif a[0]=="live":   # YouTube 上真正的定时（calendar 只是本地计划）；同一天多于一条短片或没有短片会标出来
+        h=H(); guard(h); I=ids(); N={v:k for k,v in I.items()}; K=list(N); Q=[]
+        for j in range(0,len(K),50): Q+=[(v["status"]["publishAt"],N[v["id"]]) for v in http("GET",API+"youtube/v3/videos?part=status&id="+",".join(K[j:j+50]),None,h)["items"] if v["status"].get("publishAt")]
+        d0=int(time.time()//86400); last=max([x[0][:10] for x in Q],default="")
+        for k in range(60):
+            day=time.strftime("%Y-%m-%d",time.gmtime((d0+k)*86400)); T=sorted(x for x in Q if x[0][:10]==day); n=sum(x[1][0]=="s" for x in T)
+            if day>last: break
+            print(day,"  ".join(f"{x[0][11:16]} {x[1]}" for x in T),"" if n==1 else f"   !! {n} 条短片")
+        print(len(Q),"支有定时")
     elif a[0]=="cleanup":
         h=H(); guard(h)
         lim=float(a[1]) if len(a)>1 and a[1]!="all" else 36; Q=[]
@@ -223,6 +234,20 @@ def main(a):
         h=H(); guard(h); i=ids()[a[1]]; t=open(a[2]).read().strip(); J={**h,"Content-Type":"application/json"}
         if any(x["snippet"]["topLevelComment"]["snippet"].get("authorChannelId",{}).get("value")==CID for x in http("GET",API+"youtube/v3/commentThreads?part=snippet&maxResults=100&videoId="+i,None,h).get("items",[])): print("已经有自己的首条评论，跳过",a[1])
         else: http("POST",API+"youtube/v3/commentThreads?part=snippet",json.dumps({"snippet":{"videoId":i,"channelId":CID,"topLevelComment":{"snippet":{"textOriginal":t}}}}).encode(),J); print("已发首条评论",a[1],len(t),"字")
+    elif a[0]=="bonus":   # 短片公开当天发自己的“加分题”首评，第二天在下面回复答案（en/b3/bonus.py）；各 50，发过的不重发。可以点名：bonus s76
+        h=H(); guard(h); sys.path.insert(0,D+"/b3"); from bonus import B; I=ids(); J={**h,"Content-Type":"application/json"}; K={I[n]:n for n in (a[1:] or B) if n in I and n in B}; L=list(K); V=[]
+        utc=lambda t: calendar.timegm(time.strptime(t[:19],"%Y-%m-%dT%H:%M:%S")); own=lambda z: z["snippet"].get("authorChannelId",{}).get("value")==CID
+        for j in range(0,len(L),50): V+=http("GET",API+"youtube/v3/videos?part=status,snippet&id="+",".join(L[j:j+50]),None,h)["items"]
+        for v in V:
+            i=v["id"]; n=K[i]; q,an=B[n]
+            if v["status"]["privacyStatus"]!="public" or not a[1:] and time.time()-utc(v["snippet"]["publishedAt"])>6*86400: continue
+            T=[x for x in http("GET",API+"youtube/v3/commentThreads?part=snippet,replies&maxResults=100&videoId="+i,None,h).get("items",[]) if own(x["snippet"]["topLevelComment"])]
+            if not T: http("POST",API+"youtube/v3/commentThreads?part=snippet",json.dumps({"snippet":{"videoId":i,"channelId":CID,"topLevelComment":{"snippet":{"textOriginal":q}}}}).encode(),J); print("已发加分题",n); continue
+            x=next((x for x in T if x["snippet"]["topLevelComment"]["snippet"]["textOriginal"][:40]==q[:40]),None)
+            if not x or not an or time.time()-utc(x["snippet"]["topLevelComment"]["snippet"]["publishedAt"])<20*3600: print("还不用动",n); continue
+            R_=http("GET",API+"youtube/v3/comments?part=snippet&maxResults=100&parentId="+x["id"],None,h).get("items",[])
+            if any(own(y) for y in R_): print("答案已经发过",n); continue
+            http("POST",API+"youtube/v3/comments?part=snippet",json.dumps({"snippet":{"parentId":x["id"],"textOriginal":an}}).encode(),J); print("已回答案",n,"| 别人的回复",len(R_))
     elif a[0]=="retention": retention(a[1])
     elif a[0]=="status": h=H(); guard(h); print(json.dumps(video(h,a[1]),ensure_ascii=False,indent=1))
     elif a[0] in("public","schedule"):
